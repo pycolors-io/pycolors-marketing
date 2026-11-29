@@ -2499,45 +2499,42 @@
   --ring: var(--foreground);
 }
 
-/* White product surfaces alternate with the black chapters in Monochrome dark. */
-@media not all and (forced-colors: active) {
-  :global(html[data-site-palette="monochrome"].dark) .foundationScroll,
-  :global(html[data-site-palette="monochrome"].dark)
-    .connectedProduct:first-child,
-  :global(html[data-site-palette="monochrome"].dark) .themeTeaser {
-    --background: #ffffff;
-    --foreground: #171717;
-    --muted: #fafafa;
-    --muted-foreground: #666666;
-    --primary: #171717;
-    --primary-foreground: #ffffff;
-    --secondary: #f5f5f5;
-    --secondary-foreground: #171717;
-    --accent: #f5f5f5;
-    --accent-foreground: #171717;
-    --card: #ffffff;
-    --card-foreground: #171717;
-    --popover: #ffffff;
-    --popover-foreground: #171717;
-    --border: #e6e6e6;
-    --border-subtle: #ededed;
-    --border-strong: #cccccc;
-    --input: #cccccc;
-    --ring: #171717;
-    --surface: #ffffff;
-    --surface-foreground: #171717;
-    --surface-muted: #f5f5f5;
-    --surface-elevated: #ffffff;
-    --surface-inverted: #171717;
-    --surface-inverted-foreground: #ffffff;
+/* Product panels follow dark appearance independently of the selected palette. */
+@media (forced-colors: none) {
+  :global(html.dark) .page .freeStarterCard,
+  :global(html.dark) .page .foundationScroll,
+  :global(html.dark) .page .connectedProduct,
+  :global(html.dark) .page .themeTeaser {
+    --background: #17171b;
+    --foreground: #fafafa;
+    --muted: #242429;
+    --muted-foreground: #b8b8c2;
+    --primary: inherit;
+    --primary-foreground: inherit;
+    --secondary: #242429;
+    --secondary-foreground: var(--foreground);
+    --accent: #2b2b31;
+    --accent-foreground: var(--foreground);
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --popover: #202025;
+    --popover-foreground: var(--foreground);
+    --border: #3b3b43;
+    --border-subtle: #303037;
+    --border-strong: #5a5a63;
+    --input: var(--border-strong);
+    --ring: inherit;
+    --surface: var(--background);
+    --surface-foreground: var(--foreground);
+    --surface-muted: #202025;
+    --surface-elevated: #242429;
+    --surface-inverted: #fafafa;
+    --surface-inverted-foreground: #17171b;
     --marketing-canvas: var(--background);
-    --marketing-action-fill: var(--primary);
-    --marketing-action-ink: var(--primary-foreground);
-    --marketing-action-hover: #333333;
-    --home-card-surface: #fafafa;
+    --home-card-surface: #202025;
     --home-card-border: var(--border);
-    --home-button-fill: var(--primary);
-    --home-button-ink: var(--primary-foreground);
+    --home-button-fill: var(--marketing-action-fill, var(--primary));
+    --home-button-ink: var(--marketing-action-ink, var(--primary-foreground));
     --home-preview-background: var(--background);
     --home-preview-foreground: var(--foreground);
     --home-preview-muted: var(--muted-foreground);
@@ -2547,9 +2544,14 @@
     background: var(--background);
     color: var(--foreground);
   }
-  :global(html[data-site-palette="monochrome"].dark) .foundationScroll {
+
+  :global(html.dark) .page .foundationScroll {
     --scroll-canvas: var(--background);
     --scroll-ink: var(--foreground);
+  }
+
+  :global(html.dark) .page .freeStarterCard .starterMedia {
+    background: var(--surface-muted);
   }
 }
 

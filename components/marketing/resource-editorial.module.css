@@ -192,6 +192,81 @@
     --primary-foreground: #17171b;
     --ring: #ffffff;
   }
+  :global(html.dark)
+    .page
+    :is(.panel, [data-resource-tone], [data-source-doc]) {
+    --background: #1b1c21;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b3b5c0;
+    --border-subtle: #41434d;
+    --primary: #c4b5fd;
+    --primary-foreground: #211736;
+    --ring: #c4b5fd;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    [data-resource-tone="lilac"] {
+    --background: #2c243b;
+    --foreground: #f2ebff;
+    --muted-foreground: #cbbade;
+    --border-subtle: #574568;
+    --primary: #d4b8ff;
+    --primary-foreground: #2c1744;
+    --ring: #d4b8ff;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    [data-resource-tone="mint"] {
+    --background: #17342f;
+    --foreground: #e7f7f2;
+    --muted-foreground: #afd2c9;
+    --border-subtle: #39635a;
+    --primary: #99e0cd;
+    --primary-foreground: #143a30;
+    --ring: #99e0cd;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    [data-resource-tone="blue"] {
+    --background: #202e49;
+    --foreground: #eef2ff;
+    --muted-foreground: #b6c7e7;
+    --border-subtle: #425a80;
+    --primary: #aac7ff;
+    --primary-foreground: #19355d;
+    --ring: #aac7ff;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    [data-resource-tone="ink"],
+  :global(html[data-site-palette="pycolors"].dark) .page .ink {
+    --background: #172340;
+    --foreground: #f4f6ff;
+    --muted-foreground: #c2cdec;
+    --border-subtle: #405273;
+    --primary: #ffffff;
+    --primary-foreground: #172340;
+    --ring: #ffffff;
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    .page
+    :is(.panel, [data-resource-tone], [data-source-doc], .ink) {
+    --background: #1b1b1f;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b5b5bd;
+    --border-subtle: #414149;
+    --primary: #f5f5f7;
+    --primary-foreground: #1b1b1f;
+    --ring: #f5f5f7;
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    .page
+    [data-resource-tone="ink"],
+  :global(html[data-site-palette="monochrome"].dark) .page .ink {
+    --background: #121215;
+    --border-subtle: #3c3c44;
+    --primary-foreground: #121215;
+  }
   .page :is(.panel, [data-resource-tone], [data-source-doc]) {
     border-color: var(--border-subtle);
     background: var(--background);

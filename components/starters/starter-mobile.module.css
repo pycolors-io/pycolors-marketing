@@ -1505,16 +1505,6 @@
   --card-art-start: #dceee9;
   --card-art-end: #eaf1fc;
 }
-:global(html[data-site-palette="monochrome"].dark)
-  .page[data-starter-product]
-  :is(.technologyCard, .alternative, .archivePanel, .setupSteps) {
-  --background: #ffffff;
-  --surface-muted: #f7f7f7;
-  --foreground: #171717;
-  --muted-foreground: #626262;
-  --border-subtle: #dedede;
-  --ring: #171717;
-}
 @media (forced-colors: none) {
   :global(html[data-site-palette="pycolors"])
     .page[data-starter-product]
@@ -1575,6 +1565,121 @@
     li:not(:last-child)::before {
     background: color-mix(in srgb, var(--setup-step-accent) 30%, transparent);
   }
+  :global(html.dark)
+    .page[data-starter-product]
+    :is(
+      .technologyCard,
+      .alternative,
+      .archivePanel,
+      .setupSteps,
+      .scopeCard[data-platform-feature]
+    ) {
+    --background: #1b1c21;
+    --surface-muted: #24262e;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b3b5c0;
+    --border-subtle: #41434d;
+    --primary: #c4b5fd;
+    --primary-foreground: #211736;
+    --ring: #c4b5fd;
+    --card-art-start: #2c243b;
+    --card-art-end: #202e49;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product]
+    :is(
+      .scopeCard[data-platform-feature="web"],
+      .scopeCard[data-platform-feature="native"]
+    ) {
+    --background: #172b4d;
+    --foreground: #eef2ff;
+    --muted-foreground: #b6c7e7;
+    --border-subtle: #425a80;
+    --primary: #aac7ff;
+    --primary-foreground: #19355d;
+    --ring: #aac7ff;
+    background: linear-gradient(135deg, #203e6b, #11213c);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product="starter-pro-fullstack"]
+    .scopeCard[data-platform-feature="native"] {
+    --background: #2c243b;
+    --foreground: #f2ebff;
+    --muted-foreground: #cbbade;
+    --border-subtle: #574568;
+    --primary: #d4b8ff;
+    --primary-foreground: #2c1744;
+    --ring: #d4b8ff;
+    background: linear-gradient(135deg, #352747, #262039);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product]
+    :is(.scopeCard[data-platform-feature="backend"], .setupSteps) {
+    --background: #17342f;
+    --foreground: #e7f7f2;
+    --muted-foreground: #afd2c9;
+    --border-subtle: #39635a;
+    --primary: #99e0cd;
+    --primary-foreground: #143a30;
+    --ring: #99e0cd;
+    background: linear-gradient(145deg, #17342f, #202e49);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product]
+    .archivePanel {
+    --background: #292844;
+    --foreground: #f5f2ff;
+    --muted-foreground: #c9c9e8;
+    --border-subtle: #555575;
+    --primary: #d4b8ff;
+    --primary-foreground: #2c1744;
+    --ring: #d4b8ff;
+    background: linear-gradient(145deg, #352747, #17385c);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product]
+    :is(
+      .technologyCard[data-technology-layer="backend"],
+      .alternative[data-source-alternative="starter-pro-fullstack"],
+      .alternative[data-source-alternative="starter-pro-mobile"]
+    ) {
+    --card-art-start: #17342f;
+    --card-art-end: #202e49;
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    .page[data-starter-product]
+    :is(
+      .technologyCard,
+      .alternative,
+      .archivePanel,
+      .setupSteps,
+      .scopeCard[data-platform-feature]
+    ) {
+    --background: #1b1b1f;
+    --surface-muted: #242428;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b5b5bd;
+    --border-subtle: #414149;
+    --primary: #f5f5f7;
+    --primary-foreground: #1b1b1f;
+    --ring: #f5f5f7;
+    --card-art-start: #242428;
+    --card-art-end: #1b1b1f;
+    background: var(--background);
+  }
+  :global(html.dark) .page[data-starter-product] .scopeCard .scopeIcon {
+    background: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-starter-product]
+    .purchasePanel {
+    --background: #172340;
+    --muted-foreground: #c2cdec;
+    --border-subtle: #405273;
+    background: linear-gradient(120deg, #302349, #17385c 70%, #174449);
+  }
 }
 :global(html[data-site-palette="monochrome"])
   .page[data-starter-product]
@@ -1613,11 +1718,11 @@
 :global(html[data-site-palette="monochrome"].dark)
   .page[data-starter-product]
   .purchasePanel {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted-foreground: #626262;
-  --border-subtle: #dedede;
-  --ring: #171717;
+  --background: #121215;
+  --foreground: #f5f5f7;
+  --muted-foreground: #b5b5bd;
+  --border-subtle: #414149;
+  --ring: #f5f5f7;
   background: var(--background);
 }
 @media (min-width: 64rem) {

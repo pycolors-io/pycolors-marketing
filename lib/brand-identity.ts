@@ -1,14 +1,14 @@
-/** A modular P accompanies the complete lowercase wordmark.
- * The P outlines remain independent for the signature and product illustrations.
- * Compact lowercase lettering uses optically weighted, adapted Geist outlines.
+/** Canonical P icon and retained illustration wordmark geometry.
+ * UI wordmarks use locally hosted Plus Jakarta Sans in components/logo.tsx.
+ * Legacy illustration lettering retains optically weighted Geist outlines.
  * Font source and SIL OFL 1.1: public/fonts/geist/README.md and OFL.txt.
  */
 export const MARKETING_BRAND = {
   viewBox: "4 3 157.688 39",
   symbol: {
     viewBox: "0 0 24 24",
-    // Two complementary modules: a 5-unit stem, 3-unit rails and 5-unit counter.
-    path: "M4 3H7Q8 3 8 4V20Q8 21 7 21H4Q3 21 3 20V4Q3 3 4 3ZM9.5 3H15.5A5.5 5.5 0 0 1 15.5 14H9.5V11H15.5A2.5 2.5 0 0 0 15.5 6H9.5Z",
+    // Dense upright stem, regular counter and a precise 45-degree bowl cut.
+    path: "M3 3H13.5C17.64 3 21 5.69 21 9V10.5L16.5 15H8.5V21H3ZM8.5 6.5V11.5H13.25C14.91 11.5 16 10.5 16 9S14.91 6.5 13.25 6.5Z",
     transform: "translate(0 0)",
     fillRule: "evenodd",
   },

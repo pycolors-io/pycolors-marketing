@@ -39,13 +39,13 @@ export const baseMetadata: Metadata = {
   publisher: SITE_NAME,
   icons: {
     icon: [
-      { url: "/favicon.ico?v=12", sizes: "16x16 32x32 48x48" },
-      { url: "/favicon.svg?v=12", type: "image/svg+xml" },
-      { url: "/favicon.png?v=12", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.ico?v=16", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg?v=16", type: "image/svg+xml" },
+      { url: "/favicon.png?v=16", type: "image/png", sizes: "64x64" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=12", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=16", sizes: "180x180" }],
   },
-  manifest: "/manifest.webmanifest?v=12",
+  manifest: "/manifest.webmanifest?v=16",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -85,7 +85,7 @@ const siteJsonLd = {
       description: SITE_DESCRIPTION,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png?v=12`,
+        url: `${SITE_URL}/logo.png?v=16`,
         width: 512,
         height: 512,
       },

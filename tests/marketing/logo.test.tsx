@@ -5,13 +5,13 @@ import { axe } from "vitest-axe";
 import { Logo, Logomark } from "@/components/logo";
 import { MARKETING_BRAND } from "@/lib/brand-identity";
 
-describe("marketing Fibonacci identity", () => {
+describe("marketing P identity", () => {
   it("adds a separate symbol while preserving the complete pycolors wordmark", () => {
     render(<Logo />);
     const link = screen.getByRole("link", { name: "PyColors" });
     expect(link).toHaveAttribute("href", "/");
     const drawings = link.querySelectorAll("svg");
-    expect(drawings).toHaveLength(2);
+    expect(drawings).toHaveLength(1);
     expect(drawings[0]).toHaveAttribute("data-brand-symbol");
     expect(drawings[0]).toHaveAttribute("width", "24");
     expect(drawings[0]).toHaveAttribute("height", "24");
@@ -19,14 +19,22 @@ describe("marketing Fibonacci identity", () => {
       "d",
       MARKETING_BRAND.symbol.path,
     );
-    const wordmark = Array.from(drawings[1]!.querySelectorAll("path"), (path) =>
-      path.getAttribute("d"),
-    );
-    expect(wordmark).toEqual([
-      MARKETING_BRAND.mark.signaturePath,
-      ...MARKETING_BRAND.wordmark.paths.map((path) => path.d),
-    ]);
+    const wordmark = link.querySelector("[data-brand-wordmark]");
+    expect(wordmark?.tagName).toBe("SPAN");
+    expect(wordmark).toHaveTextContent("Pycolors");
+    expect(wordmark).toHaveAttribute("aria-hidden", "true");
     expect(link.querySelector("animate, animateTransform")).toBeNull();
+  });
+
+  it("offers the complete wordmark alone without changing the accessible brand name", () => {
+    render(<Logo showSymbol={false} />);
+    const link = screen.getByRole("link", { name: "PyColors" });
+    expect(link).toHaveAttribute("href", "/");
+    expect(link.querySelectorAll("svg")).toHaveLength(0);
+    expect(link.querySelector("[data-brand-symbol]")).toBeNull();
+    expect(link.querySelector("[data-brand-wordmark]")).toHaveTextContent(
+      "Pycolors",
+    );
   });
 
   it("preserves documentation destinations, custom links and accessible names", async () => {

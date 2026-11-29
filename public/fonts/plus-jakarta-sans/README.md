@@ -1,8 +1,9 @@
 # Plus Jakarta Sans local font
 
-Unmodified Latin WOFF2 variable font (200–800), used by Theme Builder and
-Starter Pro. The shared appearance stylesheet registers the local font for
-previews and application typography.
+Unmodified Latin WOFF2 variable font (200–800), used by the shared site wordmark,
+Theme Builder and Starter Pro. The shared appearance stylesheet registers the
+local font for previews and application typography. The wordmark fixes this
+family independently of the selected application typography.
 
 - Version: 2.071.
 - Source: [Google Fonts WOFF2](https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2).

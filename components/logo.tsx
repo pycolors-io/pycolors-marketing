@@ -29,39 +29,33 @@ export function Logomark() {
     </svg>
   );
 }
-function BrandSignature() {
+function BrandSignature({ standalone = false }: { standalone?: boolean }) {
   return (
-    <svg
-      viewBox={MARKETING_BRAND.viewBox}
-      xmlns="http://www.w3.org/2000/svg"
+    <span
       aria-hidden="true"
-      focusable="false"
-      className="h-[18px] w-auto shrink-0 text-foreground"
+      className="shrink-0 text-foreground"
+      style={{
+        fontFamily: '"Plus Jakarta Sans", ui-sans-serif, sans-serif',
+        fontSize: standalone ? "22px" : "20px",
+        fontWeight: 650,
+        letterSpacing: "-0.045em",
+        lineHeight: 1,
+      }}
+      data-brand-wordmark
     >
-      <g transform={MARKETING_BRAND.mark.transform}>
-        <path d={MARKETING_BRAND.mark.signaturePath} fill="currentColor" />
-      </g>
-      <g
-        transform={MARKETING_BRAND.wordmark.transform}
-        fill="currentColor"
-        stroke="currentColor"
-        strokeWidth={MARKETING_BRAND.wordmark.strokeWidth}
-        strokeLinejoin="round"
-      >
-        {MARKETING_BRAND.wordmark.paths.map((path) => (
-          <path key={path.transform} d={path.d} transform={path.transform} />
-        ))}
-      </g>
-    </svg>
+      Pycolors
+    </span>
   );
 }
 
 export function Logo({
   variant = "default",
   href,
+  showSymbol = true,
 }: {
   readonly href?: string;
   readonly variant?: "default" | "docs";
+  readonly showSymbol?: boolean;
 }) {
   const tSite = useCopy();
 
@@ -76,10 +70,12 @@ export function Logo({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       )}
     >
-      <span className="inline-flex size-6 shrink-0">
-        <Logomark />
-      </span>
-      <BrandSignature />
+      {showSymbol && (
+        <span className="inline-flex size-6 shrink-0">
+          <Logomark />
+        </span>
+      )}
+      <BrandSignature standalone={!showSymbol} />
       <span className="sr-only">{tSite("PyColors")}</span>
       {isDocs ? (
         <span className="inline-flex h-5 shrink-0 items-center rounded border border-border-subtle bg-transparent px-1.5 text-[11px] font-medium leading-none tracking-normal text-muted-foreground">

@@ -272,6 +272,39 @@
     --ring: #ffffff;
     background: var(--background);
   }
+  :global(html[data-site-palette="pycolors"].dark)
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="neutral"] {
+    --background: #17342f;
+    --foreground: #e7f7f2;
+    --muted-foreground: #afd2c9;
+    --border-subtle: #39635a;
+    --primary: #99e0cd;
+    --primary-foreground: #143a30;
+    --ring: #99e0cd;
+    background: linear-gradient(145deg, #17342f, #202e49);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="ink"] {
+    --background: #172340;
+    --muted-foreground: #c2cdec;
+    --border-subtle: #405273;
+    --primary-foreground: #172340;
+    background: linear-gradient(145deg, #302349, #17385c);
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone] {
+    --background: #1b1b1f;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b5b5bd;
+    --border-subtle: #414149;
+    --primary: #f5f5f7;
+    --primary-foreground: #1b1b1f;
+    --ring: #f5f5f7;
+    background: var(--background);
+  }
 }
 
 @media (forced-colors: active) {

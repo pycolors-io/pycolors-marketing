@@ -6044,6 +6044,19 @@
 :global(html.dark) .productPage .servicesBand {
   --services-canvas: #101013;
 }
+@media (forced-colors: none) {
+  :global(html.dark)
+    .productPage
+    :is(
+      .supportingPreviewImage,
+      .integrationImage,
+      .foundationTileImage,
+      .previewScreen
+    ) {
+    border-color: var(--border);
+    background: var(--surface-muted);
+  }
+}
 @media (forced-colors: active) {
   .productPage .previewSection,
   :global(html.dark) .productPage .previewSection {

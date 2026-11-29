@@ -168,6 +168,12 @@
   object-fit: contain;
 }
 
+@media (forced-colors: none) {
+  :global(html.dark) .artwork {
+    background: var(--surface-muted);
+  }
+}
+
 .productLabel {
   color: var(--muted-foreground);
   font-size: 0.875rem;

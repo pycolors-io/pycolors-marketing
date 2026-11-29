@@ -186,24 +186,27 @@ Comparisons and media previews use coordinated panel colours. Comparison tables
 keep opaque, fixed feature columns on larger screens and native horizontal
 keyboard scrolling. On phones the complete table scrolls so each cell remains
 readable. Screen captures retain their full-size links and separate captions.
-Pricing uses one solid colour per panel with white comparison and preview
-surfaces. Inclusion checks stay green on white in both palettes; forced colours
-uses system colours.
+Pricing uses one coordinated colour per panel. Comparison and preview surfaces
+follow the appearance: light surfaces in light mode and deep neutral or tinted
+surfaces in dark mode. Small inclusion checks stay green on white in both
+palettes; forced colours uses system colours.
 
 The Resources pages (Demos, Guides, Services, Blog, Product releases, Changelog and
 Roadmap) share `components/marketing/resource-editorial.module.css`. Its scoped
 hero, heading and panel classes coordinate typography, compact actions and solid
-panel colours. Monochrome keeps white reading panels in dark mode, with graphite
-invitations. Images retain their original colours. Articles keep their reading
-width, while native tables of contents, archives, filters and disclosures retain
-their navigation behaviour.
+panel colours. Dark appearance keeps reading panels and invitations dark in both
+palettes. Images and decorative artwork retain their original colours. Articles
+keep their reading width, while native tables of contents, archives, filters and
+disclosures retain their navigation behaviour.
 
 ## Brand icons
 
-The header pairs a solid P formed from two complementary modules with the
-complete `pycolors` wordmark. Its stem, rails and counter use 5/3 proportions.
-Favicons and mobile icons use that symbol in white on violet
-(`#6A30D4`), independently of the selected site palette. Regenerate the marketing
+The global header shows the compact `Pycolors` wordmark alone in local Plus
+Jakarta Sans, with a fixed family, weight and spacing independent of application
+font preferences. Its link has the accessible name `PyColors` and a 44px-tall
+target. The footer shows the same wordmark alone. Favicons and mobile icons use a compact geometric P
+in white on violet (`#6A30D4`), independently of the selected site palette.
+Regenerate the marketing
 SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
 
 ```bash

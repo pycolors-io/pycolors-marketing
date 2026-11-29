@@ -715,11 +715,11 @@
     --invitation-line: rgb(255 255 255 / 24%);
     background: linear-gradient(130deg, var(--invitation-canvas), #2059bf);
   }
-  :global(html[data-site-palette="monochrome"].dark) .promotion .invitation {
-    --invitation-canvas: #ffffff;
-    --invitation-ink: #171717;
-    --invitation-muted: #666666;
-    --invitation-line: #dddddd;
+  :global(html[data-site-palette="pycolors"].dark) .promotion .invitation {
+    --invitation-canvas: #302349;
+    --invitation-muted: #d6d3ed;
+    --invitation-line: #655b80;
+    background: linear-gradient(130deg, #45226e, #183b68);
   }
 }
 

@@ -283,7 +283,7 @@ function ResourceLinks({ activeHref, onNavigate }: NavigationContentProps) {
 
 export function SiteHeader({
   docsLinks = [],
-  logo = <Logo />,
+  logo = <Logo showSymbol={false} />,
   desktopActions,
   mobileActions,
   secondaryNavigation,

@@ -111,8 +111,8 @@
 .screenshotCard,
 .productProof,
 .productProofCard {
-  --surface: #ffffff;
-  --surface-muted: #f5f6f8;
+  --surface: var(--background);
+  --surface-muted: color-mix(in srgb, var(--foreground) 4%, var(--background));
   --pricing-table-emphasis: var(--surface);
   min-width: 0;
   border: 1px solid var(--pricing-border);
@@ -787,6 +787,112 @@
     --ring: #ffffff;
     background: var(--background);
   }
+  :global(html.dark)
+    .page
+    :is(
+      .sourceCard,
+      .offer,
+      .futureMobile,
+      .helpPanel,
+      .sourceComparison,
+      .comparisonSection,
+      .screenshotCard,
+      .productProof,
+      .productProofCard
+    ) {
+    --background: #1b1c21;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b3b5c0;
+    --border-subtle: #41434d;
+    --primary: #c4b5fd;
+    --primary-foreground: #211736;
+    --ring: #c4b5fd;
+    background: var(--background);
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    :is(
+      .sourceCard[data-offer="starter-pro"],
+      .sourceComparison,
+      .screenshotCard:first-child
+    ) {
+    --background: #2c243b;
+    --foreground: #f2ebff;
+    --muted-foreground: #cbbade;
+    --border-subtle: #574568;
+    --primary: #d4b8ff;
+    --primary-foreground: #2c1744;
+    --ring: #d4b8ff;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    :is(
+      .sourceCard[data-offer="starter-pro-mobile"],
+      .comparisonSection,
+      .offer[data-offer="starter-free"],
+      .futureMobile
+    ) {
+    --background: #17342f;
+    --foreground: #e7f7f2;
+    --muted-foreground: #afd2c9;
+    --border-subtle: #39635a;
+    --primary: #99e0cd;
+    --primary-foreground: #143a30;
+    --ring: #99e0cd;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    :is(.offer[data-offer="na-ai-landing"], .screenshotCard:nth-child(2)) {
+    --background: #202e49;
+    --foreground: #eef2ff;
+    --muted-foreground: #b6c7e7;
+    --border-subtle: #425a80;
+    --primary: #aac7ff;
+    --primary-foreground: #19355d;
+    --ring: #aac7ff;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page
+    :is(
+      .sourceCard[data-offer="starter-pro-fullstack"],
+      .helpPanel,
+      .productProof
+    ) {
+    --background: #172340;
+    --foreground: #f4f6ff;
+    --muted-foreground: #c2cdec;
+    --border-subtle: #405273;
+    --primary: #ffffff;
+    --primary-foreground: #172340;
+    --ring: #ffffff;
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    .page
+    :is(
+      .sourceCard,
+      .offer,
+      .futureMobile,
+      .helpPanel,
+      .sourceComparison,
+      .comparisonSection,
+      .screenshotCard,
+      .productProof,
+      .productProofCard
+    ) {
+    --background: #1b1b1f;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b5b5bd;
+    --border-subtle: #414149;
+    --primary: #f5f5f7;
+    --primary-foreground: #1b1b1f;
+    --ring: #f5f5f7;
+  }
+  :global(html[data-site-palette="monochrome"].dark)
+    .page
+    :is(.sourceCard[data-offer="starter-pro-fullstack"], .productProof) {
+    --background: #121215;
+    --primary-foreground: #121215;
+  }
   .sourceFeatures li > span:first-child,
   .page :global([data-pricing-included="true"]),
   .page :global(#implementation) article ul > li > svg,
@@ -828,13 +934,13 @@
     .page
     :global(#implementation)
     article[data-card-tone="neutral"] {
-    background: #edf6f1;
+    background: var(--background);
   }
   :global(html[data-site-palette="pycolors"])
     .page
     :global(#implementation)
     article[data-card-tone="ink"] {
-    background: #293d77;
+    background: var(--background);
   }
   .page :global(#implementation) article ul + div {
     background: transparent;

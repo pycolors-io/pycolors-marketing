@@ -389,10 +389,9 @@
     --resources-wash: #171717;
     --resources-ink: #ffffff;
   }
-  :global(html[data-site-palette="monochrome"].dark) .resources {
-    --resources-fill: #ffffff;
-    --resources-wash: #ffffff;
-    --resources-ink: #171717;
+  :global(html[data-site-palette="pycolors"].dark) .resources {
+    --resources-fill: #17342f;
+    --resources-wash: #172b4d;
   }
 }
 @media (min-width: 48rem) {

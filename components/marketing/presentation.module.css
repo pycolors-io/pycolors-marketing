@@ -235,11 +235,25 @@
     --cta-gradient: linear-gradient(130deg, #ffe8d5, #f8b6b6 60%, #eabbdc);
   }
 
-  :global(html[data-site-palette="monochrome"].dark) .cta[data-gradient] {
-    --cta-canvas: #ffffff;
-    --cta-ink: #171717;
-    --cta-muted: #666666;
-    --cta-line: #dddddd;
+  :global(html[data-site-palette="pycolors"].dark)
+    .cta[data-gradient="violet"] {
+    --cta-canvas: #302349;
+    --cta-muted: #d6c9eb;
+    --cta-line: #68537d;
+    --cta-gradient: linear-gradient(130deg, #3b2066, #2c2149);
+  }
+  :global(html[data-site-palette="pycolors"].dark) .cta[data-gradient="blue"] {
+    --cta-canvas: #172b4d;
+    --cta-muted: #c2cdec;
+    --cta-line: #425a80;
+    --cta-gradient: linear-gradient(130deg, #17345c, #15243b);
+  }
+  :global(html[data-site-palette="pycolors"].dark) .cta[data-gradient="coral"] {
+    --cta-canvas: #40273c;
+    --cta-ink: #fff1f8;
+    --cta-muted: #dfc1d5;
+    --cta-line: #77566d;
+    --cta-gradient: linear-gradient(130deg, #4b253a, #353254);
   }
 }
 

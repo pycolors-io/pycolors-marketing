@@ -32,7 +32,7 @@
   border-radius: 0.25rem;
   background: transparent;
   color: color-mix(in srgb, var(--foreground) 86%, var(--background));
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.25rem;
   letter-spacing: -0.01em;
@@ -51,12 +51,12 @@
 
 .header :global(.site-primary-action) {
   min-height: 2rem;
-  padding: 0.3125rem 0.875rem;
+  padding: 0.3125rem 0.75rem;
   border: 1px solid var(--primary);
   border-radius: 100px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25rem;
   letter-spacing: -0.01em;
@@ -80,7 +80,7 @@
   padding-inline: 0.5rem;
   border-radius: 0.25rem;
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 
 .header button[aria-haspopup="dialog"],
@@ -191,9 +191,9 @@
 .productName,
 .resourceName {
   color: var(--foreground);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.25rem;
   letter-spacing: -0.02em;
 }
 
@@ -212,9 +212,9 @@
   display: block;
   margin-top: 0.25rem;
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  line-height: 1.375rem;
+  line-height: 1.25rem;
 }
 
 .productLink:hover .productName,
@@ -267,9 +267,9 @@
 }
 
 .menuGuideTitle {
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.3125rem;
   letter-spacing: -0.02em;
 }
 
@@ -288,8 +288,8 @@
   border-radius: 0.25rem;
   background: transparent;
   color: var(--foreground);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.78125rem;
+  font-weight: 400;
   line-height: 1.25rem;
 }
 
@@ -329,7 +329,7 @@
 }
 
 .mobileSheet :global([data-slot="sheet-title"]) {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -342,8 +342,8 @@
 }
 
 .mobileSheet .productName {
-  font-size: 1.125rem;
-  line-height: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
 }
 
 .mobileSheet nav p {
@@ -376,16 +376,21 @@
 }
 
 @media (min-width: 64rem) {
-  .header .productGroup:first-child .productName {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.625rem;
-    letter-spacing: -0.025em;
+  .header .headerFrame > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1rem;
   }
 
-  .header .resourceName {
-    font-size: 1.0625rem;
-    line-height: 1.5rem;
+  .header .headerActions {
+    justify-self: end;
+  }
+
+  .header .productGroup:first-child .productName {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.375rem;
+    letter-spacing: -0.025em;
   }
 }
 

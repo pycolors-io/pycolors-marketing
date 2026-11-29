@@ -1,5 +1,4 @@
 import * as React from "react";
-import Link from "next/link";
 import {
   act,
   cleanup,
@@ -35,9 +34,6 @@ const route = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next/link", () => ({
   default: (props: React.ComponentProps<"a">) => <a {...props} />,
-}));
-vi.mock("@/components/logo", () => ({
-  Logo: () => <Link href="/">PyColors</Link>,
 }));
 const appearance = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => appearance }));
@@ -288,6 +284,17 @@ describe("Desktop navigation hover", () => {
 });
 
 describe("Marketing product discovery navigation", () => {
+  it("uses the complete wordmark alone for the accessible global home link", () => {
+    render(<Fixture />);
+    const brand = screen.getByRole("link", { name: "PyColors" });
+    expect(brand).toHaveAttribute("href", "/");
+    expect(brand.querySelector("[data-brand-symbol]")).toBeNull();
+    expect(brand.querySelector("[data-brand-wordmark]")).toHaveTextContent(
+      "Pycolors",
+    );
+    expect(brand.querySelectorAll("svg")).toHaveLength(0);
+  });
+
   it("separates three source licences from interface foundations and lighter starting points", () => {
     render(<Fixture />);
     const products = openProducts();

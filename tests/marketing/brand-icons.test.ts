@@ -24,6 +24,21 @@ describe("marketing brand assets", () => {
     }
   });
 
+  it("shares the same canonical monogram with the public Explorer assets", () => {
+    for (const name of ["pycolors-mark.svg", "pycolors-symbol.svg"]) {
+      const svg = readFileSync(
+        new URL(
+          `../../../../packages/ui/.storybook/public/${name}`,
+          import.meta.url,
+        ),
+        "utf8",
+      );
+      expect(svg).toContain(MARKETING_BRAND.symbol.path);
+      expect(svg).not.toContain(MARKETING_BRAND.mark.path);
+      expect(svg).not.toMatch(/<image|<animate|<foreignObject/u);
+    }
+  });
+
   it("ships raster sizes matching favicon and installed-app metadata", () => {
     for (const [name, size] of [
       ["favicon.png", "64x64"],
@@ -39,7 +54,7 @@ describe("marketing brand assets", () => {
     };
     for (const icon of manifest.icons) {
       const url = new URL(icon.src, "https://pycolors.io");
-      expect(url.searchParams.get("v")).toBe("12");
+      expect(url.searchParams.get("v")).toBe("16");
       expect(pngSize(asset(url.pathname.slice(1)))).toBe(icon.sizes);
     }
   });

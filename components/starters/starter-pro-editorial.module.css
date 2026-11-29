@@ -627,6 +627,18 @@
     --pro-panel-ink: #f5f5fa;
     --pro-panel-muted: #bcbcc9;
     --pro-panel-border: #393943;
+    --pro-mint-surface: #17342f;
+    --pro-mint-ink: #e7f7f2;
+    --pro-mint-muted: #afd2c9;
+    --pro-mint-border: #39635a;
+    --pro-lavender-surface: #2c243b;
+    --pro-lavender-ink: #f2ebff;
+    --pro-lavender-muted: #cbbade;
+    --pro-lavender-border: #574568;
+    --pro-offer-surface: #172340;
+    --pro-offer-background: linear-gradient(135deg, #302349, #17385c);
+    --pro-offer-muted: #c2cdec;
+    --pro-offer-border: #405273;
   }
   :global(html[data-site-palette="pycolors"])
     .page[data-pro-editorial][data-starter-product]
@@ -659,6 +671,28 @@
     --primary: #243d68;
     --ring: #243d68;
   }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-resource][data-card-tone="gold"] {
+    --background: #3e301c;
+    --foreground: #fff2d4;
+    --muted-foreground: #d5c39d;
+    --border-subtle: #6a5435;
+    --primary: #f5d28d;
+    --primary-foreground: #34230d;
+    --ring: #f5d28d;
+  }
+  :global(html[data-site-palette="pycolors"].dark)
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-resource][data-card-tone="cobalt"] {
+    --background: #202e49;
+    --foreground: #eef2ff;
+    --muted-foreground: #b6c7e7;
+    --border-subtle: #425a80;
+    --primary: #aac7ff;
+    --primary-foreground: #19355d;
+    --ring: #aac7ff;
+  }
   :global(html[data-site-palette="monochrome"])
     .page[data-pro-editorial][data-starter-product] {
     --pro-hero-background: radial-gradient(
@@ -686,12 +720,23 @@
   }
   :global(html[data-site-palette="monochrome"].dark)
     .page[data-pro-editorial][data-starter-product] {
-    --pro-mint-surface: #ffffff;
-    --pro-offer-surface: #ffffff;
-    --pro-offer-background: #ffffff;
-    --pro-offer-ink: #17171b;
-    --pro-offer-muted: #62626b;
-    --pro-offer-border: #dedee2;
+    --pro-panel-surface: #1b1b1f;
+    --pro-panel-ink: #f5f5f7;
+    --pro-panel-muted: #b5b5bd;
+    --pro-panel-border: #414149;
+    --pro-mint-surface: #202024;
+    --pro-mint-ink: #f5f5f7;
+    --pro-mint-muted: #b5b5bd;
+    --pro-mint-border: #414149;
+    --pro-lavender-surface: #202024;
+    --pro-lavender-ink: #f5f5f7;
+    --pro-lavender-muted: #b5b5bd;
+    --pro-lavender-border: #414149;
+    --pro-offer-surface: #121215;
+    --pro-offer-background: #121215;
+    --pro-offer-ink: #f5f5f7;
+    --pro-offer-muted: #b5b5bd;
+    --pro-offer-border: #414149;
   }
 }
 
