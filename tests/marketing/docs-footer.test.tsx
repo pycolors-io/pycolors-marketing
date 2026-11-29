@@ -44,6 +44,16 @@ beforeEach(() => {
   preference.setTheme.mockClear();
   navigation.push.mockClear();
   window.history.replaceState(null, "", "/docs");
+  vi.spyOn(window, "matchMedia").mockImplementation((media) => ({
+    media,
+    matches: media === "(min-width: 48rem)",
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => true,
+  }));
 });
 
 afterEach(() => {

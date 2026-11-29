@@ -86,9 +86,13 @@ belong to the documentation sidebar; on small screens, search shares the existin
 Contact and GitHub. The Templates catalogue appears once under Other starting
 points, alongside Starter Free and NA-AI.
 
-The shared Marketing/Docs footer uses a white surface with local light-surface
-roles in both palettes and in dark mode. It leaves the page theme and the separate
-gradient invitation unchanged; forced colors uses the system canvas.
+The shared Marketing/Docs footer is light in PyColors light mode, and dark when
+the appearance is dark or the palette is Monochrome (including Monochrome light).
+Local roles keep text, controls and the footer language popup readable without
+changing page preferences. The separate gradient invitation retains its colors;
+forced colors uses the system canvas. Native directory groups remain open in
+server-rendered markup; below 48rem they progressively collapse after hydration
+and can be opened individually. All links remain available without JavaScript.
 
 ## Starter demo entry points
 

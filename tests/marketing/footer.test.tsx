@@ -2,7 +2,14 @@ import * as React from "react";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -30,6 +37,16 @@ beforeEach(() => {
   preference.setTheme.mockClear();
   navigation.push.mockClear();
   vi.stubGlobal("scrollY", 1200);
+  vi.spyOn(window, "matchMedia").mockImplementation((media) => ({
+    media,
+    matches: media === "(min-width: 48rem)",
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => true,
+  }));
 });
 
 afterEach(() => {
@@ -39,6 +56,109 @@ afterEach(() => {
 });
 
 describe("marketing footer", () => {
+  it("keeps every destination in the server-rendered directory and folds mobile groups progressively", () => {
+    const server = document.createElement("div");
+    server.innerHTML = renderToString(<Footer />);
+    const serverGroups = server.querySelectorAll("details[data-footer-group]");
+    const hrefs = Array.from(server.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    expect(serverGroups).toHaveLength(12);
+    expect(hrefs).toHaveLength(106);
+    for (const group of serverGroups) expect(group).toHaveAttribute("open");
+
+    vi.mocked(window.matchMedia).mockReturnValue({
+      ...window.matchMedia("(min-width: 48rem)"),
+      matches: false,
+    });
+    const { container } = render(<Footer />);
+    const groups = container.querySelectorAll<HTMLDetailsElement>(
+      "details[data-footer-group]",
+    );
+    for (const group of groups) expect(group.open).toBe(false);
+    expect(
+      Array.from(container.querySelectorAll("a"), (link) =>
+        link.getAttribute("href"),
+      ),
+    ).toEqual(hrefs);
+    const products = screen.getByRole("navigation", {
+      name: "Footer Products",
+    });
+    expect(
+      within(products).getByRole("link", { name: "UI Library" }),
+    ).not.toBeVisible();
+    const summary = products.querySelector("summary")!;
+    summary.focus();
+    fireEvent.click(summary);
+    expect(
+      within(products).getByRole("link", { name: "UI Library" }),
+    ).toBeVisible();
+    expect(summary).toHaveFocus();
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
+  it("opens desktop groups on resize and never folds a focused link on mobile", () => {
+    const listeners = new Set<() => void>();
+    const desktop: MediaQueryList = {
+      ...window.matchMedia("(min-width: 48rem)"),
+      matches: false,
+      addEventListener: vi.fn((_type, listener) =>
+        listeners.add(listener as () => void),
+      ),
+      removeEventListener: vi.fn((_type, listener) =>
+        listeners.delete(listener as () => void),
+      ),
+    };
+    vi.mocked(window.matchMedia).mockReturnValue(desktop);
+    const { container, unmount } = render(<Footer />);
+    const groups = container.querySelectorAll<HTMLDetailsElement>(
+      "details[data-footer-group]",
+    );
+    expect(listeners.size).toBe(12);
+    act(() => {
+      Object.assign(desktop, { matches: true });
+      for (const listener of listeners) listener();
+    });
+    for (const group of groups) expect(group.open).toBe(true);
+    const products = screen.getByRole("navigation", {
+      name: "Footer Products",
+    });
+    const link = within(products).getByRole("link", { name: "UI Library" });
+    link.focus();
+    act(() => {
+      Object.assign(desktop, { matches: false });
+      for (const listener of listeners) listener();
+    });
+    expect(link).toHaveFocus();
+    expect(link).toBeVisible();
+    expect(Array.from(groups, (group) => group.open)).toEqual([
+      true,
+      ...Array(11).fill(false),
+    ]);
+    unmount();
+    expect(listeners.size).toBe(0);
+    expect(desktop.removeEventListener).toHaveBeenCalledTimes(12);
+  });
+
+  it("marks the portaled language menu as footer-only and restores trigger focus on Escape", async () => {
+    render(<Footer />);
+    const trigger = screen.getByRole("button", { name: "Language: English" });
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const menu = await screen.findByRole("menu");
+    expect(menu).toHaveAttribute("data-variant", "footer");
+    expect(menu).not.toHaveAttribute("data-native-navigation");
+    for (const link of menu.querySelectorAll("a"))
+      expect(link).toHaveAttribute("data-native-navigation");
+    fireEvent.keyDown(menu, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(preference.setTheme).not.toHaveBeenCalled();
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
   it("keeps product discovery, comparison, support and legal destinations reachable", () => {
     render(
       <>

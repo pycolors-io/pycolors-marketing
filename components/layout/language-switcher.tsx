@@ -77,6 +77,7 @@ export function LanguageSwitcher({
         sideOffset={8}
         collisionPadding={12}
         className={styles.content}
+        data-variant={variant}
       >
         {LANGUAGES.map((language) => {
           const selected = language.locale === current.locale;

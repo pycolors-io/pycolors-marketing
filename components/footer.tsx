@@ -8,6 +8,7 @@ import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
 import { SITE_TAGLINE } from "@/lib/seo/website";
 import { FooterAppearance } from "./footer-appearance";
+import { FooterLinkGroup } from "./footer-link-group";
 import { FooterNavigation } from "./footer-navigation";
 import { Logo } from "./logo";
 import styles from "./footer.module.css";
@@ -317,49 +318,50 @@ export function Footer() {
                   value0: tSite(group.title),
                 })}
               >
-                <h2>{tSite(group.title)}</h2>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        prefetch={false}
-                        className={styles.directoryLink}
-                        target={
-                          link.href.startsWith("https://")
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          link.href.startsWith("https://")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        aria-description={tSite(
-                          link.href.startsWith("https://")
-                            ? "Opens in a new tab"
-                            : undefined,
-                        )}
-                      >
-                        {tSite(link.label)}
-                        {link.href.startsWith("https://") && (
-                          <ArrowUpRight
-                            className="ml-1.5 size-3"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={group.more.href}
-                  prefetch={false}
-                  className={styles.directoryMore}
-                >
-                  {tSite(group.more.label)}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
+                <FooterLinkGroup title={tSite(group.title)}>
+                  <ul>
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          prefetch={false}
+                          className={styles.directoryLink}
+                          target={
+                            link.href.startsWith("https://")
+                              ? "_blank"
+                              : undefined
+                          }
+                          rel={
+                            link.href.startsWith("https://")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          aria-description={tSite(
+                            link.href.startsWith("https://")
+                              ? "Opens in a new tab"
+                              : undefined,
+                          )}
+                        >
+                          {tSite(link.label)}
+                          {link.href.startsWith("https://") && (
+                            <ArrowUpRight
+                              className="ml-1.5 size-3"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={group.more.href}
+                    prefetch={false}
+                    className={styles.directoryMore}
+                  >
+                    {tSite(group.more.label)}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </FooterLinkGroup>
               </nav>
             ))}
           </div>
