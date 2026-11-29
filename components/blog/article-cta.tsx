@@ -11,6 +11,7 @@ import {
 import { Badge, Card } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
 import type { BlogCTA } from "@/types/blog";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import styles from "./blog-article.module.css";
 
 type ArticleCTAProps = { readonly cta?: BlogCTA };
@@ -58,7 +59,8 @@ export function ArticleCTA({ cta }: ArticleCTAProps) {
   return (
     <Card
       data-product={cta.variant ?? "free"}
-      className={`${styles.nextStep} rounded-lg border-border-subtle p-6 shadow-none sm:p-8`}
+      data-resource-tone={cta.variant === "pro" ? "ink" : "mint"}
+      className={`${styles.nextStep} ${resourceStyles.panel} rounded-lg border-border-subtle p-6 shadow-none sm:p-8`}
     >
       <Badge
         variant="outline"

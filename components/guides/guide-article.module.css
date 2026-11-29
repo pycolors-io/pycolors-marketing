@@ -147,26 +147,6 @@
   background: var(--background);
   color: var(--foreground);
 }
-.relatedGuide:first-child {
-  --background: var(--marketing-lilac);
-  --foreground: var(--marketing-lilac-ink);
-}
-.relatedGuide:last-child:not(:first-child) {
-  --background: var(--marketing-peach);
-  --foreground: var(--marketing-peach-ink);
-}
-.relatedGuide:first-child,
-.relatedGuide:last-child:not(:first-child) {
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 86%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  border-color: var(--border-subtle);
-}
 .relatedGuide:hover {
   border-color: var(--foreground);
   background: color-mix(in srgb, var(--foreground) 4%, var(--background));
@@ -181,18 +161,6 @@
   }
 }
 @media (forced-colors: active) {
-  .relatedGuide:first-child,
-  .relatedGuide:last-child:not(:first-child) {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    border-color: CanvasText;
-    background: Canvas;
-    color: CanvasText;
-  }
   .relatedGuide:hover {
     background: Canvas;
     color: CanvasText;
@@ -200,4 +168,29 @@
   .relatedGuide:focus-visible {
     outline-color: Highlight;
   }
+}
+
+.heroHeader {
+  max-width: 68rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.heroHeader > :is(div, h1, p) {
+  justify-content: center;
+  margin-inline: auto;
+}
+.heroHeader > p {
+  max-width: 62ch;
+}
+.body {
+  max-width: 72ch;
+}
+.nextSteps {
+  text-align: center;
+}
+.nextSteps > :is(h2, p) {
+  margin-inline: auto;
+}
+.nextSteps > div {
+  justify-content: center;
 }

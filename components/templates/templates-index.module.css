@@ -7,12 +7,21 @@
 }
 
 .previewStage {
-  background: var(--marketing-canvas, var(--surface-muted));
+  background: transparent;
+}
+.previewStage :global([role="tabpanel"]) {
+  padding: 0;
+}
+.previewStage figcaption {
+  padding: 0 1rem 1rem;
 }
 
 .previewLink {
-  border-radius: 1rem;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 10%);
+  border: 0;
+  border-radius: 0;
+}
+.previewLink:focus-visible {
+  outline-offset: -4px;
 }
 
 .offerCopy h3 {
@@ -198,6 +207,20 @@
 
 .pathCard > div {
   padding-bottom: 2.5rem;
+}
+
+@media (forced-colors: none) {
+  .workflowPreview,
+  .productPreview {
+    --primary: var(--color-violet-600);
+    --primary-foreground: #ffffff;
+  }
+
+  :global(html.dark) .workflowPreview,
+  :global(html.dark) .productPreview {
+    --primary: var(--color-violet-400);
+    --primary-foreground: #111117;
+  }
 }
 
 .productPreview {

@@ -11,6 +11,13 @@ const globalStyles = readFileSync(
   resolve(dirname(fileURLToPath(import.meta.url)), "../../app/global.css"),
   "utf8",
 );
+const docsStyles = readFileSync(
+  resolve(
+    dirname(fileURLToPath(import.meta.url)),
+    "../../components/docs/docs-design.module.css",
+  ),
+  "utf8",
+);
 
 describe("docs layout grid bridge", () => {
   it("keeps Fumadocs page regions exposed to the parent grid", () => {
@@ -28,5 +35,17 @@ describe("docs layout grid bridge", () => {
       "lg:[&_#nd-page]:!pt-[calc(var(--fd-nav-height)+2rem)]",
     );
     expect(layoutSource).not.toContain("lg:[&_#nd-page]:!pt-8");
+  });
+
+  it("inherits the marketing frame and retains the normal article reading cap", () => {
+    expect(docsStyles).not.toMatch(/--site-frame-width\s*:/);
+    expect(docsStyles).toContain("--fd-layout-width: var(--site-frame-width)");
+    expect(globalStyles).toMatch(
+      /#nd-docs-layout\s*\{[^}]*max-width:\s*var\(--fd-layout-width\)/,
+    );
+    expect(globalStyles).toMatch(/#nd-page\s*\{[^}]*max-width:\s*52rem/);
+    expect(docsStyles).not.toMatch(
+      /:global\(#nd-page\)\s*\{[^}]*max-width:\s*none/,
+    );
   });
 });

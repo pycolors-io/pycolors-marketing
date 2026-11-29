@@ -5,6 +5,7 @@ import { AuthorBadge } from "./author-badge";
 import { TagList } from "./tag-list";
 import { ShareArticle } from "./share-article";
 import { formatDate, normalizeTaxonomy } from "@/lib/blog/utils";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 
 type ArticleHeaderProps = {
   readonly title: string;
@@ -30,8 +31,8 @@ export function ArticleHeader({
   const tSite = useCopy();
 
   return (
-    <header className="border-b border-border-subtle pb-8 sm:pb-10">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+    <header className={resourceStyles.hero}>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
         {category ? (
           <Link
             href={`/blog/categories/${normalizeTaxonomy(category)}`}

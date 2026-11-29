@@ -14,6 +14,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight, Check, PackageCheck, ShieldCheck } from "lucide-react";
 import { Badge, cn } from "@pycolors/ui";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { SiteButton as Button } from "@/components/site-button";
 import {
   PRODUCT_DISPLAY,
@@ -335,20 +336,27 @@ export default function PricingPage() {
       className={`marketing-page-intro ${styles.page} pb-12 pt-20 sm:pb-16 sm:pt-24`}
     >
       <JsonLd id="pricing-products-jsonld" data={pricingJsonLd} />
-      <main id="content" tabIndex={-1} className="w-full min-w-0">
+      <main
+        id="content"
+        tabIndex={-1}
+        className="w-full min-w-0"
+        data-pricing-page
+      >
         <MarketingBreadcrumb route="/pricing" />
-        <PageHero
-          variant="compact"
-          maxWidth="5xl"
-          align="left"
-          contentClassName={styles.heroContent}
-          badges={[{ label: "Pricing", variant: "outline" }]}
-          title={tSite("One foundation. Your next product.")}
-          description={tSite(
-            "Choose Web, native Mobile, or both. Get the source code, keep control of your application, and build on a connected foundation.",
-          )}
-          className={`${styles.heroPanel} pb-10 sm:pb-12`}
-        />
+        <div className={heroSurface.surface} data-hero-surface="diffuse">
+          <PageHero
+            variant="compact"
+            maxWidth="5xl"
+            align="center"
+            contentClassName={styles.heroContent}
+            badges={[{ label: "Pricing", variant: "outline" }]}
+            title={tSite("One foundation. Your next product.")}
+            description={tSite(
+              "Choose Web, native Mobile, or both. Get the source code, keep control of your application, and build on a connected foundation.",
+            )}
+            className={`${styles.heroPanel} pb-10 sm:pb-12`}
+          />
+        </div>
 
         <nav
           aria-label={tSite("Pricing sections")}
@@ -401,6 +409,7 @@ export default function PricingPage() {
                 <article
                   key={offer.id}
                   data-offer={offer.id}
+                  data-marketing-motion="off"
                   aria-labelledby={`source-${offer.id}-heading`}
                   className={styles.sourceCard}
                 >
@@ -496,6 +505,7 @@ export default function PricingPage() {
                   key={offer.id}
                   aria-labelledby={`${offer.id}-heading`}
                   data-offer={offer.id}
+                  data-marketing-motion="off"
                   className={styles.offer}
                 >
                   <div className={styles.offerArtwork} aria-hidden="true">
@@ -534,14 +544,14 @@ export default function PricingPage() {
                           value0: PRICING.naAiLanding,
                         })}
                         variant="outline"
-                        fullWidth
+                        fullWidth={false}
                       />
                     ) : (
                       <Button
                         size="lg"
                         asChild
                         variant="outline"
-                        className="w-full rounded-md"
+                        className="rounded-full"
                       >
                         <Link href={INTERNAL.starterFree}>
                           {tSite("Open Starter Free")}

@@ -508,14 +508,14 @@ export default function StartersPage() {
         >
           <div className={styles.resources}>
             <MarketingSectionHeader
-              align="left"
+              align="center"
               titleId="starter-next-steps-title"
               title={tSite("Your next step, documented.")}
               description={tSite(
                 "Inspect the setup, plan the transition and make the interface your own.",
               )}
             />
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className={styles.resourceGrid}>
               <MarketingResourceCard
                 href="/docs/starter"
                 title={tSite("Start with the docs")}

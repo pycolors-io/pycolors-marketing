@@ -21,6 +21,7 @@ import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SupportEmail } from "@/components/marketing/support-email";
 import styles from "@/components/marketing/contact.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "Ask about PyColors products, licenses or your next project. Already purchased? Find purchase support and access recovery in one place.";
@@ -77,33 +78,38 @@ export default async function ContactPage({
 
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pb-24 sm:pt-28">
-        <MarketingBreadcrumb route="/contact" />
-        <div className={styles.heroLayout}>
-          <PageHero
-            variant="compact"
-            align="left"
-            contentClassName="mx-0 max-w-4xl"
-            className={styles.hero}
-            badges={[{ label: "Get in touch" }]}
-            title={tSite("Contact PyColors.")}
-            description={tSite(
-              "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
-            )}
-          />
-          <div className={styles.heroArtwork} aria-hidden="true">
-            <div className={styles.artworkOrbit} />
-            <div className={styles.artworkEnvelope}>
-              <Mail strokeWidth={1.1} />
+      <Container className="pb-16 sm:pb-24">
+        <div
+          data-hero-surface="diffuse"
+          className={`marketing-page-intro ${heroSurface.surface}`}
+        >
+          <MarketingBreadcrumb route="/contact" />
+          <div className={styles.heroLayout}>
+            <PageHero
+              variant="compact"
+              align="left"
+              contentClassName="mx-0 max-w-4xl"
+              className={styles.hero}
+              badges={[{ label: "Get in touch" }]}
+              title={tSite("Contact PyColors.")}
+              description={tSite(
+                "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
+              )}
+            />
+            <div className={styles.heroArtwork} aria-hidden="true">
+              <div className={styles.artworkOrbit} />
+              <div className={styles.artworkEnvelope}>
+                <Mail strokeWidth={1.1} />
+              </div>
+              <div className={styles.artworkMessage}>
+                <MessageSquareText strokeWidth={1.3} />
+                <span />
+                <span />
+              </div>
+              <span className={styles.artworkSupport}>
+                <LifeBuoy strokeWidth={1.4} />
+              </span>
             </div>
-            <div className={styles.artworkMessage}>
-              <MessageSquareText strokeWidth={1.3} />
-              <span />
-              <span />
-            </div>
-            <span className={styles.artworkSupport}>
-              <LifeBuoy strokeWidth={1.4} />
-            </span>
           </div>
         </div>
 

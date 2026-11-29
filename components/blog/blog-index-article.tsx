@@ -5,6 +5,7 @@ import { Badge, Card, cn } from "@pycolors/ui";
 
 import { formatDate } from "@/lib/blog/utils";
 import type { BlogPost } from "@/types/blog";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import styles from "./blog-index.module.css";
 
 function ArticleByline({ post }: { readonly post: BlogPost }) {
@@ -40,11 +41,16 @@ export function BlogFeaturedArticle({
         interactive
         className={cn(
           styles.featuredArticle,
+          resourceStyles.panel,
           "group flex h-full flex-col justify-between rounded-lg border-border-subtle bg-background p-5 shadow-none hover:shadow-none sm:p-6 lg:p-8",
           lead && `${styles.leadArticle} p-6 sm:p-8 lg:p-10`,
         )}
       >
-        <Link href={post.url} aria-labelledby={titleId}>
+        <Link
+          href={post.url}
+          aria-labelledby={titleId}
+          data-resource-tone={lead ? "ink" : "plain"}
+        >
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs leading-5 text-muted-foreground">
               {post.category ? (

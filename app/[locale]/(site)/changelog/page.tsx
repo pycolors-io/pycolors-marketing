@@ -18,6 +18,8 @@ import { Container } from "@/components/container";
 import { Badge, cn } from "@pycolors/ui";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import styles from "@/components/marketing/changelog.module.css";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Product Changelog",
@@ -2554,7 +2556,12 @@ function ReleaseEntry({
       id={id}
       tabIndex={-1}
       aria-labelledby={`${id}-title`}
-      className={cn(styles.release, latest && styles.latest)}
+      data-resource-tone={latest ? "blue" : "plain"}
+      className={cn(
+        styles.release,
+        resourceStyles.panel,
+        latest && styles.latest,
+      )}
     >
       <header className={styles.releaseHeader}>
         <div className={styles.releaseMeta}>
@@ -2649,68 +2656,78 @@ export default function ChangelogPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-6 sm:pb-24 sm:pt-8">
+    <main
+      id="content"
+      tabIndex={-1}
+      data-resource-page="changelog"
+      className={cn(styles.page, resourceStyles.page)}
+    >
+      <Container className="pb-16 sm:pb-24">
         <div className="w-full min-w-0">
-          <div className={styles.breadcrumb}>
-            <Breadcrumb
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Changelog", href: "/changelog" },
-              ]}
-            />
-          </div>
+          <div
+            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+            data-hero-surface="diffuse"
+          >
+            <div className={styles.breadcrumb}>
+              <Breadcrumb
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Changelog", href: "/changelog" },
+                ]}
+              />
+            </div>
 
-          <div className={styles.heroLayout}>
-            <PageHero
-              variant="compact"
-              align="left"
-              className={styles.hero}
-              contentClassName="!max-w-none"
-              badges={[
-                {
-                  label: "Product updates",
-                  variant: "outline",
-                  icon: <GitCommitHorizontal size={13} aria-hidden="true" />,
-                },
-              ]}
-              title={tSite("Changelog")}
-              description={tSite(
-                "What changed. Why it matters. Follow the improvements to PyColors UI, starters, templates, and the tools around them.",
-              )}
-              actions={
-                <>
-                  <MarketingLinkButton>
-                    <a href={`#${releaseId(CHANGELOG[0]!)}`}>
-                      {tSite("Read the latest release")}
-                      <ArrowDown size={15} aria-hidden="true" />
-                    </a>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/roadmap">{tSite("View roadmap")}</Link>
-                  </MarketingLinkButton>
-                </>
-              }
-            />
-            <aside
-              aria-label={tSite("About this changelog")}
-              className={styles.heroNote}
-            >
-              <span className={styles.noteIcon}>
-                <GitCommitHorizontal size={19} aria-hidden="true" />
-              </span>
-              <p className={styles.eyebrow}>
-                {tSite("A record of what ships")}
-              </p>
-              <p>
-                {tSite(
-                  "Each entry keeps its original date, version, and release notes. Explore the changes, then go straight to the product or documentation.",
+            <div className={styles.heroLayout}>
+              <PageHero
+                variant="compact"
+                align="center"
+                className={resourceStyles.hero}
+                badges={[
+                  {
+                    label: "Product updates",
+                    variant: "outline",
+                    icon: <GitCommitHorizontal size={13} aria-hidden="true" />,
+                  },
+                ]}
+                title={tSite("Changelog")}
+                description={tSite(
+                  "What changed. Why it matters. Follow the improvements to PyColors UI, starters, templates, and the tools around them.",
                 )}
-              </p>
-              <span className={styles.entryCount}>
-                {tSite(CHANGELOG.length)} {tSite(" published entries")}
-              </span>
-            </aside>
+                actions={
+                  <>
+                    <MarketingLinkButton>
+                      <a href={`#${releaseId(CHANGELOG[0]!)}`}>
+                        {tSite("Read the latest release")}
+                        <ArrowDown size={15} aria-hidden="true" />
+                      </a>
+                    </MarketingLinkButton>
+                    <MarketingLinkButton variant="outline">
+                      <Link href="/roadmap">{tSite("View roadmap")}</Link>
+                    </MarketingLinkButton>
+                  </>
+                }
+              />
+              <aside
+                aria-label={tSite("About this changelog")}
+                className={cn(styles.heroNote, resourceStyles.panel)}
+                data-resource-tone="plain"
+              >
+                <span className={styles.noteIcon}>
+                  <GitCommitHorizontal size={19} aria-hidden="true" />
+                </span>
+                <p className={styles.eyebrow}>
+                  {tSite("A record of what ships")}
+                </p>
+                <p>
+                  {tSite(
+                    "Each entry keeps its original date, version, and release notes. Explore the changes, then go straight to the product or documentation.",
+                  )}
+                </p>
+                <span className={styles.entryCount}>
+                  {tSite(CHANGELOG.length)} {tSite(" published entries")}
+                </span>
+              </aside>
+            </div>
           </div>
 
           <div className={styles.historyLayout}>
@@ -2769,10 +2786,16 @@ export default function ChangelogPage() {
             </div>
           </div>
 
-          <section aria-labelledby="changelog-next" className={styles.nextStep}>
+          <section
+            aria-labelledby="changelog-next"
+            className={cn(styles.nextStep, resourceStyles.panel)}
+            data-resource-tone="mint"
+          >
             <div>
               <p className={styles.eyebrow}>{tSite("Keep exploring")}</p>
-              <h2 id="changelog-next">{tSite("Put the updates to work.")}</h2>
+              <h2 id="changelog-next" className={resourceStyles.heading}>
+                {tSite("Put the updates to work.")}
+              </h2>
               <p>
                 {tSite(
                   "Find the implementation details, explore the source, or share feedback on your experience.",

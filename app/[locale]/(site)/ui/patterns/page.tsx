@@ -13,6 +13,7 @@ import {
   Palette,
 } from "lucide-react";
 import { Badge, cn } from "@pycolors/ui";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
@@ -22,6 +23,7 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
+import { MarketingScrollStory } from "@/components/marketing/marketing-scroll-story";
 import {
   PatternAnatomy,
   PatternPreview,
@@ -177,6 +179,7 @@ function PatternCard({ pattern, index }: { pattern: Pattern; index: number }) {
 
   return (
     <article
+      data-scroll-story-item
       id={`pattern-${pattern.id}`}
       tabIndex={-1}
       aria-labelledby={`pattern-${pattern.id}-title`}
@@ -231,7 +234,10 @@ export default function PatternsPage() {
           breadcrumb={<MarketingBreadcrumb route="/ui/patterns" />}
         />
         <div className="w-full min-w-0">
-          <div className={styles.heroLayout}>
+          <div
+            className={`${styles.heroLayout} ${heroSurface.surface}`}
+            data-hero-surface="diffuse"
+          >
             <PageHero
               variant="compact"
               align="left"
@@ -311,11 +317,20 @@ export default function PatternsPage() {
                 </Link>
               }
             />
-            <div className={styles.patternGrid}>
+            <MarketingScrollStory
+              count={patterns.length}
+              className={styles.patternStory}
+              labels={{
+                hint: tSite("Scroll to explore"),
+                previous: tSite("Previous sections"),
+                next: tSite("Next sections"),
+                gallery: tSite("Pattern categories"),
+              }}
+            >
               {patterns.map((pattern, index) => (
                 <PatternCard key={pattern.id} pattern={pattern} index={index} />
               ))}
-            </div>
+            </MarketingScrollStory>
             <p className={styles.scopeNote}>
               {tSite(
                 "The Blocks provide interface structure. Your application supplies data, authentication, permissions, and payment behavior.",

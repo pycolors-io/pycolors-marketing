@@ -69,6 +69,18 @@ describe("marketing footer", () => {
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
     ).toEqual(["/ui", "/blocks", "/templates", "/starters"]);
+    expect(within(startingPoints).getByRole("list")).toBeVisible();
+    expect(within(startingPoints).getAllByRole("listitem")).toHaveLength(4);
+    for (const product of [
+      "PyColors UI",
+      "Blocks",
+      "Templates",
+      "SaaS starters",
+    ]) {
+      expect(
+        within(startingPoints).getByRole("link", { name: new RegExp(product) }),
+      ).toBeVisible();
+    }
     for (const group of [
       "Products",
       "UI",

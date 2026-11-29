@@ -27,6 +27,7 @@ import { NpmBadges } from "@/components/npm-badges";
 import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
+import { MarketingScrollStory } from "@/components/marketing/marketing-scroll-story";
 import { MarketingDetailCard } from "@/components/marketing/detail-card";
 import { MarketingCardIllustration } from "@/components/marketing/card-illustration";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
@@ -38,6 +39,7 @@ import { createThemeBuilderState } from "@/components/theme-builder/theme-builde
 import { UI_VERSION, formatVersion } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
 import styles from "@/components/marketing/catalogue-hub.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "React components and semantic colors for Next.js product interfaces. Try PyColors UI, customize a light and dark theme, and start building with the documentation.";
@@ -217,7 +219,10 @@ export default function UiPage() {
           />
         </Container>
       </div>
-      <Container className={styles.uiHeroContainer}>
+      <Container
+        className={`${styles.uiHeroContainer} ${heroSurface.surface}`}
+        data-hero-surface="diffuse"
+      >
         <PageHero
           className={`${styles.heroFrame} ${styles.uiHero}`}
           variant="compact"
@@ -343,46 +348,56 @@ export default function UiPage() {
               </Link>
             }
           />
-          <div
-            className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${styles.uiComponentGrid}`}
+          <MarketingScrollStory
+            count={componentGroups.length}
+            className={styles.uiComponentStory}
+            labels={{
+              hint: tSite("Scroll to explore"),
+              previous: tSite("Previous sections"),
+              next: tSite("Next sections"),
+              gallery: tSite("The component library"),
+            }}
           >
             {componentGroups.map((group) => (
-              <MarketingDetailCard
-                key={group.title}
-                className={`${styles.componentCard} ${styles.uiComponentCard} ${
-                  group.illustration === "forms"
-                    ? styles.lilacCard
-                    : group.illustration === "feedback"
-                      ? styles.peachCard
-                      : ""
-                }`}
-                title={tSite(group.title)}
-                description={tSite(group.description)}
-                eyebrow={tSite("UI library")}
-                icon={<group.icon />}
-                meta={`${group.links.length} components`}
-                visual={<MarketingCardIllustration kind={group.illustration} />}
-                footer={
-                  <ul className="divide-y divide-border-subtle">
-                    {group.links.map(([label, slug]) => (
-                      <li key={slug}>
-                        <Link
-                          href={`/docs/ui/${slug}`}
-                          className="group -mx-2 flex min-h-10 items-center justify-between gap-3 rounded-[3px] px-2 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
-                        >
-                          {tSite(label)}
-                          <ArrowRight
-                            aria-hidden="true"
-                            className="size-3.5 shrink-0 opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                          />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                }
-              />
+              <div key={group.title} data-scroll-story-item>
+                <MarketingDetailCard
+                  className={`${styles.componentCard} ${styles.uiComponentCard} ${
+                    group.illustration === "forms"
+                      ? styles.lilacCard
+                      : group.illustration === "feedback"
+                        ? styles.peachCard
+                        : ""
+                  }`}
+                  title={tSite(group.title)}
+                  description={tSite(group.description)}
+                  eyebrow={tSite("UI library")}
+                  icon={<group.icon />}
+                  meta={`${group.links.length} components`}
+                  visual={
+                    <MarketingCardIllustration kind={group.illustration} />
+                  }
+                  footer={
+                    <ul className="divide-y divide-border-subtle">
+                      {group.links.map(([label, slug]) => (
+                        <li key={slug}>
+                          <Link
+                            href={`/docs/ui/${slug}`}
+                            className="group -mx-2 flex min-h-10 items-center justify-between gap-3 rounded-[3px] px-2 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+                          >
+                            {tSite(label)}
+                            <ArrowRight
+                              aria-hidden="true"
+                              className="size-3.5 shrink-0 opacity-40 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  }
+                />
+              </div>
             ))}
-          </div>
+          </MarketingScrollStory>
         </Container>
       </section>
 

@@ -84,7 +84,6 @@
 }
 .heroActions :global([data-slot="button"]),
 .guideAction {
-  min-height: 2.75rem;
   height: auto;
   padding: 0.375rem 1rem;
   border-radius: 100px;
@@ -200,6 +199,17 @@
 .scopeGrid {
   display: grid;
   gap: 1.25rem;
+}
+.scopeVisual {
+  min-width: 0;
+  margin: 0;
+}
+.scopeVisual figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  text-align: center;
 }
 .scopeCard,
 .archivePanel,
@@ -508,7 +518,6 @@
   margin-top: 0.75rem;
 }
 .purchaseActions :global([data-slot="button"]) {
-  min-height: 2.75rem;
   height: auto;
   border-radius: 100px;
   white-space: normal;
@@ -884,6 +893,41 @@
     min-height: 2.75rem;
   }
 }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .page[data-starter-product] .technologyVisual > div,
+  .page[data-starter-product] .alternativeArtwork img,
+  .page[data-starter-product] .alternativePrice svg {
+    transition: transform 600ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .page[data-starter-product] .alternative {
+    transition:
+      transform 450ms cubic-bezier(0.22, 0.7, 0.25, 1),
+      box-shadow 450ms ease;
+  }
+  .page[data-starter-product]
+    .technologyCard:is(:hover, :focus-within)
+    .technologyVisual
+    > div {
+    transform: translateY(-4px) scale(1.025);
+  }
+  .page[data-starter-product] .alternative:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: 0 1.5rem 3rem -2rem
+      color-mix(in srgb, var(--foreground) 20%, transparent);
+  }
+  .page[data-starter-product]
+    .alternative:is(:hover, :focus-visible)
+    .alternativeArtwork
+    img {
+    transform: scale(1.035);
+  }
+  .page[data-starter-product]
+    .alternative:is(:hover, :focus-visible)
+    .alternativePrice
+    svg {
+    transform: translateX(2px);
+  }
+}
 @media (forced-colors: active) {
   .visual {
     display: none;
@@ -956,5 +1000,796 @@
     border-color: ButtonText;
     background: ButtonFace;
     color: ButtonText;
+  }
+}
+
+/* Shared editorial presentation for Mobile and Fullstack source licences. */
+.page[data-starter-product] .platformHeroBand {
+  --hero-base: var(--background);
+  --hero-blue: #b7caff;
+  --hero-violet: #c8b0f4;
+  --hero-rose: #c2e5ec;
+  --hero-sun: #d0e6ff;
+}
+.page[data-starter-product] .heroContainer {
+  padding-top: calc(var(--site-header-height, 3.5rem) + 2rem);
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+.page[data-starter-product] .heroLayout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
+}
+.page[data-starter-product] .hero {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.page[data-starter-product] .hero h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.page[data-starter-product] .hero p {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+.page[data-starter-product] .heroActions,
+.page[data-starter-product] .contextLinks {
+  align-items: center;
+  justify-content: center;
+}
+.page[data-starter-product] .heroDetails {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+.page[data-starter-product] .heroActions :global(.site-primary-action) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.page[data-starter-product] .heroActions :global(.site-primary-action):hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+}
+.page[data-starter-product] .visual {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+}
+.page[data-starter-product] .visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+}
+.page[data-starter-product] .bodyHeader {
+  max-width: 58rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.page[data-starter-product] .bodyHeader > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.page[data-starter-product] .bodyHeader h2 {
+  max-width: 20ch;
+  font-size: clamp(2.125rem, 4.8vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+.page[data-starter-product] .bodyHeader p {
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.page[data-starter-product] .scopeGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.page[data-starter-product] .scopeCard {
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  border: 0;
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+}
+.page[data-starter-product]
+  :is(
+    .scopeCard[data-platform-feature="native"],
+    .scopeCard[data-platform-feature="web"]
+  ) {
+  --background: #12366e;
+  --foreground: #ffffff;
+  --muted-foreground: #d4e3fb;
+  --border-subtle: rgb(255 255 255 / 20%);
+  background:
+    radial-gradient(ellipse at 100% 0, #3d75d1, transparent 65%),
+    linear-gradient(135deg, #153f87, #0c244b);
+  color: var(--foreground);
+}
+.page[data-starter-product="starter-pro-fullstack"]
+  .scopeCard[data-platform-feature="native"] {
+  --background: #eee7fa;
+  --foreground: #372451;
+  --muted-foreground: #5c486e;
+  --border-subtle: rgb(55 36 81 / 15%);
+  background: linear-gradient(135deg, #f4ecfc, #e1dafa);
+  color: var(--foreground);
+}
+.page[data-starter-product] .scopeCard[data-platform-feature="backend"] {
+  --background: #e3f1ee;
+  --foreground: #153c38;
+  --muted-foreground: #3f625e;
+  --border-subtle: rgb(21 60 56 / 15%);
+  background: linear-gradient(135deg, #eaf5ef, #cee9e3);
+  color: var(--foreground);
+}
+.page[data-starter-product] .scopeCardHeading {
+  margin-bottom: 0;
+}
+.page[data-starter-product] .scopeIcon {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.page[data-starter-product] .scopeCard h3 {
+  max-width: 17ch;
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+.page[data-starter-product] .scopeFeatures {
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  padding-top: 1.25rem;
+}
+.page[data-starter-product] .scopeVisual {
+  order: 5;
+  width: 100%;
+  align-self: center;
+  margin-top: 0.5rem;
+}
+.page[data-starter-product] .technologyGrid {
+  gap: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.page[data-starter-product] .technologyCard {
+  --technology-inset: clamp(1.5rem, 3vw, 2.5rem);
+  --card-art-start: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --card-art-end: var(--background);
+  display: flex;
+  grid-row: auto;
+  grid-template-rows: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: var(--technology-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.75rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.page[data-starter-product] .technologyVisual {
+  margin: calc(-1 * var(--technology-inset));
+  margin-bottom: 0.5rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: linear-gradient(
+    135deg,
+    var(--card-art-start),
+    var(--card-art-end)
+  );
+}
+.page[data-starter-product] .technologyCardTop {
+  margin-bottom: -0.25rem;
+}
+.page[data-starter-product] .technologyIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.page[data-starter-product] .technologyIdentity .technologyLabel {
+  margin: 0;
+}
+.page[data-starter-product] .technologyIcon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--foreground);
+}
+.page[data-starter-product] .technologyCard h3 {
+  max-width: none;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+.page[data-starter-product] .technologyDescription {
+  align-self: stretch;
+  max-width: 45ch;
+  line-height: 1.75;
+}
+.page[data-starter-product] .technologyNames {
+  align-self: stretch;
+  gap: 0.5rem;
+}
+.page[data-starter-product] .technologyNames li {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--foreground) 2%, var(--background));
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+.page[data-starter-product] .technologyLink {
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  gap: 1rem;
+  text-underline-offset: 0.25rem;
+}
+.page[data-starter-product] .technologyLink svg {
+  width: 1rem;
+  height: 1rem;
+}
+.page[data-starter-product] .technologyServices {
+  margin-top: 1.25rem;
+  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  background: var(--surface-muted);
+}
+.page[data-starter-product] .setupLayout {
+  align-items: stretch;
+  gap: 1.5rem;
+}
+.page[data-starter-product] .archivePanel {
+  --archive-inset: clamp(1.5rem, 3vw, 2.5rem);
+  min-width: 0;
+  padding: var(--archive-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+}
+.page[data-starter-product] .archiveHeading h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.page[data-starter-product] .archiveVisual {
+  width: min(100%, 28rem);
+  margin: 1.25rem auto;
+}
+.page[data-starter-product] .archiveRoot {
+  margin-top: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  color: var(--foreground);
+}
+.page[data-starter-product] .archiveFiles {
+  margin-top: 0.5rem;
+}
+.page[data-starter-product] .archiveFiles > div {
+  gap: 0.375rem;
+  padding-block: 1rem;
+}
+.page[data-starter-product] .archiveFiles dt {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.page[data-starter-product] .archiveFiles dt svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+.page[data-starter-product] .archiveFiles dd {
+  padding-left: 1.625rem;
+  line-height: 1.65;
+}
+.page[data-starter-product] .archiveNote {
+  max-width: 54ch;
+  margin-top: 1.25rem;
+}
+.page[data-starter-product] .archivePanel > .contentLink {
+  margin-top: 0.5rem;
+}
+.page[data-starter-product] .archivePanel::after,
+.page[data-starter-product] .purchasePanel::after {
+  display: none;
+}
+.page[data-starter-product] .setupSteps {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.75rem;
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+.page[data-starter-product] .setupSteps li {
+  position: relative;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  padding: 0 0 2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.page[data-starter-product] .setupSteps li:last-child {
+  padding-bottom: 0;
+}
+.page[data-starter-product] .setupSteps li:not(:last-child)::before {
+  position: absolute;
+  top: 3rem;
+  bottom: 0.5rem;
+  left: 1.25rem;
+  width: 1px;
+  background: var(--border-subtle);
+  content: "";
+}
+.page[data-starter-product] .setupSteps h3 {
+  max-width: 22ch;
+  margin-top: 0.25rem;
+  font-size: clamp(1.25rem, 2.3vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.page[data-starter-product] .setupSteps p {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.page[data-starter-product] .setupSteps .contentLink {
+  margin-top: 0.625rem;
+}
+.page[data-starter-product] .setupStepNumber {
+  border-color: var(--border-subtle);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.page[data-starter-product] .purchasePanel {
+  --background: #173b79;
+  --foreground: #ffffff;
+  --muted-foreground: #dce7fa;
+  --border-subtle: rgb(255 255 255 / 20%);
+  --ring: #ffffff;
+  border: 0;
+  background: linear-gradient(120deg, #383183, #1d55a7 70%, #257486);
+  color: var(--foreground);
+  box-shadow: none;
+}
+.page[data-starter-product] .purchaseCopy h2 {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.page[data-starter-product] .purchaseActions {
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 8%);
+}
+.page[data-starter-product]
+  .purchaseActions
+  :is(.purchaseNote, .purchaseQualifier) {
+  color: var(--foreground);
+}
+.page[data-starter-product] .alternativesPanel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.page[data-starter-product] .alternativesHeader h2 {
+  max-width: 19ch;
+  font-size: clamp(2.125rem, 4.8vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+.page[data-starter-product] .alternatives {
+  gap: 1.25rem;
+}
+.page[data-starter-product] .alternatives li {
+  display: flex;
+}
+.page[data-starter-product] .alternative {
+  --alternative-inset: clamp(1.5rem, 3vw, 2.5rem);
+  --card-art-start: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --card-art-end: var(--background);
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.75rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.page[data-starter-product] .alternativeArtwork {
+  grid-row: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: linear-gradient(
+    135deg,
+    var(--card-art-start),
+    var(--card-art-end)
+  );
+}
+.page[data-starter-product] .alternativeArtwork img {
+  padding: 1rem;
+}
+.page[data-starter-product] .alternativeCopy {
+  flex: 1;
+  padding: var(--alternative-inset);
+  padding-bottom: 1.25rem;
+}
+.page[data-starter-product] .alternativeLabel {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+}
+.page[data-starter-product] .alternative h3 {
+  max-width: 23ch;
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.page[data-starter-product] .alternative p {
+  max-width: 45ch;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.page[data-starter-product] .alternativePrice {
+  grid-column: auto;
+  margin-inline: var(--alternative-inset);
+  margin-bottom: var(--alternative-inset);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.page[data-starter-product] .alternativePrice svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.6875rem;
+  background: var(--foreground);
+  color: var(--background);
+}
+.page[data-starter-product] .alternativesNote {
+  margin-top: 1.25rem;
+  padding-inline: 0.25rem;
+}
+:global(html[data-site-palette="pycolors"])
+  .page[data-starter-product]
+  :is(
+    .technologyCard[data-technology-layer="native"],
+    .technologyCard[data-technology-layer="web"],
+    .alternative[data-source-alternative="starter-pro"]
+  ) {
+  --card-art-start: #e9e6fc;
+  --card-art-end: #edf3ff;
+}
+:global(html[data-site-palette="pycolors"])
+  .page[data-starter-product]
+  :is(
+    .technologyCard[data-technology-layer="backend"],
+    .alternative[data-source-alternative="starter-pro-fullstack"],
+    .alternative[data-source-alternative="starter-pro-mobile"]
+  ) {
+  --card-art-start: #dceee9;
+  --card-art-end: #eaf1fc;
+}
+:global(html[data-site-palette="monochrome"].dark)
+  .page[data-starter-product]
+  :is(.technologyCard, .alternative, .archivePanel, .setupSteps) {
+  --background: #ffffff;
+  --surface-muted: #f7f7f7;
+  --foreground: #171717;
+  --muted-foreground: #626262;
+  --border-subtle: #dedede;
+  --ring: #171717;
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .archivePanel {
+    --background: #3c3b8d;
+    --foreground: #ffffff;
+    --muted-foreground: #eef0ff;
+    --border-subtle: rgb(255 255 255 / 22%);
+    --ring: #ffffff;
+    border-color: transparent;
+    background:
+      radial-gradient(ellipse at 100% 0, #515eab, transparent 65%),
+      linear-gradient(145deg, #50318b, #244e88);
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .archiveRoot {
+    background: rgb(255 255 255 / 8%);
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupSteps {
+    --background: #f7fffc;
+    --foreground: #173e3b;
+    --muted-foreground: #45635f;
+    --border-subtle: #c6dfd8;
+    --ring: #175b52;
+    background: linear-gradient(145deg, #eef9f2, #e2eff8);
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupSteps
+    li {
+    --setup-step-accent: #5a39a1;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupSteps
+    li:nth-child(2) {
+    --setup-step-accent: #2458a6;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupSteps
+    li:nth-child(3) {
+    --setup-step-accent: #217267;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupStepNumber {
+    border-color: transparent;
+    background: var(--setup-step-accent);
+    color: #ffffff;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page[data-starter-product]
+    .setupSteps
+    li:not(:last-child)::before {
+    background: color-mix(in srgb, var(--setup-step-accent) 30%, transparent);
+  }
+}
+:global(html[data-site-palette="monochrome"])
+  .page[data-starter-product]
+  .platformHeroBand {
+  --hero-blue: var(--foreground);
+  --hero-violet: var(--foreground);
+  --hero-rose: var(--foreground);
+  --hero-sun: var(--foreground);
+}
+:global(html[data-site-palette="monochrome"])
+  .page[data-starter-product]
+  .scopeCard[data-platform-feature="native"],
+:global(html[data-site-palette="monochrome"])
+  .page[data-starter-product]
+  .scopeCard[data-platform-feature="web"],
+:global(html[data-site-palette="monochrome"])
+  .page[data-starter-product]
+  .scopeCard[data-platform-feature="backend"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --muted-foreground: #626262;
+  --border-subtle: #dedede;
+  border: 1px solid var(--border-subtle);
+  background: var(--background);
+  color: var(--foreground);
+}
+:global(html[data-site-palette="monochrome"])
+  .page[data-starter-product]
+  .purchasePanel {
+  --background: #181818;
+  --foreground: #ffffff;
+  --muted-foreground: #c7c7c7;
+  --border-subtle: #424242;
+  background: var(--background);
+}
+:global(html[data-site-palette="monochrome"].dark)
+  .page[data-starter-product]
+  .purchasePanel {
+  --background: #ffffff;
+  --foreground: #171717;
+  --muted-foreground: #626262;
+  --border-subtle: #dedede;
+  --ring: #171717;
+  background: var(--background);
+}
+@media (min-width: 64rem) {
+  .page[data-starter-product] .scopeCard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-content: center;
+  }
+  .page[data-starter-product] .scopeCard > :not(.scopeVisual) {
+    grid-column: 1;
+  }
+  .page[data-starter-product] .scopeVisual {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    order: 0;
+    margin: 0;
+  }
+  .page[data-starter-product]
+    .scopeCard[data-platform-feature="backend"]
+    > :not(.scopeVisual) {
+    grid-column: 2;
+  }
+  .page[data-starter-product]
+    .scopeCard[data-platform-feature="backend"]
+    .scopeVisual {
+    grid-column: 1;
+  }
+  .page[data-starter-product="starter-pro-fullstack"] .scopeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .scopeCard[data-platform-feature="web"] {
+    grid-column: 1 / -1;
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .scopeCard:not([data-platform-feature="web"]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .scopeCard:not([data-platform-feature="web"])
+    .scopeVisual {
+    grid-column: auto;
+    grid-row: auto;
+    order: 5;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .page[data-starter-product="starter-pro-fullstack"] .technologyCard h3 {
+    min-height: 2.3em;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .page[data-starter-product="starter-pro-fullstack"]
+    .technologyGrid[data-layers="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .technologyGrid[data-layers="3"]
+    .technologyCard {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .technologyGrid[data-layers="3"]
+    .technologyCard:last-child {
+    grid-column: auto;
+    margin: 0;
+    padding: var(--technology-inset);
+    border: 1px solid var(--border-subtle);
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .technologyCard
+    > :not(.technologyVisual) {
+    grid-column: 2;
+  }
+  .page[data-starter-product="starter-pro-fullstack"]
+    .technologyCard
+    .technologyVisual {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-self: stretch;
+    place-items: center;
+    margin: calc(-1 * var(--technology-inset));
+    margin-right: 0;
+    border-radius: 1.75rem 0 0 1.75rem;
+  }
+}
+@media (max-width: 39.999rem) {
+  .page[data-starter-product] .hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+  .page[data-starter-product] .contextLinks {
+    column-gap: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .page[data-starter-product] .scopeCard[data-platform-feature],
+  :global(html[data-site-palette="monochrome"])
+    .page[data-starter-product]
+    .scopeCard[data-platform-feature],
+  :global(html[data-site-palette="monochrome"].dark)
+    .page[data-starter-product]
+    .purchasePanel,
+  .page[data-starter-product]
+    :is(
+      .scopeCard,
+      .technologyCard,
+      .archivePanel,
+      .purchasePanel,
+      .purchaseActions,
+      .alternativesPanel
+    ),
+  :global(html[data-site-palette="monochrome"])
+    .page[data-starter-product]
+    :is(.scopeCard, .purchasePanel) {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --ring: Highlight;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .page[data-starter-product] .scopeVisual {
+    display: none;
+  }
+  .page[data-starter-product] .scopeCard {
+    display: flex;
+  }
+  .page[data-starter-product] .heroActions :global(.site-primary-action),
+  .page[data-starter-product] .heroActions :global(.site-primary-action):hover {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .page[data-starter-product] :is(.technologyCard, .alternative),
+  :global(html[data-site-palette].dark)
+    .page[data-starter-product]
+    :is(.technologyCard, .alternative) {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --ring: Highlight;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .page[data-starter-product] :is(.technologyVisual, .alternativeArtwork) {
+    background: Canvas;
+  }
+  .page[data-starter-product] .alternativePrice svg {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .page[data-starter-product] .setupSteps,
+  :global(html[data-site-palette].dark)
+    .page[data-starter-product]
+    :is(.archivePanel, .setupSteps) {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --ring: Highlight;
+    background: Canvas;
+    color: CanvasText;
   }
 }

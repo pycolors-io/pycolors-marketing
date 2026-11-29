@@ -19,6 +19,8 @@ import {
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_SECONDARY_ITEMS,
   PRIMARY_NAV_ITEMS,
+  PYCOLORS_NAV_ITEMS,
+  RESOURCE_MENU_GROUPS,
   RESOURCE_MENU_ITEMS,
   RESOURCE_NAV_ITEMS,
   baseOptions,
@@ -304,6 +306,7 @@ describe("Marketing product discovery navigation", () => {
       "/tools/theme-builder",
       "/starters/free",
       "/templates/na-ai-landing",
+      "/templates",
     ]);
     for (const item of [...items, ...PRODUCT_MENU_SECONDARY_ITEMS]) {
       expect(
@@ -322,6 +325,17 @@ describe("Marketing product discovery navigation", () => {
       expect(links).toHaveLength(group.items.length);
     }
     expect(products.getAllByRole("link")).toHaveLength(10);
+    expect(
+      new Set(
+        products.getAllByRole("link").map((link) => link.getAttribute("href")),
+      ).size,
+    ).toBe(10);
+    const guide = products.getByRole("complementary");
+    expect(
+      within(guide)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(PRODUCT_MENU_SECONDARY_ITEMS.map((item) => item.href));
     expect(
       products.queryByRole("link", { name: "Pricing" }),
     ).not.toBeInTheDocument();
@@ -347,12 +361,14 @@ describe("Marketing product discovery navigation", () => {
     const primary = within(screen.getByRole("navigation", { name: "Primary" }));
     expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toEqual([
       "Products",
-      "Services",
+      "Pricing",
       "Docs",
       "Resources",
-      "Demos",
-      "Pricing",
     ]);
+    expect(primary.queryByRole("link", { name: "Services" })).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Choose a starter" }),
+    ).toHaveAttribute("href", "/starters");
     for (const item of PRIMARY_NAV_ITEMS) {
       if ("href" in item) {
         expect(
@@ -434,10 +450,20 @@ describe("Marketing product discovery navigation", () => {
 
   it("closes on outside pointer interaction and releases the document listener", () => {
     const remove = vi.spyOn(document, "removeEventListener");
-    render(<Fixture />);
+    const { container } = render(<Fixture />);
+    const backdrop = container.querySelector(
+      '[data-slot="navigation-backdrop"]',
+    )!;
+    expect(backdrop).not.toBeVisible();
     openProducts();
+    expect(backdrop).toBeVisible();
     fireEvent.pointerDown(screen.getByRole("heading", { level: 1 }));
     expect(panel()).not.toBeVisible();
+    expect(backdrop).not.toBeVisible();
+    openResources();
+    expect(backdrop).toBeVisible();
+    fireEvent.keyDown(resourcesTrigger(), { key: "Escape" });
+    expect(backdrop).not.toBeVisible();
     expect(remove.mock.calls.some(([name]) => name === "pointerdown")).toBe(
       true,
     );
@@ -449,12 +475,13 @@ describe("Marketing product discovery navigation", () => {
     ["/ui/examples", "/ui"],
     ["/templates/na-ai-landing", "/templates/na-ai-landing"],
     ["/tools/theme-builder", "/tools/theme-builder"],
+    ["/templates", "/templates"],
   ])(
     "keeps only the most-specific product destination current at %s",
     (path, destination) => {
       route.pathname = `${path}/details`;
       render(<Fixture />);
-      expect(trigger()).toHaveClass("bg-surface-muted/60", "text-foreground");
+      expect(trigger()).toHaveAttribute("data-active", "true");
       openProducts();
       const current = panel().querySelectorAll('[aria-current="page"]');
       expect(current).toHaveLength(1);
@@ -464,7 +491,6 @@ describe("Marketing product discovery navigation", () => {
 
   it.each([
     { path: "/pricing", label: "Pricing" },
-    { path: "/demo", label: "Demos" },
     { path: "/pricing/details", label: "Pricing" },
     { path: "/docs", label: "Docs" },
     { path: "/docs/ui/button", label: "Docs" },
@@ -474,16 +500,17 @@ describe("Marketing product discovery navigation", () => {
     const primary = within(screen.getByRole("navigation", { name: "Primary" }));
     const current = primary.getByRole("link", { name: label });
     expect(current).toHaveAttribute("aria-current", "page");
-    expect(current).toHaveClass("bg-surface-muted/60", "text-foreground");
-    expect(trigger()).not.toHaveClass("bg-surface-muted/60");
-    expect(trigger()).not.toHaveClass("text-foreground");
+    expect(primary.getAllByRole("link", { current: "page" })).toEqual([
+      current,
+    ]);
+    expect(trigger()).not.toHaveAttribute("data-active");
 
     openProducts();
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
-    expect(trigger()).toHaveClass("bg-surface-muted/60", "text-foreground");
+    expect(trigger()).not.toHaveAttribute("data-active");
     fireEvent.keyDown(trigger(), { key: "Escape" });
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
-    expect(trigger()).not.toHaveClass("bg-surface-muted/60");
+    expect(trigger()).not.toHaveAttribute("data-active");
     expect(current).toHaveAttribute("aria-current", "page");
   });
 
@@ -499,8 +526,10 @@ describe("Marketing product discovery navigation", () => {
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     expect(resourcesTrigger()).toHaveAttribute("aria-expanded", "true");
     expect(RESOURCE_MENU_ITEMS.map((item) => item.label)).toEqual([
+      "Demos",
       "UI Explorer",
       "Guides",
+      "Services",
       "Blog",
       "Product releases",
       "Changelog",
@@ -511,6 +540,24 @@ describe("Marketing product discovery navigation", () => {
         resources.getByRole("link", { name: new RegExp(`^${item.label}`) }),
       ).toHaveAttribute("href", item.href);
     }
+    for (const group of RESOURCE_MENU_GROUPS) {
+      const links = within(
+        resources.getByRole("list", { name: group.title }),
+      ).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        group.items.map((item) => item.href),
+      );
+    }
+    expect(
+      within(resources.getByRole("complementary"))
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(PYCOLORS_NAV_ITEMS.map((item) => item.href));
+    expect(
+      within(resources.getByRole("complementary")).getByRole("link", {
+        name: "GitHub",
+      }),
+    ).toHaveAttribute("target", "_blank");
     const explorer = resources.getByRole("link", { name: /^UI Explorer/ });
     expect(explorer).toHaveAttribute("href", "https://ui.pycolors.io/");
     expect(explorer).toHaveAttribute("target", "_blank");
@@ -550,18 +597,24 @@ describe("Marketing product discovery navigation", () => {
   });
 
   it.each([
+    ["/demo", "/demo"],
+    ["/services", "/services"],
+    ["/services/implementation", "/services"],
     ["/guides/getting-started", "/guides"],
     ["/blog/product-update", "/blog"],
     ["/changelog", "/changelog"],
     ["/product-releases", "/product-releases"],
     ["/roadmap", "/roadmap"],
+    ["/open-source", "/open-source"],
+    ["/about", "/about"],
+    ["/contact", "/contact"],
   ])(
     "marks the Resources destination at %s without highlighting Products",
     (path, href) => {
       route.pathname = path;
       render(<Fixture />);
-      expect(resourcesTrigger()).toHaveClass("text-foreground");
-      expect(trigger()).not.toHaveClass("text-foreground");
+      expect(resourcesTrigger()).toHaveAttribute("data-active", "true");
+      expect(trigger()).not.toHaveAttribute("data-active");
       openResources();
       const current = resourcesPanel().querySelectorAll(
         '[aria-current="page"]',
@@ -647,6 +700,21 @@ describe("Marketing product discovery navigation", () => {
       ...RESOURCE_NAV_ITEMS,
     ])
       expect(destinations.has(item.href)).toBe(true);
+    expect(nav.getAllByRole("link", { name: "Demos" })).toHaveLength(1);
+    expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
+    const resourceNavigation = within(
+      nav.getByRole("navigation", { name: "Resources" }),
+    );
+    expect(
+      resourceNavigation.getByRole("link", { name: "Services" }),
+    ).toHaveAttribute("href", "/services");
+    expect(
+      resourceNavigation.getByRole("link", { name: "Demos" }),
+    ).toHaveAttribute("href", "/demo");
+    expect(nav.getByRole("link", { name: "Choose a starter" })).toHaveAttribute(
+      "href",
+      "/starters",
+    );
     expect(nav.getByRole("link", { name: "Install UI" })).toHaveAttribute(
       "href",
       "/docs/ui/installation",

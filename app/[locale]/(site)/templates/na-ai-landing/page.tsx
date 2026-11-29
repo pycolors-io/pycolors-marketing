@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { Badge, cn } from "@pycolors/ui";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { SiteButton as Button } from "@/components/site-button";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
@@ -228,7 +229,9 @@ export default function NaAiTemplatePage() {
           className={cn(
             "grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14",
             styles.heroLayout,
+            heroSurface.surface,
           )}
+          data-hero-surface="diffuse"
         >
           <PageHero
             className={styles.heroIntro}

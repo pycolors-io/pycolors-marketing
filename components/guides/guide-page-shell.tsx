@@ -8,6 +8,7 @@ import { MarketingHeroBand } from "@/components/marketing/hero-band";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import type { BreadcrumbItem } from "@/lib/seo/breadcrumb";
 import { OnThisPageInline, type TocItem } from "./on-this-page-inline";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import styles from "./guide-article.module.css";
 
 type GuideLink = Readonly<{ title: string; href: string }>;
@@ -48,12 +49,13 @@ export function GuidePageShell({
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} bg-background text-foreground`}
+      className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
+      data-resource-page="guide"
     >
       <MarketingHeroBand tone="warm">
         <Container className={styles.heroContainer}>
           <Breadcrumb className={`${styles.breadcrumb} mb-8`} items={items} />
-          <header className={styles.heroHeader}>
+          <header className={`${styles.heroHeader} ${resourceStyles.hero}`}>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <Badge
                 variant="outline"
@@ -116,7 +118,7 @@ export function GuidePageShell({
                 </p>
                 <h2
                   id="related-guides-title"
-                  className="mt-3 text-2xl font-semibold tracking-heading"
+                  className={`${resourceStyles.heading} mt-3 text-2xl font-semibold tracking-heading`}
                 >
                   {tSite("Connect the next part of your product.")}
                 </h2>
@@ -127,7 +129,8 @@ export function GuidePageShell({
                     <Link
                       key={guide.href}
                       href={guide.href}
-                      className={`${styles.relatedGuide} group flex flex-col justify-between gap-6 rounded-[5px] border border-border-subtle p-5 transition-colors hover:bg-surface-muted/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
+                      data-resource-tone="plain"
+                      className={`${styles.relatedGuide} ${resourceStyles.panel} group flex flex-col justify-between gap-6 rounded-[5px] border border-border-subtle p-5 transition-colors hover:bg-surface-muted/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
                     >
                       <h3 className="text-base font-medium leading-7">
                         {tSite(guide.title)}

@@ -48,6 +48,7 @@ export default function ThemeBuilderPage() {
   return (
     <main
       id="content"
+      tabIndex={-1}
       className={`bg-background text-foreground ${styles.cataloguePage} ${styles.themeProductPage}`}
     >
       <MarketingHeroBand tone="cool">

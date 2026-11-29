@@ -24,23 +24,8 @@
   isolation: isolate;
   min-width: 0;
   overflow: hidden;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: linear-gradient(145deg, #2865ce, #173c83);
-}
-.heroComposition::before,
-.heroComposition::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 15% -15% -20% 15%;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 2rem;
-  transform: rotate(-22deg);
-}
-.heroComposition::after {
-  inset: -15% 20% 15% -20%;
-  transform: rotate(22deg);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: transparent;
 }
 .heroComposition .anatomy {
   transform: rotate(-3deg);
@@ -452,7 +437,7 @@
   color: var(--foreground);
 }
 
-/* Non-interactive, decorative compositions use the same theme tokens as the UI. */
+/* Decorative compositions retain themed surfaces and independent brand accents. */
 .mock {
   display: flex;
   min-width: 0;
@@ -466,6 +451,19 @@
     color-mix(in oklab, var(--foreground) 30%, transparent);
   font-size: 0.625rem;
 }
+
+@media (forced-colors: none) {
+  .mock {
+    --primary: var(--color-violet-600);
+    --primary-foreground: #ffffff;
+  }
+
+  :global(html.dark) .mock {
+    --primary: var(--color-violet-400);
+    --primary-foreground: #111117;
+  }
+}
+
 .mockHeader {
   display: flex;
   min-height: 1.625rem;
@@ -934,6 +932,34 @@
   color: var(--marketing-peach-ink, var(--foreground));
 }
 
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="monochrome"]) .heroComposition .anatomy {
+    border-color: var(--border-strong);
+  }
+  :global(html[data-site-palette="monochrome"])
+    .patternCard:first-child
+    .previewStage,
+  :global(html[data-site-palette="monochrome"])
+    .patternCard:last-child
+    .previewStage {
+    background: var(--surface-muted);
+  }
+  :global(html[data-site-palette="monochrome"])
+    .patternCard:first-child
+    .previewMeta,
+  :global(html[data-site-palette="monochrome"])
+    .patternCard:last-child
+    .previewMeta {
+    color: var(--muted-foreground);
+  }
+  :global(html[data-site-palette="monochrome"])
+    .starterOption
+    + .starterOption {
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+  }
+}
+
 @media (forced-colors: active) {
   .startersIntro,
   .starterOption + .starterOption {
@@ -1021,10 +1047,6 @@
     border: 1px solid CanvasText;
     background: Canvas;
   }
-  .heroComposition::before,
-  .heroComposition::after {
-    display: none;
-  }
   .heroComposition .anatomy {
     transform: none;
     box-shadow: none;
@@ -1108,4 +1130,50 @@
   .patternCard:last-child .previewStage {
     padding: clamp(2rem, 4vw, 3.5rem);
   }
+}
+
+/* Equal-width story cards keep their complete explanation and source link. */
+.patternStory .patternCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  grid-column: auto;
+  grid-row: auto;
+  grid-template-columns: none;
+  grid-template-rows: none;
+  border-radius: 1.25rem;
+}
+.patternStory .patternCard .previewStage {
+  min-height: 14rem;
+  justify-content: flex-start;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.patternStory .previewStage .mock {
+  min-height: 0;
+  padding: 0.75rem;
+  font-size: 0.625rem;
+}
+.patternStory .previewStage .mock:has(.shellPreview) {
+  padding: 0;
+}
+.patternStory .patternCard .cardContent {
+  padding: 1.25rem 1.5rem;
+}
+.patternStory .useLabel {
+  margin-top: 1rem;
+}
+.patternStory .includesLabel {
+  margin-top: 0.75rem;
+}
+.patternStory .checks {
+  gap: 0.5rem;
+  margin-block: 0.625rem 1rem;
+}
+.patternStory .cardDescription {
+  line-height: 1.7;
+}
+.patternStory .cardLink {
+  min-height: 2.75rem;
+  padding-top: 0.5rem;
 }

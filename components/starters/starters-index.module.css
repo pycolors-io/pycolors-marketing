@@ -213,20 +213,35 @@
   line-height: 1.05;
 }
 .previewStage {
-  background: linear-gradient(
-    145deg,
-    var(--marketing-canvas),
-    color-mix(in srgb, var(--surface-muted) 65%, var(--background))
-  );
+  background: transparent;
 }
 .previewLink {
   border-radius: var(--marketing-card-radius);
 }
+.previewLink :global([data-product-preview]) {
+  aspect-ratio: 8 / 5;
+  padding: 0;
+  background: transparent;
+}
+.previewLink :global([data-product-preview="na-ai-landing"]) {
+  aspect-ratio: 36 / 25;
+}
+.previewLink :global([data-product-preview]) > div {
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+.previewLink :global([data-product-preview]) > span[aria-hidden="true"] {
+  display: none;
+}
 .offerBody {
   padding: clamp(1.5rem, 3vw, 2rem);
 }
+.offerActions {
+  /* Checkout notices must not stretch the neighboring product action. */
+  align-items: start;
+}
 .offerActions :global([data-slot="button"]) {
-  min-height: 2.75rem;
   height: auto;
   border-radius: 100px;
   line-height: 1.5;
@@ -252,46 +267,58 @@
   background: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 .resources {
-  --resources-fill: #dce8bf;
-  --resources-wash: #edf3dc;
-  --resources-ink: #18251b;
+  --resources-fill: #075b60;
+  --resources-wash: #173c83;
+  --resources-ink: #ffffff;
   --resources-muted: color-mix(
     in srgb,
-    var(--resources-ink) 78%,
+    var(--resources-ink) 82%,
     var(--resources-fill)
   );
   --resources-line: color-mix(
     in srgb,
-    var(--resources-ink) 22%,
+    var(--resources-ink) 24%,
     var(--resources-fill)
   );
+  --foreground: var(--resources-ink);
+  --muted-foreground: var(--resources-muted);
+  --ring: var(--resources-ink);
   min-width: 0;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
   border: 1px solid var(--resources-line);
-  border-radius: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: clamp(1rem, 2vw, 1.75rem);
   background: linear-gradient(
-    135deg,
+    130deg,
     var(--resources-wash),
     var(--resources-fill) 75%
   );
   color: var(--resources-ink);
 }
 .resources > :first-child {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  max-width: none;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 .resources h2 {
   max-width: 17ch;
+  margin-inline: auto;
   color: var(--resources-ink);
-  font-size: clamp(2rem, 3.5vw, 3.125rem);
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
 }
 .resources > :first-child p {
-  max-width: 50ch;
+  max-width: 48ch;
+  margin-inline: auto;
   color: var(--resources-muted);
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.7;
+}
+.resourceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  border-top: 1px solid var(--resources-line);
 }
 .resourceCard {
   --background: var(--resources-fill);
@@ -301,21 +328,43 @@
   --card: var(--resources-fill);
   --card-foreground: var(--resources-ink);
   --ring: var(--resources-ink);
-  padding: 1.5rem 0 0;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.5rem 0.5rem;
   border: 0;
-  border-top: 1px solid var(--resources-line);
-  border-radius: 0.25rem;
+  border-radius: 0.375rem;
   background: transparent;
   color: var(--resources-ink);
+  text-align: center;
   box-shadow: none;
   scroll-margin-block-start: calc(var(--site-header-height, 3.5rem) + 1rem);
   scroll-margin-block-end: 1rem;
 }
-.resourceCard h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+.resourceCard + .resourceCard {
+  border-top: 1px solid var(--resources-line);
+}
+.resourceCard > div {
+  max-width: 32ch;
+}
+.resourceCard > div > div {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.resources .resourceCard h3 {
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: -0.025em;
+}
+.resourceCard p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.resourceCard > span[aria-hidden="true"],
+.resourceCard svg {
+  display: none;
 }
 .resourceCard:hover {
   border-color: color-mix(
@@ -334,10 +383,29 @@
   outline: 2px solid var(--resources-ink);
   outline-offset: 4px;
 }
-:global(html[data-site-palette="monochrome"]) .resources {
-  --resources-fill: var(--surface-inverted);
-  --resources-wash: var(--surface-inverted);
-  --resources-ink: var(--surface-inverted-foreground);
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="monochrome"]) .resources {
+    --resources-fill: #171717;
+    --resources-wash: #171717;
+    --resources-ink: #ffffff;
+  }
+  :global(html[data-site-palette="monochrome"].dark) .resources {
+    --resources-fill: #ffffff;
+    --resources-wash: #ffffff;
+    --resources-ink: #171717;
+  }
+}
+@media (min-width: 48rem) {
+  .resourceGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .resourceCard {
+    padding: 1.75rem clamp(1rem, 2vw, 2rem);
+  }
+  .resourceCard + .resourceCard {
+    border-top: 0;
+    border-left: 1px solid var(--resources-line);
+  }
 }
 .textLink {
   display: inline-flex;

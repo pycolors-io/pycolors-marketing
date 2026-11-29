@@ -10,20 +10,21 @@ import { MARKETING_BRAND } from "@/lib/brand-identity";
 export function Logomark() {
   return (
     <svg
-      viewBox={MARKETING_BRAND.mark.viewBox}
-      className="size-[15px] shrink-0 text-primary"
+      viewBox={MARKETING_BRAND.symbol.viewBox}
+      className="size-6 shrink-0 text-foreground"
+      width="24"
+      height="24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
+      data-brand-symbol
     >
       <path
-        d={MARKETING_BRAND.mark.path}
+        d={MARKETING_BRAND.symbol.path}
+        transform={MARKETING_BRAND.symbol.transform}
         fill="currentColor"
-        className={cn(
-          "transition-opacity duration-300 ease-out motion-reduce:transition-none",
-          "group-hover:opacity-90",
-        )}
+        fillRule={MARKETING_BRAND.symbol.fillRule}
       />
     </svg>
   );
@@ -35,11 +36,7 @@ function BrandSignature() {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
-      className={cn(
-        "h-[18px] w-auto shrink-0 text-foreground",
-        "transition-opacity duration-300 ease-out motion-reduce:transition-none",
-        "group-hover:opacity-90",
-      )}
+      className="h-[18px] w-auto shrink-0 text-foreground"
     >
       <g transform={MARKETING_BRAND.mark.transform}>
         <path d={MARKETING_BRAND.mark.signaturePath} fill="currentColor" />
@@ -79,6 +76,9 @@ export function Logo({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       )}
     >
+      <span className="inline-flex size-6 shrink-0">
+        <Logomark />
+      </span>
       <BrandSignature />
       <span className="sr-only">{tSite("PyColors")}</span>
       {isDocs ? (

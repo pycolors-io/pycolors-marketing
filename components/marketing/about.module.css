@@ -515,6 +515,32 @@
   background: #17181d;
   color: #fff;
 }
+@media (forced-colors: none) {
+  .systemVisual {
+    --marketing-cobalt: #2059bf;
+    --marketing-cobalt-ink: #ffffff;
+    --marketing-gold: #ffd43b;
+    --marketing-gold-ink: #35261b;
+    --marketing-peach: #ffe1cd;
+    --marketing-peach-ink: #49291b;
+  }
+  .page .systemVisual .systemCore {
+    --background: var(--marketing-cobalt);
+    --foreground: var(--marketing-cobalt-ink);
+    --muted-foreground: color-mix(
+      in srgb,
+      var(--foreground) 85%,
+      var(--background)
+    );
+    --border-subtle: color-mix(
+      in srgb,
+      var(--foreground) 16%,
+      var(--background)
+    );
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
 @media (forced-colors: active) {
   .page :is(.purposeHeading, .principle:nth-child(2), .cta, .systemCore) {
     --background: Canvas;

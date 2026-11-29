@@ -1,0 +1,41 @@
+/* Opt-in atmosphere for secondary marketing pages; the Home never opts in. */
+.surface[data-hero-surface="diffuse"] {
+  --hero-wash-first: color-mix(
+    in srgb,
+    var(--color-violet-500) 10%,
+    transparent
+  );
+  --hero-wash-second: color-mix(in srgb, var(--color-blue-400) 9%, transparent);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: transparent;
+}
+.surface[data-hero-surface="diffuse"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse at 12% 5%, var(--hero-wash-first), transparent 64%),
+    radial-gradient(
+      ellipse at 88% 42%,
+      var(--hero-wash-second),
+      transparent 66%
+    );
+  pointer-events: none;
+}
+:global(html[data-site-palette="monochrome"])
+  .surface[data-hero-surface="diffuse"] {
+  --hero-wash-first: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --hero-wash-second: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+@media (forced-colors: active) {
+  .surface[data-hero-surface="diffuse"] {
+    background: Canvas;
+    box-shadow: none;
+  }
+  .surface[data-hero-surface="diffuse"]::before {
+    display: none;
+  }
+}

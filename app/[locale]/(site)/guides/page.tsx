@@ -30,6 +30,7 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingResourceCard } from "@/components/marketing/resource-card";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import styles from "@/components/guides/guides-index.module.css";
 
 const metadata: Metadata = {
@@ -172,16 +173,21 @@ export default function GuidesPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      id="content"
+      tabIndex={-1}
+      className={`${styles.page} ${resourceStyles.page}`}
+      data-resource-page="guides"
+    >
       <MarketingHeroBand tone="warm">
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route="/guides" />
           <div className={styles.heroLayout}>
             <PageHero
-              className={styles.heroCopy}
+              className={`${styles.heroCopy} ${resourceStyles.hero}`}
               variant="compact"
-              align="left"
-              contentClassName="mx-0 max-w-2xl"
+              align="center"
+              contentClassName="mx-auto max-w-5xl"
               badges={[{ label: "Guides", variant: "outline" }]}
               title={tSite("SaaS building guides for developers.")}
               description={tSite(
@@ -227,7 +233,8 @@ export default function GuidesPage() {
               href="/guides/production-ready-saas-starter"
               aria-labelledby="recommended-guide-title"
               aria-describedby="recommended-guide-summary"
-              className={`${styles.featuredGuide} group block rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
+              data-resource-tone="plain"
+              className={`${styles.featuredGuide} ${resourceStyles.panel} group block rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
             >
               <div
                 className={styles.featuredArt}
@@ -303,8 +310,9 @@ export default function GuidesPage() {
           aria-labelledby="guides-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-title"
-            align="left"
+            align="center"
             eyebrow={tSite("The guide library")}
             title={tSite("Find the guide for your next decision.")}
             description={tSite(
@@ -395,7 +403,7 @@ export default function GuidesPage() {
                         key={guide.href}
                         {...guide}
                         headingLevel={4}
-                        className={`${styles.guideCard} bg-background p-6 shadow-none`}
+                        className={`${styles.guideCard} ${resourceStyles.panel} p-6 shadow-none`}
                         meta={
                           <div className="mb-5 flex items-center gap-3">
                             <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-surface-muted/20 text-foreground">
@@ -420,8 +428,9 @@ export default function GuidesPage() {
           aria-labelledby="guides-source-docs-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-source-docs-title"
-            align="left"
+            align="center"
             eyebrow={tSite("Starter Pro documentation")}
             title={tSite("Follow the setup guide for your platform.")}
             description={tSite(
@@ -450,8 +459,9 @@ export default function GuidesPage() {
           aria-labelledby="guides-next-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-next-title"
-            align="left"
+            align="center"
             eyebrow={tSite("From reading to building")}
             title={tSite("Put the ideas to work.")}
             description={tSite(
@@ -460,7 +470,8 @@ export default function GuidesPage() {
           />
           <div className={styles.nextSteps}>
             <article
-              className={styles.nextStepCard}
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="mint"
               aria-labelledby="guides-next-interface-title"
             >
               <header className={styles.nextStepHeader}>
@@ -514,7 +525,8 @@ export default function GuidesPage() {
               </div>
             </article>
             <article
-              className={styles.nextStepCard}
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="mint"
               aria-labelledby="guides-next-free-title"
             >
               <header className={styles.nextStepHeader}>
@@ -559,7 +571,8 @@ export default function GuidesPage() {
               </div>
             </article>
             <article
-              className={`${styles.nextStep} ${styles.nextStepCard}`}
+              className={`${styles.nextStep} ${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="ink"
               aria-labelledby="guides-next-pro-title"
             >
               <header className={styles.nextStepHeader}>

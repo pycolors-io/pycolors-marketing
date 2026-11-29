@@ -1,4 +1,11 @@
 .page {
+  --examples-paper: var(--background);
+  --examples-ink: var(--foreground);
+  --examples-muted: var(--muted-foreground);
+  --examples-primary: var(--primary);
+  --examples-primary-ink: var(--primary-foreground);
+  --examples-border: var(--border-subtle);
+  --examples-ring: var(--ring);
   background: var(--background);
 }
 .sectionNav a {
@@ -10,7 +17,13 @@
   overflow: hidden;
 }
 .previewStage {
-  background: var(--marketing-canvas, var(--surface-muted));
+  padding: 0;
+  background: transparent;
+}
+.previewStage > div {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
 }
 .textLink {
   display: inline-flex;
@@ -148,29 +161,16 @@
 }
 
 .hero {
-  --background: #092936;
-  --foreground: #fff;
-  --muted-foreground: #d0e2e5;
-  --primary: #fff;
-  --primary-foreground: #092936;
-  --border-subtle: #427078;
-  --ring: #fff;
-  position: relative;
-  isolation: isolate;
+  --background: var(--examples-paper);
+  --foreground: var(--examples-ink);
+  --muted-foreground: var(--examples-muted);
+  --primary: var(--examples-primary);
+  --primary-foreground: var(--examples-primary-ink);
+  --border-subtle: var(--examples-border);
+  --ring: var(--examples-ring);
   padding-block: clamp(2rem, 5vw, 4rem);
-  color: #fff;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse at 0 0, #08694f, transparent 65%),
-    radial-gradient(ellipse at 100% 100%, #2059bf, transparent 70%), #092936;
-  pointer-events: none;
+  background: transparent;
+  color: var(--foreground);
 }
 .hero h1 {
   max-width: 17ch;
@@ -222,9 +222,34 @@
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
-:global(html[data-site-palette="monochrome"]) .hero::before {
-  background:
-    radial-gradient(ellipse at 100% 0, #41414b, transparent 70%), #11121c;
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="monochrome"]) .screenDetails,
+  :global(html[data-site-palette="monochrome"])
+    .page
+    .componentCard:nth-child(2),
+  :global(html[data-site-palette="monochrome"]) .page .resourceCard:last-child {
+    --background: var(--surface-inverted);
+    --foreground: var(--surface-inverted-foreground);
+    --card-foreground: var(--foreground);
+    --muted-foreground: color-mix(
+      in srgb,
+      var(--foreground) 78%,
+      var(--background)
+    );
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --border-subtle: color-mix(
+      in srgb,
+      var(--foreground) 18%,
+      var(--background)
+    );
+    --ring: var(--foreground);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :global(html[data-site-palette="monochrome"]) .page .proPanel {
+    --primary-foreground: var(--marketing-action-ink);
+  }
 }
 @media (forced-colors: active) {
   .hero,
@@ -243,8 +268,5 @@
     --ring: Highlight;
     background: Canvas;
     color: CanvasText;
-  }
-  .hero::before {
-    background: Canvas;
   }
 }

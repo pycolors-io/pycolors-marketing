@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Badge, cn } from "@pycolors/ui";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { SiteButton as Button } from "@/components/site-button";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
@@ -301,62 +302,64 @@ export default function TemplatesPage() {
     >
       <Container className="marketing-page-intro pb-16 pt-24 sm:pt-28">
         <MarketingBreadcrumb route="/templates" />
-        <PageHero
-          variant="compact"
-          align="left"
-          contentClassName="mx-0 max-w-3xl"
-          badges={[{ label: "Templates", variant: "outline" }]}
-          title={tSite("Give your next launch a head start.")}
-          description={tSite(
-            "Next.js marketing templates with considered layouts, editable source code and the sections your product story needs. Preview the design, explore what's included, then make it yours.",
-          )}
-          actions={
-            <>
-              <Button
-                size="lg"
-                asChild
-                className="site-primary-action rounded-[5px] shadow-none"
-              >
-                <Link href="#templates">
-                  {tSite("Explore the template")}
-                  {tSite(" ")}
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                asChild
-                variant="outline"
-                className="rounded-[5px] shadow-none"
-              >
-                <a
-                  href={template.demoUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
+        <div className={heroSurface.surface} data-hero-surface="diffuse">
+          <PageHero
+            variant="compact"
+            align="left"
+            contentClassName="mx-0 max-w-3xl"
+            badges={[{ label: "Templates", variant: "outline" }]}
+            title={tSite("Give your next launch a head start.")}
+            description={tSite(
+              "Next.js marketing templates with considered layouts, editable source code and the sections your product story needs. Preview the design, explore what's included, then make it yours.",
+            )}
+            actions={
+              <>
+                <Button
+                  size="lg"
+                  asChild
+                  className="site-primary-action rounded-[5px] shadow-none"
                 >
-                  {tSite("Open NA-AI live demo")}
-                  {tSite(" ")}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only">
-                    {" "}
-                    {tSite(" (opens in a new tab)")}
-                  </span>
-                </a>
-              </Button>
-            </>
-          }
-          extra={
-            <MarketingPillList aria-label={tSite("Template foundations")}>
-              {["Next.js", "TypeScript", "Tailwind CSS", "PyColors UI"].map(
-                (technology) => (
-                  <MarketingPill key={technology} className="bg-background">
-                    {tSite(technology)}
-                  </MarketingPill>
-                ),
-              )}
-            </MarketingPillList>
-          }
-        />
+                  <Link href="#templates">
+                    {tSite("Explore the template")}
+                    {tSite(" ")}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  asChild
+                  variant="outline"
+                  className="rounded-[5px] shadow-none"
+                >
+                  <a
+                    href={template.demoUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {tSite("Open NA-AI live demo")}
+                    {tSite(" ")}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                    <span className="sr-only">
+                      {" "}
+                      {tSite(" (opens in a new tab)")}
+                    </span>
+                  </a>
+                </Button>
+              </>
+            }
+            extra={
+              <MarketingPillList aria-label={tSite("Template foundations")}>
+                {["Next.js", "TypeScript", "Tailwind CSS", "PyColors UI"].map(
+                  (technology) => (
+                    <MarketingPill key={technology} className="bg-background">
+                      {tSite(technology)}
+                    </MarketingPill>
+                  ),
+                )}
+              </MarketingPillList>
+            }
+          />
+        </div>
 
         <MarketingSectionShell
           id="templates"
@@ -487,7 +490,7 @@ export default function TemplatesPage() {
                     {tSite("Full source ZIP and setup documentation.")}
                   </p>
                 </div>
-                <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div className="mt-5 grid items-start gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   <Button
                     asChild
                     variant="outline"

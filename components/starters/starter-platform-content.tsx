@@ -3,6 +3,9 @@ import {
   ArrowRight,
   Check,
   Database,
+  FileCode2,
+  FileJson,
+  FileText,
   FolderCode,
   Monitor,
   Smartphone,
@@ -12,6 +15,9 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
+import { StarterMobileScene } from "./starter-mobile-scene";
+import { StarterFullstackScene } from "./starter-fullstack-scene";
+import { StarterSourceVisual } from "./starter-source-visual";
 import styles from "./starter-mobile.module.css";
 
 type PlatformProps = Readonly<{
@@ -108,12 +114,22 @@ export function StarterPlatformOverview({ productSlug }: PlatformProps) {
               key={id}
               className={styles.scopeCard}
               aria-labelledby={`scope-${id}-title`}
-              data-editorial-accent={
-                id === (fullstack ? "backend" : "native")
-                  ? productSlug
-                  : undefined
-              }
+              data-mobile-feature={!fullstack ? id : undefined}
+              data-platform-feature={id}
+              data-marketing-motion="off"
             >
+              <figure className={styles.scopeVisual}>
+                {fullstack && id !== "native" ? (
+                  <StarterFullstackScene
+                    variant={id === "web" ? "web" : "backend"}
+                  />
+                ) : (
+                  <StarterMobileScene
+                    variant={id === "native" ? "native" : "backend"}
+                  />
+                )}
+                <figcaption>{tSite("Concept illustration")}</figcaption>
+              </figure>
               <div className={styles.scopeCardHeading}>
                 <span className={styles.scopeIcon} aria-hidden="true">
                   <Icon />
@@ -152,25 +168,30 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
       ? [
           {
             path: "web/",
+            icon: FolderCode,
             description: "Complete Web application and shared backend.",
           },
         ]
       : [
           {
             path: "backend/",
+            icon: FolderCode,
             description: "Compatible API, authentication and database source.",
           },
         ]),
     {
       path: "mobile/",
+      icon: FileCode2,
       description: "Expo application, retained API client and native tokens.",
     },
     {
       path: "README.md · LICENSE",
+      icon: FileText,
       description: "Release setup instructions and source licence.",
     },
     {
       path: "PYCOLORS_RELEASE.json",
+      icon: FileJson,
       description: "Product, source revision and file hashes.",
     },
   ];
@@ -218,10 +239,12 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
         )}
       />
       <div className={styles.setupLayout}>
-        <div className={styles.archivePanel}>
+        <div className={styles.archivePanel} data-marketing-motion="off">
           <div className={styles.archiveHeading}>
-            <FolderCode aria-hidden="true" />
             <h3>{tSite("Included in your ZIP")}</h3>
+          </div>
+          <div className={styles.archiveVisual}>
+            <StarterSourceVisual />
           </div>
           <p className={styles.archiveRoot}>
             <code>
@@ -231,9 +254,10 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
             </code>
           </p>
           <dl className={styles.archiveFiles}>
-            {files.map(({ path, description }) => (
+            {files.map(({ path, description, icon: FileIcon }) => (
               <div key={path}>
                 <dt>
+                  <FileIcon aria-hidden="true" />
                   <code>{path}</code>
                 </dt>
                 <dd>{tSite(description)}</dd>
@@ -250,7 +274,11 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
-        <ol className={styles.setupSteps} role="list">
+        <ol
+          className={styles.setupSteps}
+          role="list"
+          data-marketing-motion="off"
+        >
           {steps.map(({ title, description, href, action }, index) => (
             <li key={title}>
               <span className={styles.setupStepNumber} aria-hidden="true">
@@ -337,7 +365,11 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                 label,
               }) => (
                 <li key={slug}>
-                  <Link href={href} className={styles.alternative}>
+                  <Link
+                    href={href}
+                    className={styles.alternative}
+                    data-source-alternative={slug}
+                  >
                     <span
                       className={styles.alternativeArtwork}
                       aria-hidden="true"
@@ -346,7 +378,7 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                         src={artwork}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 128px, 80px"
+                        sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 92vw"
                       />
                     </span>
                     <div className={styles.alternativeCopy}>

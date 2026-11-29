@@ -1,0 +1,305 @@
+.scene {
+  --source-paper: #ffffff;
+  --source-line: #e0e1e5;
+  --source-folder: #eceef2;
+  --source-folder-edge: #d5d8df;
+  --source-folder-depth: #c8ccd5;
+  --source-violet: var(--color-violet-600);
+  --source-blue: var(--color-blue-600);
+  --source-teal: var(--color-teal-500);
+  --source-shadow: rgb(0 0 0 / 14%);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+:where(:global(html.dark)) .scene {
+  --source-folder-edge: #c5c9d2;
+  --source-shadow: rgb(0 0 0 / 25%);
+}
+
+.shadow {
+  position: absolute;
+  inset: 83% 24% 8%;
+  border-radius: 50%;
+  background: var(--source-shadow);
+  filter: blur(0.875rem);
+}
+
+.folderBack {
+  position: absolute;
+  inset: 30% 25% 15%;
+  border: 1px solid var(--source-folder-edge);
+  border-radius: 5% / 10%;
+  background: linear-gradient(
+    150deg,
+    var(--source-folder),
+    var(--source-folder-depth)
+  );
+  transform: rotate(-3deg);
+}
+
+.folderBack::before {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 5%;
+  width: 34%;
+  height: 14%;
+  border: inherit;
+  border-bottom: 0;
+  border-radius: 0.625rem 0.875rem 0 0;
+  background: var(--source-folder);
+  content: "";
+}
+
+.folderWell {
+  position: absolute;
+  inset: 46% 25% 19%;
+  border-radius: 5% / 12%;
+  background: var(--source-folder-depth);
+}
+
+.sourcePlate,
+.document {
+  position: absolute;
+  border: 1px solid var(--source-line);
+  background: var(--source-paper);
+  box-shadow: 0 0.875rem 1.75rem -0.875rem var(--source-shadow);
+  transform: var(--source-final-transform);
+}
+
+.sourcePlate {
+  --source-accent: var(--source-violet);
+  top: 12%;
+  left: 29%;
+  width: 28%;
+  height: 66%;
+  padding: 3%;
+  border-radius: 5% / 7%;
+}
+
+.sourcePlate::before {
+  position: absolute;
+  inset: 0.75rem 12% auto;
+  height: 2px;
+  border-radius: 100px;
+  background: var(--source-accent);
+  opacity: 0.6;
+  content: "";
+}
+
+.sourcePlate[data-source-layer="backend"] {
+  --source-final-transform: rotate(-10deg);
+}
+
+.sourcePlate[data-source-layer="mobile"] {
+  --source-final-transform: rotate(9deg);
+  --source-accent: var(--source-blue);
+  top: 7%;
+  left: 51%;
+  width: 19%;
+  height: 72%;
+  padding: 2%;
+}
+
+.sourcePlate svg {
+  display: block;
+  width: 100%;
+  height: 44%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--source-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.sourcePlate[data-source-layer="mobile"] svg {
+  height: 65%;
+}
+
+.codeLines,
+.mobileLines {
+  display: grid;
+  height: 34%;
+  gap: 17%;
+  margin-top: 9%;
+}
+
+.codeLines i,
+.mobileLines i,
+.document i {
+  display: block;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--source-violet) 18%, var(--source-paper));
+}
+
+.codeLines i:nth-child(2n) {
+  width: 69%;
+  margin-left: 13%;
+  background: color-mix(in srgb, var(--source-blue) 20%, var(--source-paper));
+}
+
+.codeLines i:last-child {
+  width: 47%;
+}
+
+.mobileLines {
+  height: 12%;
+  gap: 30%;
+}
+
+.mobileLines i {
+  background: color-mix(in srgb, var(--source-blue) 18%, var(--source-paper));
+}
+
+.mobileLines i:last-child {
+  width: 70%;
+}
+
+.document {
+  --source-final-transform: rotate(18deg);
+  top: 28%;
+  left: 64%;
+  width: 13%;
+  height: 46%;
+  padding: 2%;
+  border-radius: 6%;
+}
+
+.document::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 25%;
+  aspect-ratio: 1;
+  border-bottom: 1px solid var(--source-line);
+  border-left: 1px solid var(--source-line);
+  border-radius: 0 0 0 4px;
+  background: var(--source-folder);
+  content: "";
+}
+
+.document > span {
+  display: block;
+  width: 30%;
+  aspect-ratio: 1;
+  margin-bottom: 28%;
+  border-radius: 25%;
+  background: color-mix(in srgb, var(--source-teal) 18%, var(--source-paper));
+}
+
+.document i {
+  height: 4%;
+  margin-bottom: 13%;
+  background: var(--source-line);
+}
+
+.document i:last-child {
+  width: 60%;
+}
+
+.folderFront {
+  position: absolute;
+  inset: 53% 22% 12%;
+  overflow: hidden;
+  border: 1px solid var(--source-folder-edge);
+  border-radius: 5% 5% 7% 7% / 13% 13% 20% 20%;
+  background: linear-gradient(
+    170deg,
+    var(--source-paper),
+    var(--source-folder)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--source-paper),
+    0 0.625rem 1.25rem -0.875rem var(--source-shadow);
+  transform: perspective(40rem) rotateX(-12deg) rotate(-2deg);
+  transform-origin: bottom;
+}
+
+.folderInset {
+  position: absolute;
+  inset: 14% 7%;
+  border: 1px solid
+    color-mix(in srgb, var(--source-folder-edge) 60%, transparent);
+  border-radius: inherit;
+}
+
+.folderDetail {
+  position: absolute;
+  top: 42%;
+  left: 44%;
+  width: 12%;
+  height: 10%;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--source-violet) 12%, var(--source-paper));
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (view-timeline-name: --starter-source-assembly) and
+    (animation-timeline: --starter-source-assembly) and
+    (animation-range: entry 0% entry 100%) {
+    .scene {
+      view-timeline-name: --starter-source-assembly;
+      view-timeline-axis: block;
+    }
+    .sourcePlate,
+    .document {
+      animation: source-assemble 1s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+      animation-timeline: --starter-source-assembly;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes source-assemble {
+  from {
+    opacity: 0.6;
+    transform: translateY(1.25rem) scale(0.96) var(--source-final-transform);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) var(--source-final-transform);
+  }
+}
+
+@media (forced-colors: active) {
+  .scene {
+    --source-paper: Canvas;
+    --source-line: CanvasText;
+    --source-folder: Canvas;
+    --source-folder-edge: CanvasText;
+    --source-folder-depth: Canvas;
+    --source-violet: CanvasText;
+    --source-blue: CanvasText;
+    --source-teal: CanvasText;
+  }
+
+  .shadow {
+    display: none;
+  }
+
+  .folderBack,
+  .folderWell,
+  .folderFront,
+  .sourcePlate,
+  .document {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .codeLines i,
+  .codeLines i:nth-child(2n),
+  .mobileLines i,
+  .document > span,
+  .folderDetail {
+    background: CanvasText;
+  }
+}

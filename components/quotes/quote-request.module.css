@@ -387,10 +387,7 @@
   color: var(--foreground);
 }
 .introContainer {
-  padding-block: calc(
-      var(--site-header-height, 3.5rem) + clamp(1.5rem, 3vw, 3rem)
-    )
-    clamp(4rem, 6vw, 6rem);
+  padding-block: 0 clamp(4rem, 6vw, 6rem);
 }
 .heroLayout {
   display: grid;
@@ -421,6 +418,16 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--marketing-panel-radius);
   background: var(--marketing-canvas);
+}
+@media (forced-colors: none) {
+  .briefVisual {
+    --marketing-lilac: #ece5ff;
+    --marketing-lilac-ink: #35215e;
+    --marketing-cobalt: #2059bf;
+    --marketing-cobalt-ink: #ffffff;
+    --marketing-gold: #ffd43b;
+    --marketing-gold-ink: #35261b;
+  }
 }
 .briefBackdrop {
   position: absolute;

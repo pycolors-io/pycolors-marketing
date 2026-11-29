@@ -1,5 +1,5 @@
 .page {
-  background: var(--background);
+  min-width: 0;
 }
 
 .breadcrumb {
@@ -34,32 +34,33 @@
 .heroLayout {
   display: grid;
   align-items: center;
-  gap: 2rem;
-  padding-bottom: 3rem;
-}
-
-.hero p {
-  max-width: 34rem;
+  padding-bottom: 0;
+  gap: 2.5rem;
 }
 
 .heroNote {
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  background: var(--marketing-canvas);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem 1.5rem;
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .noteIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: 1rem;
-  border: 0;
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--foreground) 8%, var(--background));
   color: var(--foreground);
+  width: 2.5rem;
+  height: 2.5rem;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: transparent;
 }
 
 .eyebrow {
@@ -70,18 +71,25 @@
 }
 
 .heroNote > p:not(.eyebrow) {
-  margin-top: 0.75rem;
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.8;
+  grid-column: 2;
+  margin-top: 0;
+  font-size: 0.875rem;
+  line-height: 1.75;
 }
 
 .entryCount {
   display: inline-block;
-  margin-top: 1rem;
   color: var(--muted-foreground);
   font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  max-width: 12ch;
+  margin-top: 0;
+  text-align: right;
+  line-height: 1.75;
 }
 
 .historyLayout {
@@ -162,9 +170,6 @@
   min-width: 0;
   overflow: hidden;
   scroll-margin-top: 6rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
-  background: var(--background);
 }
 
 .release:focus-visible {
@@ -307,7 +312,7 @@
   --notes-duration: 280ms;
   --notes-easing: cubic-bezier(0.22, 1, 0.36, 1);
   border-top: 1px solid var(--border-subtle);
-  background: var(--background);
+  background: transparent;
 }
 
 .notesToggle {
@@ -405,28 +410,28 @@
   gap: 2rem;
   margin-top: 3rem;
   padding: 1.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--marketing-canvas, var(--surface-muted));
+  text-align: center;
 }
 
 .nextStep h2 {
   margin-top: 0.75rem;
-  font-size: clamp(1.375rem, 3vw, 1.875rem);
-  font-weight: 550;
-  letter-spacing: var(--site-heading-tracking);
-  line-height: 1.25;
+  margin-inline: auto;
 }
 .nextStep p:not(.eyebrow) {
-  max-width: 28rem;
   margin-top: 0.75rem;
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.8;
+  max-width: 50ch;
+  margin-inline: auto;
+  font-size: 0.9375rem;
+  line-height: 1.75;
 }
 .nextLinks {
   display: grid;
   align-content: center;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  text-align: left;
 }
 .resourceLink {
   justify-content: space-between;
@@ -448,9 +453,6 @@
 }
 
 @media (min-width: 640px) {
-  .heroLayout {
-    padding-bottom: 3.5rem;
-  }
   .release:not(.latest) {
     --release-padding: 2rem;
   }
@@ -458,21 +460,14 @@
     font-size: 0.875rem;
   }
   .nextStep {
-    grid-template-columns: 1.2fr 1fr;
     align-items: center;
     padding: 2rem;
     gap: 3rem;
+    text-align: center;
   }
 }
 
 @media (min-width: 1024px) {
-  .heroLayout {
-    grid-template-columns: minmax(0, 1fr) 18rem;
-    gap: 5rem;
-  }
-  .heroNote {
-    padding-block: 1.5rem;
-  }
   .historyLayout {
     grid-template-columns: 12rem minmax(0, 1fr);
     gap: 3rem;
@@ -524,25 +519,11 @@
   .nextStep {
     margin-top: 4rem;
     padding: 2.5rem 3rem;
+    text-align: center;
   }
 }
 
 @media (max-width: 1023px) {
-  .heroNote {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding: 1.25rem 1.5rem;
-    border: 0;
-  }
-
-  .noteIcon,
-  .heroNote > p:not(.eyebrow) {
-    display: none;
-  }
-
   .entryCount {
     margin: 0;
   }
@@ -558,62 +539,16 @@
   }
 }
 
-@media (forced-colors: active) {
-  .heroNote {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    border-color: CanvasText;
-  }
-}
-
-.latest .releaseHeader {
-  --background: #17181d;
-  --foreground: #fff;
-  --muted-foreground: #c8c8d0;
-  --border-subtle: #36363e;
-  --primary: #fff;
-  --primary-foreground: #17181d;
-  --ring: #fff;
-  background: var(--background);
-  color: var(--foreground);
-}
-
 .nextStep {
-  background: var(--marketing-canvas);
+  text-align: center;
 }
 
 @media (forced-colors: active) {
-  .latest .releaseHeader,
-  .nextStep {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --ring: Highlight;
-    --border-subtle: CanvasText;
-    border-color: CanvasText;
-  }
   .latestLabel {
     background: Canvas;
     color: CanvasText;
     border: 1px solid CanvasText;
   }
-}
-
-.hero h1 {
-  max-width: 16ch;
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -0.05em;
 }
 .version,
 .status {
@@ -622,16 +557,6 @@
 .latest .highlight h3 {
   font-size: 0.875rem;
   font-weight: 600;
-}
-.nextStep h2 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-}
-@media (max-width: 39.999rem) {
-  .hero h1 {
-    font-size: clamp(2.5rem, 10vw, 3rem);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -661,5 +586,48 @@
       min-height: 0;
       overflow: hidden;
     }
+  }
+}
+
+.textLink,
+.permalink,
+.resourceLink {
+  min-height: 2rem;
+}
+
+.permalink {
+  width: 2rem;
+}
+
+@media (max-width: 39.999rem) {
+  .heroNote {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+  }
+  .noteIcon {
+    display: none;
+  }
+  .heroNote > .eyebrow {
+    grid-column: 1;
+  }
+  .heroNote > p:not(.eyebrow) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .entryCount {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 10ch;
+  }
+}
+
+@media (pointer: coarse), (max-width: 47.999rem) {
+  .textLink,
+  .permalink,
+  .resourceLink {
+    min-height: 2.75rem;
+  }
+  .permalink {
+    width: 2.75rem;
   }
 }

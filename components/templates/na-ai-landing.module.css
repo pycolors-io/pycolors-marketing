@@ -208,8 +208,17 @@
   border-radius: 100px;
 }
 .previewImage {
-  border-radius: clamp(0.75rem, 1.5vw, 1.25rem);
-  box-shadow: 0 24px 64px rgb(0 0 0 / 14%);
+  border: 0;
+  border-radius: 0;
+}
+.previewImage:focus-visible {
+  outline-offset: -4px;
+}
+.previewStage :global([role="tabpanel"]) {
+  padding: 0;
+}
+.previewStage figcaption {
+  padding: 0 1rem 1rem;
 }
 .page .includedCard {
   border-color: var(--border-subtle);

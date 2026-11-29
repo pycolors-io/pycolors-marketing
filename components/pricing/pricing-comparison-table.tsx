@@ -140,7 +140,10 @@ function ComparisonValue({ value }: { readonly value: string | boolean }) {
   if (typeof value === "string") return tSite(value);
 
   return (
-    <span className="inline-flex items-center justify-center">
+    <span
+      data-pricing-included={value}
+      className="inline-flex items-center justify-center"
+    >
       {value ? (
         <Check className="size-4 text-foreground" aria-hidden="true" />
       ) : (
@@ -260,7 +263,12 @@ export function PricingComparisonTable() {
         </table>
       </div>
       <p className="mt-4 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">✓</span>{" "}
+        <span
+          data-pricing-included="true"
+          className="font-medium text-foreground"
+        >
+          ✓
+        </span>{" "}
         {tSite(" Included")}
         {tSite(" ")}
         <span className="mx-2" aria-hidden="true">

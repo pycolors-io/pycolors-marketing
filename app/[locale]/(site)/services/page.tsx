@@ -26,6 +26,8 @@ import { CUSTOM_SOFTWARE_SERVICE } from "@/lib/products/project-services";
 import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
 import styles from "./services.module.css";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Client portals & custom business software · PyColors",
@@ -193,14 +195,22 @@ const faq = [
 export default function ServicesPage() {
   const tSite = useCopy();
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className={`marketing-page-intro ${styles.heroContainer}`}>
+    <main
+      id="content"
+      tabIndex={-1}
+      className={`${styles.page} ${resourceStyles.page}`}
+      data-resource-page="services"
+    >
+      <Container
+        className={`marketing-page-intro ${styles.heroContainer} ${heroSurface.surface}`}
+        data-hero-surface="diffuse"
+      >
         <MarketingBreadcrumb route="/services" />
         <div className={styles.hero}>
           <PageHero
-            className={styles.heroCopy}
+            className={`${styles.heroCopy} ${resourceStyles.hero}`}
             variant="compact"
-            align="left"
+            align="center"
             contentClassName="mx-0"
             badges={[{ label: "PyColors Services" }]}
             title={tSite("Build the software your business needs.")}
@@ -208,7 +218,7 @@ export default function ServicesPage() {
               "PyColors designs and develops client portals, internal tools and SaaS applications around your business workflows. Agree on the scope, review the software, then receive a documented handover.",
             )}
             actions={
-              <MarketingActionGroup>
+              <MarketingActionGroup align="center">
                 <MarketingLinkButton>
                   <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
                     {tSite("Describe your project")}
@@ -227,7 +237,8 @@ export default function ServicesPage() {
             }
           />
           <aside
-            className={styles.serviceBrief}
+            data-resource-tone="plain"
+            className={`${styles.serviceBrief} ${resourceStyles.panel}`}
             aria-labelledby="services-brief-title"
           >
             <p className={styles.eyebrow}>
@@ -292,8 +303,9 @@ export default function ServicesPage() {
           aria-labelledby="services-use-cases-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="services-use-cases-title"
-            align="left"
+            align="center"
             eyebrow={tSite("Your business workflows")}
             title={tSite("Different businesses. Purpose-built workflows.")}
             description={tSite(
@@ -306,7 +318,14 @@ export default function ServicesPage() {
                 { id, icon: Icon, title, description, features, artwork, tone },
                 index,
               ) => (
-                <article key={id} className={styles.caseCard} data-tone={tone}>
+                <article
+                  key={id}
+                  className={`${styles.caseCard} ${resourceStyles.panel}`}
+                  data-tone={tone}
+                  data-resource-tone={
+                    (["blue", "mint", "lilac", "plain"] as const)[index % 4]
+                  }
+                >
                   <div className={styles.caseTop}>
                     <Icon aria-hidden="true" className="size-5" />
                     <span aria-hidden="true">0{index + 1}</span>
@@ -328,7 +347,7 @@ export default function ServicesPage() {
                     <ul>
                       {features.map((feature) => (
                         <li key={feature}>
-                          <Check aria-hidden="true" />
+                          <Check data-resource-check aria-hidden="true" />
                           {tSite(feature)}
                         </li>
                       ))}
@@ -351,7 +370,10 @@ export default function ServicesPage() {
           className={styles.approachChapter}
           aria-labelledby="services-approach-title"
         >
-          <div className={styles.approach}>
+          <div
+            data-resource-tone="mint"
+            className={`${styles.approach} ${resourceStyles.panel}`}
+          >
             <div>
               <p className={styles.eyebrow}>{tSite("The PyColors approach")}</p>
               <h2 id="services-approach-title">
@@ -372,7 +394,11 @@ export default function ServicesPage() {
             </div>
             <div className={styles.foundationLinks}>
               {foundations.map((foundation) => (
-                <Link href={foundation.href} key={foundation.href}>
+                <Link
+                  href={foundation.href}
+                  key={foundation.href}
+                  className={resourceStyles.panel}
+                >
                   <div>
                     <h3>{tSite(foundation.label)}</h3>
                     <p>{tSite(foundation.detail)}</p>
@@ -391,8 +417,9 @@ export default function ServicesPage() {
           aria-labelledby="services-source-foundations-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="services-source-foundations-title"
-            align="left"
+            align="center"
             eyebrow={tSite("Source licences")}
             title={tSite("Choose the source for your project.")}
             description={tSite(
@@ -418,13 +445,14 @@ export default function ServicesPage() {
 
         <MarketingSectionShell
           id="delivery"
-          className={styles.deliveryChapter}
+          className={`${styles.deliveryChapter} ${resourceStyles.panel} ${resourceStyles.ink}`}
           width="full"
           aria-labelledby="services-delivery-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="services-delivery-title"
-            align="left"
+            align="center"
             eyebrow={tSite("A practical delivery process")}
             title={tSite("From your first brief to your team’s next step.")}
             description={tSite(
@@ -433,7 +461,7 @@ export default function ServicesPage() {
           />
           <ol className={styles.steps}>
             {steps.map((step, index) => (
-              <li key={step.title}>
+              <li key={step.title} className={resourceStyles.panel}>
                 <span className={styles.stepNumber} aria-hidden="true">
                   0{index + 1}
                 </span>
@@ -450,7 +478,7 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
-          <div className={styles.deliveryEvidence}>
+          <div className={`${styles.deliveryEvidence} ${resourceStyles.panel}`}>
             <FileText aria-hidden="true" className="size-5" />
             <div>
               <h3>{tSite("Know what will be handed over.")}</h3>
@@ -475,15 +503,19 @@ export default function ServicesPage() {
           aria-labelledby="services-engagements-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="services-engagements-title"
-            align="left"
+            align="center"
             eyebrow={tSite("Ways to work together")}
             title={tSite("Choose the right scope for your next step.")}
             description={tSite(
               "A custom product starts with its own scope and proposal. Focused engagements are also available for projects built on Starter Pro.",
             )}
           />
-          <article className={styles.customEngagement}>
+          <article
+            data-resource-tone="blue"
+            className={`${styles.customEngagement} ${resourceStyles.panel}`}
+          >
             <div className={styles.customIntro}>
               <p className={styles.eyebrow}>
                 {tSite("Custom product development")}
@@ -505,7 +537,10 @@ export default function ServicesPage() {
           </p>
           <div className={styles.engagements}>
             {Object.values(STARTER_PRO_SERVICES).map((service) => (
-              <article key={service.id} className={styles.engagement}>
+              <article
+                key={service.id}
+                className={`${styles.engagement} ${resourceStyles.panel}`}
+              >
                 <h3>{tSite(service.title)}</h3>
                 <strong>{tSite(service.priceLabel)}</strong>
                 <p>{tSite(service.description)}</p>
@@ -547,7 +582,10 @@ export default function ServicesPage() {
           width="full"
           aria-labelledby="services-next-step-title"
         >
-          <div className={styles.closing}>
+          <div
+            data-resource-tone="ink"
+            className={`${styles.closing} ${resourceStyles.panel}`}
+          >
             <div>
               <p className={styles.eyebrow}>{tSite("Your next step")}</p>
               <h2 id="services-next-step-title">

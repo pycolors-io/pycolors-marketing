@@ -21,6 +21,7 @@ import { SiteButton } from "@/components/site-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import { productStudio } from "@/lib/showcase/product-studio";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const title = "Product studio — a Starter Pro reference by PyColors";
 const description =
@@ -66,7 +67,10 @@ export default function ProductStudioPage() {
           { label: productStudio.name, href: productStudio.href },
         ])}
       />
-      <Container className="marketing-page-intro pb-10 pt-20 sm:pb-14 sm:pt-24">
+      <Container
+        data-hero-surface="diffuse"
+        className={`marketing-page-intro pb-10 pt-20 sm:pb-14 sm:pt-24 ${heroSurface.surface}`}
+      >
         <MarketingBreadcrumb route="/showcase/product-studio" />
         <Link
           href="/starters/pro#built-with-pycolors"

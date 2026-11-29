@@ -39,12 +39,13 @@ import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { UI_VERSION } from "@/lib/version";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import styles from "@/components/marketing/home.module.css";
-import chapterStyles from "@/components/marketing/presentation.module.css";
-import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo/website";
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/seo/website";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
 import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
 import { ProductStudioReference } from "@/components/marketing/product-studio-reference";
 import { HomeProductJourney } from "@/components/marketing/home-product-journey";
+import { HomeAnnouncement } from "@/components/marketing/home-announcement";
+import { HomeSystemSequence } from "@/components/marketing/home-system-sequence";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
 import { FibonacciBackground } from "@/components/marketing/fibonacci-background";
 
@@ -159,7 +160,7 @@ const startingPoints = [
   },
   {
     product: "Blocks",
-    image: "source-stack",
+    image: "interface-blocks",
     situation: "Add a complete interface section.",
     value: "Inspect and copy reusable layouts into your application.",
     detail: "Public, copyable sections",
@@ -196,7 +197,7 @@ const startingPoints = [
   },
   {
     product: mobile.bundle.name,
-    image: "connected-workspace",
+    image: "source-stack",
     situation: "Web + Mobile + shared API",
     value: mobile.bundle.description,
     detail: mobile.bundle.priceLabel,
@@ -370,63 +371,67 @@ export default function HomePage() {
       <JsonLd id="home-breadcrumb" data={breadcrumb} />
       <Container className={cn(styles.page, "pb-8")}>
         <main id="content" tabIndex={-1} className="w-full min-w-0">
-          <section className={styles.hero}>
+          <section className={styles.hero} data-home-hero>
             <div className={styles.heroAtmosphere} aria-hidden="true">
               <div className={styles.heroGlow} />
               <HomeHeroWaves />
             </div>
             <FibonacciBackground />
             <div className={styles.heroGrid}>
-              <PageHero
-                variant="compact"
-                maxWidth="4xl"
-                align="center"
-                className={`${styles.heroCopy} ${effects.copyEntry}`}
-                contentClassName={styles.heroContent}
-                badges={[
-                  {
-                    label: `npm · @pycolors/ui v${UI_VERSION}`,
-                    icon: <Package className="size-3.5" aria-hidden="true" />,
-                  },
-                ]}
-                actionsClassName={styles.heroActions}
-                title={tSite("Ship credible SaaS products faster.")}
-                description={tSite(
-                  "UI components, reusable blocks and application starters. One shared design system for your next React and Next.js product.",
-                )}
-                extra={
-                  <div className={styles.heroProof}>
-                    {[
-                      "Public UI foundation",
-                      "Source you can inspect",
-                      "Free starting point",
-                    ].map((label) => (
-                      <span key={label}>
-                        <Check className="size-3.5" aria-hidden="true" />
-                        {tSite(label)}
-                      </span>
-                    ))}
-                  </div>
-                }
-                extraClassName="mt-6"
-                actions={
-                  <MarketingActionGroup align="center" className="w-full">
-                    <MarketingLinkButton className={effects.primaryAction}>
-                      <a href="#start-with-pycolors">
-                        {tSite("Choose your starting point")}
-                      </a>
-                    </MarketingLinkButton>
-                    <MarketingLinkButton
-                      variant="outline"
-                      className="motion-reduce:transition-none"
-                    >
-                      <Link href="/starters/free">
-                        {tSite("Explore Starter Free")}
-                      </Link>
-                    </MarketingLinkButton>
-                  </MarketingActionGroup>
-                }
-              />
+              <div className={styles.heroIntroduction}>
+                <HomeAnnouncement />
+                <PageHero
+                  variant="compact"
+                  composition="original"
+                  maxWidth="4xl"
+                  align="center"
+                  className={`${styles.heroCopy} ${effects.copyEntry}`}
+                  contentClassName={styles.heroContent}
+                  badges={[
+                    {
+                      label: `npm · @pycolors/ui v${UI_VERSION}`,
+                      icon: <Package className="size-3.5" aria-hidden="true" />,
+                    },
+                  ]}
+                  actionsClassName={styles.heroActions}
+                  title={tSite(SITE_TAGLINE)}
+                  description={tSite(
+                    "Components and starters for your next SaaS. Built with React and Next.js, on one shared design system.",
+                  )}
+                  extra={
+                    <div className={styles.heroProof}>
+                      {[
+                        "Public UI foundation",
+                        "Source you can inspect",
+                        "Free starting point",
+                      ].map((label) => (
+                        <span key={label}>
+                          <Check className="size-3.5" aria-hidden="true" />
+                          {tSite(label)}
+                        </span>
+                      ))}
+                    </div>
+                  }
+                  extraClassName="mt-6"
+                  actions={
+                    <MarketingActionGroup align="center" className="w-full">
+                      <MarketingLinkButton className={effects.primaryAction}>
+                        <a href="#start-with-pycolors">
+                          {tSite("Choose your starting point")}
+                        </a>
+                      </MarketingLinkButton>
+                      <MarketingLinkButton
+                        variant="outline"
+                        className="motion-reduce:transition-none"
+                      >
+                        <Link href="/starters/free">
+                          {tSite("Explore Starter Free")}
+                        </Link>
+                      </MarketingLinkButton>
+                    </MarketingActionGroup>
+                  }
+                />
+              </div>
               <div className={styles.heroVisual}>
                 <HomeProductPreview />
               </div>
@@ -450,7 +455,7 @@ export default function HomePage() {
                   description={tSite(
                     "From a single component to a complete application foundation. Choose the scope that fits your next step.",
                   )}
-                  align="left"
+                  align="center"
                   className={sectionHeaderClass}
                 />
               }
@@ -657,6 +662,14 @@ export default function HomePage() {
                 </MarketingLinkButton>
               }
               className={cn(sectionHeaderClass, styles.foundationHeader)}
+            />
+            <HomeSystemSequence
+              labels={{
+                components: tSite("UI components"),
+                blocks: tSite("Reusable blocks"),
+                application: tSite("Application starters"),
+                preview: tSite("Composition preview"),
+              }}
             />
             <div className={styles.foundations}>
               <MarketingDetailCard
@@ -1040,13 +1053,7 @@ export default function HomePage() {
             spacing="default"
             width="full"
             aria-labelledby="home-theme-builder-heading"
-            className={cn(
-              styles.section,
-              styles.themeChapter,
-              chapterStyles.diagonalChapter,
-              chapterStyles.diagonalWarm,
-              chapterStyles.straightChapter,
-            )}
+            className={cn(styles.section, styles.themeChapter)}
           >
             <div className={styles.themeTeaser}>
               <div className={styles.themeContent}>
@@ -1069,7 +1076,7 @@ export default function HomePage() {
                   <li>{tSite("CSS export")}</li>
                 </ul>
                 <div className={styles.themeAction}>
-                  <MarketingLinkButton className={effects.primaryAction}>
+                  <MarketingLinkButton className={styles.primaryAction}>
                     <Link href="/tools/theme-builder">
                       {tSite("Open Theme Builder")}
                     </Link>
@@ -1191,14 +1198,15 @@ export default function HomePage() {
           >
             <MarketingCtaPanel
               titleId="home-next-heading"
-              className={styles.closing}
+              gradient="coral"
+              align="center"
               title={tSite("Choose the foundation for your next step.")}
               description={tSite(
                 "Start with the layer that fits your current project. If infrastructure is the blocker, review Starter Pro’s scope and setup.",
               )}
               actions={
-                <MarketingActionGroup>
-                  <MarketingLinkButton className={effects.primaryAction}>
+                <MarketingActionGroup align="center">
+                  <MarketingLinkButton>
                     <a href="#start-with-pycolors">
                       {tSite("Choose your starting point")}
                     </a>

@@ -45,6 +45,19 @@
   --marketing-lilac-ink: var(--foreground);
   --marketing-peach: var(--surface-muted);
   --marketing-peach-ink: var(--foreground);
+  /* Status labels and icons retain their meaning without a colored treatment. */
+  --success: var(--foreground);
+  --success-foreground: var(--background);
+  --brand-success: var(--foreground);
+  --brand-success-hover: var(--brand-primary-hover);
+  --brand-success-muted: var(--surface-muted);
+  --success-border: var(--border-strong);
+  --success-border-subtle: var(--border);
+  --success-surface-muted: var(--surface-muted);
+  --warning: var(--foreground);
+  --warning-foreground: var(--background);
+  --destructive: var(--foreground);
+  --destructive-foreground: var(--background);
 }
 
 .frame::after,
@@ -131,4 +144,65 @@
 }
 .frame :global([data-marketing-breadcrumb]) {
   margin-bottom: 1.25rem;
+}
+
+/* Content is visible by default; the client only prepares offscreen entries. */
+@keyframes marketing-enter {
+  from {
+    opacity: 0.65;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marketing-media-enter {
+  from {
+    opacity: 0.8;
+    transform: translate3d(0, 1rem, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame [data-marketing-motion="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+
+  .frame [data-marketing-motion="visible"] {
+    animation: marketing-enter 520ms cubic-bezier(0.16, 1, 0.3, 1)
+      var(--marketing-motion-delay, 0ms) backwards;
+  }
+
+  .frame [data-marketing-motion-kind="media"][data-marketing-motion="pending"] {
+    transform: translate3d(0, 1rem, 0) scale(0.985);
+  }
+
+  .frame [data-marketing-motion-kind="media"][data-marketing-motion="visible"] {
+    animation-name: marketing-media-enter;
+    animation-duration: 700ms;
+  }
+
+  .frame [data-marketing-motion="pending"]:focus-within,
+  .frame [data-marketing-motion="visible"]:focus-within {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .frame [data-marketing-motion-kind="card"] {
+    transition: border-color 180ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .frame [data-marketing-motion-kind="card"]:hover {
+    border-color: var(--border-strong);
+  }
 }

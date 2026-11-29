@@ -10,8 +10,6 @@ import {
 import { SearchTrigger } from "fumadocs-ui/layouts/shared/slots/search-trigger";
 
 import { Container } from "@/components/container";
-import { DocsLogo } from "@/components/docs-logo";
-import { DocsAssistant } from "@/components/docs/docs-assistant";
 import { SiteHeader } from "@/components/layout/site-header";
 import styles from "@/components/docs/docs-design.module.css";
 
@@ -39,24 +37,13 @@ export function DocsHeader() {
 
   return (
     <SiteHeader
-      logo={<DocsLogo />}
       onMobileMenuOpen={() => setOpen(false)}
-      desktopActions={
-        <>
-          <DocsAssistant className={styles.headerAssistant} />
-          <SearchTrigger
-            className={`${styles.search} size-9 text-foreground [@media(pointer:coarse)]:size-11 ${focusRing}`}
-          />
-        </>
-      }
-      mobileActions={
-        <SearchTrigger
-          className={`relative z-10 size-11 shrink-0 rounded-full text-foreground ${focusRing}`}
-        />
-      }
       secondaryNavigation={
-        <div className="border-t border-border-subtle/60 md:hidden">
-          <Container>
+        <div
+          className="border-t border-border-subtle/60 md:hidden"
+          data-docs-context
+        >
+          <Container className="flex items-center justify-between gap-3">
             <SidebarTrigger
               ref={sidebarTriggerRef}
               aria-label={tSite("Browse documentation")}
@@ -74,6 +61,9 @@ export function DocsHeader() {
                 className="size-3 transition-transform duration-150 group-aria-expanded:rotate-180 motion-reduce:transition-none"
               />
             </SidebarTrigger>
+            <SearchTrigger
+              className={`${styles.search} size-11 shrink-0 text-foreground ${focusRing}`}
+            />
           </Container>
         </div>
       }

@@ -5,23 +5,25 @@
   --pricing-border: var(--border-subtle);
   --pricing-canvas: var(--marketing-canvas);
   --pricing-primary: var(--primary);
-  padding-top: calc(var(--site-header-height, 3.5rem) + clamp(2rem, 4vw, 4rem));
+  padding-top: calc(var(--site-header-height, 3.5rem) + 1.5rem);
 }
 
 .heroPanel {
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  padding-block: 1.5rem 0;
+  margin-bottom: clamp(1.5rem, 2vw, 2rem);
+  padding-block: 1.25rem 0;
   border: 0;
   background: transparent;
 }
 .heroContent {
   width: 100%;
   max-width: 60rem;
+  margin-inline: auto;
+  text-align: center;
 }
 .heroPanel h1 {
-  max-width: 16ch;
-  margin: 1.25rem 0 0;
-  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  max-width: 18ch;
+  margin: 1rem auto 0;
+  font-size: clamp(2.75rem, 5.8vw, 5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.055em;
@@ -29,27 +31,31 @@
 }
 .heroPanel > div > p {
   max-width: 57ch;
-  margin: 1.5rem 0 0;
+  margin: 1.25rem auto 0;
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.75;
 }
 .sectionNav {
-  width: 100%;
-  justify-content: flex-start;
-  gap: 1.5rem;
-  margin-bottom: 1.75rem;
-  padding: 0;
-  border-bottom: 1px solid var(--pricing-border);
+  width: fit-content;
+  max-width: 100%;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0 auto 1.25rem;
+  padding: 0.375rem;
+  border: 1px solid var(--pricing-border);
+  border-radius: 100px;
+  background: var(--surface-muted);
 }
 .sectionNav a {
   min-height: 2.75rem;
-  padding-block: 0.625rem;
-  border-bottom: 2px solid transparent;
-  font-size: 0.8125rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .sectionNav a:hover {
-  border-bottom-color: var(--foreground);
+  background: var(--background);
+  color: var(--foreground);
 }
 .sourceOffers,
 .otherProducts {
@@ -59,6 +65,7 @@
 .purchaseDetails {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem 1.75rem;
   margin-bottom: 1.5rem;
   color: var(--pricing-muted);
@@ -81,6 +88,37 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
+.sourceCard,
+.offer,
+.futureMobile,
+.helpPanel,
+.sourceComparison,
+.comparisonSection,
+.previewSection,
+.screenshotCard,
+.productProof,
+.productProofCard {
+  --pricing-paper: var(--background);
+  --pricing-ink: var(--foreground);
+  --pricing-muted: var(--muted-foreground);
+  --pricing-border: var(--border-subtle);
+  --pricing-canvas: var(--background);
+  --pricing-primary: var(--primary);
+}
+.sourceComparison,
+.comparisonSection,
+.previewSection,
+.screenshotCard,
+.productProof,
+.productProofCard {
+  --surface: #ffffff;
+  --surface-muted: #f5f6f8;
+  --pricing-table-emphasis: var(--surface);
+  min-width: 0;
+  border: 1px solid var(--pricing-border);
+  background: var(--pricing-paper);
+  color: var(--pricing-ink);
+}
 .sourceCard {
   display: flex;
   min-width: 0;
@@ -90,14 +128,14 @@
   border: 1px solid var(--pricing-border);
   border-radius: var(--marketing-panel-radius);
   background: var(--pricing-paper);
+  color: var(--pricing-ink);
 }
 .sourceCard[data-offer="starter-pro-fullstack"] {
-  border-color: color-mix(in srgb, var(--primary) 45%, var(--pricing-border));
-  background: color-mix(in srgb, var(--primary) 4%, var(--pricing-paper));
+  border-color: var(--pricing-border);
 }
 .sourceArtwork {
   position: relative;
-  height: clamp(7rem, 10vw, 9rem);
+  height: clamp(7rem, 9vw, 9rem);
   margin: -0.5rem 0 1.25rem;
 }
 .conceptImage {
@@ -118,6 +156,7 @@
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.035em;
+  color: var(--pricing-ink);
 }
 .sourceDescription {
   max-width: 36ch;
@@ -175,14 +214,35 @@
 }
 .sourceAction [data-slot="button"] {
   width: 100%;
-  min-height: 2.5rem;
-  border-radius: 0.375rem;
+  min-height: 2.125rem;
+  height: auto;
+  padding: 0.375rem 0.75rem;
+  border-color: var(--primary);
+  border-radius: 100px;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 0.8125rem;
   line-height: 1.5;
+  text-wrap: balance;
+}
+.sourceAction [data-slot="button"]:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--primary) 88%, var(--pricing-paper));
+  background: color-mix(in srgb, var(--primary) 88%, var(--pricing-paper));
+}
+.sourceAction :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.offerAction [data-slot="button"]:focus-visible,
+.helpPanel [data-slot="button"]:focus-visible,
+.sourceComparison [role="region"]:focus-visible,
+.comparisonSection [role="region"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
 }
 .sourceLink {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 1.875rem;
   align-items: center;
   justify-content: center;
   align-self: center;
@@ -197,38 +257,119 @@
 }
 .sourceNote {
   max-width: 80ch;
-  margin-top: 1.25rem;
+  margin: 1.25rem auto 0;
   color: var(--pricing-muted);
   font-size: 0.8125rem;
   line-height: 1.7;
+  text-align: center;
 }
-.sourceComparison {
+.sourceComparison,
+.comparisonSection,
+.previewSection {
   margin-block: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--pricing-border);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2rem);
+}
+.previewSection {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .sourceComparison > section {
   margin-block: 0;
 }
+.sourceComparison > section > p {
+  max-width: 62ch;
+  margin: 1.5rem auto;
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: center;
+}
 .sourceComparison h2 {
-  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  max-width: 20ch;
+  margin-inline: auto;
+  font-size: clamp(2.125rem, 4.7vw, 4.25rem);
   font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-align: center;
+  text-wrap: balance;
+}
+.sourceComparison [role="region"],
+.comparisonSection [role="region"] {
+  margin-top: 2rem;
+  border: 1px solid var(--pricing-border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 12px 40px #00000006;
+  scroll-padding-inline: 1rem;
+}
+:is(.sourceComparison, .comparisonSection) table {
+  table-layout: fixed;
+}
+:is(.sourceComparison, .comparisonSection) :is(th, td) {
+  padding: 1rem clamp(1rem, 1.8vw, 1.5rem);
+  border-color: var(--pricing-border);
+  background: var(--surface);
+  line-height: 1.7;
+}
+:is(.sourceComparison, .comparisonSection) thead th {
+  width: 25%;
+  min-width: 0;
+  padding-block: 1.5rem;
+  vertical-align: top;
+}
+:is(.sourceComparison, .comparisonSection)
+  :is(th[scope="col"]:first-child, th[scope="row"]) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  box-shadow: 1px 0 var(--pricing-border);
+}
+.sourceComparison thead th > span:nth-child(2),
+.comparisonSection thead th:not(:first-child) > p:first-of-type {
+  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
   line-height: 1.15;
-  letter-spacing: -0.04em;
 }
 .sourceComparison thead th:last-child,
-.sourceComparison tbody td:last-child {
-  background: color-mix(in srgb, var(--primary) 4%, var(--pricing-paper));
+.sourceComparison tbody td:last-child,
+.comparisonSection thead th:last-child,
+.comparisonSection tbody td:last-child {
+  background: var(--pricing-table-emphasis);
+}
+.comparisonSection th[scope="rowgroup"] {
+  padding-block: 0.875rem;
+  background: var(--surface-muted);
+  color: var(--pricing-ink);
+}
+.sourceComparison > section > a {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+.sourceComparison a:focus-visible,
+.comparisonSection a:focus-visible,
+.previewSection a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.comparisonSection > div > div:last-child {
+  justify-content: center;
 }
 .otherProducts {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--pricing-border);
-  border-radius: var(--marketing-panel-radius);
-  background: var(--pricing-canvas);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .otherHeading {
-  max-width: 60ch;
-  margin-bottom: 1.75rem;
+  max-width: 58rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
 }
 .otherHeading > p {
   color: var(--pricing-muted);
@@ -236,23 +377,25 @@
   font-weight: 500;
 }
 .otherHeading > h2 {
-  margin-top: 0.625rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 20ch;
+  margin: 0.875rem auto 0;
+  font-size: clamp(2.125rem, 4.7vw, 4.25rem);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
 }
 .otherHeading > span {
   display: block;
-  margin-top: 1rem;
+  max-width: 62ch;
+  margin: 1.25rem auto 0;
   color: var(--pricing-muted);
-  font-size: 0.875rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 .otherGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.5rem;
 }
 .offer {
   display: flex;
@@ -263,10 +406,11 @@
   border: 1px solid var(--pricing-border);
   border-radius: var(--marketing-card-radius);
   background: var(--pricing-paper);
+  color: var(--pricing-ink);
 }
 .offerArtwork {
   position: relative;
-  height: 7rem;
+  height: clamp(9rem, 14vw, 13rem);
   min-width: 0;
 }
 .offerEyebrow {
@@ -303,6 +447,28 @@
   color: var(--pricing-muted);
   font-size: 0.75rem;
 }
+.offerAction {
+  --marketing-action-fill: var(--primary);
+  --marketing-action-ink: var(--primary-foreground);
+  --marketing-action-hover: color-mix(
+    in srgb,
+    var(--primary) 88%,
+    var(--pricing-paper)
+  );
+  display: flex;
+  justify-content: flex-start;
+}
+.offerAction [data-slot="button"] {
+  width: auto;
+  max-width: 100%;
+  border-color: var(--primary);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--primary);
+}
+.offerAction [data-slot="button"]:not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary) 8%, var(--pricing-paper));
+}
 .offerScope {
   color: var(--pricing-muted);
   font-size: 0.8125rem;
@@ -312,7 +478,7 @@
 .screenGuide,
 .screenDemo {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 1.875rem;
   align-items: center;
   gap: 0.5rem;
   align-self: start;
@@ -332,40 +498,46 @@
   outline-offset: 3px;
 }
 .chapterHeading h2 {
-  max-width: 27ch;
+  max-width: 20ch;
   margin-inline: auto;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.125rem, 4.7vw, 4.25rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 .chapterHeading p {
   max-width: 63ch;
   margin-inline: auto;
 }
-.comparisonSection [role="region"] {
-  background: var(--pricing-paper);
+.comparisonSection .chapterHeading,
+.previewSection .chapterHeading {
+  max-width: 58rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
-.comparisonSection thead th:last-child,
-.comparisonSection tbody td:last-child {
-  background: color-mix(in srgb, var(--primary) 4%, var(--pricing-paper));
+.previewSection .chapterHeading [data-slot="button"] {
+  border-color: var(--primary);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--primary);
+}
+.previewSection .chapterHeading [data-slot="button"]:hover {
+  background: color-mix(in srgb, var(--primary) 8%, var(--pricing-paper));
 }
 .screenshotCard {
-  min-width: 0;
-  padding: clamp(1rem, 2vw, 1.75rem);
-  border-radius: var(--marketing-panel-radius);
-  background: var(--pricing-canvas);
+  padding: clamp(1rem, 2.3vw, 2rem);
+  border-radius: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 .screenshotCard > a {
   border: 1px solid var(--pricing-border);
-  border-radius: var(--marketing-card-radius);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px #0000000a;
 }
 .screenshotCard figcaption {
   padding-top: 1rem;
 }
 .screenshotCard h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -379,29 +551,57 @@
 }
 .productProof {
   margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--pricing-border);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2rem);
 }
 .productProof > h3 {
-  margin-bottom: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-align: center;
 }
 .productProofGrid {
   display: grid;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 .productProofCard {
-  min-width: 0;
+  padding: clamp(1rem, 1.5vw, 1.5rem);
+  border-radius: 1.25rem;
 }
 .productProofCard > p {
-  margin-bottom: 0.875rem;
-  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.0625rem;
   font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.productProofCard > div {
+  border-radius: 0.875rem;
+  box-shadow: 0 6px 20px #0000000a;
+}
+.productProofCard :global([data-product-preview]) {
+  aspect-ratio: 36 / 25;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.productProofCard :global([data-product-preview="starter-free"]) {
+  aspect-ratio: 8 / 5;
+}
+.productProofCard :global([data-product-preview]) > div {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.productProofCard :global([data-product-preview]) > span[aria-hidden="true"] {
+  display: none;
 }
 .productProofCard figcaption {
-  margin-top: 0.875rem;
+  margin-top: 1rem;
+  color: var(--pricing-muted);
   font-size: 0.75rem;
   line-height: 1.7;
 }
@@ -413,6 +613,7 @@
   border: 1px solid var(--pricing-border);
   border-radius: var(--marketing-panel-radius);
   background: var(--pricing-canvas);
+  color: var(--pricing-ink);
 }
 .futureMobileArt {
   position: relative;
@@ -424,7 +625,7 @@
 .futureMobileContent h3 {
   max-width: 20ch;
   margin-top: 1rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -445,17 +646,209 @@
   margin-top: 1.25rem;
 }
 .helpPanel {
+  --marketing-action-fill: var(--foreground);
+  --marketing-action-ink: var(--background);
+  --marketing-action-hover: color-mix(
+    in srgb,
+    var(--foreground) 90%,
+    var(--background)
+  );
   margin-block: 1.5rem;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--pricing-border);
   border-radius: var(--marketing-panel-radius);
   background: var(--pricing-canvas);
+  color: var(--pricing-ink);
+  text-align: center;
+  align-items: center;
+  flex-direction: column;
 }
 .helpPanel h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  max-width: 20ch;
+  margin-inline: auto;
+  font-size: clamp(2.125rem, 4.7vw, 4.25rem);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.helpPanel p {
+  max-width: 58ch;
+  margin-inline: auto;
+  color: var(--pricing-muted);
+}
+.helpPanel [data-slot="button"] {
+  border-radius: 100px;
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="pycolors"])
+    .sourceCard[data-offer="starter-pro"],
+  :global(html[data-site-palette="pycolors"]) .sourceComparison,
+  :global(html[data-site-palette="pycolors"]) .screenshotCard:first-child {
+    --background: #f0eafa;
+    --foreground: #33264a;
+    --muted-foreground: #635274;
+    --border-subtle: #dcd1ec;
+    --primary: #5a32a2;
+    --primary-foreground: #ffffff;
+    --ring: #5a32a2;
+    background: #f3f0fa;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .sourceCard[data-offer="starter-pro-mobile"],
+  :global(html[data-site-palette="pycolors"]) .comparisonSection {
+    --background: #e8f5ef;
+    --foreground: #143c38;
+    --muted-foreground: #41645f;
+    --border-subtle: #c7ded4;
+    --primary: #1d695d;
+    --primary-foreground: #ffffff;
+    --ring: #1d695d;
+    background: #edf6f1;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .sourceCard[data-offer="starter-pro-fullstack"],
+  :global(html[data-site-palette="pycolors"]) .helpPanel,
+  :global(html[data-site-palette="pycolors"]) .productProof {
+    --background: #293d77;
+    --foreground: #ffffff;
+    --muted-foreground: #eef1ff;
+    --border-subtle: #ffffff38;
+    --primary: #ffffff;
+    --primary-foreground: #293d77;
+    --ring: #ffffff;
+    background: #293d77;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .offer[data-offer="na-ai-landing"],
+  :global(html[data-site-palette="pycolors"]) .screenshotCard:nth-child(2) {
+    --background: #edf0fc;
+    --foreground: #2f3655;
+    --muted-foreground: #586281;
+    --border-subtle: #d2d9ed;
+    --primary: #4f3c91;
+    --primary-foreground: #ffffff;
+    --ring: #4f3c91;
+    background: #edf2fb;
+  }
+  :global(html[data-site-palette="pycolors"]) .offer[data-offer="starter-free"],
+  :global(html[data-site-palette="pycolors"]) .futureMobile {
+    --background: #e6f1f0;
+    --foreground: #153c38;
+    --muted-foreground: #41625e;
+    --border-subtle: #c5ddd9;
+    --primary: #1b6258;
+    --primary-foreground: #ffffff;
+    --ring: #1b6258;
+    background: #edf6f1;
+  }
+  .productProofCard {
+    --background: #ffffff;
+    --foreground: #293044;
+    --muted-foreground: #5d6371;
+    --border-subtle: #e0e3e9;
+    --primary: #5a32a2;
+    --primary-foreground: #ffffff;
+    --ring: #5a32a2;
+    background: #ffffff;
+  }
+  :global(html[data-site-palette="monochrome"])
+    :is(
+      .sourceCard,
+      .offer,
+      .futureMobile,
+      .helpPanel,
+      .sourceComparison,
+      .comparisonSection,
+      .screenshotCard,
+      .productProof,
+      .productProofCard
+    ) {
+    --background: #ffffff;
+    --foreground: #17171b;
+    --muted-foreground: #62626b;
+    --border-subtle: #dedee2;
+    --primary: #17171b;
+    --primary-foreground: #ffffff;
+    --ring: #17171b;
+    background: var(--background);
+  }
+  :global(html[data-site-palette="monochrome"])
+    .sourceCard[data-offer="starter-pro-fullstack"],
+  :global(html[data-site-palette="monochrome"]) .productProof {
+    --background: #17171b;
+    --foreground: #ffffff;
+    --muted-foreground: #dfdfe5;
+    --border-subtle: #4a4a52;
+    --primary: #ffffff;
+    --primary-foreground: #17171b;
+    --ring: #ffffff;
+    background: var(--background);
+  }
+  .sourceFeatures li > span:first-child,
+  .page :global([data-pricing-included="true"]),
+  .page :global(#implementation) article ul > li > svg,
+  .purchaseDetails :global(.lucide-check) {
+    border: 1px solid #dbe6df;
+    border-radius: 0.375rem;
+    background: #ffffff;
+    color: #15803d;
+  }
+  .sourceFeatures li > span:first-child svg,
+  .page :global([data-pricing-included="true"]) svg,
+  .purchaseDetails :global(.lucide-check) {
+    color: #15803d;
+  }
+  .page :global([data-pricing-included="false"]) svg {
+    color: #707070;
+  }
+  .page :global([data-pricing-included="true"]) {
+    display: inline-flex;
+    width: 1.375rem;
+    height: 1.375rem;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+  }
+  .page :global([data-pricing-included="true"]) svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .page :global(#implementation) article ul > li > svg,
+  .purchaseDetails :global(.lucide-check) {
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0.1875rem;
+    flex-shrink: 0;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page
+    :global(#implementation)
+    article[data-card-tone="neutral"] {
+    background: #edf6f1;
+  }
+  :global(html[data-site-palette="pycolors"])
+    .page
+    :global(#implementation)
+    article[data-card-tone="ink"] {
+    background: #293d77;
+  }
+  .page :global(#implementation) article ul + div {
+    background: transparent;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.sourceArtwork, .offerArtwork) img {
+    transition: transform 600ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  :is(.sourceCard, .offer):is(:hover, :focus-within)
+    :is(.sourceArtwork, .offerArtwork)
+    img {
+    transform: translateY(-3px) scale(1.025);
+  }
 }
 @media (min-width: 48rem) {
   .sourceGrid {
@@ -497,15 +890,63 @@
     white-space: nowrap;
   }
 }
-:global(html[data-site-palette="monochrome"]) .conceptImage {
-  filter: grayscale(1);
+@media (max-width: 39.999rem) {
+  :is(.sourceComparison, .comparisonSection)
+    :is(th[scope="col"]:first-child, th[scope="row"]) {
+    position: static;
+    box-shadow: none;
+  }
+  .comparisonSection th[scope="rowgroup"] > span {
+    position: static;
+  }
 }
 @media (pointer: coarse), (max-width: 47.999rem) {
-  .sourceAction [data-slot="button"] {
+  .sourceAction [data-slot="button"],
+  .sourceLink,
+  .offerLink,
+  .screenGuide,
+  .screenDemo {
     min-height: 2.75rem;
   }
 }
 @media (forced-colors: active) {
+  .page :global([data-pricing-included="true"]),
+  .page :global([data-pricing-included="true"]) svg,
+  .page :global(#implementation) article ul > li > svg,
+  .purchaseDetails :global(.lucide-check) {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .offerAction,
+  .helpPanel {
+    --marketing-action-fill: ButtonFace;
+    --marketing-action-ink: ButtonText;
+    --marketing-action-hover: ButtonFace;
+  }
+  :is(
+    .sourceCard,
+    .offer,
+    .futureMobile,
+    .helpPanel,
+    .sourceComparison,
+    .comparisonSection,
+    .previewSection,
+    .screenshotCard,
+    .productProof,
+    .productProofCard
+  ) {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --primary: ButtonText;
+    --primary-foreground: ButtonFace;
+    --ring: Highlight;
+    --surface: Canvas;
+    --surface-muted: Canvas;
+    --pricing-table-emphasis: Canvas;
+  }
   .sourceCard,
   .sourceCard[data-offer="starter-pro-fullstack"],
   .otherProducts,
@@ -529,5 +970,38 @@
   .sourceFeatures li > span:first-child {
     border-color: CanvasText;
     background: Canvas;
+  }
+  .sourceAction [data-slot="button"],
+  .sourceAction [data-slot="button"]:not(:disabled):hover,
+  .offerAction [data-slot="button"],
+  .offerAction [data-slot="button"]:not(:disabled):hover,
+  .helpPanel [data-slot="button"],
+  .helpPanel [data-slot="button"]:hover {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  :is(
+    .sourceComparison,
+    .comparisonSection,
+    .previewSection,
+    .screenshotCard,
+    .productProof,
+    .productProofCard
+  ),
+  :is(.sourceComparison, .comparisonSection) :is(th, td),
+  :is(.sourceComparison, .comparisonSection) [role="region"],
+  .screenshotCard > a,
+  .productProofCard > div {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .previewSection .chapterHeading [data-slot="button"],
+  .previewSection .chapterHeading [data-slot="button"]:hover {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
   }
 }

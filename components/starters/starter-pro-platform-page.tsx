@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { ArrowDown, BookOpen, Layers3, Smartphone } from "lucide-react";
+import { ArrowDown, BookOpen } from "lucide-react";
 import { Container } from "@/components/container";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
@@ -18,6 +17,8 @@ import {
   StarterPlatformSetup,
 } from "./starter-platform-content";
 import { StarterTechnologyStack } from "./starter-technology-stack";
+import { StarterMobileScene } from "./starter-mobile-scene";
+import { StarterFullstackScene } from "./starter-fullstack-scene";
 import styles from "@/components/starters/starter-mobile.module.css";
 
 const faqs = [
@@ -67,12 +68,11 @@ export function StarterProPlatformPage({
 }: Readonly<{ productSlug?: "starter-pro-mobile" | "starter-pro-fullstack" }>) {
   const tSite = useCopy();
   const offer = productSlug === "starter-pro-mobile" ? mobile : mobile.bundle;
+  const isMobile = productSlug === "starter-pro-mobile";
   const guideLabel =
     productSlug === "starter-pro-mobile"
       ? "Mobile setup guide"
       : "Fullstack setup guide";
-  const PlatformIcon =
-    productSlug === "starter-pro-mobile" ? Smartphone : Layers3;
   const localizedFaqs = faqs.map((item) => ({
     ...item,
     answer: tSite(item.answer, {
@@ -87,14 +87,14 @@ export function StarterProPlatformPage({
       className={styles.page}
       data-starter-product={productSlug}
     >
-      <MarketingHeroBand tone="cool">
+      <MarketingHeroBand tone="cool" className={styles.platformHeroBand}>
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route={offer.href} />
           <div className={styles.heroLayout}>
             <PageHero
               variant="compact"
-              align="left"
-              contentClassName="mx-0 max-w-4xl"
+              align="center"
+              contentClassName="mx-auto max-w-4xl"
               className={styles.hero}
               actionsClassName={styles.heroActions}
               badges={[
@@ -103,7 +103,7 @@ export function StarterProPlatformPage({
               ]}
               title={tSite(
                 productSlug === "starter-pro-mobile"
-                  ? "Build your native product on a shared foundation."
+                  ? "Your product. Native from the start."
                   : "One foundation for Web and native apps.",
               )}
               description={tSite(offer.description)}
@@ -157,27 +157,16 @@ export function StarterProPlatformPage({
                 </div>
               }
             />
-            <figure className={styles.visual}>
-              <div className={styles.artwork} aria-hidden="true">
-                <Image
-                  src={
-                    productSlug === "starter-pro-mobile"
-                      ? "/images/starters/pro/concepts/connected-workspace-test-v1.png"
-                      : "/images/starters/pro/concepts/source-stack-test-v1.png"
-                  }
-                  alt=""
-                  fill
-                  priority
-                  sizes="(min-width: 1440px) 600px, (min-width: 1024px) 44vw, (min-width: 640px) 70vw, 92vw"
-                />
-                <span className={styles.stack}>
-                  <PlatformIcon className="size-4" aria-hidden="true" />
-                  {productSlug === "starter-pro-fullstack"
-                    ? "Next.js · React Native · Expo"
-                    : offer.stack}
-                </span>
-              </div>
-              <figcaption>{tSite("Concept illustration")}</figcaption>
+            <figure className={styles.visual} data-marketing-motion="off">
+              {isMobile ? (
+                <StarterMobileScene variant="hero" />
+              ) : (
+                <StarterFullstackScene variant="hero" />
+              )}
+              <figcaption>
+                <span>{tSite(offer.stack)}</span>
+                <span>{tSite("Concept illustration")}</span>
+              </figcaption>
             </figure>
           </div>
         </Container>

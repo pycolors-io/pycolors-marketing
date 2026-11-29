@@ -261,6 +261,7 @@
   --catalogue-panel-ink: var(--catalogue-ink);
   padding: clamp(2.5rem, 5vw, 4.5rem) clamp(0.75rem, 2vw, 2rem);
   border-radius: 0;
+  background: transparent;
 }
 .uiPage .uiHero h1 {
   max-width: 18ch;
@@ -674,6 +675,32 @@
 .uiPage .uiComponentCard:focus-within {
   border-color: var(--border-strong);
 }
+
+/* The full component cards remain readable beneath the sticky product bar. */
+.uiPage .uiComponentStory {
+  --scroll-story-top: calc(var(--site-header-height) + 5rem);
+  --scroll-story-canvas: var(--marketing-canvas);
+}
+.uiComponentStory :global([data-scroll-story-item]) > article {
+  height: 100%;
+}
+.uiPage .uiComponentStory .uiComponentCard > div:first-child {
+  padding: 1.25rem;
+}
+.uiPage .uiComponentStory .uiComponentCard > div:first-child > div {
+  margin-bottom: 0.75rem;
+}
+.uiPage .uiComponentStory .uiComponentCard > div:nth-child(2) {
+  margin-inline: 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+}
+.uiPage .uiComponentStory .uiComponentCard > div:nth-child(2) > div {
+  height: 10rem;
+}
+.uiPage .uiComponentStory .uiComponentCard > div:last-child {
+  padding: 0.5rem 1.25rem;
+}
 .uiPage :is(.uiThemeFrame, .uiInstallFrame) {
   border-radius: clamp(1.5rem, 3vw, 2rem);
 }
@@ -725,6 +752,7 @@
   padding-inline: 0;
   padding-block: clamp(1.5rem, 3vw, 3rem);
   border-radius: 0;
+  background: transparent;
 }
 .blocksPage .blocksHero h1,
 .themeProductPage .themeProductHero h1 {
@@ -976,14 +1004,9 @@
 .themeImmersiveVisual {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--marketing-lilac);
-  box-shadow: 0 24px 64px -32px rgb(24 34 70 / 20%);
+  background: transparent;
 }
 .themeImmersiveVisual > div {
-  --primary: var(--marketing-cobalt);
-  --primary-foreground: var(--marketing-cobalt-ink);
   min-height: clamp(18rem, 30vw, 25rem);
 }
 .themeImmersiveIntro .themeProductProof > span {
@@ -1114,6 +1137,14 @@
   isolation: isolate;
   color: var(--catalogue-ink);
 }
+
+@media (forced-colors: none) {
+  .blocksComposition {
+    --blocks-art-plum: #8759e8;
+    --blocks-art-sun: #f5b85c;
+  }
+}
+
 .blocksComposition::before {
   content: "";
   position: absolute;

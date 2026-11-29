@@ -3,6 +3,7 @@ import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
+import { StarterStackVisual } from "./starter-stack-visual";
 import styles from "./starter-mobile.module.css";
 
 /** Describe the delivered source, including the Mobile backend's smaller scope. */
@@ -15,7 +16,7 @@ export function StarterTechnologyStack({
     ...(fullstack
       ? [
           {
-            id: "web",
+            id: "web" as const,
             label: "Web application",
             title: "Next.js + React",
             description:
@@ -28,7 +29,7 @@ export function StarterTechnologyStack({
         ]
       : []),
     {
-      id: "native",
+      id: "native" as const,
       label: "Native application",
       title: "React Native + Expo",
       description:
@@ -39,7 +40,7 @@ export function StarterTechnologyStack({
       icon: Smartphone,
     },
     {
-      id: "backend",
+      id: "backend" as const,
       label: fullstack ? "Shared backend" : "Included backend",
       title: "Next.js + PostgreSQL",
       description: fullstack
@@ -74,18 +75,27 @@ export function StarterTechnologyStack({
           <article
             key={layer.id}
             className={styles.technologyCard}
+            data-technology-layer={layer.id}
+            data-marketing-motion="off"
             aria-labelledby={`technology-${layer.id}-title`}
           >
+            <div className={styles.technologyVisual}>
+              <StarterStackVisual variant={layer.id} />
+            </div>
             <div className={styles.technologyCardTop}>
-              <span className={styles.technologyIcon} aria-hidden="true">
-                <layer.icon />
+              <span className={styles.technologyIdentity}>
+                <span className={styles.technologyIcon} aria-hidden="true">
+                  <layer.icon />
+                </span>
+                <span className={styles.technologyLabel}>
+                  {tSite(layer.label)}
+                </span>
               </span>
               <span className={styles.technologyIndex} aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
             <div>
-              <p className={styles.technologyLabel}>{tSite(layer.label)}</p>
               <h3 id={`technology-${layer.id}-title`}>{layer.title}</h3>
             </div>
             <p className={styles.technologyDescription}>

@@ -1,9 +1,8 @@
 /* Scoped to the documentation: marketing pages and embedded UI previews retain
    their own tokens, layout, and component behavior. */
 .frame {
-  /* Full-width shell, 300px sidebar, 1024px content, and a 256px TOC
-     column that includes its 16px trailing gutter on desktop. */
-  --site-frame-width: 100%;
+  /* Keep the viewport canvas open; the inner layout inherits the shared frame.
+     Wide examples remain inside the article's central grid region. */
   --docs-content-width: 64rem;
   --docs-radius: 0.75rem;
   --docs-card-padding: 1.25rem;
@@ -251,10 +250,6 @@
 }
 
 @media (min-width: 1024px) {
-  .frame :global(#nd-docs-layout) {
-    --fd-sidebar-width: 18.75rem;
-  }
-
   .frame :global(#nd-sidebar) {
     padding-inline-end: 0.75rem;
   }
@@ -271,7 +266,17 @@
 }
 
 @media (min-width: 1280px) {
-  .frame :global(#nd-docs-layout):has(:global(#nd-toc, #nd-toc-placeholder)) {
+  .frame :global(#nd-docs-layout) {
+    --fd-sidebar-width: 18.75rem;
+  }
+
+  .frame :global(#nd-docs-layout:has(#nd-toc, #nd-toc-placeholder)) {
+    --fd-toc-width: 14rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .frame :global(#nd-docs-layout:has(#nd-toc, #nd-toc-placeholder)) {
     --fd-toc-width: 16rem;
   }
 }
@@ -370,7 +375,6 @@
 /* Keep Fumadocs' named regions and mobile navigation. The main region has
    the reference 24px top / 64px bottom spacing and open, borderless gutters. */
 .frame :global(#nd-page) {
-  max-width: none;
   margin-inline: auto;
   padding: 1.5rem 1.5rem 4rem;
   justify-self: center;
@@ -380,7 +384,7 @@
     grid-template-columns:
       0 var(--fd-sidebar-col) minmax(0, 1fr) var(--fd-toc-width)
       0 !important;
-    padding-inline: 0;
+    padding-inline: 1.5rem;
   }
   .frame :global(#nd-sidebar) {
     border-inline-end: 0;
@@ -411,6 +415,11 @@
 @media (min-width: 961px) {
   .frame :global(#nd-page) {
     padding-inline: 0.75rem 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .frame :global(#nd-docs-layout) {
+    padding-inline: 2rem;
   }
 }
 .frame :global(.docs-prose > p) {

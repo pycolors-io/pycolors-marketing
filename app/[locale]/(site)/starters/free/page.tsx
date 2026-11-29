@@ -37,6 +37,7 @@ import chapterStyles from "@/components/marketing/presentation.module.css";
 import { StarterFreePreview } from "@/components/starters/starter-free-preview";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
 import styles from "@/components/starters/starter-free.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "Free Next.js SaaS starter with dashboard, project flows, auth screens and PyColors UI. Explore with demo data, customize the interface and connect your own backend.";
@@ -262,7 +263,10 @@ export default function StarterFreePage() {
     >
       <Container className="marketing-page-intro pb-16 pt-6 sm:pt-8">
         <MarketingBreadcrumb route="/starters/free" />
-        <div className={styles.heroLayout}>
+        <div
+          className={`${styles.heroLayout} ${heroSurface.surface}`}
+          data-hero-surface="diffuse"
+        >
           <PageHero
             variant="compact"
             align="center"

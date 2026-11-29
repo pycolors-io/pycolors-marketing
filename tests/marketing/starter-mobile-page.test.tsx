@@ -99,6 +99,14 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         .getByRole("heading", { level: 1 })
         .closest("section")!;
       const actions = within(hero);
+      expect(actions.getByRole("heading", { level: 1 })).toHaveTextContent(
+        copy(
+          locale,
+          fullstack
+            ? "One foundation for Web and native apps."
+            : "Your product. Native from the start.",
+        ),
+      );
       expect(actions.getAllByRole("button")).toHaveLength(1);
       expect(
         actions.getByRole("button", { name: buyLabel(locale, product) }),
@@ -280,6 +288,49 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         );
         expect(stack).toHaveTextContent("React Native + Expo");
         expect(stack).toHaveTextContent("Next.js + PostgreSQL");
+        const stackIllustrations = stack.querySelectorAll(
+          "[data-starter-stack-visual]",
+        );
+        expect(
+          Array.from(stackIllustrations, (scene) =>
+            scene.getAttribute("data-starter-stack-visual"),
+          ),
+        ).toEqual(
+          fullstack ? ["web", "native", "backend"] : ["native", "backend"],
+        );
+        const sourceIllustrations = server.querySelectorAll(
+          "[data-starter-source-visual]",
+        );
+        expect(sourceIllustrations).toHaveLength(1);
+        const mobileIllustrations = server.querySelectorAll(
+          "[data-starter-mobile-scene]",
+        );
+        expect(
+          Array.from(mobileIllustrations, (scene) =>
+            scene.getAttribute("data-starter-mobile-scene"),
+          ),
+        ).toEqual(fullstack ? ["native"] : ["hero", "native", "backend"]);
+        const fullstackIllustrations = server.querySelectorAll(
+          "[data-starter-fullstack-scene]",
+        );
+        expect(
+          Array.from(fullstackIllustrations, (scene) =>
+            scene.getAttribute("data-starter-fullstack-scene"),
+          ),
+        ).toEqual(fullstack ? ["hero", "web", "backend"] : []);
+        for (const illustration of [
+          ...stackIllustrations,
+          ...sourceIllustrations,
+          ...mobileIllustrations,
+          ...fullstackIllustrations,
+        ]) {
+          expect(illustration).toHaveAttribute("aria-hidden", "true");
+          expect(
+            illustration.querySelector(
+              "a, button, input, select, textarea, summary, iframe, audio[controls], video[controls], [tabindex], [contenteditable], [focusable='true']",
+            ),
+          ).toBeNull();
+        }
         expect(server.querySelector("[data-source-offer]")).toBeNull();
         expect(
           server.querySelectorAll('button[aria-live="polite"]'),
@@ -465,21 +516,27 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
     },
   );
 
-  it.each(["en", "fr"] as const)(
-    "hands the selected SKU and locale to the existing checkout without sending a price in %s",
-    async (locale) => {
+  it.each([
+    ["en", false],
+    ["fr", false],
+    ["en", true],
+    ["fr", true],
+  ] as const)(
+    "hands the selected SKU and locale to the existing checkout without sending a price in %s (Fullstack: %s)",
+    async (locale, fullstack) => {
+      const product = fullstack ? mobile.bundle : mobile;
       vi.mocked(createCheckoutSession).mockResolvedValue(
         "https://checkout.example.com/pay/synthetic",
       );
-      renderPage(locale);
+      renderPage(locale, fullstack);
       const card = document.getElementById("purchase")!;
       await act(async () =>
         fireEvent.click(
-          within(card).getByRole("button", { name: buyLabel(locale, mobile) }),
+          within(card).getByRole("button", { name: buyLabel(locale, product) }),
         ),
       );
       expect(createCheckoutSession).toHaveBeenCalledExactlyOnceWith(
-        { productSlug: "starter-pro-mobile", email: undefined, locale },
+        { productSlug: product.slug, email: undefined, locale },
         { signal: expect.any(AbortSignal) },
       );
     },
@@ -505,6 +562,15 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
 
   it("keeps concept artwork honest and exposes purchase, upgrade and native boundaries", () => {
     const { container } = renderPage();
+    const scene = container.querySelector(
+      '[data-starter-mobile-scene="hero"]',
+    )!;
+    expect(scene).toHaveAttribute("aria-hidden", "true");
+    expect(
+      scene.querySelector(
+        "a, button, input, select, textarea, summary, iframe, audio[controls], video[controls], [tabindex], [contenteditable], [focusable='true']",
+      ),
+    ).toBeNull();
     expect(
       container.querySelector('img[alt=""]')?.closest('[aria-hidden="true"]'),
     ).not.toBeNull();

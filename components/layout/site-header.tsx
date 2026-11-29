@@ -4,7 +4,7 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import * as React from "react";
 import { Link } from "@/lib/i18n/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
-import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { MobileMenuAppearance } from "@/components/appearance-controls";
 import { FooterPalette as SitePalettePicker } from "@/components/footer-palette";
 
@@ -18,11 +18,12 @@ import {
 } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
 import {
-  GITHUB_NAV_ITEM,
   MOBILE_BROWSE_NAV_ITEMS,
   PRIMARY_NAV_ITEMS,
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_SECONDARY_ITEMS,
+  PYCOLORS_NAV_ITEMS,
+  RESOURCE_MENU_GROUPS,
   RESOURCE_MENU_ITEMS,
   RESOURCE_NAV_ITEMS,
   type PrimaryMenu,
@@ -91,7 +92,6 @@ function ProductGroups({ activeHref, onNavigate }: NavigationContentProps) {
           <p className={styles.productGroupTitle}>{tSite(group.title)}</p>
           <ul aria-label={tSite(group.title)} className={styles.productList}>
             {group.items.map((item) => {
-              const Icon = item.icon;
               const current = activeHref === item.href;
               return (
                 <li key={item.href} className="min-w-0">
@@ -99,16 +99,8 @@ function ProductGroups({ activeHref, onNavigate }: NavigationContentProps) {
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "group/product-link rounded-md text-[13px] leading-5 transition-colors motion-reduce:transition-none hover:bg-surface-muted/60",
-                      styles.productLink,
-                      current && "bg-surface-muted/60",
-                      focusRing,
-                    )}
+                    className={cn(styles.productLink, focusRing)}
                   >
-                    <span className={styles.productIcon} aria-hidden="true">
-                      <Icon strokeWidth={1.5} className="size-4" />
-                    </span>
                     <span className={styles.productCopy}>
                       <span className={styles.productHeading}>
                         <span className={styles.productName}>
@@ -124,11 +116,6 @@ function ProductGroups({ activeHref, onNavigate }: NavigationContentProps) {
                         {tSite(item.description)}
                       </span>
                     </span>
-                    <ArrowUpRight
-                      className={styles.productDirection}
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                    />
                   </Link>
                 </li>
               );
@@ -148,7 +135,7 @@ function NavigationLinks({
   const tSite = useCopy();
 
   return (
-    <ul className="flex flex-wrap gap-1">
+    <ul className={styles.secondaryLinks}>
       {items.map((item) => (
         <li key={item.href}>
           <Link
@@ -166,11 +153,7 @@ function NavigationLinks({
                 : undefined
             }
             aria-current={activeHref === item.href ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 rounded-md px-2.5 py-2 text-[13px] leading-5 text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-surface-muted/60 hover:text-foreground lg:min-h-10 [@media(pointer:coarse)]:min-h-11",
-              activeHref === item.href && "bg-surface-muted/60 text-foreground",
-              focusRing,
-            )}
+            className={cn(styles.secondaryLink, focusRing)}
           >
             {tSite(item.label)}
             {item.href.startsWith("https://") && (
@@ -225,34 +208,14 @@ function DesktopNavigationMenu({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
+        data-active={active ? "true" : undefined}
         {...triggerProps}
-        className={cn(
-          "inline-flex min-h-8 items-center rounded-md px-2.5 py-1 text-[13px] leading-5 text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-surface-muted/60 hover:text-foreground [@media(pointer:coarse)]:min-h-11",
-          (open || active) && "bg-surface-muted/60 text-foreground",
-          focusRing,
-        )}
+        className={cn(styles.primaryLink, focusRing)}
       >
         {tSite(label)}
-        <ChevronDown
-          aria-hidden="true"
-          strokeWidth={1.5}
-          className={cn(
-            "ml-1.5 size-3 transition-transform duration-150 motion-reduce:transition-none",
-            open && "rotate-180",
-          )}
-        />
       </button>
-      <div
-        ref={panelRef}
-        id={panelId}
-        hidden={!open}
-        className={cn(
-          "absolute left-0 top-full mt-2 max-h-[calc(100dvh-var(--site-header-height)-1rem)] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-md border border-border-subtle bg-background shadow-soft",
-          menu === "products" ? styles.productPanel : "w-[22rem]",
-          styles.panel,
-        )}
-      >
-        {tSite(children)}
+      <div ref={panelRef} id={panelId} hidden={!open} className={styles.panel}>
+        <div className={styles.panelFrame}>{tSite(children)}</div>
       </div>
     </div>
   );
@@ -262,55 +225,59 @@ function ResourceLinks({ activeHref, onNavigate }: NavigationContentProps) {
   const tSite = useCopy();
 
   return (
-    <ul
-      aria-label={tSite("Learning and product updates")}
-      className="space-y-0.5 p-2"
-    >
-      {RESOURCE_MENU_ITEMS.map((item) => {
-        const Icon = item.icon;
-        const current = activeHref === item.href;
-        const external = item.href.startsWith("https://");
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              onClick={onNavigate}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              aria-description={tSite(
-                external ? "Opens in a new tab" : undefined,
-              )}
-              aria-current={current ? "page" : undefined}
-              className={cn(
-                "group/resource-link flex min-h-11 items-start gap-2.5 rounded-md px-3 py-2.5 transition-colors motion-reduce:transition-none hover:bg-surface-muted/60",
-                current && "bg-surface-muted/60",
-                focusRing,
-              )}
-            >
-              <Icon
-                aria-hidden="true"
-                strokeWidth={1.5}
-                className={cn(
-                  "mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover/resource-link:text-primary motion-reduce:transition-none",
-                  current && "text-primary",
-                )}
-              />
-              <span className="min-w-0">
-                <span className="flex items-center gap-1.5 text-[13px] leading-5 font-medium text-foreground">
-                  {tSite(item.label)}
-                  {external && (
-                    <ArrowUpRight className="size-3" aria-hidden="true" />
-                  )}
-                </span>
-                <span className="mt-0.5 block text-xs leading-5 font-normal text-muted-foreground">
-                  {tSite(item.description)}
-                </span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <div className={styles.resourceMenu}>
+      {RESOURCE_MENU_GROUPS.map((group) => (
+        <div key={group.title} className={styles.resourceGroup}>
+          <p className={styles.productGroupTitle}>{tSite(group.title)}</p>
+          <ul aria-label={tSite(group.title)} className={styles.resourceList}>
+            {group.items.map((item) => {
+              const current = activeHref === item.href;
+              const external = item.href.startsWith("https://");
+              return (
+                <li key={item.href} className="min-w-0">
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-description={tSite(
+                      external ? "Opens in a new tab" : undefined,
+                    )}
+                    aria-current={current ? "page" : undefined}
+                    className={cn(styles.resourceLink, focusRing)}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className={styles.resourceName}>
+                        {tSite(item.label)}
+                        {external && (
+                          <ArrowUpRight className="size-3" aria-hidden="true" />
+                        )}
+                      </span>
+                      <span className={styles.resourceDescription}>
+                        {tSite(item.description)}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <aside className={cn(styles.menuGuide, styles.resourceGuide)}>
+        <div>
+          <p className={styles.menuGuideEyebrow}>{tSite("PyColors")}</p>
+          <p className={styles.menuGuideTitle}>
+            {tSite("Source you can inspect")}
+          </p>
+        </div>
+        <NavigationLinks
+          items={PYCOLORS_NAV_ITEMS}
+          activeHref={activeHref}
+          onNavigate={onNavigate}
+        />
+      </aside>
+    </div>
   );
 }
 
@@ -334,6 +301,7 @@ export function SiteHeader({
   const mobileButtonRef = React.useRef<HTMLButtonElement>(null);
   const resources = [...RESOURCE_NAV_ITEMS, ...docsLinks].filter(
     (item, index, all) =>
+      !MOBILE_BROWSE_NAV_ITEMS.some((browse) => browse.href === item.href) &&
       all.findIndex((candidate) => candidate.href === item.href) === index,
   );
   const activeProductHref = getMostSpecificActiveHref(pathname, productHrefs);
@@ -343,7 +311,7 @@ export function SiteHeader({
   );
   const activeResourceHref = getMostSpecificActiveHref(
     pathname,
-    RESOURCE_MENU_ITEMS.map((item) => item.href),
+    [...RESOURCE_MENU_ITEMS, ...PYCOLORS_NAV_ITEMS].map((item) => item.href),
   );
   const activeMobileHref = getMostSpecificActiveHref(pathname, [
     ...productHrefs,
@@ -389,6 +357,7 @@ export function SiteHeader({
   return (
     <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <header
+        data-menu-open={openMenu !== null ? "true" : undefined}
         className={cn(
           styles.header,
           "site-frame fixed inset-x-0 top-0 z-50 border-b border-(--site-frame-line) transition-colors duration-200 motion-reduce:transition-none",
@@ -412,7 +381,7 @@ export function SiteHeader({
               <div
                 className={cn(
                   styles.headerBrand,
-                  "flex shrink-0 items-center gap-3 lg:min-w-40",
+                  "flex shrink-0 items-center gap-3",
                 )}
               >
                 {tSite(logo)}
@@ -422,7 +391,7 @@ export function SiteHeader({
                 aria-label={tSite("Primary")}
                 className={cn(
                   styles.primaryNavigation,
-                  "ml-4 hidden flex-1 items-center gap-1 text-[13px] font-medium lg:flex",
+                  "hidden flex-1 items-center lg:flex",
                 )}
               >
                 {PRIMARY_NAV_ITEMS.map((item) =>
@@ -434,12 +403,7 @@ export function SiteHeader({
                       aria-current={
                         activePrimaryHref === item.href ? "page" : undefined
                       }
-                      className={cn(
-                        "inline-flex min-h-8 items-center rounded-md px-2.5 py-1 text-[13px] leading-5 text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-surface-muted/60 hover:text-foreground [@media(pointer:coarse)]:min-h-11",
-                        activePrimaryHref === item.href &&
-                          "bg-surface-muted/60 text-foreground",
-                        focusRing,
-                      )}
+                      className={cn(styles.primaryLink, focusRing)}
                     >
                       {tSite(item.label)}
                     </Link>
@@ -471,43 +435,58 @@ export function SiteHeader({
                     >
                       {item.menu === "products" ? (
                         <>
-                          <div className="px-5 py-4">
-                            <ProductGroups
-                              activeHref={activeProductHref}
-                              onNavigate={onNavigate}
-                            />
+                          <div className={styles.menuBody}>
+                            <div className={styles.productMenu}>
+                              <ProductGroups
+                                activeHref={activeProductHref}
+                                onNavigate={onNavigate}
+                              />
+                              <aside
+                                className={cn(
+                                  styles.menuGuide,
+                                  styles.productGuide,
+                                )}
+                              >
+                                <div>
+                                  <p className={styles.menuGuideEyebrow}>
+                                    {tSite("One shared design system.")}
+                                  </p>
+                                  <p className={styles.menuGuideTitle}>
+                                    {tSite("Choose your starting point")}
+                                  </p>
+                                </div>
+                                <NavigationLinks
+                                  items={PRODUCT_MENU_SECONDARY_ITEMS}
+                                  activeHref={activeProductHref}
+                                  onNavigate={onNavigate}
+                                />
+                              </aside>
+                            </div>
                           </div>
-                          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border-subtle bg-surface/60 px-5 py-2">
-                            <NavigationLinks
-                              items={PRODUCT_MENU_SECONDARY_ITEMS}
-                              activeHref={activeProductHref}
-                              onNavigate={onNavigate}
-                            />
+                          <div className={styles.menuFooter}>
                             <div className="ml-auto shrink-0">
                               <SitePalettePicker />
                             </div>
                           </div>
                         </>
                       ) : (
-                        <>
+                        <div className={styles.menuBody}>
                           <ResourceLinks
                             activeHref={activeResourceHref}
                             onNavigate={onNavigate}
                           />
-                          <div className="border-t border-border-subtle bg-surface/60 px-2 py-1">
-                            <NavigationLinks
-                              items={[GITHUB_NAV_ITEM]}
-                              activeHref={null}
-                              onNavigate={onNavigate}
-                            />
-                          </div>
-                        </>
+                        </div>
                       )}
                     </DesktopNavigationMenu>
                   ),
                 )}
               </nav>
-              <div className="hidden items-center gap-2 lg:flex">
+              <div
+                className={cn(
+                  styles.headerActions,
+                  "hidden items-center lg:flex",
+                )}
+              >
                 <LanguageSwitcher />
                 {tSite(desktopActions)}
                 <Button
@@ -515,7 +494,7 @@ export function SiteHeader({
                   size="default"
                   className="site-primary-action rounded-md font-medium"
                 >
-                  <Link href="/starters">{tSite("Explore Pro")}</Link>
+                  <Link href="/starters">{tSite("Choose a starter")}</Link>
                 </Button>
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-2 lg:hidden">
@@ -528,11 +507,16 @@ export function SiteHeader({
                     aria-label={tSite("Open navigation menu")}
                     onClick={onMobileMenuOpen}
                     className={cn(
-                      "inline-flex size-11 items-center justify-center rounded-md border border-border-subtle bg-surface",
+                      styles.mobileTrigger,
+                      "inline-flex size-11 items-center justify-center",
                       focusRing,
                     )}
                   >
-                    <Menu aria-hidden="true" className="size-4" />
+                    <Menu
+                      aria-hidden="true"
+                      className="size-5"
+                      strokeWidth={1.5}
+                    />
                   </button>
                 </SheetTrigger>
               </div>
@@ -541,6 +525,12 @@ export function SiteHeader({
         </div>
         {tSite(secondaryNavigation)}
       </header>
+      <div
+        className={styles.pageBackdrop}
+        hidden={openMenu === null}
+        aria-hidden="true"
+        data-slot="navigation-backdrop"
+      />
       <SheetContent
         // The app's generic dialog CSS adds an offset and rounded corners.
         // This navigation sheet must cover the viewport at every text size.
@@ -601,7 +591,7 @@ export function SiteHeader({
             className="site-primary-action h-auto w-full whitespace-normal rounded-md text-center"
           >
             <Link href="/starters" onClick={onNavigate}>
-              {tSite("Explore Pro")}
+              {tSite("Choose a starter")}
             </Link>
           </Button>
         </div>

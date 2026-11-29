@@ -33,6 +33,7 @@ import {
 import { readBlockSource } from "@/lib/blocks/source.server";
 import { SiteText } from "@/components/site-text";
 import styles from "@/components/marketing/catalogue-hub.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const title = "PyColors Blocks — Copyable React application patterns";
 const description =
@@ -343,7 +344,8 @@ export default function BlocksPage() {
       className={`${styles.cataloguePage} ${styles.blocksPage}`}
     >
       <Container
-        className={`marketing-page-intro pt-24 pb-12 sm:pt-28 sm:pb-16 ${styles.productIntro}`}
+        className={`marketing-page-intro pt-24 pb-12 sm:pt-28 sm:pb-16 ${styles.productIntro} ${heroSurface.surface}`}
+        data-hero-surface="diffuse"
       >
         <UiSectionNav
           active="blocks"
@@ -509,8 +511,9 @@ export default function BlocksPage() {
         <Container>
           <div>
             <MarketingCtaPanel
+              gradient="blue"
               actions={
-                <MarketingActionGroup align="left">
+                <MarketingActionGroup align="center">
                   <MarketingLinkButton>
                     <Link href="/starters">{tSite("Compare Starters")}</Link>
                   </MarketingLinkButton>
@@ -521,13 +524,12 @@ export default function BlocksPage() {
                   </MarketingLinkButton>
                 </MarketingActionGroup>
               }
-              align="left"
+              align="center"
               description={tSite(
                 "Use Blocks when you want one pattern in an existing application. Choose Starter Free or Starter Pro when you need a broader SaaS foundation instead of assembling screens one at a time.",
               )}
               title={tSite("Need the complete application foundation?")}
               titleId="blocks-starters-title"
-              className={styles.blocksClosing}
             />
           </div>
         </Container>

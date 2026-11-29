@@ -239,7 +239,7 @@ export function StarterProFoundations({
   }
 
   return (
-    <div className={styles.foundationStory}>
+    <div className={styles.foundationStory} data-scroll-story>
       <div className={styles.foundationIntro}>{tSite(introduction)}</div>
       <div ref={journeyRef} className={styles.foundationJourney}>
         <div ref={stageRef} className={styles.foundationSticky}>

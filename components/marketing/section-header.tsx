@@ -44,8 +44,10 @@ export function MarketingSectionHeader({
 
   return (
     <div
+      data-marketing-reveal
       className={cn(
         "mb-10 sm:mb-12",
+        styles.editorialSection,
         isCentered
           ? "mx-auto max-w-3xl text-center"
           : "flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-8",

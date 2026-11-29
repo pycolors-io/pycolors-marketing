@@ -2987,7 +2987,6 @@
 }
 
 .productPage .foundationTileAction {
-  min-height: 2.75rem;
   margin-block: 1.25rem 1.5rem;
   border-color: var(--primary);
   border-radius: 100px;
@@ -3380,7 +3379,6 @@
 }
 
 .productPage .studioAction {
-  min-height: 2.75rem;
   margin-top: 1.75rem;
   padding-inline: 1.25rem;
   border-radius: 100px;
@@ -4381,8 +4379,6 @@
 }
 
 .productPage .offerActions :global([data-slot="button"]) {
-  min-height: 3rem;
-  padding: 0.75rem 1.25rem;
   border-radius: 100px;
 }
 
@@ -4668,8 +4664,6 @@
 }
 
 .productPage .closingCta :global(.site-primary-action) {
-  min-height: 3rem;
-  padding: 0.875rem 1.5rem;
   border-radius: 100px;
 }
 
@@ -5408,7 +5402,7 @@
 }
 
 :global(html[data-site-palette="monochrome"]) .productIllustration {
-  filter: grayscale(1) drop-shadow(0 18px 22px rgb(0 0 0 / 10%));
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 10%));
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

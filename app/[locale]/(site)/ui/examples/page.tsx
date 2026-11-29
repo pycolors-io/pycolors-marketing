@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { Badge, cn } from "@pycolors/ui";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { SiteButton as Button } from "@/components/site-button";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { getUiExplorerUrl } from "@/lib/docs/ui-explorer";
@@ -381,56 +382,58 @@ export default function ExamplesPage() {
           active="examples"
           breadcrumb={<MarketingBreadcrumb route="/ui/examples" />}
         />
-        <PageHero
-          className={styles.hero}
-          variant="compact"
-          align="left"
-          contentClassName="mx-0 max-w-4xl"
-          badges={[{ label: "PyColors UI / Examples", variant: "outline" }]}
-          title={tSite("See the components become a product.")}
-          description={tSite(
-            "Explore a dashboard, project workflows and account screens built with PyColors UI. Try the runnable Starter Free demo, inspect the source and bring the parts you need into your own app.",
-          )}
-          actions={
-            <>
-              <Button
-                size="lg"
-                asChild
-                className={`site-primary-action ${actionClass}`}
-              >
-                <Link href="#example-screens">
-                  {tSite("Explore the screens")}
-                  {tSite("  ")}
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                asChild
-                variant="outline"
-                className={actionClass}
-              >
-                <a
-                  href={AVAILABLE_NOW.demoHref}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={tSite("Open live demo (opens in a new tab)")}
+        <div className={heroSurface.surface} data-hero-surface="diffuse">
+          <PageHero
+            className={styles.hero}
+            variant="compact"
+            align="left"
+            contentClassName="mx-0 max-w-4xl"
+            badges={[{ label: "PyColors UI / Examples", variant: "outline" }]}
+            title={tSite("See the components become a product.")}
+            description={tSite(
+              "Explore a dashboard, project workflows and account screens built with PyColors UI. Try the runnable Starter Free demo, inspect the source and bring the parts you need into your own app.",
+            )}
+            actions={
+              <>
+                <Button
+                  size="lg"
+                  asChild
+                  className={`site-primary-action ${actionClass}`}
                 >
-                  {tSite("Open live demo")}
-                  {tSite("  ")}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            </>
-          }
-          extra={
-            <p className="text-xs leading-6 text-muted-foreground">
-              {tSite(
-                "Six screens · Full source code · Demo data · No account required",
-              )}
-            </p>
-          }
-        />
+                  <Link href="#example-screens">
+                    {tSite("Explore the screens")}
+                    {tSite("  ")}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  asChild
+                  variant="outline"
+                  className={actionClass}
+                >
+                  <a
+                    href={AVAILABLE_NOW.demoHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={tSite("Open live demo (opens in a new tab)")}
+                  >
+                    {tSite("Open live demo")}
+                    {tSite("  ")}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </Button>
+              </>
+            }
+            extra={
+              <p className="text-xs leading-6 text-muted-foreground">
+                {tSite(
+                  "Six screens · Full source code · Demo data · No account required",
+                )}
+              </p>
+            }
+          />
+        </div>
         <MarketingSectionShell
           divider="pattern"
           id="example-screens"

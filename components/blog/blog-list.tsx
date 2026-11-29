@@ -1,3 +1,4 @@
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { ArticleCard } from "@/components/blog/article-card";
 import { BlogPost } from "@/types/blog";
@@ -11,14 +12,17 @@ export function BlogList({ posts }: BlogListProps) {
 
   if (posts.length === 0) {
     return (
-      <div className="rounded-[5px] border border-border-subtle bg-surface p-6 text-sm text-muted-foreground shadow-soft">
+      <div
+        data-resource-tone="plain"
+        className={`${resourceStyles.panel} rounded-[5px] border border-border-subtle p-6 text-sm text-muted-foreground`}
+      >
         {tSite("No articles found yet.")}
       </div>
     );
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <ArticleCard key={post.slug} post={post} />
       ))}

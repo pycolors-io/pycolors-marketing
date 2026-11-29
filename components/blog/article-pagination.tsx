@@ -1,3 +1,4 @@
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -27,7 +28,8 @@ export function ArticlePagination({ previous, next }: ArticlePaginationProps) {
           <Link
             key={post.slug}
             href={post.url}
-            className="group flex flex-col gap-3 rounded-lg border border-border-subtle p-5 transition-colors hover:bg-surface-muted/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            data-resource-tone="plain"
+            className={`${resourceStyles.panel} group flex flex-col gap-3 rounded-lg border border-border-subtle p-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
           >
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               <Icon className="size-3.5" aria-hidden="true" />

@@ -22,6 +22,7 @@ import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 import {
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_SECONDARY_ITEMS,
+  PYCOLORS_NAV_ITEMS,
   RESOURCE_MENU_ITEMS,
 } from "@/lib/layout.shared";
 
@@ -147,17 +148,14 @@ afterEach(async () => {
 });
 
 describe("Shared navigation in documentation", () => {
-  it("links the brand home and Docs separately while retaining shared navigation and search", () => {
+  it("uses the marketing brand and global navigation with search in the mobile Docs row", () => {
     render(<Fixture />);
     const logo = screen.getByRole("link", { name: "PyColors" });
     expect(logo).toHaveAttribute("href", "/");
     expect(logo).toHaveTextContent("PyColors");
-    const docsHome = within(logo.parentElement!).getByRole("link", {
-      name: "Docs",
-    });
-    expect(docsHome).toHaveAttribute("href", "/docs");
-    expect(docsHome).toHaveTextContent("Docs");
-    expect(logo).not.toContainElement(docsHome);
+    expect(
+      within(logo.parentElement!).queryByRole("link", { name: "Docs" }),
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: "PyColors Docs" }),
     ).not.toBeInTheDocument();
@@ -166,17 +164,10 @@ describe("Shared navigation in documentation", () => {
       [...primary.children].map(
         (item) => item.querySelector("button")?.textContent ?? item.textContent,
       ),
-    ).toEqual([
-      "Products",
-      "Services",
-      "Docs",
-      "Resources",
-      "Demos",
-      "Pricing",
-    ]);
+    ).toEqual(["Products", "Pricing", "Docs", "Resources"]);
     expect(
-      within(primary).getByRole("link", { name: "Demos" }),
-    ).toHaveAttribute("href", "/demo");
+      within(primary).queryByRole("link", { name: "Demos" }),
+    ).not.toBeInTheDocument();
     expect(within(primary).getByRole("link", { name: "Docs" })).toHaveAttribute(
       "href",
       "/docs",
@@ -187,13 +178,22 @@ describe("Shared navigation in documentation", () => {
     expect(
       screen.queryByRole("button", { name: "Docs" }),
     ).not.toBeInTheDocument();
+    const globalRow = within(primary.parentElement!);
     expect(
-      screen.getAllByRole("button", { name: "Search documentation" }),
-    ).toHaveLength(2);
-    expect(screen.getByRole("link", { name: "Explore Pro" })).toHaveAttribute(
-      "href",
-      "/starters",
-    );
+      globalRow.queryByRole("button", { name: "Search documentation" }),
+    ).not.toBeInTheDocument();
+    expect(
+      globalRow.queryByRole("button", { name: "Use with my AI" }),
+    ).not.toBeInTheDocument();
+    const docsRow = document.querySelector("[data-docs-context]")!;
+    expect(
+      [...docsRow.querySelectorAll("button")].map(
+        (button) => button.textContent,
+      ),
+    ).toEqual(["Documentation", "Search documentation"]);
+    expect(
+      screen.getByRole("link", { name: "Choose a starter" }),
+    ).toHaveAttribute("href", "/starters");
   });
 
   it("uses the same product and resource destinations as marketing", () => {
@@ -216,8 +216,16 @@ describe("Shared navigation in documentation", () => {
       resources.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toEqual([
       ...RESOURCE_MENU_ITEMS.map((item) => item.href),
-      "https://github.com/pycolors",
+      ...PYCOLORS_NAV_ITEMS.map((item) => item.href),
     ]);
+    expect(resources.getByRole("link", { name: /^Demos/ })).toHaveAttribute(
+      "href",
+      "/demo",
+    );
+    expect(resources.getByRole("link", { name: /^Services/ })).toHaveAttribute(
+      "href",
+      "/services",
+    );
   });
 
   it.each(["/docs", "/docs/ui/button", "/docs/starter-pro/billing"])(
@@ -233,8 +241,8 @@ describe("Shared navigation in documentation", () => {
         "href",
         "/docs",
       );
-      expect(trigger()).not.toHaveClass("bg-surface-muted/60");
-      expect(trigger("Resources")).not.toHaveClass("bg-surface-muted/60");
+      expect(trigger()).not.toHaveAttribute("data-active");
+      expect(trigger("Resources")).not.toHaveAttribute("data-active");
     },
   );
 
@@ -305,6 +313,12 @@ describe("Shared navigation in documentation", () => {
     expect(nav.getByRole("link", { name: "Docs" })).toHaveAttribute(
       "aria-current",
       "page",
+    );
+    expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
+    expect(nav.getAllByRole("link", { name: "Demos" })).toHaveLength(1);
+    expect(nav.getByRole("link", { name: "Choose a starter" })).toHaveAttribute(
+      "href",
+      "/starters",
     );
     const settings = within(nav.getByRole("region", { name: "Appearance" }));
     fireEvent.click(settings.getByRole("button", { name: "Dark theme" }));

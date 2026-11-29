@@ -91,10 +91,8 @@
 }
 .section .implementationAction {
   display: inline-flex;
-  min-height: 2.875rem;
   justify-content: center;
   margin-top: auto;
-  padding: 0.75rem 1.25rem;
   border: 1px solid var(--foreground);
   border-radius: 100px;
   background: var(--foreground);
@@ -124,6 +122,177 @@
   }
   .section .implementationAction,
   .section .implementationAction:hover {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}
+
+/* Product and pricing services share the same editorial treatment. */
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationHeading {
+  display: block;
+  max-width: 64rem;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationHeading
+  h2 {
+  max-width: 23ch;
+  margin-inline: auto;
+  font-size: clamp(2.125rem, 4.7vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationHeading
+  p {
+  max-width: 60ch;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationGrid {
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationCard {
+  --starter-pro-ink: var(--foreground);
+  --starter-pro-copy: var(--muted-foreground);
+  --starter-pro-action: var(--primary);
+  --starter-pro-action-hover: color-mix(
+    in srgb,
+    var(--primary) 88%,
+    var(--foreground)
+  );
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2rem);
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationIdentity {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationOffer
+  h3 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 3.2vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationPrice {
+  margin-top: 1.75rem;
+  font-size: clamp(2.25rem, 3.7vw, 3.25rem);
+  font-weight: 500;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationFeatures {
+  margin-block: 1.75rem;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .implementationDelivery {
+  padding: clamp(1.125rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationAction {
+  width: auto;
+  align-self: flex-start;
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+:global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+  .section
+  .implementationAction:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: none) {
+  :global(html[data-site-palette="pycolors"])
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="neutral"] {
+    --background: #e8f5ed;
+    --foreground: #173e3b;
+    --muted-foreground: #45635f;
+    --border-subtle: #bcd7d0;
+    --primary: #174f49;
+    --primary-foreground: #ffffff;
+    --ring: #174f49;
+    background: linear-gradient(145deg, #e8f5ed, #e0edf7);
+  }
+  :global(html[data-site-palette="pycolors"])
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="ink"] {
+    --background: #293d77;
+    --foreground: #ffffff;
+    --muted-foreground: #edf1ff;
+    --border-subtle: #ffffff38;
+    --primary: #ffffff;
+    --primary-foreground: #293d77;
+    --ring: #ffffff;
+    background: linear-gradient(145deg, #493480, #1f4f8b);
+  }
+  :global(html[data-site-palette="monochrome"])
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="neutral"] {
+    --background: #ffffff;
+    --foreground: #17171b;
+    --muted-foreground: #62626b;
+    --border-subtle: #dedee2;
+    --primary: #17171b;
+    --primary-foreground: #ffffff;
+    --ring: #17171b;
+    background: var(--background);
+  }
+  :global(html[data-site-palette="monochrome"])
+    :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone="ink"] {
+    --background: #17171b;
+    --foreground: #ffffff;
+    --muted-foreground: #c8c8d0;
+    --border-subtle: #3b3b43;
+    --primary: #ffffff;
+    --primary-foreground: #17171b;
+    --ring: #ffffff;
+    background: var(--background);
+  }
+}
+
+@media (forced-colors: active) {
+  :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .implementationCard[data-card-tone] {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --primary: LinkText;
+    --primary-foreground: Canvas;
+    --ring: Highlight;
+    background: Canvas;
+    color: CanvasText;
+  }
+  :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .section
+    .implementationAction,
+  :global(:is([data-starter-product="starter-pro"], [data-pricing-page]))
+    .section
+    .implementationAction:hover {
     border-color: ButtonText;
     background: ButtonFace;
     color: ButtonText;

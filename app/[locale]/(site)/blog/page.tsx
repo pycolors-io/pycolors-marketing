@@ -1,3 +1,4 @@
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
@@ -69,16 +70,18 @@ export default function BlogPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} bg-background text-foreground`}
+      className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
+      data-resource-page="blog"
     >
       <MarketingHeroBand tone="cool">
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route="/blog" />
           <div className={styles.intro}>
             <PageHero
+              className={resourceStyles.hero}
               variant="compact"
-              align="left"
-              contentClassName="mx-0 max-w-3xl"
+              align="center"
+              contentClassName="mx-auto max-w-5xl"
               badges={[{ label: "Blog", variant: "outline" }]}
               title={tSite("Technical articles for developers")}
               description={tSite(
@@ -115,7 +118,8 @@ export default function BlogPage() {
             />
             <aside
               aria-label={tSite("About the blog")}
-              className={`${styles.introNote} lg:mb-1`}
+              className={`${styles.introNote} ${resourceStyles.panel} lg:mb-1`}
+              data-resource-tone="plain"
             >
               <div
                 className={styles.introArt}
@@ -157,7 +161,9 @@ export default function BlogPage() {
             className={`${styles.featuredChapter} scroll-mt-24`}
             aria-labelledby="featured-title"
           >
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:mb-8">
+            <div
+              className={`${resourceStyles.heading} mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:mb-8`}
+            >
               <h2
                 id="featured-title"
                 className="font-brand text-[28px] font-semibold leading-[1.2] tracking-heading sm:text-[32px] lg:text-4xl"
@@ -198,8 +204,9 @@ export default function BlogPage() {
           aria-labelledby="latest-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="latest-title"
-            align="left"
+            align="center"
             title={tSite("Latest articles")}
             description={tSite(
               "Explore the complete archive, or follow a topic that matters to your product.",
@@ -207,7 +214,10 @@ export default function BlogPage() {
           />
           <div className="grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
             <BlogSidebar categories={categories} tags={tags} posts={posts} />
-            <div className={styles.articleArchive}>
+            <div
+              className={`${styles.articleArchive} ${resourceStyles.panel}`}
+              data-resource-tone="plain"
+            >
               <div className="flex items-center justify-between gap-4 border-b border-border-subtle px-3 py-4 text-xs text-muted-foreground sm:px-5">
                 <span>
                   {tSite("All articles")}
@@ -250,8 +260,9 @@ export default function BlogPage() {
           aria-labelledby="blog-next-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="blog-next-title"
-            align="left"
+            align="center"
             title={tSite("Build on what you learn.")}
             description={tSite(
               "Explore the interface first, or start with connected SaaS foundations.",
@@ -266,7 +277,10 @@ export default function BlogPage() {
           <div
             className={`${styles.nextSteps} grid rounded-lg border border-border-subtle md:grid-cols-2`}
           >
-            <div className={styles.nextStepCard}>
+            <div
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="mint"
+            >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-brand text-lg font-semibold tracking-normal">
                   {tSite("Starter Free")}
@@ -288,7 +302,10 @@ export default function BlogPage() {
                 </Button>
               </div>
             </div>
-            <div className={styles.nextStepCard}>
+            <div
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="ink"
+            >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-brand text-lg font-semibold tracking-normal">
                   {tSite("Starter Pro")}

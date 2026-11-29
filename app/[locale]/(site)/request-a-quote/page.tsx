@@ -11,6 +11,7 @@ import { QuoteRequestForm } from "@/components/quotes/quote-request-form";
 import { QUOTE_SERVICES } from "@/lib/products/project-services";
 import { quoteService } from "@/lib/quotes/quote-request";
 import styles from "@/components/quotes/quote-request.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "Discuss a custom SaaS application, business tool or Starter Pro engagement. Share your project and receive a scoped proposal from PyColors.";
@@ -41,39 +42,44 @@ export default async function QuoteRequestPage({
   const initialService = quoteService(params.service);
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className={`marketing-page-intro ${styles.introContainer}`}>
-        <MarketingBreadcrumb route="/request-a-quote" />
-        <div className={styles.heroLayout}>
-          <PageHero
-            className={styles.hero}
-            variant="compact"
-            align="left"
-            contentClassName="mx-0 max-w-4xl"
-            badges={[{ label: "PyColors Services" }]}
-            title={tSite("A clear scope for your next product.")}
-            description={tSite(
-              "Tell us what you’re building. We’ll review your workflow, define the deliverables and prepare a written proposal.",
-            )}
-          />
-          <div className={styles.briefVisual} aria-hidden="true">
-            <div className={styles.briefBackdrop} />
-            <div className={styles.briefPaper}>
-              <span className={styles.briefIcon}>
-                <FileText strokeWidth={1.5} />
-              </span>
-              <span className={styles.briefRule} />
-              <span className={styles.briefLine} />
-              <span className={styles.briefLine} />
-              <span className={styles.briefLine} />
-              <div className={styles.briefTiles}>
-                <span />
-                <span />
-                <span />
+      <Container className={styles.introContainer}>
+        <div
+          data-hero-surface="diffuse"
+          className={`marketing-page-intro ${heroSurface.surface}`}
+        >
+          <MarketingBreadcrumb route="/request-a-quote" />
+          <div className={styles.heroLayout}>
+            <PageHero
+              className={styles.hero}
+              variant="compact"
+              align="left"
+              contentClassName="mx-0 max-w-4xl"
+              badges={[{ label: "PyColors Services" }]}
+              title={tSite("A clear scope for your next product.")}
+              description={tSite(
+                "Tell us what you’re building. We’ll review your workflow, define the deliverables and prepare a written proposal.",
+              )}
+            />
+            <div className={styles.briefVisual} aria-hidden="true">
+              <div className={styles.briefBackdrop} />
+              <div className={styles.briefPaper}>
+                <span className={styles.briefIcon}>
+                  <FileText strokeWidth={1.5} />
+                </span>
+                <span className={styles.briefRule} />
+                <span className={styles.briefLine} />
+                <span className={styles.briefLine} />
+                <span className={styles.briefLine} />
+                <div className={styles.briefTiles}>
+                  <span />
+                  <span />
+                  <span />
+                </div>
               </div>
+              <span className={styles.briefAccent}>
+                <Workflow strokeWidth={1.5} />
+              </span>
             </div>
-            <span className={styles.briefAccent}>
-              <Workflow strokeWidth={1.5} />
-            </span>
           </div>
         </div>
         <div className={styles.layout}>

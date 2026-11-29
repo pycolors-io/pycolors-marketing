@@ -9,11 +9,16 @@ const require = createRequire(new URL("../package.json", import.meta.url));
 const sharp = createRequire(require.resolve("next/package.json"))("sharp");
 const publicFile = (name) => new URL(`../public/${name}`, import.meta.url);
 
+function symbolPath() {
+  const { path, transform, fillRule } = MARKETING_BRAND.symbol;
+  return `<path d="${path}" transform="${transform}" fill="currentColor" fill-rule="${fillRule}"/>`;
+}
+
 function svg({ rounded = false, maskable = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="${rounded ? 14 : 0}" fill="#6A30D4"/>
-  <g transform="translate(32 32) scale(${maskable ? 1.25 : 1.6}) translate(-13 -13)">
-    <path d="${MARKETING_BRAND.mark.path}" fill="#FFFFFF"/>
+  <g transform="translate(32 32) scale(${maskable ? 1.4 : 1.9}) translate(-12 -12)" color="#FFFFFF">
+    ${symbolPath()}
   </g>
 </svg>
 `;
@@ -32,25 +37,25 @@ await writeFile(
 // A transparent, monochrome SVG for using the symbol independently of the wordmark.
 await writeFile(
   publicFile("pycolors-symbol.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="${MARKETING_BRAND.mark.viewBox}">
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="${MARKETING_BRAND.symbol.viewBox}">
   <title>PyColors</title>
-  <path d="${MARKETING_BRAND.mark.path}" fill="currentColor"/>
+  ${symbolPath()}
 </svg>
 `,
 );
 
-// The Explorer's transparent manager/preview mark shares the canonical path.
+// Explorer's transparent mark shares the canonical symbol and tab icon.
 await writeFile(
   new URL(
     "../../../packages/ui/.storybook/public/pycolors-symbol.svg",
     import.meta.url,
   ),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARKETING_BRAND.mark.viewBox}" width="17" height="17" fill="none">
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARKETING_BRAND.symbol.viewBox}" width="17" height="17" fill="none">
   <style>
-    path { fill: #6a30d4; }
-    @media (prefers-color-scheme: dark) { path { fill: #a78bfa; } }
+    svg { color: #6a30d4; }
+    @media (prefers-color-scheme: dark) { svg { color: #a78bfa; } }
   </style>
-  <path d="${MARKETING_BRAND.mark.path}"/>
+  ${symbolPath()}
 </svg>
 `,
 );

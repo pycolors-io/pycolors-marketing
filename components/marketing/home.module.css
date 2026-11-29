@@ -238,6 +238,14 @@
   flex-direction: column;
 }
 
+.heroIntroduction {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .heroCopy,
 .heroContent {
   min-width: 0;
@@ -601,20 +609,21 @@
 .section {
   scroll-margin-top: 6rem;
   border-top: 0;
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 .sectionHeader {
   margin-bottom: 2rem;
 }
 .sectionHeader h2 {
   max-width: 23ch;
-  font-size: clamp(1.875rem, 3.4vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  font-weight: 650;
+  font-size: clamp(2.125rem, 4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 600;
 }
 .sectionHeader p {
   max-width: 42rem;
+  font-size: 1rem;
   text-wrap: pretty;
   line-height: 1.8;
 }
@@ -743,7 +752,7 @@
   --marketing-canvas: var(--background);
   --card-foreground: var(--foreground);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
+  border-radius: var(--site-radius-panel);
   background: var(--background);
   color: var(--foreground);
 }
@@ -784,8 +793,8 @@
   min-width: 0;
 }
 .foundationVisual > div {
-  height: 16rem;
-  padding: 1.5rem;
+  height: 12rem;
+  padding: 1.25rem;
 }
 .foundationCard > div:last-child {
   flex: 0 0 auto;
@@ -798,87 +807,6 @@
   padding-inline: 0;
   color: var(--foreground);
   font-size: 0.75rem;
-}
-.foundationCard:first-child {
-  --background: #111114;
-  --foreground: #ffffff;
-  --muted-foreground: #c2c2ca;
-  --border-subtle: #303036;
-  --primary: #ffffff;
-  --ring: #ffffff;
-}
-.foundationCard:first-child h3 {
-  font-size: clamp(2rem, 3.5vw, 3.25rem);
-}
-.foundationCard:first-child > div:nth-child(2) {
-  --background: var(--home-preview-background);
-  --foreground: var(--home-preview-foreground);
-  --muted-foreground: var(--home-preview-muted);
-  --primary: var(--home-preview-primary);
-  --primary-foreground: var(--home-preview-primary-ink);
-  --border-subtle: var(--home-preview-border);
-  flex: 1;
-  display: grid;
-  align-items: center;
-  background: #202025;
-}
-.foundationCard:first-child .foundationVisual > div {
-  min-height: 20rem;
-}
-@media (min-width: 64rem) {
-  .foundationScroll .foundations {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-  .foundationCard:first-child {
-    grid-row: span 2;
-  }
-  .foundationCard:not(:first-child) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    grid-template-rows: 1fr auto;
-  }
-  .foundationCard:not(:first-child) > div:first-child {
-    align-self: center;
-    padding: 1.75rem;
-  }
-  .foundationCard:not(:first-child) > div:nth-child(2) {
-    display: grid;
-    align-items: center;
-  }
-  .foundationCard:not(:first-child) .foundationVisual > div {
-    padding: 1rem;
-    height: 18rem;
-  }
-  .foundationCard:not(:first-child) > div:last-child {
-    grid-column: 1 / -1;
-    padding-inline: 1.75rem;
-  }
-  .foundationCard:not(:first-child) > div:last-child ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.25rem;
-  }
-  .foundationCard:not(:first-child) > div:last-child li {
-    border: 0;
-  }
-}
-@media (forced-colors: active) {
-  .foundationCard:first-child {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --border-subtle: CanvasText;
-    --primary: LinkText;
-  }
-  .foundationCard:first-child > div:nth-child(2),
-  .foundationCard > div:nth-child(2) {
-    background: Canvas;
-  }
-  .foundationHeader a[data-slot="button"] {
-    border-color: ButtonText;
-    background: ButtonFace;
-    color: ButtonText;
-  }
 }
 .starters {
   display: grid;
@@ -1684,7 +1612,7 @@
 }
 .themeChapter .themeTeaser {
   background: var(--background);
-  box-shadow: 0 20px 64px rgb(24 34 70 / 12%);
+  box-shadow: none;
 }
 @media (forced-colors: active) {
   .themeChapter .themeTeaser {
@@ -1950,11 +1878,23 @@
     var(--journey-page-gutter),
     calc((100vw - var(--site-frame-width)) / 2 + var(--journey-page-gutter))
   );
-  --journey-card-width: min(calc(100vw - 3rem), max(24rem, 28vw));
+  --journey-card-width: min(calc(100vw - 3rem), max(26rem, 32vw));
   position: relative;
 }
 .productJourneyStage {
+  top: calc(var(--site-header-height) + 1rem);
   padding-block: 0.5rem;
+  background: var(--journey-canvas);
+}
+.productJourneyTrack {
+  position: relative;
+}
+.productJourneyTrack[data-scroll-linked="true"] > .productJourneyStage {
+  position: sticky;
+}
+.productJourneyTrack[data-scroll-linked="true"] .productRail {
+  scroll-snap-type: none;
+  scrollbar-width: none;
 }
 .productJourney .sectionHeader {
   width: 100%;
@@ -1964,12 +1904,14 @@
 }
 .productJourney .sectionHeader h2 {
   max-width: 20ch;
+  margin-inline: auto;
   font-size: clamp(2.25rem, 4.8vw, 4.5rem);
   line-height: 1.03;
   letter-spacing: -0.05em;
 }
 .productJourney .sectionHeader p {
   max-width: 52ch;
+  margin-inline: auto;
   color: var(--muted-foreground);
 }
 @media (min-width: 40rem) {
@@ -2046,12 +1988,14 @@
   height: 1rem;
 }
 .productRail {
-  width: 100%;
+  width: var(--journey-viewport-width, 100%);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y pinch-zoom;
   scrollbar-width: thin;
   scrollbar-color: var(--journey-ink) transparent;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--journey-gutter);
   padding: 0 var(--journey-gutter) 1.25rem;
 }
 .productJourney .startingPoints {
@@ -2079,9 +2023,10 @@
   gap: 1rem;
   padding: clamp(1.5rem, 2.5vw, 2rem);
   border-color: #303034;
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
   background: var(--background);
   color: var(--foreground);
+  scroll-snap-align: start;
   transform: none;
   box-shadow: none;
 }
@@ -2103,7 +2048,8 @@
   margin-top: 0;
 }
 .productJourney .productDescription > p:last-child {
-  color: #e1e1e4;
+  color: #c4c4ca;
+  font-size: 0.875rem;
 }
 .productJourney .productVisual {
   position: relative;
@@ -2134,6 +2080,53 @@
   margin-top: 0;
   padding: 1rem var(--journey-gutter);
   border-top: 1px solid var(--home-card-border);
+}
+.productJourneyProgress {
+  height: 2px;
+  margin: 0 var(--journey-gutter) 0.5rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--journey-ink) 18%, var(--journey-canvas));
+}
+.productJourneyProgress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--journey-ink);
+  transform-origin: left;
+}
+@media (min-width: 64rem) {
+  .productJourney .startingPoint {
+    min-height: 28rem;
+    padding: 1.5rem;
+  }
+  .productJourney .productVisual {
+    height: clamp(8rem, 20vh, 13rem);
+    min-height: 8rem;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .productJourneyTrack[data-scroll-linked="true"] .startingPoint {
+    transition: opacity 240ms ease;
+  }
+  .productJourneyTrack[data-scroll-linked="true"]
+    .startingPoint[data-home-active="false"] {
+    opacity: 0.88;
+  }
+  .productJourneyTrack[data-scroll-linked="true"] .productVisual {
+    transform: translateY(0.625rem) scale(0.95);
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .productJourneyTrack[data-scroll-linked="true"]
+    .startingPoint[data-home-active="true"]
+    .productVisual,
+  .productJourneyTrack[data-scroll-linked="true"]
+    .startingPoint:focus-within
+    .productVisual {
+    transform: none;
+  }
+  .productJourneyTrack[data-scroll-linked="true"] .startingPoint:focus-within {
+    opacity: 1;
+  }
 }
 @media (forced-colors: active) {
   .productJourney {
@@ -2210,7 +2203,7 @@
   overflow: hidden;
   padding: 0;
   border: 0;
-  border-radius: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 0.75rem;
 }
 .freeStarterCard {
   --background: #ffffff;
@@ -2305,12 +2298,7 @@
   line-height: 1.75;
 }
 .proCard .starterMedia {
-  background: radial-gradient(
-    ellipse at 65% 35%,
-    #2059bf,
-    #0a204e 65%,
-    #101321
-  );
+  background: #171719;
 }
 .starterDetails {
   display: grid;
@@ -2413,20 +2401,171 @@
   }
 }
 
-/* Page scrolling completes the horizontal story before releasing the next chapter. */
-.productJourneyStage {
-  top: calc(var(--site-header-height) + 1rem);
-  background: var(--journey-canvas);
+/* PyColors keeps its brand color; Monochrome keeps the same composition. */
+:global(html[data-site-palette="pycolors"])
+  .heroActions
+  :global(.site-primary-action) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
-.productJourney[data-scroll-linked="true"] .productJourneyStage {
-  position: sticky;
+:global(html[data-site-palette="pycolors"])
+  .heroActions
+  :global(.site-primary-action):hover {
+  background: var(--brand-primary-hover);
 }
-@media (min-width: 64rem) {
-  .productJourney .productVisual {
-    height: clamp(8rem, 22vh, 14rem);
-    min-height: 8rem;
+:global(html[data-site-palette="pycolors"]) .connectedProduct {
+  background: var(--marketing-lilac);
+}
+:global(html[data-site-palette="pycolors"])
+  .connectedProduct[data-native-product="starter-pro-fullstack"] {
+  background: var(--marketing-peach);
+}
+:global(html[data-site-palette="pycolors"]) .connectedPrimary,
+:global(html[data-site-palette="pycolors"])
+  .foundationHeader
+  a[data-slot="button"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+:global(html[data-site-palette="pycolors"]) .connectedPrimary:hover,
+:global(html[data-site-palette="pycolors"])
+  .foundationHeader
+  a[data-slot="button"]:hover {
+  background: var(--brand-primary-hover);
+}
+:global(html[data-site-palette="pycolors"]) .foundationScroll {
+  --scroll-canvas: var(--marketing-lilac);
+}
+:global(html[data-site-palette="pycolors"]) .freeStarterCard {
+  --home-button-fill: #6b2fd4;
+  --home-button-ink: #ffffff;
+}
+:global(html[data-site-palette="pycolors"]) .proCard .starterMedia {
+  background: radial-gradient(
+    ellipse at 65% 35%,
+    #2059bf,
+    #0a204e 65%,
+    #101321
+  );
+}
+:global(html[data-site-palette="pycolors"]) .themeChapter .themeTeaser {
+  background: var(--marketing-lilac);
+}
+
+/* Neutral roles include tinted canvases and focus, not only primary actions. */
+:global(html[data-site-palette="monochrome"]) .colorChapter {
+  --scroll-canvas: var(--surface-muted);
+  --scroll-ink: var(--foreground);
+}
+:global(html[data-site-palette="monochrome"]) .journeySection {
+  --home-card-border: #303030;
+}
+:global(html[data-site-palette="monochrome"]) .productJourney .startingPoint {
+  --background: #111111;
+  --muted-foreground: #c4c4c4;
+  border-color: #303030;
+}
+:global(html[data-site-palette="monochrome"]) .productJourney .productHeading p,
+:global(html[data-site-palette="monochrome"])
+  .productJourney
+  .productDescription
+  > p:last-child {
+  color: #c4c4c4;
+}
+:global(html[data-site-palette="monochrome"]) .freeStarterCard {
+  --foreground: #141414;
+  --muted-foreground: #5b5b5b;
+  --border-subtle: #e4e4e4;
+  --home-button-fill: #141414;
+  --primary: #141414;
+  --ring: #141414;
+}
+:global(html[data-site-palette="monochrome"]) .productionScroll .proCard {
+  --background: #0b0b0b;
+  --muted-foreground: #bcbcbc;
+  --border-subtle: #303030;
+  --primary-foreground: #0b0b0b;
+}
+:global(html[data-site-palette="monochrome"]) .starterCard .starterMedia {
+  background: #ededed;
+}
+:global(html[data-site-palette="monochrome"]) .proCard .starterMedia {
+  background: #171717;
+}
+:global(html[data-site-palette="monochrome"])
+  .implementationService[data-service="business-adaptation"] {
+  --ring: var(--foreground);
+}
+
+/* White product surfaces alternate with the black chapters in Monochrome dark. */
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="monochrome"].dark) .foundationScroll,
+  :global(html[data-site-palette="monochrome"].dark)
+    .connectedProduct:first-child,
+  :global(html[data-site-palette="monochrome"].dark) .themeTeaser {
+    --background: #ffffff;
+    --foreground: #171717;
+    --muted: #fafafa;
+    --muted-foreground: #666666;
+    --primary: #171717;
+    --primary-foreground: #ffffff;
+    --secondary: #f5f5f5;
+    --secondary-foreground: #171717;
+    --accent: #f5f5f5;
+    --accent-foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --popover: #ffffff;
+    --popover-foreground: #171717;
+    --border: #e6e6e6;
+    --border-subtle: #ededed;
+    --border-strong: #cccccc;
+    --input: #cccccc;
+    --ring: #171717;
+    --surface: #ffffff;
+    --surface-foreground: #171717;
+    --surface-muted: #f5f5f5;
+    --surface-elevated: #ffffff;
+    --surface-inverted: #171717;
+    --surface-inverted-foreground: #ffffff;
+    --marketing-canvas: var(--background);
+    --marketing-action-fill: var(--primary);
+    --marketing-action-ink: var(--primary-foreground);
+    --marketing-action-hover: #333333;
+    --home-card-surface: #fafafa;
+    --home-card-border: var(--border);
+    --home-button-fill: var(--primary);
+    --home-button-ink: var(--primary-foreground);
+    --home-preview-background: var(--background);
+    --home-preview-foreground: var(--foreground);
+    --home-preview-muted: var(--muted-foreground);
+    --home-preview-primary: var(--primary);
+    --home-preview-primary-ink: var(--primary-foreground);
+    --home-preview-border: var(--border-subtle);
+    background: var(--background);
+    color: var(--foreground);
   }
-  .productJourney .startingPoint {
-    min-height: 28rem;
+  :global(html[data-site-palette="monochrome"].dark) .foundationScroll {
+    --scroll-canvas: var(--background);
+    --scroll-ink: var(--foreground);
+  }
+}
+
+@media (forced-colors: active) {
+  .primaryAction,
+  .primaryAction:hover {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .foundationCard > div:nth-child(2) {
+    background: Canvas;
+  }
+  .foundationHeader a[data-slot="button"] {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
   }
 }

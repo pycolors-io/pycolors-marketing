@@ -25,6 +25,8 @@ import {
   MarketingCtaPanel,
   MarketingLinkButton,
 } from "@/components/marketing/cta-panel";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 type PageProps = {
   readonly params: Promise<{
@@ -106,85 +108,93 @@ export default async function BlogTagPage({ params }: PageProps) {
   const posts = getPostsByTag(matchedTag, locale);
 
   return (
-    <main id="content" tabIndex={-1}>
-      <Container className="marketing-page-intro py-16 sm:py-20">
+    <main
+      id="content"
+      tabIndex={-1}
+      className={resourceStyles.page}
+      data-resource-page="blog-taxonomy"
+    >
+      <Container className="pb-16 sm:pb-20">
         <div className="relative min-w-0">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(circle_at_top,color-mix(in_oklch,var(--primary),transparent_95%),transparent_60%)]"
-          />
+            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+            data-hero-surface="diffuse"
+          >
+            <div className="mb-6">
+              <Breadcrumb
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Blog", href: "/blog" },
+                  { label: matchedTag, href: `/blog/tags/${tag}` },
+                ]}
+              />
+            </div>
 
-          <div className="mb-10">
-            <Breadcrumb
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Blog", href: "/blog" },
-                { label: matchedTag, href: `/blog/tags/${tag}` },
+            <PageHero
+              variant="compact"
+              maxWidth="5xl"
+              className={resourceStyles.hero}
+              align="center"
+              badges={[
+                {
+                  label: tSite("Tag"),
+                  variant: "secondary",
+                  icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
+                },
+                { label: `#${tSite(matchedTag)}`, variant: "outline" },
+                {
+                  label: tSite("Technical writing"),
+                  variant: "outline",
+                  icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
+                },
               ]}
+              title={tSite(matchedTag)}
+              subtitle={tSite("tag archive.")}
+              description={tSite(
+                "Explore articles that reference the same implementation topic, framework, or product concept across the PyColors engineering and SaaS product system.",
+              )}
+              actions={
+                <MarketingActionGroup align="center">
+                  <MarketingLinkButton>
+                    <Link href="/blog">
+                      <ArrowLeft className="size-4" aria-hidden="true" />
+                      {tSite("Back to Blog")}
+                    </Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <Link href="/guides">{tSite("Browse Guides")}</Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <Link href="/starters/free">{tSite("Starter Free")}</Link>
+                  </MarketingLinkButton>
+                </MarketingActionGroup>
+              }
+              extra={
+                <MarketingPillList align="center">
+                  <MarketingPill>{tSite(matchedTag)}</MarketingPill>
+                  <MarketingPill>{tSite("Product-first")}</MarketingPill>
+                  <MarketingPill>{tSite("Technical")}</MarketingPill>
+                  <MarketingPill>{tSite("SaaS")}</MarketingPill>
+                  <MarketingPill>{tSite("Implementation")}</MarketingPill>
+                </MarketingPillList>
+              }
             />
           </div>
-
-          <PageHero
-            variant="compact"
-            maxWidth="5xl"
-            className="mb-10"
-            badges={[
-              {
-                label: tSite("Tag"),
-                variant: "secondary",
-                icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
-              },
-              { label: `#${tSite(matchedTag)}`, variant: "outline" },
-              {
-                label: tSite("Technical writing"),
-                variant: "outline",
-                icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
-              },
-            ]}
-            title={tSite(matchedTag)}
-            subtitle={tSite("tag archive.")}
-            description={tSite(
-              "Explore articles that reference the same implementation topic, framework, or product concept across the PyColors engineering and SaaS product system.",
-            )}
-            actions={
-              <MarketingActionGroup align="center">
-                <MarketingLinkButton>
-                  <Link href="/blog">
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    {tSite("Back to Blog")}
-                  </Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/guides">{tSite("Browse Guides")}</Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/starters/free">{tSite("Starter Free")}</Link>
-                </MarketingLinkButton>
-              </MarketingActionGroup>
-            }
-            extra={
-              <MarketingPillList align="center">
-                <MarketingPill>{tSite(matchedTag)}</MarketingPill>
-                <MarketingPill>{tSite("Product-first")}</MarketingPill>
-                <MarketingPill>{tSite("Technical")}</MarketingPill>
-                <MarketingPill>{tSite("SaaS")}</MarketingPill>
-                <MarketingPill>{tSite("Implementation")}</MarketingPill>
-              </MarketingPillList>
-            }
-          />
 
           <MarketingSectionShell
             spacing="compact"
             aria-labelledby="tag-context-heading"
           >
             <MarketingCtaPanel
+              className={`${resourceStyles.panel} ${resourceStyles.heading}`}
+              align="center"
               titleId="tag-context-heading"
               title={tSite("Why this tag exists")}
               description={tSite(
                 "Tags help connect related technical ideas across categories, so readers can follow a narrower topic through multiple article angles and implementation contexts.",
               )}
               actions={
-                <MarketingActionGroup>
+                <MarketingActionGroup align="center">
                   <MarketingLinkButton variant="outline">
                     <Link href="/guides">{tSite("View Guides")}</Link>
                   </MarketingLinkButton>
@@ -201,7 +211,8 @@ export default async function BlogTagPage({ params }: PageProps) {
             aria-labelledby="tag-articles-heading"
           >
             <MarketingSectionHeader
-              align="left"
+              className={resourceStyles.heading}
+              align="center"
               titleId="tag-articles-heading"
               title={tSite("Articles with this tag")}
               description={tSite(
@@ -217,7 +228,9 @@ export default async function BlogTagPage({ params }: PageProps) {
             {posts.length > 0 ? (
               <BlogList posts={posts} />
             ) : (
-              <div className="rounded-[5px] border border-primary/15 bg-[color-mix(in_oklch,var(--primary),transparent_97%)] p-10 backdrop-blur-sm">
+              <div
+                className={`${resourceStyles.panel} rounded-[5px] border border-border-subtle p-10`}
+              >
                 <EmptyState
                   title={tSite("No posts yet")}
                   description={tSite(

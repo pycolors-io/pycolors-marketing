@@ -29,6 +29,7 @@ import {
   MarketingLinkButton,
 } from "@/components/marketing/cta-panel";
 import styles from "@/components/marketing/about.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "Meet PyColors: UI components, semantic tokens, copyable blocks and SaaS starters created by Patrice Parny to help developers ship credible products faster.";
@@ -145,111 +146,116 @@ export default function AboutPage() {
 
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pb-20 sm:pt-28">
+      <Container className="pb-16 sm:pb-20">
         <div className="w-full min-w-0">
-          <Breadcrumb
-            className={`mb-8 ${styles.breadcrumb}`}
-            items={[
-              { label: "Home", href: "/" },
-              { label: "About", href: "/about" },
-            ]}
-          />
-
-          <div className={styles.heroLayout}>
-            <PageHero
-              variant="compact"
-              align="left"
-              maxWidth="4xl"
-              className={styles.hero}
-              badges={[{ label: "About PyColors" }]}
-              title={tSite("Ship credible SaaS products faster.")}
-              description={tSite(
-                "Thoughtful interfaces. Connected foundations. PyColors gives developers a consistent starting point for the products they want to build.",
-              )}
-              actions={
-                <>
-                  <MarketingLinkButton>
-                    <Link href="#about-ecosystem">
-                      {tSite("Explore the ecosystem")}
-                      <ArrowDown className="size-4" aria-hidden="true" />
-                    </Link>
-                  </MarketingLinkButton>
-                  <Link href="/open-source" className={styles.textLink}>
-                    {tSite("See the open foundations")}
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </>
-              }
-            />
-            <figure
-              className={styles.systemVisual}
-              aria-labelledby="about-system-caption"
-            >
-              <div className={styles.visualGrid} aria-hidden="true" />
-              <div className={styles.visualHeader}>
-                <span className={styles.visualDot} aria-hidden="true" />
-                {tSite("The PyColors system")}
-              </div>
-              <div className={styles.systemCore}>
-                <span className={styles.coreMark}>
-                  <Braces className="size-7" aria-hidden="true" />
-                </span>
-                <span className="text-xl font-semibold tracking-tight">
-                  {tSite("PyColors UI")}
-                </span>
-                <span className="mt-2 text-xs text-muted-foreground">
-                  {tSite("Components + semantic tokens")}
-                </span>
-              </div>
-              <div className={styles.systemBranches}>
-                {[
-                  { label: "Blocks", icon: Blocks },
-                  { label: "Templates", icon: PanelsTopLeft },
-                  { label: "Starters", icon: LayoutDashboard },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.label} className={styles.systemNode}>
-                      <Icon
-                        className="size-4 text-primary"
-                        aria-hidden="true"
-                      />
-                      <span>{tSite(item.label)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-              <figcaption
-                id="about-system-caption"
-                className={styles.visualCaption}
-              >
-                {tSite("One visual language. ")}
-                <span>{tSite("Room for your product.")}</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <nav
-            aria-label={tSite("About page sections")}
-            className={styles.sectionNav}
+          <div
+            data-hero-surface="diffuse"
+            className={`marketing-page-intro ${heroSurface.surface}`}
           >
-            {[
-              ["#about-purpose", "01", "Why PyColors"],
-              ["#about-principles", "02", "How we build"],
-              ["#about-ecosystem", "03", "The ecosystem"],
-              ["#about-progress", "04", "In the open"],
-            ].map(([href, number, label]) => (
-              <Link key={href} href={href} className={styles.textLink}>
-                <span
-                  className="font-mono text-[10px] text-muted-foreground"
-                  aria-hidden="true"
+            <Breadcrumb
+              className={`mb-8 ${styles.breadcrumb}`}
+              items={[
+                { label: "Home", href: "/" },
+                { label: "About", href: "/about" },
+              ]}
+            />
+
+            <div className={styles.heroLayout}>
+              <PageHero
+                variant="compact"
+                align="left"
+                maxWidth="4xl"
+                className={styles.hero}
+                badges={[{ label: "About PyColors" }]}
+                title={tSite("Ship credible SaaS products faster.")}
+                description={tSite(
+                  "Thoughtful interfaces. Connected foundations. PyColors gives developers a consistent starting point for the products they want to build.",
+                )}
+                actions={
+                  <>
+                    <MarketingLinkButton>
+                      <Link href="#about-ecosystem">
+                        {tSite("Explore the ecosystem")}
+                        <ArrowDown className="size-4" aria-hidden="true" />
+                      </Link>
+                    </MarketingLinkButton>
+                    <Link href="/open-source" className={styles.textLink}>
+                      {tSite("See the open foundations")}
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </>
+                }
+              />
+              <figure
+                className={styles.systemVisual}
+                aria-labelledby="about-system-caption"
+              >
+                <div className={styles.visualGrid} aria-hidden="true" />
+                <div className={styles.visualHeader}>
+                  <span className={styles.visualDot} aria-hidden="true" />
+                  {tSite("The PyColors system")}
+                </div>
+                <div className={styles.systemCore}>
+                  <span className={styles.coreMark}>
+                    <Braces className="size-7" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-semibold tracking-tight">
+                    {tSite("PyColors UI")}
+                  </span>
+                  <span className="mt-2 text-xs text-muted-foreground">
+                    {tSite("Components + semantic tokens")}
+                  </span>
+                </div>
+                <div className={styles.systemBranches}>
+                  {[
+                    { label: "Blocks", icon: Blocks },
+                    { label: "Templates", icon: PanelsTopLeft },
+                    { label: "Starters", icon: LayoutDashboard },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.label} className={styles.systemNode}>
+                        <Icon
+                          className="size-4 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>{tSite(item.label)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <figcaption
+                  id="about-system-caption"
+                  className={styles.visualCaption}
                 >
-                  {tSite(number)}
-                </span>
-                {tSite(label)}
-              </Link>
-            ))}
-          </nav>
+                  {tSite("One visual language. ")}
+                  <span>{tSite("Room for your product.")}</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <nav
+              aria-label={tSite("About page sections")}
+              className={styles.sectionNav}
+            >
+              {[
+                ["#about-purpose", "01", "Why PyColors"],
+                ["#about-principles", "02", "How we build"],
+                ["#about-ecosystem", "03", "The ecosystem"],
+                ["#about-progress", "04", "In the open"],
+              ].map(([href, number, label]) => (
+                <Link key={href} href={href} className={styles.textLink}>
+                  <span
+                    className="font-mono text-[10px] text-muted-foreground"
+                    aria-hidden="true"
+                  >
+                    {tSite(number)}
+                  </span>
+                  {tSite(label)}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
           <MarketingSectionShell
             divider="pattern"
@@ -537,14 +543,15 @@ export default function AboutPage() {
             className="border-t border-border-subtle pt-14 sm:pt-16"
           >
             <MarketingCtaPanel
+              gradient="violet"
+              align="center"
               titleId="about-next-step"
               title={tSite("Start with something you can run.")}
               description={tSite(
                 "Explore Starter Free to see the components and layouts working together. Use the documentation to understand the foundation, then choose what your product needs next.",
               )}
-              className={styles.cta}
               actions={
-                <MarketingActionGroup>
+                <MarketingActionGroup align="center">
                   <MarketingLinkButton>
                     <Link href="/starters/free">
                       {tSite("Try Starter Free")}

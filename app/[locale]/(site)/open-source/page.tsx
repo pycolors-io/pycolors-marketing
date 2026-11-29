@@ -33,6 +33,7 @@ import {
   MarketingLinkButton,
 } from "@/components/marketing/cta-panel";
 import styles from "@/components/marketing/open-source.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const description =
   "Explore the code behind PyColors: open-source UI components, semantic tokens, TypeScript and ESLint tooling, Starter Free and the public website.";
@@ -251,124 +252,132 @@ export default function OpenSourcePage() {
 
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pb-24 sm:pt-28">
-        <Breadcrumb
-          className={styles.breadcrumb}
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Open source", href: "/open-source" },
-          ]}
-        />
-        <div className={styles.heroLayout}>
-          <PageHero
-            variant="compact"
-            align="left"
-            contentClassName="mx-0"
-            className={styles.hero}
-            badges={[
-              {
-                label: "Open source",
-                icon: <GitBranch className="size-3.5" aria-hidden="true" />,
-              },
-            ]}
-            title={tSite("Read the code. Build with confidence.")}
-            description={tSite(
-              "UI components, semantic tokens and tools you can inspect and use. Start with the open foundations behind PyColors, then make them part of your product.",
-            )}
-            actions={
-              <>
-                <MarketingLinkButton>
-                  <Link href="#repositories">
-                    {tSite("Explore repositories")}
-                    <ArrowDown className="size-4" aria-hidden="true" />
-                  </Link>
-                </MarketingLinkButton>
-                <Link href="/docs/getting-started" className={styles.textLink}>
-                  {tSite("Read the documentation")}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </>
-            }
-          />
-          <figure
-            className={styles.foundation}
-            aria-labelledby="foundation-caption"
-          >
-            <div className={styles.foundationHeader}>
-              <span>
-                <GitBranch className="size-4" aria-hidden="true" />{" "}
-                {tSite(" pycolors-io")}
-              </span>
-              <span>
-                {tSite(repositoryCount)} {tSite(" public repositories")}
-              </span>
-            </div>
-            <ol
-              className={styles.layers}
-              aria-label={tSite("Open foundation layers")}
-            >
-              {[
-                {
-                  name: "Semantic tokens",
-                  detail: "A shared visual language",
-                  icon: Palette,
-                },
-                {
-                  name: "UI components",
-                  detail: "Reusable interface primitives",
-                  icon: Component,
-                },
-                {
-                  name: "Starter Free",
-                  detail: "A runnable frontend demo",
-                  icon: LayoutDashboard,
-                },
-              ].map(({ name, detail, icon: Icon }, index) => (
-                <li key={name} className={styles.layer}>
-                  <span className={styles.layerIcon}>
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p>{tSite(name)}</p>
-                    <span>{tSite(detail)}</span>
-                  </div>
-                  <span className={styles.layerNumber} aria-hidden="true">
-                    0{tSite(index + 1)}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <figcaption
-              id="foundation-caption"
-              className={styles.foundationCaption}
-            >
-              <Braces className="size-4 shrink-0" aria-hidden="true" />
-              {tSite("Shared TypeScript & ESLint configurations")}
-            </figcaption>
-          </figure>
-        </div>
-
-        <nav
-          aria-label={tSite("Open source page sections")}
-          className={styles.sectionNav}
+      <Container className="pb-16 sm:pb-24">
+        <div
+          data-hero-surface="diffuse"
+          className={`marketing-page-intro ${heroSurface.surface}`}
         >
-          {[
-            ["#repositories", "01", "Explore the source"],
-            ["#getting-started", "02", "Start building"],
-            ["#open-core", "03", "Open & commercial"],
-          ].map(([href, number, label]) => (
-            <Link key={href} href={href!} className={styles.textLink}>
-              <span className={styles.navNumber} aria-hidden="true">
-                {tSite(number)}
-              </span>
-              {tSite(label)}
-              <ArrowDown
-                className="ml-auto size-3.5 shrink-0"
-                aria-hidden="true"
-              />
-            </Link>
-          ))}
-        </nav>
+          <Breadcrumb
+            className={styles.breadcrumb}
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Open source", href: "/open-source" },
+            ]}
+          />
+          <div className={styles.heroLayout}>
+            <PageHero
+              variant="compact"
+              align="left"
+              contentClassName="mx-0"
+              className={styles.hero}
+              badges={[
+                {
+                  label: "Open source",
+                  icon: <GitBranch className="size-3.5" aria-hidden="true" />,
+                },
+              ]}
+              title={tSite("Read the code. Build with confidence.")}
+              description={tSite(
+                "UI components, semantic tokens and tools you can inspect and use. Start with the open foundations behind PyColors, then make them part of your product.",
+              )}
+              actions={
+                <>
+                  <MarketingLinkButton>
+                    <Link href="#repositories">
+                      {tSite("Explore repositories")}
+                      <ArrowDown className="size-4" aria-hidden="true" />
+                    </Link>
+                  </MarketingLinkButton>
+                  <Link
+                    href="/docs/getting-started"
+                    className={styles.textLink}
+                  >
+                    {tSite("Read the documentation")}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </>
+              }
+            />
+            <figure
+              className={styles.foundation}
+              aria-labelledby="foundation-caption"
+            >
+              <div className={styles.foundationHeader}>
+                <span>
+                  <GitBranch className="size-4" aria-hidden="true" />{" "}
+                  {tSite(" pycolors-io")}
+                </span>
+                <span>
+                  {tSite(repositoryCount)} {tSite(" public repositories")}
+                </span>
+              </div>
+              <ol
+                className={styles.layers}
+                aria-label={tSite("Open foundation layers")}
+              >
+                {[
+                  {
+                    name: "Semantic tokens",
+                    detail: "A shared visual language",
+                    icon: Palette,
+                  },
+                  {
+                    name: "UI components",
+                    detail: "Reusable interface primitives",
+                    icon: Component,
+                  },
+                  {
+                    name: "Starter Free",
+                    detail: "A runnable frontend demo",
+                    icon: LayoutDashboard,
+                  },
+                ].map(({ name, detail, icon: Icon }, index) => (
+                  <li key={name} className={styles.layer}>
+                    <span className={styles.layerIcon}>
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p>{tSite(name)}</p>
+                      <span>{tSite(detail)}</span>
+                    </div>
+                    <span className={styles.layerNumber} aria-hidden="true">
+                      0{tSite(index + 1)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <figcaption
+                id="foundation-caption"
+                className={styles.foundationCaption}
+              >
+                <Braces className="size-4 shrink-0" aria-hidden="true" />
+                {tSite("Shared TypeScript & ESLint configurations")}
+              </figcaption>
+            </figure>
+          </div>
+
+          <nav
+            aria-label={tSite("Open source page sections")}
+            className={styles.sectionNav}
+          >
+            {[
+              ["#repositories", "01", "Explore the source"],
+              ["#getting-started", "02", "Start building"],
+              ["#open-core", "03", "Open & commercial"],
+            ].map(([href, number, label]) => (
+              <Link key={href} href={href!} className={styles.textLink}>
+                <span className={styles.navNumber} aria-hidden="true">
+                  {tSite(number)}
+                </span>
+                {tSite(label)}
+                <ArrowDown
+                  className="ml-auto size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </nav>
+        </div>
 
         <MarketingSectionShell
           divider="pattern"

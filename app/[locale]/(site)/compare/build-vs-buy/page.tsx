@@ -29,6 +29,7 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
 import styles from "@/components/starters/build-vs-buy.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Build vs Buy a Next.js SaaS Starter",
@@ -225,111 +226,116 @@ export default function BuildVsBuyComparisonPage() {
 
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pb-20 sm:pt-28">
+      <Container className="pb-16 sm:pb-20">
         <div className="w-full min-w-0">
-          <Breadcrumb
-            className={`mb-8 ${styles.breadcrumb}`}
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Build vs Buy", href: "/compare/build-vs-buy" },
-            ]}
-          />
-          <div className="grid items-center gap-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-16">
-            <PageHero
-              variant="compact"
-              align="left"
-              badges={[
-                {
-                  label: "Build vs buy",
-                  icon: <GitBranch className="size-3.5" aria-hidden="true" />,
-                },
-              ]}
-              title={tSite("Build from scratch. Or start with Pro.")}
-              description={tSite(
-                "Choose where your engineering time goes. Compare building your own SaaS foundation with adapting Starter Pro — from the first integration to the work you still own after launch.",
-              )}
-              contentClassName="max-w-none"
-              actions={
-                <>
-                  <Button
-                    asChild
-                    size="lg"
-                    className="site-primary-action rounded-[5px]"
-                  >
-                    <Link href="#cost-time-comparison">
-                      {tSite("Compare the work")}
-                      {tSite(" ")}
-                      <ArrowDown className="size-4" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="rounded-[5px]"
-                  >
-                    <Link href="/starters/pro">
-                      {tSite("Inspect Starter Pro")}
-                    </Link>
-                  </Button>
-                </>
-              }
-            />
-            <aside
-              aria-labelledby="decision-brief"
-              className={`${styles.brief} rounded-[5px] border border-border-subtle p-6 sm:p-8`}
-            >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                {tSite("The decision brief")}
-              </p>
-              <h2
-                id="decision-brief"
-                className="mt-3 text-xl font-semibold tracking-heading"
-              >
-                {tSite("Start with the fit.")}
-              </h2>
-              <div className={styles.briefArtwork} aria-hidden="true">
-                <Image
-                  src="/images/starters/pro/concepts/source-stack-test-v1.png"
-                  alt=""
-                  fill
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 320px, 70vw"
-                />
-              </div>
-              <dl className="mt-6 divide-y divide-border-subtle">
-                {[
-                  ["Stack", "Does the architecture match your constraints?"],
-                  [
-                    "Effort",
-                    "Is integration or adaptation the better use of your time?",
-                  ],
-                  ["Ownership", "Can you maintain the product you launch?"],
-                ].map(([label, text]) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-[5rem_1fr] gap-3 py-4 first:pt-0 last:pb-0"
-                  >
-                    <dt className="text-xs font-medium">{tSite(label)}</dt>
-                    <dd className="text-xs leading-6 text-muted-foreground">
-                      {tSite(text)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-          </div>
-
-          <nav
-            aria-label={tSite("Comparison page sections")}
-            className="flex flex-wrap gap-x-6 gap-y-1 border-y border-border-subtle py-2"
+          <div
+            data-hero-surface="diffuse"
+            className={`marketing-page-intro ${heroSurface.surface}`}
           >
-            {sections.map(([href, label]) => (
-              <Link key={href} href={href} className={styles.textLink}>
-                {tSite(label)}
-              </Link>
-            ))}
-          </nav>
+            <Breadcrumb
+              className={`mb-8 ${styles.breadcrumb}`}
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Build vs Buy", href: "/compare/build-vs-buy" },
+              ]}
+            />
+            <div className="grid items-center gap-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-16">
+              <PageHero
+                variant="compact"
+                align="left"
+                badges={[
+                  {
+                    label: "Build vs buy",
+                    icon: <GitBranch className="size-3.5" aria-hidden="true" />,
+                  },
+                ]}
+                title={tSite("Build from scratch. Or start with Pro.")}
+                description={tSite(
+                  "Choose where your engineering time goes. Compare building your own SaaS foundation with adapting Starter Pro — from the first integration to the work you still own after launch.",
+                )}
+                contentClassName="max-w-none"
+                actions={
+                  <>
+                    <Button
+                      asChild
+                      size="lg"
+                      className="site-primary-action rounded-[5px]"
+                    >
+                      <Link href="#cost-time-comparison">
+                        {tSite("Compare the work")}
+                        {tSite(" ")}
+                        <ArrowDown className="size-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="rounded-[5px]"
+                    >
+                      <Link href="/starters/pro">
+                        {tSite("Inspect Starter Pro")}
+                      </Link>
+                    </Button>
+                  </>
+                }
+              />
+              <aside
+                aria-labelledby="decision-brief"
+                className={`${styles.brief} rounded-[5px] border border-border-subtle p-6 sm:p-8`}
+              >
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {tSite("The decision brief")}
+                </p>
+                <h2
+                  id="decision-brief"
+                  className="mt-3 text-xl font-semibold tracking-heading"
+                >
+                  {tSite("Start with the fit.")}
+                </h2>
+                <div className={styles.briefArtwork} aria-hidden="true">
+                  <Image
+                    src="/images/starters/pro/concepts/source-stack-test-v1.png"
+                    alt=""
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 1024px) 320px, 70vw"
+                  />
+                </div>
+                <dl className="mt-6 divide-y divide-border-subtle">
+                  {[
+                    ["Stack", "Does the architecture match your constraints?"],
+                    [
+                      "Effort",
+                      "Is integration or adaptation the better use of your time?",
+                    ],
+                    ["Ownership", "Can you maintain the product you launch?"],
+                  ].map(([label, text]) => (
+                    <div
+                      key={label}
+                      className="grid grid-cols-[5rem_1fr] gap-3 py-4 first:pt-0 last:pb-0"
+                    >
+                      <dt className="text-xs font-medium">{tSite(label)}</dt>
+                      <dd className="text-xs leading-6 text-muted-foreground">
+                        {tSite(text)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </aside>
+            </div>
+
+            <nav
+              aria-label={tSite("Comparison page sections")}
+              className="flex flex-wrap gap-x-6 gap-y-1 border-y border-border-subtle py-2"
+            >
+              {sections.map(([href, label]) => (
+                <Link key={href} href={href} className={styles.textLink}>
+                  {tSite(label)}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
           <MarketingSectionShell
             divider="pattern"

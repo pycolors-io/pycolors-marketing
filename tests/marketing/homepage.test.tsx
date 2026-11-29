@@ -107,7 +107,7 @@ describe("product homepage", () => {
     expect(main).toHaveAttribute("tabindex", "-1");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Ship credible SaaS products faster.",
+      "Build your SaaS. Launch sooner.",
     );
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
@@ -142,6 +142,7 @@ describe("product homepage", () => {
   it("keeps exactly two hero/final actions and situation-led rows with one canonical destination each", () => {
     render(<HomePage />);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(hero).toHaveAttribute("data-hero-composition", "original");
     expect(
       within(hero)
         .getAllByRole("link")
@@ -197,16 +198,26 @@ describe("product homepage", () => {
     ).toHaveAttribute("href", "/starters/mobile");
     expect(within(mobile).getAllByRole("link")).toHaveLength(1);
     expect(within(mobile).queryByRole("button")).toBeNull();
+    const fullstack = within(gallery)
+      .getByRole("heading", {
+        level: 3,
+        name: PRODUCT_DISPLAY["starter-pro-fullstack"].name,
+      })
+      .closest("li")!;
+    expect(fullstack.querySelector("img")).toBeInTheDocument();
+    expect(fullstack.querySelector("img")!.getAttribute("src")).not.toBe(
+      mobile.querySelector("img")!.getAttribute("src"),
+    );
   });
 
-  it("uses Starter Pro decorative artwork in the gallery and keeps real evidence in the infrastructure stories", () => {
+  it("uses distinct decorative artwork for all seven gallery cards and keeps real evidence in the infrastructure stories", () => {
     const { container } = render(<HomePage />);
     const gallery = screen.getByRole("region", { name: headings[0] });
     const images = gallery.querySelectorAll("img");
     expect(images).toHaveLength(7);
     expect(
       new Set(Array.from(images, (image) => image.getAttribute("src"))).size,
-    ).toBe(6);
+    ).toBe(7);
     for (const image of images) {
       expect(image).toHaveAttribute("alt", "");
       expect(image).toHaveAttribute("aria-hidden", "true");
@@ -449,10 +460,10 @@ describe("product homepage", () => {
   it("keeps metadata and breadcrumb identity and meaningful initial server markup", () => {
     expect(metadata).toEqual({
       title: {
-        absolute: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        absolute: "PyColors — Build your SaaS. Launch sooner.",
       },
       description:
-        "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+        "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
       alternates: {
         canonical: "https://pycolors.io",
         languages: localizedAlternates("home", "en").languages,
@@ -460,9 +471,9 @@ describe("product homepage", () => {
       openGraph: {
         locale: "en_US",
         alternateLocale: "fr_FR",
-        title: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        title: "PyColors — Build your SaaS. Launch sooner.",
         description:
-          "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+          "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
         url: "https://pycolors.io",
         siteName: "PyColors",
         type: "website",
@@ -470,9 +481,9 @@ describe("product homepage", () => {
       },
       twitter: {
         card: "summary_large_image",
-        title: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        title: "PyColors — Build your SaaS. Launch sooner.",
         description:
-          "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+          "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
         images: ["/seo/twitter-main.png"],
       },
     });

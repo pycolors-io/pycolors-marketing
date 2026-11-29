@@ -61,8 +61,10 @@ import {
 } from "@/components/starters/starter-pro-readiness";
 import { StarterComparisonTable } from "@/components/starters/starter-comparison-table";
 import styles from "@/components/starters/starter-pro.module.css";
+import editorial from "@/components/starters/starter-pro-editorial.module.css";
 import { StarterProReference } from "@/components/starters/starter-pro-reference";
 import { SiteText } from "@/components/site-text";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Starter with Auth & Billing",
@@ -608,12 +610,15 @@ function StarterProHeroPreview() {
 
   return (
     <figure
-      className={`${styles.heroShowcase} ${effects.glassSurface} ${effects.previewEntry}`}
+      className={`${styles.heroShowcase} ${effects.glassSurface}`}
+      data-pro-hero-window
       aria-labelledby="starter-pro-hero-preview-title"
     >
-      <div className={`${styles.heroChrome} ${effects.glassChrome}`}>
+      <div
+        className={`${styles.heroChrome} ${effects.glassChrome}`}
+        data-pro-hero-chrome
+      >
         <span className="flex items-center gap-2 font-medium">
-          <Layers3 className="size-4 text-primary" aria-hidden="true" />
           {tSite("Starter Pro")}
         </span>
         <span className={styles.previewLocation}>
@@ -633,7 +638,7 @@ function StarterProHeroPreview() {
           loading="eager"
           fetchPriority="high"
           quality={100}
-          sizes="(min-width: 1280px) 660px, (min-width: 1024px) 55vw, 90vw"
+          sizes="(min-width: 1440px) 1100px, (min-width: 1024px) 84vw, 92vw"
           className={`${styles.heroLight} object-contain object-top`}
         />
         <Image
@@ -643,11 +648,11 @@ function StarterProHeroPreview() {
           loading="eager"
           fetchPriority="high"
           quality={100}
-          sizes="(min-width: 1280px) 660px, (min-width: 1024px) 55vw, 90vw"
+          sizes="(min-width: 1440px) 1100px, (min-width: 1024px) 84vw, 92vw"
           className={`${styles.heroDark} object-contain object-top`}
         />
       </div>
-      <figcaption className={styles.heroCaption}>
+      <figcaption className={styles.heroCaption} data-pro-hero-caption>
         <p>{tSite(dashboard.annotation)}</p>
         <a href="#product-preview" className={`${textLink} text-xs`}>
           {tSite("Product preview")}
@@ -675,15 +680,14 @@ export default function StarterProPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.productPage} bg-background text-foreground`}
+      className={`${styles.productPage} ${editorial.page} bg-background text-foreground`}
+      data-starter-product="starter-pro"
+      data-pro-editorial
     >
       <JsonLd id="starter-pro-product-jsonld" data={starterProJsonLd} />
       <div className={styles.productBar}>
         <Container className={styles.productBarInner}>
-          <span className={styles.productIdentity}>
-            <Layers3 className="size-4 text-primary" aria-hidden="true" />
-            {tSite("Starter Pro")}
-          </span>
+          <span className={styles.productIdentity}>{tSite("Starter Pro")}</span>
           <StarterProSectionNav
             items={[
               ["#product-tour", "Product tour"],
@@ -701,16 +705,25 @@ export default function StarterProPage() {
         </Container>
       </div>
       <Container className={styles.pageFrame}>
-        <div className={styles.hero}>
-          <div className={styles.heroAtmosphere} aria-hidden="true">
+        <div
+          className={`${styles.hero} ${heroSurface.surface}`}
+          data-hero-surface="diffuse"
+          data-pro-hero
+          data-marketing-motion="off"
+        >
+          <div
+            className={styles.heroAtmosphere}
+            data-pro-hero-atmosphere
+            aria-hidden="true"
+          >
             <StarterProWaves id="starter-pro-atmosphere-waves" />
           </div>
           <MarketingBreadcrumb route="/starters/pro" />
-          <div className={styles.heroGrid}>
+          <div className={styles.heroGrid} data-pro-hero-layout>
             <PageHero
               variant="compact"
-              align="left"
-              maxWidth="3xl"
+              align="center"
+              maxWidth="4xl"
               className={`${styles.heroCopy} ${effects.copyEntry}`}
               contentClassName={styles.heroContent}
               actionsClassName={styles.heroActions}
@@ -722,10 +735,13 @@ export default function StarterProPage() {
               )}
               actions={
                 <>
-                  <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+                  <div
+                    className="flex flex-wrap items-center gap-3 sm:col-span-2"
+                    data-pro-hero-ctas
+                  >
                     <BuyStarterProButton
                       fullWidth={false}
-                      className={`${effects.primaryAction} w-full sm:w-auto`}
+                      className={effects.primaryAction}
                     />
                     <span className={styles.demoAction}>
                       <ProDemoLink />
@@ -754,12 +770,23 @@ export default function StarterProPage() {
                 </ul>
               }
             />
-            <div className={`${styles.heroVisual} ${effects.visual}`}>
-              <div className={styles.heroArtwork} aria-hidden="true">
+            <div
+              className={`${styles.heroVisual} ${effects.visual}`}
+              data-pro-hero-visual
+            >
+              <div
+                className={styles.heroArtwork}
+                data-pro-hero-artwork
+                aria-hidden="true"
+              >
                 <StarterProWaves id="starter-pro-hero-waves" />
               </div>
               <StarterProHeroPreview />
-              <div className={styles.heroCompanion} aria-hidden="true">
+              <div
+                className={styles.heroCompanion}
+                data-pro-connections
+                aria-hidden="true"
+              >
                 <div className={styles.heroCompanionTitle}>
                   <Code2 focusable="false" />
                   <span>{tSite("Full source code")}</span>
@@ -1095,9 +1122,11 @@ export default function StarterProPage() {
           <section
             aria-labelledby="starter-pro-offer-heading"
             className={styles.offer}
+            data-pro-offer
+            data-marketing-motion="off"
           >
-            <div className={styles.offerBody}>
-              <div className={styles.offerIntro}>
+            <div className={styles.offerBody} data-pro-offer-body>
+              <div className={styles.offerIntro} data-pro-offer-intro>
                 <div className="flex items-center justify-between gap-3">
                   <h3
                     id="starter-pro-offer-heading"
@@ -1110,7 +1139,10 @@ export default function StarterProPage() {
                   </span>
                 </div>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-brand text-5xl font-semibold tracking-tight">
+                  <span
+                    className="font-brand text-5xl font-semibold tracking-tight"
+                    data-pro-price
+                  >
                     {tSite(sourcePrice)}
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -1140,7 +1172,7 @@ export default function StarterProPage() {
                   </StarterProCheckItem>
                 </ul>
               </div>
-              <div className={styles.offerActions}>
+              <div className={styles.offerActions} data-pro-offer-actions>
                 <BuyStarterProButton className={effects.primaryAction} />
                 <span className={styles.demoAction}>
                   <ProDemoLink />
@@ -1161,6 +1193,7 @@ export default function StarterProPage() {
             </div>
             <div
               className={`${styles.offerFooter} flex flex-wrap items-center justify-between gap-x-4 border-t border-border-subtle`}
+              data-pro-offer-footer
             >
               <a href="#purchase" className={`${textLink} text-xs`}>
                 {tSite("Purchase & delivery")}
@@ -1175,10 +1208,11 @@ export default function StarterProPage() {
               </Link>
             </div>
           </section>
-          <div className={styles.purchasePanel}>
+          <div className={styles.purchasePanel} data-pro-delivery-panel>
             <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.7fr)]">
               <div
                 className={`${styles.deliveryPath} flex flex-col border-b border-border-subtle p-6 sm:p-8 lg:border-b-0 lg:border-r`}
+                data-pro-delivery-path
               >
                 <div className="mb-7 flex items-center justify-between gap-4">
                   <Download
@@ -1239,7 +1273,10 @@ export default function StarterProPage() {
                   </Link>
                 </div>
               </div>
-              <div className={`${styles.purchaseGrid} grid md:grid-cols-2`}>
+              <div
+                className={`${styles.purchaseGrid} grid md:grid-cols-2`}
+                data-pro-delivery-grid
+              >
                 {postPurchaseDetails.map(
                   ({
                     title,
@@ -1253,6 +1290,8 @@ export default function StarterProPage() {
                       key={title}
                       data-card-tone={tone}
                       data-card-art=""
+                      data-pro-delivery-card
+                      data-marketing-reveal
                       className={`${styles.purchaseCard} flex flex-col bg-background p-6 sm:p-7`}
                     >
                       <div
@@ -1313,6 +1352,7 @@ export default function StarterProPage() {
             </div>
             <div
               className={`${styles.purchaseFooter} flex flex-col gap-3 border-t border-border-subtle px-6 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between`}
+              data-pro-delivery-footer
             >
               <p className="text-sm">
                 {tSite(sourcePrice)}{" "}
@@ -1393,12 +1433,15 @@ export default function StarterProPage() {
           />
           <div
             className={`${styles.setupPanel} grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
+            data-pro-setup
           >
             <ol className={styles.setupSteps}>
               {setupSteps.map((step, index) => (
                 <li
                   key={step.title}
                   data-card-tone={step.tone}
+                  data-pro-step
+                  data-marketing-reveal
                   className={`${styles.setupStep} flex items-start gap-4 p-6 sm:gap-5 sm:p-7`}
                 >
                   <span className="grid size-8 shrink-0 place-items-center rounded-[5px] border border-border-subtle font-mono text-xs text-muted-foreground">
@@ -1426,6 +1469,8 @@ export default function StarterProPage() {
             <div
               data-card-tone="cobalt"
               data-card-art=""
+              data-pro-configuration
+              data-marketing-reveal
               className={`${styles.configurationPanel} flex flex-col p-6 sm:p-8`}
             >
               <div className={styles.configurationArtwork} aria-hidden="true">
@@ -1523,6 +1568,8 @@ export default function StarterProPage() {
                 <Link
                   key={href}
                   data-card-tone={tone}
+                  data-pro-resource
+                  data-marketing-reveal
                   href={href}
                   className={`${styles.resourceCard} group flex items-start gap-4 p-6 transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7`}
                 >
@@ -1580,6 +1627,7 @@ export default function StarterProPage() {
         <section
           aria-labelledby="starter-pro-next-step"
           className={`${styles.closingCta} flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}
+          data-pro-closing
         >
           <div className={styles.closingArtwork} aria-hidden="true">
             <StarterProWaves id="starter-pro-closing-waves" />
@@ -1600,7 +1648,7 @@ export default function StarterProPage() {
           <div className="shrink-0">
             <BuyStarterProButton
               fullWidth={false}
-              className={`${effects.primaryAction} w-full lg:w-auto`}
+              className={effects.primaryAction}
             />
           </div>
         </section>

@@ -53,7 +53,7 @@ describe("shared English and French Marketing layouts", () => {
       </NextIntlClientProvider>,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Ça marche. Faites-le vôtre.",
+      "Testez-le. Créez le vôtre.",
     );
   });
   it("translates field hints in Theme Builder", () => {

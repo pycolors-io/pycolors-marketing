@@ -21,10 +21,19 @@
   min-height: 20rem;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border: 0;
   border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--marketing-canvas, var(--surface-muted));
+  background: transparent;
   color: var(--foreground);
+}
+
+@media (forced-colors: none) {
+  .heroArtwork {
+    --marketing-cobalt: #2059bf;
+    --marketing-cobalt-ink: #ffffff;
+    --marketing-gold: #ffd43b;
+    --marketing-gold-ink: #35261b;
+  }
 }
 
 .artworkOrbit {

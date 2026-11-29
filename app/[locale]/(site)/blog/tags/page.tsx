@@ -1,3 +1,5 @@
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
@@ -53,79 +55,86 @@ export default function BlogTagsPage() {
   const tags = getAllTags(tSite.locale);
 
   return (
-    <main id="content" tabIndex={-1}>
-      <Container className="marketing-page-intro py-16 sm:py-20">
+    <main
+      id="content"
+      tabIndex={-1}
+      className={resourceStyles.page}
+      data-resource-page="blog-taxonomy"
+    >
+      <Container className="pb-16 sm:pb-20">
         <div className="relative min-w-0">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent"
-          />
+            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+            data-hero-surface="diffuse"
+          >
+            <div className="mb-6">
+              <Breadcrumb
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Blog", href: "/blog" },
+                  { label: "Tags", href: "/blog/tags" },
+                ]}
+              />
+            </div>
 
-          <div className="mb-10">
-            <Breadcrumb
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Blog", href: "/blog" },
-                { label: "Tags", href: "/blog/tags" },
+            <PageHero
+              variant="compact"
+              maxWidth="5xl"
+              className={resourceStyles.hero}
+              align="center"
+              badges={[
+                {
+                  label: tSite("Tags"),
+                  variant: "secondary",
+                  icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
+                },
+                { label: tSite("Topic navigation"), variant: "outline" },
+                {
+                  label: tSite("Developer knowledge"),
+                  variant: "outline",
+                  icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
+                },
               ]}
+              title={tSite("Explore blog topics")}
+              subtitle={tSite("across SaaS, engineering, and product design.")}
+              description={tSite(
+                "Tags help you explore specific technical ideas across multiple articles — from Next.js architecture and SaaS billing to UI systems, developer experience, and product strategy.",
+              )}
+              actions={
+                <MarketingActionGroup align="center">
+                  <MarketingLinkButton>
+                    <Link href="/blog">
+                      <ArrowLeft className="size-4" aria-hidden="true" />
+                      {tSite("Back to Blog")}
+                    </Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <Link href="/guides">{tSite("Browse Guides")}</Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <Link href="/starters/free">{tSite("Starter Free")}</Link>
+                  </MarketingLinkButton>
+                </MarketingActionGroup>
+              }
+              extra={
+                <MarketingPillList align="center">
+                  <MarketingPill>{tSite("SaaS")}</MarketingPill>
+                  <MarketingPill>{tSite("Next.js")}</MarketingPill>
+                  <MarketingPill>{tSite("Product UX")}</MarketingPill>
+                  <MarketingPill>{tSite("Design Systems")}</MarketingPill>
+                  <MarketingPill>{tSite("Architecture")}</MarketingPill>
+                </MarketingPillList>
+              }
             />
           </div>
-
-          <PageHero
-            variant="compact"
-            maxWidth="5xl"
-            className="mb-10"
-            badges={[
-              {
-                label: tSite("Tags"),
-                variant: "secondary",
-                icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
-              },
-              { label: tSite("Topic navigation"), variant: "outline" },
-              {
-                label: tSite("Developer knowledge"),
-                variant: "outline",
-                icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
-              },
-            ]}
-            title={tSite("Explore blog topics")}
-            subtitle={tSite("across SaaS, engineering, and product design.")}
-            description={tSite(
-              "Tags help you explore specific technical ideas across multiple articles — from Next.js architecture and SaaS billing to UI systems, developer experience, and product strategy.",
-            )}
-            actions={
-              <MarketingActionGroup align="center">
-                <MarketingLinkButton>
-                  <Link href="/blog">
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    {tSite("Back to Blog")}
-                  </Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/guides">{tSite("Browse Guides")}</Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/starters/free">{tSite("Starter Free")}</Link>
-                </MarketingLinkButton>
-              </MarketingActionGroup>
-            }
-            extra={
-              <MarketingPillList align="center">
-                <MarketingPill>{tSite("SaaS")}</MarketingPill>
-                <MarketingPill>{tSite("Next.js")}</MarketingPill>
-                <MarketingPill>{tSite("Product UX")}</MarketingPill>
-                <MarketingPill>{tSite("Design Systems")}</MarketingPill>
-                <MarketingPill>{tSite("Architecture")}</MarketingPill>
-              </MarketingPillList>
-            }
-          />
 
           <MarketingSectionShell
             spacing="compact"
             aria-labelledby="tags-heading"
           >
             <MarketingSectionHeader
-              align="left"
+              className={resourceStyles.heading}
+              align="center"
               titleId="tags-heading"
               title={tSite("All tags")}
               description={tSite(
@@ -139,6 +148,7 @@ export default function BlogTagsPage() {
 
                 return (
                   <MarketingFeatureCard
+                    className={resourceStyles.panel}
                     key={tag}
                     title={<>#{tSite(tag)}</>}
                     meta={
@@ -159,7 +169,7 @@ export default function BlogTagsPage() {
                       </>
                     }
                     action={
-                      <MarketingLinkButton variant="outline" className="w-full">
+                      <MarketingLinkButton variant="outline">
                         <Link href={`/blog/tags/${normalizeTaxonomy(tag)}`}>
                           {tSite("View tag")}
                         </Link>

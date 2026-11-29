@@ -2,6 +2,7 @@ import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
 import {
   Boxes,
   BookOpen,
+  Code2,
   History,
   Layers3,
   LayoutTemplate,
@@ -49,11 +50,9 @@ export const PRIMARY_NAV_ITEMS: (
   PrimaryNavItem | { label: string; menu: PrimaryMenu }
 )[] = [
   { label: "Products", menu: "products" },
-  { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
   { label: "Resources", menu: "resources" },
-  { label: "Demos", href: "/demo" },
-  { label: "Pricing", href: "/pricing" },
 ];
 
 const PRODUCT_FAMILIES: ProductMenuGroup[] = [
@@ -182,26 +181,41 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
   },
   {
     title: "Other starting points",
-    items: products.filter((item) =>
-      ["/starters/free", "/templates/na-ai-landing"].includes(item.href),
-    ),
+    items: [
+      ...products.filter((item) =>
+        ["/starters/free", "/templates/na-ai-landing"].includes(item.href),
+      ),
+      {
+        label: "Templates",
+        href: "/templates",
+        description: "A focused starting point for your website.",
+        icon: LayoutTemplate,
+        documentation: {
+          href: "/docs/templates",
+          description: "A focused starting point for your website.",
+        },
+      },
+    ],
   },
 ];
 
 export const PRODUCT_MENU_SECONDARY_ITEMS: PrimaryNavItem[] = [
   { label: "Compare Starters", href: "/starters" },
-  { label: "All templates", href: "/templates" },
 ];
 
 export const MOBILE_BROWSE_NAV_ITEMS: PrimaryNavItem[] = [
-  { label: "Services", href: "/services" },
-  { label: "Demos", href: "/demo" },
   ...PRODUCT_MENU_SECONDARY_ITEMS,
   { label: "UI examples", href: "/ui/examples" },
   { label: "Pricing", href: "/pricing" },
 ];
 
 export const RESOURCE_MENU_ITEMS = [
+  {
+    label: "Demos",
+    href: "/demo",
+    description: "Choose a starter demo",
+    icon: PanelsTopLeft,
+  },
   {
     label: "UI Explorer",
     href: UI_EXPLORER_URL,
@@ -213,6 +227,12 @@ export const RESOURCE_MENU_ITEMS = [
     href: "/guides",
     description: "Practical steps for building with PyColors.",
     icon: BookOpen,
+  },
+  {
+    label: "Services",
+    href: "/services",
+    description: "Implementation and support",
+    icon: Code2,
   },
   {
     label: "Blog",
@@ -240,16 +260,28 @@ export const RESOURCE_MENU_ITEMS = [
   },
 ] satisfies (PrimaryNavItem & { description: string; icon: LucideIcon })[];
 
+export const RESOURCE_MENU_GROUPS = [
+  { title: "Explore", items: RESOURCE_MENU_ITEMS.slice(0, 4) },
+  { title: "Product updates", items: RESOURCE_MENU_ITEMS.slice(4) },
+];
+
 export const GITHUB_NAV_ITEM: PrimaryNavItem = {
   label: "GitHub",
   href: "https://github.com/pycolors",
 };
 
+export const PYCOLORS_NAV_ITEMS: PrimaryNavItem[] = [
+  { label: "Open source", href: "/open-source" },
+  { label: "About PyColors", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  GITHUB_NAV_ITEM,
+];
+
 // Mobile navigation also includes direct access to Docs and supplied docs links.
 export const RESOURCE_NAV_ITEMS: PrimaryNavItem[] = [
   { label: "Docs", href: "/docs" },
   ...RESOURCE_MENU_ITEMS,
-  GITHUB_NAV_ITEM,
+  ...PYCOLORS_NAV_ITEMS,
 ];
 
 /**

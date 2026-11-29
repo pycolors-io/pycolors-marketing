@@ -12,6 +12,8 @@ type PageHeroBadge = {
 export type PageHeroProps = {
   /** Compact, undecorated introduction for content-led company/trust pages. */
   variant?: "default" | "compact";
+  /** Keep an established hero composition outside shared editorial refinements. */
+  composition?: "editorial" | "original";
   badges?: PageHeroBadge[];
   title: string;
   subtitle?: string;
@@ -55,6 +57,7 @@ function getMaxWidthClass(maxWidth: PageHeroProps["maxWidth"]) {
 
 export function PageHero({
   variant = "default",
+  composition = "editorial",
   badges = [],
   title,
   subtitle,
@@ -80,8 +83,10 @@ export function PageHero({
 
   return (
     <section
+      data-hero-composition={composition}
       className={cn(
         "relative",
+        composition === "editorial" && styles.editorialHero,
         !isCompact && "overflow-hidden px-6 sm:px-8 lg:px-12",
         !isCompact && styles.hero,
         className,
@@ -90,8 +95,10 @@ export function PageHero({
       {tSite(background)}
 
       <div
+        data-marketing-reveal
         className={cn(
           "relative mx-auto",
+          styles.heroContent,
           maxWidthClass,
           isCentered ? "text-center" : "text-left",
           contentClassName,

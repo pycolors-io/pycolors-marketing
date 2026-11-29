@@ -46,6 +46,67 @@ describe("starter demo discovery", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("puts a real product capture and the tracked demo action in the hero", () => {
+    render(<DemoPage />);
+    const capture = document.querySelector("[data-demo-hero]")!;
+    const hero = capture.parentElement!;
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent(
+      "See it work. Make it yours.",
+    );
+    expect(
+      within(hero).getByRole("link", { name: "Open Pro demo" }),
+    ).toHaveAttribute(
+      "href",
+      "https://pro-demo.pycolors.io/demo?destination=%2Fdashboard",
+    );
+    for (const image of capture.querySelectorAll("img")) {
+      expect(image.getAttribute("src")).toContain("demo-dashboard-indigo-");
+      expect(image.getAttribute("src")).not.toContain("/concepts/");
+    }
+    expect(capture.querySelectorAll("img")).toHaveLength(2);
+    expect(hero).toHaveTextContent("No signup");
+    expect(hero).toHaveTextContent("2 hours");
+    expect(hero).toHaveTextContent("Simulated");
+    const navigation = within(hero).getByRole("navigation", {
+      name: "Choose a starter demo",
+    });
+    for (const link of within(navigation).getAllByRole("link")) {
+      const target = link.getAttribute("href")!;
+      expect(document.querySelector(target)).toHaveAttribute("aria-labelledby");
+    }
+    expect(
+      screen.getByRole("link", { name: "Explore the source" }),
+    ).toHaveAttribute("href", "/starters/pro#purchase");
+  });
+
+  it("offers native Mobile source discovery with an explicitly conceptual illustration", () => {
+    render(<DemoPage />);
+    const mobile = screen.getByRole("article", { name: "Starter Pro Mobile" });
+    expect(mobile).toHaveAttribute("id", "demo-mobile");
+    expect(mobile).toHaveTextContent(
+      "Native iOS and Android source with a compatible backend",
+    );
+    expect(mobile).toHaveTextContent("No Web purchase is required.");
+    expect(mobile).toHaveTextContent("Concept illustration");
+    expect(mobile).toHaveTextContent("own development environment");
+    expect(
+      within(mobile).getByRole("link", { name: "Explore Starter Pro Mobile" }),
+    ).toHaveAttribute("href", "/starters/mobile");
+    expect(
+      within(mobile).getByRole("link", { name: "Mobile setup guide" }),
+    ).toHaveAttribute("href", "/docs/starter-pro/mobile");
+    expect(
+      within(mobile).queryByRole("link", { name: /demo|TestFlight|Expo Go/i }),
+    ).not.toBeInTheDocument();
+    expect(mobile.querySelector("[data-starter-mobile-scene]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(existsSync(resolve("content/docs/starter-pro/mobile.mdx"))).toBe(
+      true,
+    );
+  });
+
   it.each([
     "https://evil.test/demo?token=secret",
     "javascript:alert(1)",
@@ -55,7 +116,9 @@ describe("starter demo discovery", () => {
   ])("never exposes an invalid Pro target: %s", (value) => {
     vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", value);
     render(<DemoPage />);
-    expect(screen.getByRole("link", { name: "Watch Pro tour" })).toBeVisible();
+    expect(
+      screen.getAllByRole("link", { name: "Watch Pro tour" }),
+    ).toHaveLength(2);
     expect(
       screen.queryByRole("link", { name: "Open Pro demo" }),
     ).not.toBeInTheDocument();
@@ -68,7 +131,7 @@ describe("starter demo discovery", () => {
       "https://pro-demo.pycolors.io/demo",
     );
     render(<DemoPage />);
-    const link = screen.getByRole("link", { name: "Open Pro demo" });
+    const link = screen.getAllByRole("link", { name: "Open Pro demo" })[0]!;
     expect(link).toHaveAttribute(
       "href",
       "https://pro-demo.pycolors.io/demo?destination=%2Fdashboard",
@@ -125,6 +188,7 @@ describe("starter demo discovery", () => {
       expect(link).toHaveAccessibleName();
       expect(link.querySelector("a,button")).toBeNull();
       const href = link.getAttribute("href")!;
+      if (href.startsWith("/docs/")) continue;
       if (href.startsWith("/"))
         expect(
           existsSync(

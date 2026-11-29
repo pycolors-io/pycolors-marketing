@@ -1,3 +1,4 @@
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { getCopy } from "@/lib/i18n/server-copy";
 import { Link } from "@/lib/i18n/navigation";
@@ -27,6 +28,7 @@ import {
   generateArticleJsonLd,
 } from "@/lib/seo/article";
 import styles from "@/components/blog/blog-article.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 type PageProps = {
   readonly params: Promise<{
@@ -79,28 +81,34 @@ export default async function BlogPostPage({ params }: PageProps) {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} bg-background text-foreground`}
+      className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
+      data-resource-page="blog-article"
     >
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pt-28">
+      <Container className="pb-16">
         <JsonLd id="article-jsonld" data={generateArticleJsonLd(post)} />
-        <Breadcrumb
-          className={`${styles.breadcrumb} mb-6`}
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Blog", href: "/blog" },
-            { label: post.title, href: post.url },
-          ]}
-        />
-        <ArticleHeader
-          title={tSite(post.title)}
-          description={tSite(post.description)}
-          author={post.author}
-          date={post.date}
-          readingTime={post.readingTime}
-          tags={post.tags}
-          shareUrl={post.url}
-          category={post.category}
-        />
+        <div
+          className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+          data-hero-surface="diffuse"
+        >
+          <Breadcrumb
+            className={`${styles.breadcrumb} mb-6`}
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog", href: "/blog" },
+              { label: post.title, href: post.url },
+            ]}
+          />
+          <ArticleHeader
+            title={tSite(post.title)}
+            description={tSite(post.description)}
+            author={post.author}
+            date={post.date}
+            readingTime={post.readingTime}
+            tags={post.tags}
+            shareUrl={post.url}
+            category={post.category}
+          />
+        </div>
         <div
           className={`grid items-start gap-8 pt-8 sm:pt-10 ${toc.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 xl:gap-20" : "max-w-4xl"}`}
         >
@@ -146,8 +154,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             aria-labelledby="related-articles-title"
           >
             <MarketingSectionHeader
+              className={resourceStyles.heading}
               titleId="related-articles-title"
-              align="left"
+              align="center"
               title={tSite("More on this topic.")}
               description={tSite(
                 "Continue with related architecture decisions and implementation notes.",

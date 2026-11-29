@@ -10,6 +10,45 @@
   letter-spacing: -0.05em;
 }
 
+/* Shared product pacing is scoped to marketing; the original home opts out. */
+:global([data-marketing-design="editorial"]) .editorialHero .heroTitle {
+  max-width: 18ch;
+  font-size: clamp(2.75rem, 5.8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+:global([data-marketing-design="editorial"])
+  .editorialHero
+  .heroContent:global(.text-center)
+  .heroTitle {
+  margin-inline: auto;
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroContent > p {
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.75;
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroActions {
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroBadges > span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 39.999rem) {
+  :global([data-marketing-design="editorial"]) .editorialHero .heroTitle {
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    letter-spacing: -0.045em;
+  }
+}
+
 .heroBadges > span {
   border: 0;
   padding-inline: 0;
@@ -29,6 +68,32 @@
   font-weight: 650;
   line-height: 1.08;
   letter-spacing: -0.04em;
+}
+
+:where(:global([data-marketing-design="editorial"]) .editorialSection)
+  .sectionHeading {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.3vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+:where(
+    :global([data-marketing-design="editorial"])
+      .editorialSection:global(.text-center)
+  )
+  .sectionHeading {
+  margin-inline: auto;
+}
+
+:where(:global([data-marketing-design="editorial"]))
+  .editorialSection
+  > :where(div:first-child)
+  > :where(p) {
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.75;
 }
 
 .eyebrow {
@@ -61,6 +126,138 @@
   border-radius: var(--marketing-panel-radius, 2rem);
   padding: clamp(1.5rem, 4vw, 3.5rem);
   box-shadow: none;
+}
+
+/* Opt-in invitation surfaces share the footer's typography and action rhythm. */
+.cta[data-gradient] {
+  --cta-canvas: #171717;
+  --cta-ink: #ffffff;
+  --cta-muted: #c4c4c4;
+  --cta-line: #404040;
+  --cta-gradient: var(--cta-canvas);
+  --background: var(--cta-canvas);
+  --foreground: var(--cta-ink);
+  --muted-foreground: var(--cta-muted);
+  --primary: var(--cta-ink);
+  --primary-foreground: var(--cta-canvas);
+  --border: var(--cta-line);
+  --border-subtle: var(--cta-line);
+  --ring: var(--cta-ink);
+  --marketing-action-fill: var(--cta-ink);
+  --marketing-action-ink: var(--cta-canvas);
+  --marketing-action-hover: color-mix(
+    in srgb,
+    var(--cta-ink) 88%,
+    var(--cta-canvas)
+  );
+  min-width: 0;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
+  border-color: var(--border);
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  background: var(--cta-gradient);
+  color: var(--foreground);
+}
+
+.cta[data-gradient] > .sectionHeading {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(2.5rem, 5.8vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.cta[data-gradient] > p {
+  max-width: 50ch;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.cta[data-gradient] > div {
+  width: 100%;
+  min-width: 0;
+  margin-top: 2rem;
+}
+
+.cta[data-gradient] :global(.site-primary-action) {
+  border-color: var(--marketing-action-fill);
+  background: var(--marketing-action-fill);
+  color: var(--marketing-action-ink);
+  box-shadow: none;
+}
+
+.cta[data-gradient] :global(.site-primary-action):hover {
+  border-color: var(--marketing-action-hover);
+  background: var(--marketing-action-hover);
+}
+
+.cta[data-gradient]
+  :global([data-slot="button"]):not(:global(.site-primary-action)) {
+  border-color: color-mix(in srgb, var(--foreground) 65%, var(--background));
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+.cta[data-gradient]
+  :global([data-slot="button"]):not(:global(.site-primary-action)):hover {
+  border-color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.cta[data-gradient] :global([data-slot="button"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="violet"] {
+    --cta-canvas: #5422b5;
+    --cta-muted: #eee5ff;
+    --cta-line: rgb(255 255 255 / 30%);
+    --cta-gradient: linear-gradient(130deg, #6b2fd4, #4c22a5);
+  }
+
+  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="blue"] {
+    --cta-canvas: #153d85;
+    --cta-muted: #e5efff;
+    --cta-line: rgb(255 255 255 / 30%);
+    --cta-gradient: linear-gradient(130deg, #2059bf, #133876);
+  }
+
+  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="coral"] {
+    --cta-canvas: #ffe3ce;
+    --cta-ink: #2b1724;
+    --cta-muted: #604250;
+    --cta-line: rgb(43 23 36 / 24%);
+    --cta-gradient: linear-gradient(130deg, #ffe8d5, #f8b6b6 60%, #eabbdc);
+  }
+
+  :global(html[data-site-palette="monochrome"].dark) .cta[data-gradient] {
+    --cta-canvas: #ffffff;
+    --cta-ink: #171717;
+    --cta-muted: #666666;
+    --cta-line: #dddddd;
+  }
+}
+
+@media (forced-colors: active) {
+  .cta[data-gradient] {
+    --cta-canvas: Canvas;
+    --cta-ink: CanvasText;
+    --cta-muted: CanvasText;
+    --cta-line: CanvasText;
+    --marketing-action-fill: ButtonFace;
+    --marketing-action-ink: ButtonText;
+    --marketing-action-hover: ButtonFace;
+    --ring: Highlight;
+  }
+
+  .cta[data-gradient] :global([data-slot="button"]) {
+    border-color: ButtonText;
+  }
 }
 
 .reference {

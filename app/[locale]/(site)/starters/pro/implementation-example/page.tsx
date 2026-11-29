@@ -22,6 +22,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import { implementationExample as example } from "@/lib/products/implementation-example";
 import styles from "@/components/starters/implementation-example.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const title = "Example delivery & handover · Starter Pro";
 const description =
@@ -86,7 +87,10 @@ export default function ImplementationExamplePage() {
           { label: "Example delivery", href: example.href },
         ])}
       />
-      <Container className={`marketing-page-intro ${styles.intro}`}>
+      <Container
+        className={`marketing-page-intro ${styles.intro} ${heroSurface.surface}`}
+        data-hero-surface="diffuse"
+      >
         <MarketingBreadcrumb route="/starters/pro/implementation-example" />
         <Link
           href="/starters/pro#implementation"

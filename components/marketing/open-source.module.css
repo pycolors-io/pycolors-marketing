@@ -75,6 +75,15 @@
   color: var(--foreground);
 }
 
+@media (forced-colors: none) {
+  .foundation {
+    --marketing-cobalt: #2059bf;
+    --marketing-cobalt-ink: #ffffff;
+    --marketing-gold: #ffd43b;
+    --marketing-gold-ink: #35261b;
+  }
+}
+
 .foundationHeader {
   display: flex;
   flex-wrap: wrap;
@@ -690,31 +699,8 @@
   --marketing-gold-ink: #fff;
 }
 .heroLayout {
-  --background: #11121c;
-  --foreground: #fff;
-  --muted-foreground: #d1d0de;
-  --primary: #fff;
-  --primary-foreground: #11121c;
-  --border-subtle: #45434f;
-  --ring: #fff;
-  position: relative;
-  isolation: isolate;
   padding-block: clamp(2rem, 5vw, 4rem);
-  background: #11121c;
-  color: #fff;
-}
-.heroLayout::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse at 95% 0, rgb(107 47 212 / 65%), transparent 65%),
-    radial-gradient(ellipse at 0 100%, rgb(32 89 191 / 60%), transparent 70%),
-    #11121c;
-  pointer-events: none;
+  background: transparent;
 }
 .hero h1 {
   max-width: 14ch;
@@ -735,10 +721,6 @@
 .page .modelIntro {
   background: #000;
   --background: #000;
-}
-:global(html[data-site-palette="monochrome"]) .heroLayout::before {
-  background:
-    radial-gradient(ellipse at 100% 0, #41414b, transparent 70%), #11121c;
 }
 @media (forced-colors: active) {
   .page {
@@ -761,8 +743,5 @@
     --ring: Highlight;
     background: Canvas;
     color: CanvasText;
-  }
-  .heroLayout::before {
-    background: Canvas;
   }
 }

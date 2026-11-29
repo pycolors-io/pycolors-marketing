@@ -1,17 +1,17 @@
 .page {
-  padding-block: 5rem 4rem;
+  padding-block: 0 4rem;
 }
 
 .hero {
-  padding-bottom: 3.5rem;
+  padding: 0;
 }
 
 .sectionHeading {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 31rem);
-  gap: 1.5rem;
-  align-items: end;
-  margin-bottom: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
 }
 
 .eyebrow {
@@ -29,17 +29,15 @@
   margin: 0;
   color: var(--foreground);
   font-family: var(--font-brand), sans-serif;
-  font-size: clamp(1.7rem, 3.3vw, 2.5rem);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.04em;
 }
 
 .sectionHeading > p,
 .accessPanel > div > p:last-child {
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 0.9375rem;
+  max-width: 56ch;
+  margin-inline: auto;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
@@ -53,26 +51,24 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.75rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--card);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .productIntro {
   display: flex;
-  align-items: center;
   gap: 1.25rem;
+  align-items: flex-start;
   margin-bottom: 2rem;
 }
 
 .artwork {
   flex: 0 0 5rem;
-  width: 5rem;
-  height: 5rem;
   overflow: hidden;
-  border-radius: 5px;
-  background: var(--muted);
+  flex-basis: 5.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 1rem;
+  background: transparent;
 }
 
 .artwork img {
@@ -85,10 +81,10 @@
 .productIntro h3 {
   margin: 0 0 0.5rem;
   color: var(--foreground);
-  font-size: 1.25rem;
-  line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.03em;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.2;
 }
 
 .productIntro p {
@@ -118,11 +114,11 @@
 
 .packageVersion dd {
   font-family: var(--font-brand), sans-serif;
-  font-size: 1.75rem;
   line-height: 1.2;
-  font-weight: 500;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 600;
 }
 
 .includedComponents dd {
@@ -135,8 +131,8 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   margin-top: auto;
-  border-top: 1px solid var(--border);
   padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .productLinks a,
@@ -171,18 +167,16 @@
 }
 
 .updateSection {
-  margin-top: 4.5rem;
-  border-top: 1px solid var(--border);
-  padding-top: 3.5rem;
+  margin-top: clamp(4rem, 7vw, 6rem);
 }
 
 .updateSteps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  gap: 1rem;
 }
 
 .updateSteps > li > svg {
@@ -209,18 +203,17 @@
 
 .accessPanel {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 2rem;
-  margin-top: 3.5rem;
-  padding: 2.5rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--card);
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  text-align: center;
 }
 
 .accessPanel > div {
-  max-width: 46rem;
+  max-width: 54rem;
 }
 
 .accessPanel > div > p:last-child {
@@ -264,20 +257,36 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .productCard {
-    padding: 1.5rem;
-  }
-
   .accessPanel {
-    align-items: start;
-    flex-direction: column;
-    padding: 1.5rem;
+    align-items: center;
   }
 
   .notes {
     flex-direction: column;
   }
 
+  .productLinks a,
+  .notes a {
+    min-height: 2.75rem;
+  }
+}
+
+.updateSteps > li {
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.updateSteps > li > svg {
+  color: var(--primary);
+}
+
+@media (max-width: 39.999rem) {
+  .productIntro {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+@media (pointer: coarse) {
   .productLinks a,
   .notes a {
     min-height: 2.75rem;

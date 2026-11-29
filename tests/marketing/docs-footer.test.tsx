@@ -93,9 +93,7 @@ describe("documentation footer", () => {
       }),
     ).not.toBeInTheDocument();
     expect(
-      within(footer).getByText(
-        "Components, templates, and SaaS starters. Built to work together.",
-      ),
+      within(footer).getByText("Build your SaaS. Launch sooner."),
     ).toBeVisible();
     expect(
       within(footer).getByRole("link", { name: "Contact" }),

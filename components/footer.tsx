@@ -1,19 +1,12 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Boxes,
-  GitBranch,
-  Layers,
-  LayoutTemplate,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
-import { FibonacciMark } from "@/components/marketing/fibonacci-background";
 import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
+import { SITE_TAGLINE } from "@/lib/seo/website";
 import { FooterAppearance } from "./footer-appearance";
 import { FooterNavigation } from "./footer-navigation";
 import { Logo } from "./logo";
@@ -215,42 +208,22 @@ const GROUPS = [
 const STARTING_POINTS = [
   {
     title: "PyColors UI",
-    description:
-      "Build a consistent interface with accessible React components you can adapt to your brand.",
-    action: "Explore the components",
     href: "/ui",
-    icon: Boxes,
-    tone: "neutral",
     label: "For your interface",
   },
   {
     title: "Blocks",
-    description:
-      "Assemble application screens from complete compositions, with source code to copy into your project.",
-    action: "Explore the blocks",
     href: "/blocks",
-    icon: Layers,
-    tone: "blue",
     label: "For your screens",
   },
   {
     title: "Templates",
-    description:
-      "Start with a complete marketing page, then adapt its content and visual identity to your product.",
-    action: "Explore the templates",
     href: "/templates",
-    icon: LayoutTemplate,
-    tone: "violet",
     label: "For your website",
   },
   {
     title: "SaaS starters",
-    description:
-      "Test your journeys with Starter Free, then connect authentication, billing, and data with Starter Pro.",
-    action: "Compare the starters",
     href: "/starters",
-    icon: GitBranch,
-    tone: "dark",
     label: "For your SaaS app",
   },
 ] as const;
@@ -279,7 +252,7 @@ export function FooterPromotion() {
     >
       <Container>
         <div className={styles.invitation}>
-          <div className={styles.invitationCopy}>
+          <div className={styles.invitationCopy} data-marketing-reveal>
             <div className={styles.invitationHeading}>
               <p className={styles.eyebrow}>{tSite("Build with PyColors")}</p>
               <h2 id="footer-invitation-title">
@@ -308,41 +281,20 @@ export function FooterPromotion() {
             className={styles.startingPoints}
             aria-label={tSite("Choose your starting point")}
           >
-            {STARTING_POINTS.map(
-              ({
-                title,
-                description,
-                action,
-                href,
-                icon: Icon,
-                tone,
-                label,
-              }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className={styles.startingPoint}
-                  data-discovery-tone={tone}
-                >
-                  <span className={styles.startingPointIcon}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <div className={styles.startingPointCopy}>
-                    <p className={styles.startingPointLabel}>{tSite(label)}</p>
-                    <h3 className={styles.startingPointTitle}>
+            <ul>
+              {STARTING_POINTS.map(({ title, href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={styles.startingPoint}>
+                    <span className={styles.startingPointLabel}>
+                      {tSite(label)}
+                    </span>
+                    <span className={styles.startingPointTitle}>
                       {tSite(title)}
-                    </h3>
-                    <p className={styles.startingPointDescription}>
-                      {tSite(description)}
-                    </p>
-                  </div>
-                  <span className={styles.startingPointAction}>
-                    <span className="sr-only">{tSite(action)}</span>
-                    <ArrowRight aria-hidden="true" />
-                  </span>
-                </Link>
-              ),
-            )}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
       </Container>
@@ -414,14 +366,9 @@ export function Footer() {
           <div className={styles.brand}>
             <div className={styles.brandCopy}>
               <div className={styles.brandLogo}>
-                <FibonacciMark className={styles.signature} />
                 <Logo />
               </div>
-              <p className={styles.brandDescription}>
-                {tSite(
-                  "Components, templates, and SaaS starters. Built to work together.",
-                )}
-              </p>
+              <p className={styles.brandDescription}>{tSite(SITE_TAGLINE)}</p>
             </div>
             <div className={styles.repositoryArea}>
               <nav

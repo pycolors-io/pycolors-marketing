@@ -4,6 +4,10 @@
 
 Official marketing website for **PyColors**.
 
+Build your SaaS. Launch sooner.
+
+Components and starters for React and Next.js, built on one shared design system.
+
 👉 https://pycolors.io
 
 Built with **Next.js + Fumadocs**, this site is the public entry point
@@ -46,17 +50,68 @@ ecosystem:
 
 ---
 
+## Secondary marketing pages
+
+Products, Resources and the secondary company pages use the opt-in
+`hero-surface.module.css` atmosphere: one subtle violet/blue wash spans each
+complete intro, with neutral stops in Monochrome and no decorative layer in
+forced colors. `MarketingHeroBand` applies it automatically; custom intros add
+its `surface` class and `data-hero-surface="diffuse"` to their full-width wrapper.
+Keep content panels transparent and preserve each illustration's own colors.
+
+Product captures remain straight, with one window frame and no nested padding.
+Match their intrinsic aspect ratio so the image fills the preview without losing
+content. Decorative phones and objects retain their original drawn perspective.
+
+The homepage, shared `PageHero`, product-media defaults and global design tokens
+remain independent. The Home uses `composition="original"`; it does not opt into
+the secondary-page atmosphere. Check its source dependencies and compare the
+same viewport, palette, theme and motion state before changing shared styles.
+
+## Global navigation
+
+Marketing and Docs share a compact 56px header and the same navigation frame.
+The bar, desktop panel content, Marketing content and Docs shell share the root
+90rem (1440px) maximum frame, with 32px desktop gutters. Panel backgrounds span
+the viewport. Docs keep their article reading width separate from this frame.
+Desktop panels meet the bottom of the bar and use text columns, with Starter Pro
+as the primary product group and quieter supporting links. Keep native links,
+descriptions, prices, keyboard dismissal and the existing hover intent. Mobile
+navigation uses the accessible sheet with 44px touch targets. Reduced motion
+removes decorative transitions.
+
+Docs use the same global logo and actions as Marketing. Search and the assistant
+belong to the documentation sidebar; on small screens, search shares the existing
+44px Documentation row. The PyColors resource column provides Open source, About,
+Contact and GitHub. The Templates catalogue appears once under Other starting
+points, alongside Starter Free and NA-AI.
+
+The shared Marketing/Docs footer uses a white surface with local light-surface
+roles in both palettes and in dark mode. It leaves the page theme and the separate
+gradient invitation unchanged; forced colors uses the system canvas.
+
 ## Starter demo entry points
 
-`/demo` is the marketing discovery page for the two starters. The global header,
-mobile navigation and footer link to it. Starter Free keeps its existing
+`/demo` is the marketing discovery page for Web demos and the Mobile source. The
+global header, mobile navigation and footer link to it. Starter Free keeps its existing
 `https://starter-demo.pycolors.io/` deployment; its screens use mock data and
 client-side interactions.
 
 Marketing links to the public Pro demo at
-`https://pro-demo.pycolors.io/demo`. `/demo` leads with Pro, its actual workspace captures and three direct
-journey entry points: Dashboard, Members and the Free → Pro plan preview. Free
-has a separate frontend demo section. Captures follow the site's light/dark mode.
+`https://pro-demo.pycolors.io/demo`. `/demo` leads with an actual Pro workspace
+capture and a tracked action to try it. The capture keeps its full aspect ratio,
+without browser chrome or a colored panel; a diffuse gradient spans the entire
+hero and becomes neutral in Monochrome. Three direct journeys cover Dashboard,
+Members and the Free → Pro plan preview; the source action leads to the existing
+Pro licence offer. Page anchors provide access to Pro, Mobile, Free and NA-AI.
+Free and NA-AI retain their separate frontend demos. Captures follow the site's
+light/dark mode and retain their colors in both palettes.
+
+The Mobile entry describes the canonical source licence and links to its product
+page and setup guide. Its schematic phones are labelled as a concept illustration.
+No public native demo or installation link is configured; the responsive Pro Web
+demo must not be presented as a native iOS/Android demo.
+
 The Pro workspace captures use fictitious data. They illustrate the product
 interface and do not represent a customer account or a completed payment.
 
@@ -84,13 +139,68 @@ selecting a project also opens its details. Desktop keeps the detail panel visib
 The homepage uses the active palette for primary actions and a tighter mobile
 spacing scale while preserving touch targets and keyboard access.
 
+The foundation composition progresses from components to reusable blocks and an
+application as visitors scroll. This enhancement runs only on desktop when the
+complete preview fits below the header. Its three labelled buttons remain
+available and take priority while focused. Smaller screens, short viewports and
+reduced-motion preferences retain manual selection without an extended scroll
+track. The original hero keeps its separate gradient and geometric composition.
+
 ---
+
+## Starter Pro Mobile and Fullstack presentation
+
+Both product pages use centered compositions and editorial product panels. Mobile
+presents the native app and included backend; Fullstack combines a Web browser,
+native application and shared API, with a wide Web panel and paired Mobile/backend
+panels on desktop. Device scenes are decorative concept illustrations, not
+application captures. Their optional scroll-linked entrance uses transforms and
+opacity, with a static reduced-motion fallback. Product scope, checkout, source
+guides and native-validation requirements remain explicit.
+
+The technology cards pair decorative source-layer diagrams with their architecture
+links. The ZIP panel pairs an illustrated archive with the delivered file list;
+three connected steps explain configuration and native validation. The decorative
+source layers assemble on entry when scroll timelines are supported, with a static
+reduced-motion fallback. Alternative licences use large concept illustrations and
+a single card link per product. Hover movement is limited to fine pointers with
+no reduced-motion preference. Images and decorative source illustrations keep
+their colours in both palettes and themes; surrounding panels follow the site
+palette. Forced colors uses the system accessibility colors.
+
+The Web product page at `/starters/pro` shares this editorial hierarchy while
+retaining its real Dashboard captures, product tour, preview carousel and
+scroll-driven foundation cards. Its page-scoped editorial module controls the
+hero, purchase, delivery, setup and documentation panels. Implementation-service
+cards share their scoped styling with the pricing page.
+
+Pricing uses the same typography, compact actions and scoped service-card styles.
+Web, Mobile and Fullstack keep their catalogue prices, checkout SKUs and feature
+boundaries; coloured plan surfaces remain neutral in Monochrome while the concept
+illustrations and real product captures keep their colours.
+Comparisons and media previews use coordinated panel colours. Comparison tables
+keep opaque, fixed feature columns on larger screens and native horizontal
+keyboard scrolling. On phones the complete table scrolls so each cell remains
+readable. Screen captures retain their full-size links and separate captions.
+Pricing uses one solid colour per panel with white comparison and preview
+surfaces. Inclusion checks stay green on white in both palettes; forced colours
+uses system colours.
+
+The Resources pages (Demos, Guides, Services, Blog, Product releases, Changelog and
+Roadmap) share `components/marketing/resource-editorial.module.css`. Its scoped
+hero, heading and panel classes coordinate typography, compact actions and solid
+panel colours. Monochrome keeps white reading panels in dark mode, with graphite
+invitations. Images retain their original colours. Articles keep their reading
+width, while native tables of contents, archives, filters and disclosures retain
+their navigation behaviour.
 
 ## Brand icons
 
-Favicons and mobile icons use the header's upward-facing, two-facet symbol in
-white on violet (`#6A30D4`), independently of the selected site palette. Regenerate
-the SVG, PNG, ICO and Explorer assets from `components/logo.tsx` with:
+The header pairs a solid P formed from two complementary modules with the
+complete `pycolors` wordmark. Its stem, rails and counter use 5/3 proportions.
+Favicons and mobile icons use that symbol in white on violet
+(`#6A30D4`), independently of the selected site palette. Regenerate the marketing
+SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
 
 ```bash
 node apps/marketing/scripts/generate-brand-icons.mjs
@@ -100,7 +210,8 @@ Run from the monorepo root after installing dependencies. The script uses Next.j
 installed Sharp renderer. The separate maskable icon keeps the complete symbol
 inside the central safe zone; Apple and mobile icons use an opaque square canvas
 so the operating system can apply its own mask. When replacing assets, update the
-version query in `app/layout.tsx` and `public/manifest.webmanifest` to refresh caches.
+version query in `components/layout/root-document.tsx` and
+`public/manifest.webmanifest` to refresh caches.
 These assets do not change the published UI package API or require a Changeset.
 
 ---
@@ -129,20 +240,21 @@ These code changes do not submit URLs, guarantee indexing or claim ranking gains
 
 ## Navigation and appearance
 
-The marketing header groups navigation into Products, Docs, Resources, and Pricing.
-Products opens beneath its trigger in a compact two-column panel: **Build your
-interface** (UI Library, Blocks, Theme Builder) and **Launch your product** (Starter
-Free, Starter Pro, NA-AI Landing). Compare Starters and All templates sit beside the
-palette picker at the bottom. Mobile navigation also retains UI examples and Pricing
-as direct links. Documentation uses the same header and global destinations, with
-the PyColors Docs logo and documentation search. A shared desktop brand width keeps
-the logo and primary navigation aligned between contexts. Article navigation stays
-in the Fumadocs sidebar, including its dated New badges. On small screens, the
-separate **Documentation** row opens that sidebar; the global menu stays focused on
-products and resources. Resources links to Guides, Blog, Changelog, and Roadmap,
-with GitHub as a secondary link.
+The header groups navigation into Products, Pricing, Docs and Resources. The
+global header, panel contents, Marketing content, footer and Docs shell align to
+the same root 1440px frame and responsive outer gutters. Normal Docs articles
+retain their separate 52rem page cap; full examples can use the central column.
+Products presents Starter Pro, interface tools and other starting points in three
+columns, with Templates appearing once and Compare Starters below. Resources
+separates discovery, product updates and the PyColors company/source links.
+Mobile navigation also retains UI examples and Pricing as direct links.
+Documentation uses the same global logo, destinations and actions as Marketing.
+Article navigation, search and the assistant stay in the Fumadocs sidebar,
+including its dated New badges. On small screens, the separate **Documentation**
+row opens that sidebar and provides search; the global menu stays focused on
+products and resources.
 On devices with a mouse, the Products and Resources desktop menus share
-the same interaction: they open after a 50 ms hover, reveal over 100 ms, and close
+the same interaction: they open after a 50 ms hover, reveal over 200 ms, and close
 200 ms after the pointer leaves. Entering the panel cancels that dismissal; focused
 panel controls remain available to keyboard users. Click and keyboard activation
 also work, and only one panel can be open at a time. Escape dismisses the panel,

@@ -25,6 +25,8 @@ export type MarketingCtaPanelProps = Readonly<{
   /** Usually a `MarketingActionGroup`. */
   actions?: React.ReactNode;
   tone?: MarketingNavigationTone;
+  /** Optional presentation owned by the marketing app, independent of tone. */
+  gradient?: "violet" | "blue" | "coral";
   align?: MarketingActionAlign;
   headingLevel?: MarketingHeadingLevel;
   titleId?: string;
@@ -68,6 +70,7 @@ export function MarketingCtaPanel({
   description,
   actions,
   tone = "neutral",
+  gradient,
   align = "left",
   headingLevel = 2,
   titleId,
@@ -80,10 +83,12 @@ export function MarketingCtaPanel({
 
   return (
     <div
+      data-gradient={gradient}
+      data-marketing-reveal={gradient ? true : undefined}
       className={cn(
         "border",
         styles.cta,
-        marketingSurfaceToneClass[tone],
+        !gradient && marketingSurfaceToneClass[tone],
         isCentered ? "text-center" : "text-left",
         className,
       )}
