@@ -58,6 +58,17 @@
   font-weight: 600;
 }
 
+.proBadge[data-slot="badge"] {
+  height: auto;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--foreground);
+  border-radius: 0.35rem;
+  background: var(--foreground);
+  color: var(--background);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .heroActions :global([data-slot="button"]),
 .cta :global([data-slot="button"]) {
   border-radius: 100px;

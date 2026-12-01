@@ -70,7 +70,8 @@ same viewport, palette, theme and motion state before changing shared styles.
 
 ## Global navigation
 
-Marketing and Docs share a compact 56px header and the same navigation frame.
+Marketing and Docs share a 60px header that grows to 64px at the desktop
+navigation breakpoint (64rem).
 The bar, desktop panel content, Marketing content and Docs shell share the root
 90rem (1440px) maximum frame, with 32px desktop gutters. Panel backgrounds span
 the viewport. Docs keep their article reading width separate from this frame.
@@ -269,6 +270,11 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
+The sun/moon button beside the language selector switches the site between light
+and dark. The footer and mobile menu also offer the System setting to follow the
+device. A running Projects demo follows site theme changes and keeps its edits.
+Its preview toolbar can still change the demo's appearance independently.
+
 The footer, mobile navigation menus, and shared desktop Products menu offer two
 site palettes: **PyColors** (violet, the default) and **Monochrome** (black, white, and
 neutral grays). This choice is separate from the Light, Dark, and System
@@ -282,6 +288,31 @@ their own configured colors.
 ---
 
 ## Local development
+
+In the monorepo, start the marketing site and its interactive Projects demo together:
+
+```bash
+pnpm exec turbo run dev --filter=pycolors-marketing --filter=@pycolors/ui-pro
+```
+
+The root `pnpm dev` command also starts both. If the site is already running with
+`pnpm --filter pycolors-marketing dev`, start `pnpm --filter @pycolors/ui-pro dev`
+in a second terminal. The preview serves the compiled demo on
+`http://127.0.0.1:4194`. Restart that task after editing the demo to rebuild its assets.
+
+For a production build, set `UI_PRO_PROJECTS_PREVIEW_ORIGIN` to a separate HTTPS
+origin serving the compiled demo's `index.html` and assets. Keep TypeScript,
+source maps and licensed archives outside that directory. Loopback previews
+work only from a local marketing page. A production build without a configured
+origin uses the preview fallback.
+
+On `/ui-pro`, the Projects workspace opens on the Kanban board. Its localized
+poster appears in the initial HTML while the separate demo connects. The page
+replaces the poster when that frame confirms it is ready. Composition previews
+further down the page load as visitors approach them. Each Projects entry in
+the catalogue links to its own localized demo and integration details.
+
+For the standalone marketing mirror:
 
 ```bash
 pnpm install

@@ -10,7 +10,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { renderToString } from "react-dom/server";
 
+import {
+  AppearanceControls,
+  HeaderAppearanceMenu,
+} from "@/components/appearance-controls";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 import {
@@ -35,7 +40,11 @@ vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next/link", () => ({
   default: (props: React.ComponentProps<"a">) => <a {...props} />,
 }));
-const appearance = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
+const appearance = vi.hoisted(() => ({
+  theme: "system",
+  resolvedTheme: "light",
+  setTheme: vi.fn(),
+}));
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => appearance }));
 
 let onBreakpointChange: (() => void) | undefined;
@@ -100,6 +109,8 @@ beforeEach(() => {
   document.documentElement.dataset.sitePalette = "pycolors";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
+  appearance.theme = "system";
+  appearance.resolvedTheme = "light";
   route.pathname = "/";
   media.matches = true;
   media.addEventListener.mockClear();
@@ -284,6 +295,46 @@ describe("Desktop navigation hover", () => {
 });
 
 describe("Marketing product discovery navigation", () => {
+  it("exposes the saved theme independently of the resolved color at desktop and mobile widths", () => {
+    appearance.resolvedTheme = "dark";
+    const { rerender } = render(<Fixture />);
+    const trigger = screen.getByRole("button", { name: "Appearance" });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const theme = within(screen.getByRole("group", { name: "Color theme" }));
+    expect(theme.getAllByRole("menuitemradio")).toHaveLength(3);
+    expect(
+      theme.getByRole("menuitemradio", { name: "System", checked: true }),
+    ).toBeVisible();
+    for (const [label, value] of [
+      ["Light", "light"],
+      ["Dark", "dark"],
+      ["System", "system"],
+    ] as const) {
+      fireEvent.click(theme.getByRole("menuitemradio", { name: label }));
+      expect(appearance.setTheme).toHaveBeenLastCalledWith(value);
+      appearance.theme = value;
+      rerender(<Fixture />);
+      expect(
+        theme.getByRole("menuitemradio", { name: label, checked: true }),
+      ).toBeVisible();
+    }
+    resize(false);
+    expect(screen.getByRole("button", { name: "Appearance" })).toBe(trigger);
+    expect(document.documentElement.dataset.sitePalette).toBe("pycolors");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("renders a stable, closed appearance menu before preferences are available", () => {
+    const fragment = document.createElement("div");
+    fragment.innerHTML = renderToString(<HeaderAppearanceMenu />);
+    const trigger = within(fragment).getByRole("button", {
+      name: "Appearance",
+    });
+    expect(trigger).toHaveAttribute("aria-haspopup", "menu");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(fragment.querySelector("[aria-checked]")).toBeNull();
+  });
+
   it("uses the complete wordmark alone for the accessible global home link", () => {
     render(<Fixture />);
     const brand = screen.getByRole("link", { name: "PyColors" });
@@ -309,7 +360,9 @@ describe("Marketing product discovery navigation", () => {
       "/starters/mobile",
       "/starters/fullstack",
       "/ui",
+      "/ui/components",
       "/blocks",
+      "/ui-pro",
       "/tools/theme-builder",
       "/starters/free",
       "/templates/na-ai-landing",
@@ -331,12 +384,17 @@ describe("Marketing product discovery navigation", () => {
       );
       expect(links).toHaveLength(group.items.length);
     }
-    expect(products.getAllByRole("link")).toHaveLength(10);
+    expect(
+      within(
+        products.getByRole("list", { name: "Build your interface" }),
+      ).getByRole("link", { name: /PyColors UI Pro Private preview/ }),
+    ).toHaveAttribute("href", "/ui-pro");
+    expect(products.getAllByRole("link")).toHaveLength(12);
     expect(
       new Set(
         products.getAllByRole("link").map((link) => link.getAttribute("href")),
       ).size,
-    ).toBe(10);
+    ).toBe(12);
     const guide = products.getByRole("complementary");
     expect(
       within(guide)
@@ -351,17 +409,30 @@ describe("Marketing product discovery navigation", () => {
     ).not.toBeInTheDocument();
     expect(items.find((item) => item.href === "/starters/pro")).toMatchObject({
       label: "Starter Pro Web",
-      badge: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+      badge: {
+        kind: "price",
+        label: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+      },
     });
     expect(
       items.find((item) => item.href === "/templates/na-ai-landing"),
     ).toMatchObject({
       label: "NA-AI Landing",
-      badge: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+      badge: {
+        kind: "price",
+        label: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+      },
     });
-    expect(items.find((item) => item.href === "/starters/free")?.badge).toBe(
-      STARTER_FREE_PRICE_LABEL,
+    expect(items.find((item) => item.href === "/starters/free")?.badge).toEqual(
+      {
+        kind: "price",
+        label: STARTER_FREE_PRICE_LABEL,
+      },
     );
+    expect(items.find((item) => item.href === "/ui-pro")?.badge).toEqual({
+      kind: "status",
+      label: "Private preview",
+    });
     expect(products.queryByRole("menu")).not.toBeInTheDocument();
     expect(products.queryByRole("menuitem")).not.toBeInTheDocument();
     expect(trigger()).not.toHaveAttribute("aria-haspopup");
@@ -405,31 +476,44 @@ describe("Marketing product discovery navigation", () => {
     expect(panel()).not.toBeVisible();
   });
 
-  it("changes the shared palette without closing Products and preserves the preference on reopen", () => {
-    render(<Fixture />);
-    const products = openProducts();
-    const palette = within(
-      products.getByRole("group", { name: "Site palette" }),
+  it("keeps the header and footer palettes in sync and returns focus on Escape", async () => {
+    render(
+      <>
+        <Fixture />
+        <AppearanceControls />
+      </>,
     );
-    const monochrome = palette.getByRole("button", { name: "Monochrome" });
-    expect(palette.getByRole("button", { name: "PyColors" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
+    const appearanceTrigger = screen.getByRole("button", {
+      name: "Appearance",
+    });
+    const footerPalette = within(
+      screen.getByRole("group", { name: "Site palette" }),
     );
+    appearanceTrigger.focus();
+    fireEvent.keyDown(appearanceTrigger, { key: "ArrowDown" });
+    const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+    const monochrome = menu.getByRole("menuitemradio", { name: "Monochrome" });
+    expect(
+      menu.getByRole("menuitemradio", { name: "PyColors", checked: true }),
+    ).toBeVisible();
     act(() => monochrome.focus());
-    fireEvent.click(monochrome);
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
+    fireEvent.keyDown(monochrome, { key: "Enter" });
     expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
       "monochrome",
     );
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
-    expect(panel()).toBeVisible();
+    expect(monochrome).toBeChecked();
+    expect(
+      footerPalette.getByRole("button", { name: "Monochrome", pressed: true }),
+    ).toBeVisible();
     expect(appearance.setTheme).not.toHaveBeenCalled();
     fireEvent.keyDown(monochrome, { key: "Escape" });
-    expect(panel()).not.toBeVisible();
-    expect(trigger()).toHaveFocus();
-    openProducts();
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() => expect(appearanceTrigger).toHaveFocus());
+    expect(screen.queryByRole("menu")).toBeNull();
+    fireEvent.click(footerPalette.getByRole("button", { name: "PyColors" }));
+    fireEvent.keyDown(appearanceTrigger, { key: "ArrowDown" });
+    expect(
+      screen.getByRole("menuitemradio", { name: "PyColors", checked: true }),
+    ).toBeVisible();
   });
 
   it("closes on Escape and restores focus to the disclosure trigger", () => {
@@ -480,6 +564,8 @@ describe("Marketing product discovery navigation", () => {
   it.each([
     ["/starters/pro", "/starters/pro"],
     ["/ui/examples", "/ui"],
+    ["/ui/components", "/ui/components"],
+    ["/ui-pro", "/ui-pro"],
     ["/templates/na-ai-landing", "/templates/na-ai-landing"],
     ["/tools/theme-builder", "/tools/theme-builder"],
     ["/templates", "/templates"],
@@ -686,17 +772,6 @@ describe("Marketing product discovery navigation", () => {
     });
     const nav = within(dialog);
     expect(dialog).toHaveAttribute("aria-modal", "true");
-    const settings = within(nav.getByRole("region", { name: "Appearance" }));
-    fireEvent.click(settings.getByRole("button", { name: "Monochrome" }));
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
-    expect(
-      settings.getByRole("button", { name: "Monochrome" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(settings.getByRole("button", { name: "Dark theme" }));
-    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
-    expect(
-      settings.getByRole("button", { name: "System theme" }),
-    ).toBeVisible();
     expect(dialog).toBeVisible();
     const destinations = new Set(
       nav.getAllByRole("link").map((link) => link.getAttribute("href")),
@@ -746,21 +821,24 @@ describe("Marketing product discovery navigation", () => {
     expect(getComputedStyle(document.body).overflow).not.toBe("hidden");
   });
 
-  it("keeps UI examples directly accessible and current in mobile navigation", async () => {
-    media.matches = false;
-    route.pathname = "/ui/examples";
-    render(<Fixture />);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Open navigation menu" }),
-    );
-    const dialog = await screen.findByRole("dialog");
-    expect(
-      within(dialog).getByRole("link", { current: "page" }),
-    ).toHaveAttribute("href", "/ui/examples");
-    expect(
-      within(dialog).getByRole("link", { name: "Pricing" }),
-    ).toHaveAttribute("href", "/pricing");
-  });
+  it.each(["/ui/examples", "/ui/components"])(
+    "keeps %s directly accessible and current in mobile navigation",
+    async (href) => {
+      media.matches = false;
+      route.pathname = href;
+      render(<Fixture />);
+      fireEvent.click(
+        screen.getByRole("button", { name: "Open navigation menu" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      expect(
+        within(dialog).getByRole("link", { current: "page" }),
+      ).toHaveAttribute("href", href);
+      expect(
+        within(dialog).getByRole("link", { name: "Pricing" }),
+      ).toHaveAttribute("href", "/pricing");
+    },
+  );
 
   it("dismisses mobile navigation on an ordinary link or route change, while modifier-click keeps it open", async () => {
     media.matches = false;

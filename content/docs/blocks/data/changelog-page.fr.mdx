@@ -1,0 +1,64 @@
+---
+title: Journal des nouveautés
+description: Mettez en avant la dernière version et présentez les notes précédentes dans une chronologie.
+lastUpdated: "2026-12-01"
+appliesTo: Blocks
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Preview } from "@/components/docs/preview";
+import { ChangelogPageExample } from "@/components/docs/blocks/changelog-page-example";
+
+[Catalogue des blocs](/fr/blocks) · [Galerie Changelog](/fr/blocks/marketing/changelog-page)
+
+## Copier la source [#copy-source]
+
+Installez le [socle public PyColors UI](/fr/docs/ui/installation). Dans l’onglet Source, copiez le fichier avec le bouton prévu ou sélectionnez le code manuellement.
+
+<Tabs groupId="blocks-doc-view" items={["Aperçu", "Source"]}>
+  <Tab value="Aperçu">
+    <Preview className="my-0 overflow-hidden">
+      <ChangelogPageExample />
+    </Preview>
+
+</Tab>
+  <Tab value="Source">
+    <include lang="tsx" meta='title="src/components/blocks/changelog-page/index.tsx"'>
+      ../../../blocks/data/changelog-page/index.tsx
+    </include>
+
+</Tab>
+</Tabs>
+
+## Installer en copiant la source [#install-by-copying-source]
+
+Copiez le fichier complet dans votre projet et validez son intégration. Votre copie locale ne reçoit pas de mises à jour automatiques.
+
+```tsx title="release-notes.tsx"
+import { ChangelogPage } from "./blocks/changelog-page";
+
+export default function ReleaseNotes() {
+  return (
+    <ChangelogPage
+      heading="What’s new"
+      description="Notes from our workspace"
+      latestLabel="Latest release"
+      historyLabel="Earlier releases"
+      emptyMessage="No releases yet."
+      releases={[
+        {
+          id: "2.0",
+          version: "2.0",
+          date: "2026-03-19",
+          dateLabel: "March 19, 2026",
+          title: "Workspace views",
+          summary: "Pin your preferred views.",
+          category: "New",
+        },
+      ]}
+    />
+  );
+}
+```
+
+Fournissez les versions de la plus récente à la plus ancienne, avec des identifiants stables, des dates ISO et des libellés localisés. La première version est mise en avant. Les notes anciennes se déplient via des contrôles natifs. Le bloc peut être rendu côté serveur ou dans un wrapper `"use client"`. Votre application gère le contenu, la publication et la localisation.

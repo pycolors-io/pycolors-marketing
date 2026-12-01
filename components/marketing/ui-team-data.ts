@@ -1,0 +1,175 @@
+export const TEAM_DAYS = [
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+] as const;
+
+export type AttendanceStatus = "office" | "remote" | "leave";
+
+export const ATTENDANCE_LABELS = {
+  office: "In the office",
+  remote: "Remote",
+  leave: "On leave",
+} as const satisfies Record<AttendanceStatus, string>;
+
+export type TeamMember = Readonly<{
+  id: string;
+  name: string;
+  role: string;
+  department: string;
+  attendance: readonly AttendanceStatus[] & { length: typeof TEAM_DAYS.length };
+}>;
+
+export const TEAM_MEMBERS = [
+  {
+    id: "nora",
+    name: "Nora Vidal",
+    role: "Product designer",
+    department: "Design",
+    attendance: [
+      "office",
+      "remote",
+      "office",
+      "office",
+      "leave",
+      "office",
+      "office",
+      "remote",
+      "office",
+      "office",
+    ],
+  },
+  {
+    id: "leo",
+    name: "Leo Martin",
+    role: "Frontend engineer",
+    department: "Engineering",
+    attendance: [
+      "remote",
+      "office",
+      "office",
+      "remote",
+      "office",
+      "remote",
+      "office",
+      "office",
+      "office",
+      "remote",
+    ],
+  },
+  {
+    id: "maya",
+    name: "Maya Chen",
+    role: "People partner",
+    department: "Operations",
+    attendance: [
+      "office",
+      "office",
+      "office",
+      "office",
+      "remote",
+      "office",
+      "office",
+      "leave",
+      "remote",
+      "office",
+    ],
+  },
+  {
+    id: "amir",
+    name: "Amir Benali",
+    role: "Product manager",
+    department: "Product",
+    attendance: [
+      "office",
+      "remote",
+      "office",
+      "leave",
+      "leave",
+      "office",
+      "remote",
+      "office",
+      "office",
+      "remote",
+    ],
+  },
+  {
+    id: "ines",
+    name: "Inès Moreau",
+    role: "Design lead",
+    department: "Design",
+    attendance: [
+      "office",
+      "office",
+      "remote",
+      "office",
+      "remote",
+      "remote",
+      "office",
+      "remote",
+      "office",
+      "office",
+    ],
+  },
+  {
+    id: "theo",
+    name: "Theo Brooks",
+    role: "Platform engineer",
+    department: "Engineering",
+    attendance: [
+      "leave",
+      "remote",
+      "office",
+      "remote",
+      "office",
+      "leave",
+      "remote",
+      "office",
+      "remote",
+      "office",
+    ],
+  },
+  {
+    id: "lina",
+    name: "Lina Costa",
+    role: "Product researcher",
+    department: "Product",
+    attendance: [
+      "remote",
+      "leave",
+      "office",
+      "office",
+      "remote",
+      "remote",
+      "office",
+      "leave",
+      "office",
+      "leave",
+    ],
+  },
+  {
+    id: "noa",
+    name: "Noa Klein",
+    role: "Studio coordinator",
+    department: "Operations",
+    attendance: [
+      "office",
+      "office",
+      "office",
+      "leave",
+      "office",
+      "office",
+      "leave",
+      "office",
+      "office",
+      "office",
+    ],
+  },
+] as const satisfies readonly TeamMember[];

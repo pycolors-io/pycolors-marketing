@@ -1,0 +1,45 @@
+---
+title: Évaluer et intégrer Projects
+description: Essayez l’interface Projects, examinez un Block public PyColors et identifiez les responsabilités de votre application.
+appliesTo: Guides
+---
+
+[Ouvrez l’aperçu Projects](/fr/ui-pro#preview) pour essayer la liste, la fiche, l’éditeur et les vues enregistrées. Projects est le premier pack PyColors UI Pro. Il est en préversion privée et son ouverture commerciale est différée.
+
+## Évaluer le parcours
+
+Utilisez les commandes Bureau, Tablette et Mobile pour redimensionner la démo. Changez de thème ou ouvrez-la dans un nouvel onglet. Les **Commandes de démonstration**, au-dessus du répertoire, donnent accès au chargement, à l’espace vide, à l’erreur de lecture et à l’échec d’une sauvegarde. Recherchez un nom comme Lunar pour voir une liste sans résultat. Lorsqu’une sauvegarde échoue, le formulaire conserve le brouillon pour vous permettre de réessayer.
+
+Au rechargement, la démo restaure les projets d’exemple et réinitialise les filtres. Les vues enregistrées restent dans le navigateur si le stockage est disponible. La réinitialisation de la démo les efface. Le [Block public de tableau de données](/fr/docs/blocks/data/data-table) illustre la gestion des données, des filtres et de la pagination avec du code librement consultable.
+
+## Démarrer avec l’archive sous licence
+
+1. Extrayez le ZIP complet. Il contient les sources Projects, les contrats TypeScript, la démo et ses données d’exemple, `example/application.tsx`, `README.md`, la licence et le fichier de verrouillage des dépendances.
+2. À la racine du dossier extrait, lancez `pnpm install --frozen-lockfile`, `pnpm build` puis `pnpm preview`. Ouvrez l’adresse indiquée par la commande. Le guide livré détaille les versions compatibles et les commandes de développement.
+3. Importez `ProjectWorkspace` et ses types depuis le point d’entrée local sous licence, `src/index.ts`. Le fichier `example/application.tsx` montre comment fournir les données et publier la liste après un enregistrement.
+4. Fournissez un identifiant stable, un nom et un statut par projet. Le responsable et la description sont facultatifs. Branchez `onCreate(draft)` et `onUpdate(id, draft)` lorsque ces actions sont autorisées. Utilisez `onRetry` pour relancer une lecture après un échec. Fournissez la prop contrôlée `pagination` si votre application pilote les filtres, le tri et les pages.
+5. Votre application gère l’authentification, les autorisations, l’isolation des espaces et la persistance. Projects fournit le parcours d’interface. Starter Pro propose ses propres fondations applicatives. Le [Theme Builder](/fr/tools/theme-builder) permet d’explorer les tokens publics.
+
+## Données, dépendances et application hôte
+
+Projects cible React 19 pour le Web avec React DOM, PyColors UI et ses tokens, Tailwind CSS 4 et Lucide. Chargez les tokens et incluez les deux sources dans les chemins analysés par Tailwind, comme dans la feuille de style de la démo livrée.
+
+Avec une collection complète, le workspace applique la requête localement. Pour des résultats traités par le serveur, transmettez les lignes d’une page et `pagination={{ query, pageSize, totalResults, onQueryChange }}`. Le workspace affiche ces lignes dans l’ordre reçu. Les pages commencent à un. L’application fournit le total filtré, écarte les réponses obsolètes et ajuste la page après une mutation. Une API à curseurs demande une adaptation. Utilisez `savedViews={{ value, onChange }}` pour enregistrer les vues par utilisateur et par espace. Sans cet adaptateur, elles restent en mémoire.
+
+La démo autonome conserve les projets et l’activité en mémoire et répercute les modifications entre ses vues. En production, l’application valide les droits, enregistre les opérations et fournit les lignes, agrégats et événements à jour. Le pilote **Web** de Starter Pro illustre un adaptateur distinct, relié aux services de l’espace de travail. Les licences Starter et les éditions natives ont leur propre périmètre. L’archive Projects fonctionne indépendamment de ce backend.
+
+## Retrouver et mettre à jour sa version
+
+Si vous avez acheté Projects, utilisez la [récupération d’achat](/fr/orders/recover) avec l’adresse utilisée lors de l’achat. Ouvrez le lien privé, sélectionnez une version accessible et conservez-en une copie intacte. Comparez-la à votre code adapté avant d’appliquer une mise à jour. La licence envisagée est de 99 € HT en paiement unique pour un développeur, utilisable sur plusieurs projets. Elle inclut douze mois de mises à jour éligibles. Vos versions couvertes restent utilisables au-delà.
+
+## Relier les vues du pack Projects
+
+Dans la [démo du pack Projects](/fr/ui-pro/projects), déplacez **Atlas design system** dans le Kanban, puis retrouvez son nouveau statut sur la ligne de Mira Chen dans la matrice. Ouvrez la feuille de route pour consulter les jalons de ce projet. Le point d’entrée local du pack exporte cinq compositions autonomes.
+
+- Le [Kanban](/fr/ui-pro/components/project-board) exporte `ProjectBoard` et utilise les statuts de l’application et le callback asynchrone `onMove(id, status)`. Un tableau partiel indique son périmètre. L’application fournit le total de référence et le chargement supplémentaire.
+- L’[activité](/fr/ui-pro/components/project-activity) exporte `ProjectActivity` et présente les événements fournis par l’application. Les filtres portent sur les entrées chargées, et les événements antérieurs peuvent être ajoutés progressivement. Un journal d’audit relève de votre backend.
+- La [vue d’ensemble](/fr/ui-pro/components/project-overview) exporte `ProjectOverview` et reçoit une collection complète pour le périmètre affiché ou des agrégats de l’application. Reliez `onOpenList(status)` à une liste filtrée. Affichez les projets récents uniquement si des horodatages sont disponibles.
+- La [matrice de répartition](/fr/ui-pro/components/project-allocation) exporte `ProjectAllocationMatrix`. Fournissez les projets et le catalogue des statuts. Ouvrez la cellule d’un responsable pour retrouver les projets comptés dans un statut. Indiquez si la collection est partielle lorsque vous fournissez une page de résultats.
+- La [feuille de route](/fr/ui-pro/components/project-roadmap) exporte `ProjectRoadmap`. Fournissez les jalons datés de chaque projet. Le composant utilise les dates du calendrier UTC. L’application fournit les jalons que la personne a le droit de consulter.
+
+Utilisez `ProjectWorkspace` pour la [liste](/fr/ui-pro/components/projects-list), la [fiche](/fr/ui-pro/components/project-details), l’[éditeur](/fr/ui-pro/components/project-editor) et les [vues enregistrées](/fr/ui-pro/components/project-views).

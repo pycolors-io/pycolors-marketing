@@ -1,0 +1,316 @@
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) max-content 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.filters > * {
+  min-width: 0;
+}
+.searchField,
+.familySelect select {
+  min-height: 2.65rem;
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+.familySelect {
+  position: relative;
+}
+.familySelect select {
+  appearance: none;
+  width: 100%;
+  padding: 0.45rem 2.3rem 0.45rem 0.875rem;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.familySelect svg {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+.total {
+  justify-self: end;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.family {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--background);
+}
+.familyIntro {
+  padding: 1rem 0.875rem 0.625rem;
+}
+.familyHeading,
+.guideLinks a {
+  display: flex;
+  align-items: center;
+}
+.familyHeading {
+  gap: 0.5rem;
+}
+.familyHeading svg,
+.paths li > svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--muted-foreground);
+  stroke-width: 1.65;
+}
+.familyHeading h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.familyDescription,
+.packRow p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.familyDescription {
+  margin-top: 0.25rem;
+}
+.specimen {
+  --stage-tone: var(--surface-muted);
+  order: -1;
+  display: grid;
+  min-width: 0;
+  height: clamp(9.75rem, 13vw, 11rem);
+  align-items: center;
+  justify-items: center;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  background-color: color-mix(
+    in srgb,
+    var(--stage-tone) 26%,
+    var(--surface-muted)
+  );
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 9%, transparent) 0.7px,
+    transparent 0.9px
+  );
+  background-size: 0.625rem 0.625rem;
+}
+.specimen[data-specimen="button"],
+.specimen[data-specimen="card"] {
+  --stage-tone: var(--marketing-lilac);
+}
+.specimen[data-specimen="input"],
+.specimen[data-specimen="dialog"] {
+  --stage-tone: var(--marketing-peach);
+}
+.specimen[data-specimen="input"] > div,
+.specimen[data-specimen="table"] > div {
+  max-width: 19rem;
+}
+.specimen[data-specimen="table"] > div {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+}
+.specimen[data-specimen="dialog"] > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.specimen[data-specimen="dialog"] p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.specimen[data-specimen="alert"] :global([data-slot="alert"]) {
+  width: min(100%, 16rem);
+}
+.specimen[data-specimen="alert"] svg {
+  color: var(--success);
+}
+.specimen table :is(th, td) {
+  height: auto;
+  padding: 0.45rem 0.7rem;
+}
+.guideLinks,
+.packRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.guideLinks {
+  gap: 0.35rem;
+  margin: auto 0.875rem 0.75rem;
+  padding-top: 0.25rem;
+}
+.guideLinks a {
+  gap: 0.25rem;
+  min-height: 1.95rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.guideLinks a svg {
+  color: var(--muted-foreground);
+}
+.guideLinks a:hover {
+  background: var(--muted);
+  border-color: var(--border-strong);
+}
+.guideLinks a:focus-visible,
+.familySelect select:focus-visible,
+.paths a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.empty {
+  display: grid;
+  min-height: 12rem;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+}
+.empty > svg {
+  color: var(--muted-foreground);
+}
+.packRow {
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 42rem) {
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  .filters > :first-child {
+    grid-column: 1 / -1;
+  }
+  .familySelect {
+    justify-self: start;
+    max-width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .familySelect select {
+    appearance: auto;
+  }
+  .familySelect svg {
+    display: none;
+  }
+}
+.nextLayout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+.nextLayout .nextHeading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.paths {
+  border-bottom: 1px solid var(--border);
+}
+
+.paths li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  min-height: 4.2rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.paths h3 {
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  min-height: 2.75rem;
+  border-radius: 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.paths a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--foreground);
+}
+
+.paths a svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+@media (min-width: 68rem) {
+  .directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nextLayout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .paths li {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-block: 0.875rem 0.35rem;
+  }
+
+  .paths a {
+    grid-column: 2;
+  }
+}
+
+@media (pointer: coarse) {
+  .guideLinks a,
+  .searchField,
+  .familySelect select {
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,49 @@
+---
+title: NativeSelect
+description: Un sélecteur HTML aux couleurs du thème pour les filtres et les formulaires.
+lastUpdated: "2026-12-01"
+appliesTo: UI
+---
+
+import { NativeSelect } from "@pycolors/ui";
+
+`NativeSelect` permet de choisir parmi des options avec le sélecteur du navigateur. Le composant est disponible dans les sources locales et prévu pour la prochaine version publique après la 1.7.1.
+
+## Aperçu [#preview]
+
+<label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+  Statut du projet
+  <NativeSelect name="status" defaultValue="active">
+    <option value="active">Actif</option>
+    <option value="paused">En pause</option>
+    <option value="archived">Archivé</option>
+  </NativeSelect>
+</label>
+
+## Utilisation [#basic-usage]
+
+```tsx
+import { NativeSelect } from "@pycolors/ui";
+
+export function StatusField() {
+  return (
+    <label>
+      Statut du projet
+      <NativeSelect name="status" defaultValue="active">
+        <option value="active">Actif</option>
+        <option value="paused">En pause</option>
+      </NativeSelect>
+    </label>
+  );
+}
+```
+
+## API
+
+Le composant accepte les propriétés HTML de `select`, dont `value`, `defaultValue`, `onChange`, `required`, `disabled` et `form`. Fournissez les options avec `option` ou `optgroup`. Pour piloter un filtre depuis React, associez `value` à `onChange`. La ref pointe vers le `HTMLSelectElement`. Appliquez `className` au sélecteur et réglez la largeur sur son parent.
+
+Activez `multiple` pour autoriser plusieurs choix. La propriété numérique `size` détermine le nombre de lignes visibles. Les listes à plusieurs lignes s’affichent sans chevron. En sélection multiple, `formData.getAll(name)` restitue toutes les valeurs soumises.
+
+## Accessibilité [#accessibility]
+
+Donnez un libellé visible au sélecteur. La navigation au clavier, la recherche d’options et le menu mobile suivent le comportement du navigateur. Si la sélection est invalide, activez `aria-invalid` et associez un message explicatif avec `aria-describedby`.

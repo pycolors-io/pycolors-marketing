@@ -1,0 +1,261 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import { ProjectsDemoStage } from "@/components/ui-pro/projects-demo-stage";
+
+const origin = "https://demo.example.com";
+const site = vi.hoisted((): { resolvedTheme?: "light" | "dark" } => ({}));
+vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => site }));
+
+function stage(url: string, priority = false) {
+  return (
+    <ProjectsDemoStage
+      url={url}
+      priority={priority}
+      pending={!url}
+      preview
+      tabs={null}
+      action={<button>Get the code</button>}
+      fallback={<p>Project list example</p>}
+    />
+  );
+}
+
+function confirmDemo(
+  frame: HTMLIFrameElement,
+  from: string,
+  theme: "light" | "dark" = "light",
+) {
+  fireEvent(
+    window,
+    new MessageEvent("message", {
+      origin: from,
+      source: frame.contentWindow,
+      data: { type: "pycolors-projects:theme", theme },
+    }),
+  );
+}
+
+function observeProximity() {
+  let intersect: (entries: { isIntersecting: boolean }[]) => void;
+  const disconnect = vi.fn();
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback: typeof intersect) {
+        intersect = callback;
+      }
+      observe() {}
+      disconnect = disconnect;
+    },
+  );
+  return {
+    approach: () => act(() => intersect([{ isIntersecting: true }])),
+    disconnect,
+  };
+}
+
+afterEach(() => {
+  site.resolvedTheme = undefined;
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it("applies the latest site theme when ready and preserves local theme choices until the site changes", () => {
+  site.resolvedTheme = "light";
+  const url = origin + "/?theme=light";
+  const { rerender } = render(stage(url, true));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  const src = frame.src;
+  const send = vi
+    .spyOn(frame.contentWindow!, "postMessage")
+    .mockImplementation(() => {});
+
+  site.resolvedTheme = "dark";
+  rerender(stage(url, true));
+  confirmDemo(frame, "https://other.example.com");
+  expect(send).not.toHaveBeenCalled();
+  confirmDemo(frame, origin);
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "dark" },
+    origin,
+  );
+
+  confirmDemo(frame, origin, "dark");
+  const toggle = screen.getByRole("button", { name: "Dark mode" });
+  expect(toggle).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(toggle);
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "light" },
+    origin,
+  );
+  send.mockClear();
+  confirmDemo(frame, origin, "light");
+  expect(toggle).toHaveAttribute("aria-pressed", "false");
+  rerender(stage(url, true));
+  expect(send).not.toHaveBeenCalled();
+
+  site.resolvedTheme = "light";
+  rerender(stage(url, true));
+  site.resolvedTheme = "dark";
+  rerender(stage(url, true));
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "dark" },
+    origin,
+  );
+  expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
+  expect(frame.src).toBe(src);
+});
+
+it("shows a first-paint poster until the eager demo confirms readiness", () => {
+  const placeholder = document.createElement("div");
+  placeholder.innerHTML = renderToStaticMarkup(stage("", true));
+  expect(
+    placeholder.querySelector("[aria-busy=true] [inert]"),
+  ).toHaveTextContent("Project list example");
+  const { rerender } = render(stage("", true));
+  expect(screen.getByText("Project list example")).toBeVisible();
+  rerender(stage(origin, true));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  expect(frame).toHaveAttribute("loading", "eager");
+  expect(frame).toHaveAttribute("inert");
+  expect(
+    screen.getByText("Project list example").closest("[inert]"),
+  ).toHaveAttribute("aria-hidden", "true");
+  confirmDemo(frame, "https://other.example.com");
+  expect(screen.getByText("Project list example")).toBeVisible();
+  confirmDemo(frame, origin);
+  expect(screen.queryByText("Project list example")).toBeNull();
+  expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
+  expect(frame).not.toHaveAttribute("inert");
+});
+
+it("offers retry if an eager frame never completes navigation", () => {
+  vi.useFakeTimers();
+  render(stage(origin, true));
+  expect(screen.getByText("Project list example")).toBeVisible();
+  act(() => vi.advanceTimersByTime(20000));
+  expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
+  expect(
+    screen.getByText("Project list example").closest("[inert]"),
+  ).toBeNull();
+});
+
+it("waits for the lazy frame to load before timing out, and retries with a fresh frame", () => {
+  vi.useFakeTimers();
+  render(stage(origin));
+  const first = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  act(() => vi.runOnlyPendingTimers());
+  expect(first).toBeInTheDocument();
+
+  fireEvent.load(first);
+  confirmDemo(first, "https://other.example.com");
+  act(() => vi.runOnlyPendingTimers());
+  expect(screen.getByRole("status")).toHaveTextContent("unavailable");
+  expect(screen.getByText("Project list example")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  const next = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  expect(next).not.toBe(first);
+  fireEvent.load(next);
+  confirmDemo(next, origin);
+  act(() => vi.runOnlyPendingTimers());
+  expect(next).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+});
+
+it.each(["?view=board", "?component=project-editor"])(
+  "offers retry for a stalled navigation only after approaching %s",
+  (query) => {
+    vi.useFakeTimers();
+    const observer = observeProximity();
+    render(stage(origin + "/" + query));
+    act(() => vi.advanceTimersByTime(60000));
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+    observer.approach();
+    expect(screen.getByTitle("Interactive Projects demo")).toBeInTheDocument();
+    expect(screen.getByText("Project list example")).toBeVisible();
+    act(() => vi.advanceTimersByTime(20000));
+    expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
+    expect(screen.queryByTitle("Interactive Projects demo")).toBeNull();
+  },
+);
+
+it("preserves the load deadline and the confirmed theme when a card approaches", () => {
+  vi.useFakeTimers();
+  const observer = observeProximity();
+  const { rerender } = render(stage(origin));
+  const frame = () =>
+    screen.getByTitle<HTMLIFrameElement>("Interactive Projects demo");
+  fireEvent.load(frame());
+  act(() => vi.advanceTimersByTime(6000));
+  observer.approach();
+  act(() => vi.advanceTimersByTime(2000));
+  expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
+
+  rerender(stage(origin + "/?view=overview"));
+  const ready = frame();
+  confirmDemo(ready, origin);
+  observer.approach();
+  act(() => vi.advanceTimersByTime(20000));
+  expect(frame()).toBe(ready);
+  expect(screen.getByRole("button", { name: "Dark mode" })).toBeEnabled();
+  expect(screen.queryByText("Project list example")).toBeNull();
+});
+
+it("preserves a demo that acknowledged before the iframe's load event", () => {
+  vi.useFakeTimers();
+  render(stage(origin));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  confirmDemo(frame, origin);
+  fireEvent.load(frame);
+  act(() => vi.runOnlyPendingTimers());
+  expect(frame).toBeInTheDocument();
+  expect(screen.queryByText("Project list example")).toBeNull();
+});
+
+it("mounts modal examples near the viewport and reveals only the acknowledged frame", () => {
+  const observer = observeProximity();
+  const result = render(stage(origin + "/?component=project-editor"));
+  const frame = () =>
+    screen.getByTitle<HTMLIFrameElement>("Interactive Projects demo");
+  expect(result.container.querySelector("iframe")).toBeNull();
+  observer.approach();
+  const editor = frame();
+  expect(editor).toHaveAttribute("loading", "eager");
+  expect(editor).not.toBeVisible();
+  confirmDemo(editor, origin);
+  expect(editor).toBeVisible();
+
+  result.rerender(stage(origin + "/?component=project-details"));
+  expect(result.container.querySelector("iframe")).toBeNull();
+  observer.approach();
+  const detail = frame();
+  expect(detail).not.toBeVisible();
+  confirmDemo(detail, "https://other.example.com");
+  expect(detail).not.toBeVisible();
+  confirmDemo(detail, origin);
+  expect(detail).toBeVisible();
+  expect(observer.disconnect).toHaveBeenCalled();
+});
+
+it("loads a modal example without IntersectionObserver and keeps ordinary previews lazy", () => {
+  vi.stubGlobal("IntersectionObserver", undefined);
+  const result = render(stage(origin + "/?component=project-details"));
+  const frame = () =>
+    screen.getByTitle<HTMLIFrameElement>("Interactive Projects demo");
+  expect(frame()).toHaveAttribute("loading", "eager");
+  expect(frame()).not.toBeVisible();
+  result.rerender(stage(origin + "/?view=board"));
+  expect(frame()).toHaveAttribute("loading", "lazy");
+  expect(frame()).toBeVisible();
+});

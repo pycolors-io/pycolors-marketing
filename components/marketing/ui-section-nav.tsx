@@ -15,6 +15,7 @@ import styles from "./ui-section-nav.module.css";
 
 const destinations = [
   { id: "overview", label: "Overview", href: "/ui" },
+  { id: "components", label: "Components", href: "/ui/components" },
   { id: "blocks", label: "Blocks", href: "/blocks" },
   { id: "themes", label: "Theme Builder", href: "/tools/theme-builder" },
   { id: "patterns", label: "Patterns", href: "/ui/patterns" },
@@ -36,7 +37,7 @@ export function UiSectionNav({
   const docsHref = active === "blocks" ? "/docs/blocks" : "/docs/ui";
 
   return (
-    <div className={styles.header}>
+    <div className={styles.header} data-active-page={active}>
       {breadcrumb ? (
         <div className={styles.breadcrumb}>{breadcrumb}</div>
       ) : null}

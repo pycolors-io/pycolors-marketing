@@ -4,8 +4,10 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import {
   ExternalLink,
   Maximize2,
+  Minimize2,
   Monitor,
   RotateCcw,
+  SlidersHorizontal,
   Smartphone,
   Tablet,
 } from "lucide-react";
@@ -36,8 +38,6 @@ const viewports = [
   width: string;
   icon: typeof Monitor;
 }[];
-
-const iconButtonClassName = `${styles.control} inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none`;
 
 const tabletSimulationClassName = [
   "[&_[data-slot=pricing-plans-list]]:!grid-cols-2",
@@ -112,12 +112,49 @@ export function BlockShowcaseTabs({
   const previewSurfaceRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>("preview");
   const [viewport, setViewport] = useState<Viewport>("desktop");
+  const [previewKey, setPreviewKey] = useState(0);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const options = useRef<HTMLDivElement>(null);
+  const optionsButton = useRef<HTMLButtonElement>(null);
+  const fullscreenButton = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     setFullscreenAvailable(Boolean(document.fullscreenEnabled));
-  }, []);
-  const [previewKey, setPreviewKey] = useState(0);
+    function syncFullscreen() {
+      const active = document.fullscreenElement === previewSurfaceRef.current;
+      if (fullscreen && !active) {
+        if (view === "source") {
+          document.getElementById(`${id}-source-tab`)?.focus();
+        } else {
+          const button = optionsButton.current?.offsetWidth
+            ? optionsButton.current
+            : fullscreenButton.current;
+          button?.focus();
+        }
+      }
+      setFullscreen(active);
+    }
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () =>
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, [fullscreen, id, view]);
+
+  useEffect(() => {
+    if (!optionsOpen) return;
+    function closeOutside(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !options.current?.contains(event.target)
+      )
+        setOptionsOpen(false);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [optionsOpen]);
+
   const viewportWidth =
     viewports.find((item) => item.id === viewport)?.width ?? "100%";
   const previewPaddingClassName =
@@ -128,10 +165,12 @@ export function BlockShowcaseTabs({
         : "p-4 sm:p-6 lg:p-8";
   const simulationClassName = getSimulationClassName(viewport);
 
-  async function enterFullscreen() {
+  async function toggleFullscreen() {
     if (!document.fullscreenEnabled || !previewSurfaceRef.current) return;
     try {
-      await previewSurfaceRef.current.requestFullscreen();
+      if (document.fullscreenElement === previewSurfaceRef.current)
+        await document.exitFullscreen();
+      else await previewSurfaceRef.current.requestFullscreen();
       setFullscreenError(false);
     } catch {
       setFullscreenError(true);
@@ -158,18 +197,45 @@ export function BlockShowcaseTabs({
             ];
 
     if (nextView) {
-      setView(nextView);
-      document.getElementById(`${id}-${nextView}-tab`)?.focus();
+      const tab = document.getElementById(`${id}-${nextView}-tab`);
+      tab?.click();
+      tab?.focus();
     }
   }
 
+  function closeOptions() {
+    setOptionsOpen(false);
+    optionsButton.current?.focus();
+  }
+
+  const fullscreenLabel = fullscreen
+    ? tSite("Exit full screen")
+    : tSite("Enter fullscreen");
+  const fullscreenControl = fullscreenAvailable && (
+    <button
+      type="button"
+      className={styles.control}
+      ref={fullscreenButton}
+      aria-label={fullscreenLabel}
+      title={fullscreenLabel}
+      onClick={toggleFullscreen}
+    >
+      {fullscreen ? (
+        <Minimize2 aria-hidden="true" />
+      ) : (
+        <Maximize2 aria-hidden="true" />
+      )}
+      <span className={styles.optionLabel}>{fullscreenLabel}</span>
+    </button>
+  );
+
   return (
-    <div className="w-full overflow-hidden rounded-[5px] border border-border-subtle bg-background">
+    <div ref={previewSurfaceRef} className={styles.showcase}>
       <style>{simulatedPreviewStyles}</style>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle p-2 sm:px-3">
+      <div className={styles.toolbar}>
         <div
           aria-label={tSite("Block view")}
-          className="inline-flex items-center gap-1"
+          className={styles.tabs}
           role="tablist"
         >
           {views.map((item) => {
@@ -178,8 +244,8 @@ export function BlockShowcaseTabs({
               <button
                 aria-controls={`${id}-${item}-panel`}
                 aria-selected={selected}
-                className={`${styles.control} inline-flex h-8 items-center justify-center rounded-[5px] px-3 text-xs font-medium text-muted-foreground transition-colors data-[selected=true]:bg-accent data-[selected=true]:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none`}
-                data-selected={selected}
+                data-catalog-action={item === "source" ? "code" : "demo"}
+                className={styles.tab}
                 id={`${id}-${item}-tab`}
                 key={item}
                 onClick={() => setView(item)}
@@ -196,70 +262,113 @@ export function BlockShowcaseTabs({
 
         {view === "preview" ? (
           <div
-            aria-label={tSite("Preview viewport")}
-            className="inline-flex w-full max-w-full flex-wrap items-center justify-between sm:w-auto sm:gap-0.5"
-            role="group"
+            className={styles.options}
+            ref={options}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setOptionsOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (optionsOpen && event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                closeOptions();
+              }
+            }}
           >
-            {viewports.map((item) => {
-              const Icon = item.icon;
-              const selected = viewport === item.id;
-              return (
-                <button
-                  aria-label={tSite("{value0} preview", {
-                    value0: tSite(item.label),
-                  })}
-                  aria-pressed={selected}
-                  className={iconButtonClassName}
-                  key={item.id}
-                  onClick={() => setViewport(item.id)}
-                  title={tSite("{value0} preview", {
-                    value0: tSite(item.label),
-                  })}
-                  type="button"
-                >
-                  <Icon aria-hidden="true" className="size-4" />
-                </button>
-              );
-            })}
-            <span
-              aria-hidden="true"
-              className="mx-1 hidden h-5 w-px bg-border-subtle sm:block"
-            />
-            <a
-              aria-label={tSite("Open preview in new tab")}
-              className={iconButtonClassName}
-              href={previewHref}
-              rel="noopener noreferrer"
-              target="_blank"
-              title={tSite("Open preview in new tab")}
-            >
-              <ExternalLink aria-hidden="true" className="size-4" />
-            </a>
             <button
-              aria-label={tSite("Enter fullscreen")}
-              className={`${iconButtonClassName} disabled:opacity-40`}
-              disabled={!fullscreenAvailable}
-              onClick={enterFullscreen}
-              title={tSite("Enter fullscreen")}
               type="button"
+              className={`${styles.control} ${styles.optionsToggle}`}
+              ref={optionsButton}
+              aria-label={tSite("Preview options")}
+              title={tSite("Preview options")}
+              aria-expanded={optionsOpen}
+              aria-controls={`${id}-options`}
+              onClick={() => setOptionsOpen(!optionsOpen)}
             >
-              <Maximize2 aria-hidden="true" className="size-4" />
+              <SlidersHorizontal aria-hidden="true" />
             </button>
-            <button
-              aria-label={tSite("Reset preview")}
-              className={iconButtonClassName}
-              onClick={() => setPreviewKey((value) => value + 1)}
-              title={tSite("Reset preview")}
-              type="button"
+            <div
+              className={styles.commands}
+              data-open={optionsOpen}
+              id={`${id}-options`}
+              role="group"
+              aria-label={tSite("Preview options")}
+              onClick={(event) => {
+                if (
+                  optionsOpen &&
+                  event.target instanceof Element &&
+                  event.target.closest("button, a")
+                )
+                  closeOptions();
+              }}
             >
-              <RotateCcw aria-hidden="true" className="size-4" />
-            </button>
+              <div
+                role="group"
+                aria-label={tSite("Preview viewport")}
+                className={styles.viewports}
+              >
+                {viewports.map((item) => {
+                  const Icon = item.icon;
+                  const selected = viewport === item.id;
+                  const name = tSite("{value0} preview", {
+                    value0: tSite(item.label),
+                  });
+                  return (
+                    <button
+                      aria-label={name}
+                      aria-pressed={selected}
+                      className={styles.control}
+                      key={item.id}
+                      onClick={() => setViewport(item.id)}
+                      title={name}
+                      type="button"
+                    >
+                      <Icon aria-hidden="true" />
+                      <span className={styles.optionLabel}>
+                        {tSite(item.label)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <a
+                aria-label={tSite("Open preview in new tab")}
+                className={styles.control}
+                href={previewHref}
+                data-catalog-action="demo"
+                rel="noopener noreferrer"
+                target="_blank"
+                title={tSite("Open preview in new tab")}
+              >
+                <ExternalLink aria-hidden="true" />
+                <span className={styles.optionLabel}>
+                  {tSite("Open preview in new tab")}
+                </span>
+              </a>
+              {fullscreenControl}
+              <button
+                aria-label={tSite("Reset preview")}
+                className={styles.control}
+                onClick={() => setPreviewKey((value) => value + 1)}
+                title={tSite("Reset preview")}
+                type="button"
+              >
+                <RotateCcw aria-hidden="true" />
+                <span className={styles.optionLabel}>
+                  {tSite("Reset preview")}
+                </span>
+              </button>
+            </div>
           </div>
         ) : (
-          <span className="px-2 text-xs text-muted-foreground">
-            {tSite(source.files.length)}{" "}
-            {tSite(source.files.length === 1 ? "file" : "files")}
-          </span>
+          <div className="flex items-center gap-2 px-2 text-xs text-muted-foreground">
+            <span>
+              {tSite(source.files.length)}{" "}
+              {tSite(source.files.length === 1 ? "file" : "files")}
+            </span>
+            {fullscreen && fullscreenControl}
+          </div>
         )}
       </div>
 
@@ -267,8 +376,6 @@ export function BlockShowcaseTabs({
         aria-labelledby={`${id}-preview-tab`}
         hidden={view !== "preview"}
         id={`${id}-preview-panel`}
-        ref={previewSurfaceRef}
-        className={styles.preview}
         role="tabpanel"
       >
         <div className={`${styles.stage} overflow-auto p-3 sm:p-6 lg:p-8`}>

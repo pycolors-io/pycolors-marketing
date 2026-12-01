@@ -10,6 +10,11 @@ import {
 import { source } from "@/lib/source";
 
 import { SITE_URL } from "@/lib/seo/website";
+import { projectsPackCompositions } from "@/lib/blocks/discovery";
+import {
+  projectsCompositionHref,
+  projectsPackHref,
+} from "@/lib/products/projects-catalog";
 
 /**
  * Core acquisition + conversion routes.
@@ -53,11 +58,16 @@ const STATIC_ROUTES = [
   "/starters/mobile",
   "/starters/fullstack",
   "/blocks",
+  "/blocks/marketing/changelog-page",
+  "/ui-pro",
+  projectsPackHref,
+  ...projectsPackCompositions.map(({ file }) => projectsCompositionHref(file)),
   "/open-source",
 
   /**
    * UI ecosystem
    */
+  "/ui/components",
   "/ui/patterns",
   "/ui/examples",
 
@@ -162,6 +172,8 @@ function getPriority(route: string): number {
     [
       "/starters",
       "/blocks",
+      "/ui-pro",
+      "/ui/components",
       "/ui/examples",
       "/ui/patterns",
       "/open-source",

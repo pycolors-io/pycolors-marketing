@@ -1,9 +1,10 @@
+import type { PROJECTS_SLUG } from "@/lib/products/projects-preview";
 import type { PublicProductSlug } from "@/lib/products/public-catalog";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-if (!API_BASE_URL) {
-  throw new Error("Missing NEXT_PUBLIC_API_BASE_URL.");
+function apiBaseUrl() {
+  const base = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!base) throw new Error("Missing NEXT_PUBLIC_API_BASE_URL.");
+  return base;
 }
 
 // Initial UX bound, not a payment cancellation guarantee or measured SLA.
@@ -38,7 +39,7 @@ export async function createCheckoutSession(
       cancelled,
       (async () => {
         controller.signal.throwIfAborted();
-        const response = await fetch(`${API_BASE_URL}/api/v1/checkout`, {
+        const response = await fetch(`${apiBaseUrl()}/api/v1/checkout`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(input),
@@ -89,7 +90,7 @@ export async function getCheckoutAvailability(): Promise<unknown> {
       expired,
       (async () => {
         const response = await fetch(
-          `${API_BASE_URL}/api/v1/checkout/availability`,
+          `${apiBaseUrl()}/api/v1/checkout/availability`,
           {
             cache: "no-store",
             signal: controller.signal,
@@ -121,10 +122,10 @@ export const RECOVERY_FAILURE_MESSAGE =
 export async function recoverCommerceAccess(input: {
   email: string;
   orderReference?: string;
-  productSlug?: PublicProductSlug;
+  productSlug?: PublicProductSlug | typeof PROJECTS_SLUG;
 }): Promise<{ ok: true }> {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/orders/recover`, {
+    const response = await fetch(`${apiBaseUrl()}/api/v1/orders/recover`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(input),

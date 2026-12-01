@@ -1,3 +1,5 @@
+import { ProjectsClaimAccess } from "@/components/ui-pro/projects-claim-access";
+import { PROJECTS_SLUG } from "@/lib/products/projects-preview";
 import { parseClaimResponse } from "@/lib/api/claim-contract";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 import { PurchaseUpgrade } from "@/components/orders/purchase-upgrade";
@@ -21,6 +23,7 @@ type ClaimOrderPageProps = {
 type ClaimResponse = NonNullable<ReturnType<typeof parseClaimResponse>>;
 
 function getProductPageHref(productSlug: string | null) {
+  if (productSlug === PROJECTS_SLUG) return "/ui-pro";
   return getPublicProduct(productSlug)?.href ?? "/pricing";
 }
 
@@ -209,7 +212,9 @@ export default async function ClaimOrderPage({
             <h2 className="text-lg font-semibold tracking-tight">
               {tSite("Your download")}
             </h2>
-            {downloadAvailable ? (
+            {productSlug === PROJECTS_SLUG ? (
+              <ProjectsClaimAccess token={token} />
+            ) : downloadAvailable ? (
               <Button
                 size="lg"
                 asChild

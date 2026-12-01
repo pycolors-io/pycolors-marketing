@@ -43,6 +43,14 @@ afterEach(() => {
 function preview() {
   return screen.getByRole("region", { name: "Dashboard" });
 }
+function chooseProjects() {
+  fireEvent.change(
+    screen.getByRole("combobox", { name: "Preview workspace" }),
+    {
+      target: { value: "projects" },
+    },
+  );
+}
 function chooseFormat(name: string) {
   fireEvent.mouseDown(screen.getByRole("tab", { name }), {
     button: 0,
@@ -58,9 +66,56 @@ describe("Theme Builder workspace", () => {
     const onRecoverableError = vi.fn();
     render(<ThemeBuilder />, { container, hydrate: true, onRecoverableError });
     await waitFor(() =>
-      expect(screen.getByRole("img", { name: /Total 148/ })).toBeVisible(),
+      expect(
+        screen.getByRole("img", { name: /Referrals by day range.*318/ }),
+      ).toBeVisible(),
     );
     expect(onRecoverableError).not.toHaveBeenCalled();
+  });
+
+  it("uses the same reporting period for referral KPIs, chart and partner commissions", async () => {
+    render(<ThemeBuilder />);
+    const metric = (name: string) =>
+      within(preview()).getByText(name, { selector: "dt" }).nextElementSibling;
+    expect(metric("Referrals")).toHaveTextContent("1,023");
+    expect(metric("Conversions")).toHaveTextContent("78");
+    expect(metric("Earned commission")).toHaveTextContent("€1,332");
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Reporting period" }),
+      { target: { value: "october" } },
+    );
+    expect(metric("Referrals")).toHaveTextContent("816");
+    expect(metric("Conversions")).toHaveTextContent("50");
+    expect(metric("Earned commission")).toHaveTextContent("€852");
+    fireEvent.click(screen.getByRole("radio", { name: "Conversions" }));
+    expect(
+      screen.getByRole("img", {
+        name: /Conversions by day range.*1–7: 9, 8–14: 13, 15–21: 12, 22–31: 16/,
+      }),
+    ).toBeVisible();
+    const row = within(
+      screen.getByRole("table", { name: "Partner directory" }),
+    ).getByRole("row", { name: /Forma Journal/ });
+    expect(within(row).getByRole("cell", { name: "€320" })).toBeVisible();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Open full screen preview" }),
+    );
+    const dialog = within(screen.getByRole("dialog"));
+    expect(
+      dialog.getByRole("combobox", { name: "Reporting period" }),
+    ).toHaveValue("october");
+    expect(dialog.getByRole("radio", { name: "Conversions" })).toBeChecked();
+    fireEvent.click(dialog.getByRole("button", { name: "Exit full screen" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    chooseProjects();
+    expect(
+      screen.getByRole("table", { name: "Northstar projects" }),
+    ).toBeVisible();
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Preview workspace" }),
+      { target: { value: "partners" } },
+    );
+    expect(metric("Earned commission")).toHaveTextContent("€852");
   });
 
   it("copies each serializer format without requiring code to be revealed", async () => {
@@ -221,7 +276,7 @@ describe("Theme Builder workspace", () => {
       screen.getByRole("button", { name: "Open full screen preview" }),
     );
     expect(preview().style.fontFamily).toContain("Plus Jakarta Sans");
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Exit full screen" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
@@ -247,6 +302,7 @@ describe("Theme Builder workspace", () => {
 
   it("filters demo projects and updates the chart without changing exported tokens", async () => {
     render(<ThemeBuilder />);
+    chooseProjects();
     const table = () =>
       screen.getByRole("table", { name: "Northstar projects" });
     const search = screen.getByRole("textbox", {
@@ -291,6 +347,7 @@ describe("Theme Builder workspace", () => {
 
   it("preserves the theme and dashboard controls across full screen and restores focus", async () => {
     render(<ThemeBuilder />);
+    chooseProjects();
     fireEvent.click(screen.getByRole("button", { name: "Emerald Console" }));
     const primary = preview().style.getPropertyValue("--primary");
     chooseFormat("Planned 2");
@@ -303,9 +360,13 @@ describe("Theme Builder workspace", () => {
     const trigger = screen.getByRole("button", {
       name: "Open full screen preview",
     });
+    expect(trigger.closest('[role="radiogroup"]')).toBeNull();
     trigger.focus();
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Theme preview" });
+    expect(
+      within(dialog).getByRole("button", { name: "Exit full screen" }),
+    ).toBeVisible();
     expect(dialog).toHaveAccessibleDescription(
       "Your colors and typography · Live preview",
     );
@@ -335,6 +396,7 @@ describe("Theme Builder workspace", () => {
     );
     await waitFor(() => expect(trigger).toHaveFocus());
     expect(preview()).toHaveAttribute("data-theme-builder-preview", "dark");
+    expect(preview().style.colorScheme).toBe("dark");
     expect(
       screen.getByRole("textbox", { name: "Filter Northstar projects" }),
     ).toHaveValue("meridian");
@@ -343,10 +405,11 @@ describe("Theme Builder workspace", () => {
     ).toHaveValue("month");
     fireEvent.click(trigger);
     expect(screen.getByRole("img", { name: /Total 482/ })).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Exit full screen" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 });
 
@@ -394,7 +457,7 @@ describe("shared appearance controls", () => {
     );
     expect(preview()).toHaveAttribute("data-preview-sidebar", "icons");
     expect(preview().style.getPropertyValue("--radius")).toBe("1.5rem");
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Exit full screen" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );

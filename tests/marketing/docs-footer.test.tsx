@@ -157,7 +157,7 @@ describe("documentation footer", () => {
     const ui = screen.getByRole("navigation", { name: "Pied de page : UI" });
     expect(
       within(ui).getByRole("link", { name: "Voir tous les composants" }),
-    ).toHaveAttribute("href", "/docs/ui");
+    ).toHaveAttribute("href", "/ui/components");
     const pro = screen.getByRole("navigation", {
       name: "Pied de page : Starter Pro",
     });

@@ -5,6 +5,7 @@ import styles from "./presentation.module.css";
 
 type PageHeroBadge = {
   label: string;
+  className?: string;
   variant?: "secondary" | "outline";
   icon?: React.ReactNode;
 };
@@ -117,7 +118,10 @@ export function PageHero({
               <Badge
                 key={`${badge.label}-${badge.variant ?? "secondary"}`}
                 variant={badge.variant ?? "outline"}
-                className="gap-1.5 rounded-md border-border-subtle px-2.5 py-1 text-[11px] font-medium"
+                className={cn(
+                  "gap-1.5 rounded-md border-border-subtle px-2.5 py-1 text-[11px] font-medium",
+                  badge.className,
+                )}
               >
                 {tSite(badge.icon ? badge.icon : null)}
                 {tSite(badge.label)}

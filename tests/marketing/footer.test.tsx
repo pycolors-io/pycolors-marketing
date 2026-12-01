@@ -64,7 +64,7 @@ describe("marketing footer", () => {
       link.getAttribute("href"),
     );
     expect(serverGroups).toHaveLength(12);
-    expect(hrefs).toHaveLength(106);
+    expect(hrefs).toHaveLength(107);
     for (const group of serverGroups) expect(group).toHaveAttribute("open");
 
     vi.mocked(window.matchMedia).mockReturnValue({
@@ -259,7 +259,7 @@ describe("marketing footer", () => {
     const uiLinks = within(ui).getAllByRole("link");
     expect(uiLinks.at(-2)).toHaveTextContent("AI Composer");
     expect(uiLinks.at(-1)).toHaveAccessibleName("View all components");
-    expect(uiLinks.at(-1)).toHaveAttribute("href", "/docs/ui");
+    expect(uiLinks.at(-1)).toHaveAttribute("href", "/ui/components");
     const blocks = within(footer).getByRole("navigation", {
       name: "Footer Blocks",
     });
@@ -269,6 +269,9 @@ describe("marketing footer", () => {
     const products = within(footer).getByRole("navigation", {
       name: "Footer Products",
     });
+    expect(
+      within(products).getByRole("link", { name: "PyColors UI Pro" }),
+    ).toHaveAttribute("href", "/ui-pro");
     expect(
       within(products).getByRole("link", {
         name: "Starter Pro Mobile",

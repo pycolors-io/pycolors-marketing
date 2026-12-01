@@ -1,7 +1,9 @@
-import { PRIVACY_CONSENT_KEY } from "@/components/privacy/consent-gated-gtm";
+import { readPrivacyConsent } from "@/lib/privacy-consent";
 
 type MoneyPathEventName =
   | "docs_commercial_link_clicked"
+  | "catalog_engagement"
+  | "projects_engagement"
   | "checkout_cancel_viewed"
   | "buy_clicked"
   | "checkout_redirect_started"
@@ -12,6 +14,13 @@ type MoneyPathEventName =
 
 type MoneyPathEvent = {
   readonly event: MoneyPathEventName;
+  readonly catalogSurface?: string | null;
+  readonly entryId?: string | null;
+  readonly categoryId?: string | null;
+  readonly access?: "free" | "pro" | null;
+  readonly accessFilter?: "all" | "free" | "pro" | null;
+  readonly packId?: "projects" | null;
+  readonly targetProduct?: string | null;
   readonly productSlug?: string | null;
   readonly productName?: string | null;
   readonly page?: string;
@@ -24,15 +33,7 @@ type DataLayerWindow = Window & {
 };
 
 export function hasAnalyticsConsent() {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  try {
-    return window.localStorage.getItem(PRIVACY_CONSENT_KEY) === "accepted";
-  } catch {
-    return false;
-  }
+  return typeof window !== "undefined" && readPrivacyConsent() === "accepted";
 }
 
 export function trackMoneyPathEvent(event: MoneyPathEvent) {

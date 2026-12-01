@@ -1,7 +1,7 @@
 ---
-title: Blocks installation
-description: Copy a PyColors Block source directory into your app, keep the source under your ownership, and validate it with public UI imports.
-lastUpdated: "2026-10-08"
+title: Install a free Block
+description: Add a free PyColors Block to your React application, configure its dependencies and maintain your own copy of the source.
+lastUpdated: "2026-12-01"
 appliesTo: Blocks
 ---
 
@@ -14,12 +14,11 @@ import { Badge } from "@pycolors/ui";
   <Badge>Source copy</Badge>
 </div>
 
-[Explore the Blocks catalog](/blocks) to choose an application shell,
-authentication panel, commerce surface, data table, account/workspace surface,
-empty state or other documented pattern before following the installation steps
-below.
+[Explore the Blocks catalog](/blocks) to browse interfaces by use. **Free** entries provide public React source. **Pro** entries belong to [PyColors UI Pro](/ui-pro) and show their availability and pack. The [Projects pack](/ui-pro/projects) is in private preview. Anyone can try the demos. Source access requires a pack licence. Public sales are deferred.
 
-In the catalog, open **Code** to inspect the complete source and its folder
+Start with [PyColors UI and tokens](/docs/ui/installation) for individual interface primitives. Follow the steps below for a free Block, or see the [Projects integration guide](/docs/guides/projects) for a connected workflow.
+
+On a free entry, open **Code** to inspect the complete source and its folder
 structure. The file tree is visible by default beside the code on desktop and
 above it on mobile. Use **Files** to hide or show it; blocks with multiple files
 also have a file selector on mobile.
@@ -36,30 +35,15 @@ configure React, the public UI package and tokens in your own application.
 
 ## Copy source, then own it
 
-PyColors Blocks use a manual source-copy flow. When a Block is available, copy
+Free Blocks use a manual source-copy flow. When a Block is available, copy
 its canonical source directory into your application, then treat the copied code
 as your own product code.
 
-<Callout title="Canonical documented Blocks">
-  The category and naming contract is approved. The documented catalog includes
-  [`app-shells/responsive-sidebar`](/docs/blocks/app-shells/responsive-sidebar),
-  [`auth/sign-in`](/docs/blocks/auth/sign-in),
-  [`auth/sign-up`](/docs/blocks/auth/sign-up),
-  [`auth/password-recovery`](/docs/blocks/auth/password-recovery),
-  [`data/data-table`](/docs/blocks/data/data-table),
-  [`data/stats-overview`](/docs/blocks/data/stats-overview),
-  [`account/settings-panel`](/docs/blocks/account/settings-panel),
-  [`account/onboarding-checklist`](/docs/blocks/account/onboarding-checklist),
-  [`commerce/pricing-plans`](/docs/blocks/commerce/pricing-plans),
-  [`commerce/billing-overview`](/docs/blocks/commerce/billing-overview),
-  [`commerce/payment-method`](/docs/blocks/commerce/payment-method),
-  [`commerce/invoice-history`](/docs/blocks/commerce/invoice-history),
-  [`feedback/empty-state-panel`](/docs/blocks/feedback/empty-state-panel),
-  [`account/workspace-members`](/docs/blocks/account/workspace-members),
-  [`account/workspace-invitations`](/docs/blocks/account/workspace-invitations)
-  and [`account/audit-log`](/docs/blocks/account/audit-log). Other merged
-  canonical source is surfaced through separately reviewed docs/catalog parity
-  issues before it becomes part of this public discovery contract.
+<Callout title="Find the public source">
+  The [free catalog](/blocks?access=free#block-catalog) lists the available
+  Blocks and links to their individual integration guides. For example, start
+  from [AI chat](/docs/blocks/app-shells/ai-chat) for a conversation interface
+  or [Data table](/docs/blocks/data/data-table) for searchable records.
 </Callout>
 
 There is no `@pycolors/blocks` package, proprietary PyColors CLI, or automatic
@@ -102,19 +86,19 @@ Source, documentation navigation, and Registry metadata use the same
 the documentation route `/docs/blocks/data/data-table` and, only after a
 separate Registry approval, the Registry item `data-data-table`.
 
-Free and Pro availability are separate metadata on this shared identity. They
-do not create different taxonomies or expose private source.
+Access tells you how to obtain the source. Free Blocks can be copied from the
+catalog. Pro compositions belong to a licensed pack. Availability tells you
+whether that pack is open to buyers. Projects is currently in private preview.
 
 Documentation previews must import or render canonical Block source where
 practical. A preview is never an alternate implementation to copy from.
 
 <Callout title="Source authority">
-  `@pycolors/ui` and `@pycolors/tokens` remain the public primitive and token
-  authorities. Starter Free is product evidence and documentation previews are
-  examples, not alternate Block source. Registry artifacts distribute canonical
-  source only, while future Pro remains a separate authority under #36. The
-  approved first source sequence was #94, then #101, then #97; current
-  sequencing is coordinated by #35.
+  `@pycolors/ui` provides the public primitives and `@pycolors/tokens` provides
+  the design tokens. Starter Free and the documentation show how to use them.
+  For a free Block, copy the files from its Code panel or integration guide. The
+  Registry pilot distributes the canonical source of its approved items.
+  Projects has its own licensed delivery through PyColors UI Pro.
 </Callout>
 
 ## Install a Block
@@ -196,7 +180,7 @@ update it.
 
 ## Copy directly from the documentation
 
-Each available Block has a **Copy source** section with its complete canonical
+Each free Block has a **Copy source** section with its complete canonical
 implementation. You do not need to locate monorepo files to inspect or copy that
 code:
 
@@ -217,6 +201,7 @@ code:
 - [Copy Workspace members](/docs/blocks/account/workspace-members#copy-source).
 - [Copy Workspace invitations](/docs/blocks/account/workspace-invitations#copy-source).
 - [Copy Audit log](/docs/blocks/account/audit-log#copy-source).
+- [Copy Changelog page](/docs/blocks/data/changelog-page#copy-source).
 
 Open **Source**, choose a file when tabs are available, then use the code block's
 copy button or select the code manually. Save it at the application-owned path

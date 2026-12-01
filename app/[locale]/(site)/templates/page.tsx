@@ -597,7 +597,7 @@ export default function TemplatesPage() {
                 title={tSite("Build beyond the landing page.")}
                 className="mb-0"
                 description={tSite(
-                  "Use a template for your product story. Add reusable blocks or start your application when you need the next layer.",
+                  "Use a template to launch your marketing site. For the application itself, choose a composition or a starter with integrations.",
                 )}
               />
             </div>
@@ -606,13 +606,13 @@ export default function TemplatesPage() {
                 href="/blocks"
                 title={tSite("Add a focused UI block")}
                 description={tSite(
-                  "Explore reusable sections for dashboards, settings and product workflows.",
+                  "Browse free Blocks with public source and UI Pro compositions for an existing React app.",
                 )}
                 meta={
                   <div className="space-y-6">
                     <ProductPathPreview kind="blocks" />
                     <span className="block text-xs font-medium text-muted-foreground">
-                      {tSite("UI Blocks · Compose your interface")}
+                      {tSite("Blocks · Free and Pro")}
                     </span>
                   </div>
                 }

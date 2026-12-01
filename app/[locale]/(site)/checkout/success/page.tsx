@@ -34,6 +34,8 @@ const checkoutSessionSchema = z.object({
     productSlug: z.string().nullable(),
     productName: z.string().min(1),
     // Zod strips unknown fields, including emails from older API versions.
+    amountSubtotal: z.number().int().nonnegative().nullable().optional(),
+    amountTax: z.number().int().nonnegative().nullable().optional(),
     amountTotal: z.number().int().nonnegative(),
     currency: z.string().regex(/^[a-z]{3}$/i),
   }),
@@ -91,11 +93,20 @@ function formatAmount(amountTotal: number, currency: string, locale = "en") {
 function getProductDocsHref(productSlug: string | null) {
   if (productSlug === "na-ai-landing")
     return "/docs/templates/na-ai-landing/setup";
+  if (productSlug === "ui-pro-projects") return "/ui-pro";
   return getPublicProduct(productSlug)?.docsHref ?? "/docs";
 }
 
 function getProductGuidance(productSlug: string | null) {
   switch (productSlug) {
+    case "ui-pro-projects":
+      return {
+        title: "Access your Projects pack",
+        description:
+          "Use the access link from your order to view the integration guide, read files and download your eligible version.",
+        href: "/ui-pro",
+        cta: "Explore Projects",
+      };
     case "starter-pro-mobile":
       return {
         title: "Set up Starter Pro Mobile",
@@ -371,6 +382,32 @@ export default async function CheckoutSuccessPage({
           <p className={styles.productLabel}>{tSite("Product")}</p>
           <p className={styles.productName}>{tSite(productName)}</p>
           <dl className={styles.receiptDetails}>
+            {productSlug === "ui-pro-projects" &&
+              typeof result.session.amountSubtotal === "number" &&
+              typeof result.session.amountTax === "number" && (
+                <>
+                  <div>
+                    <dt>{tSite("Subtotal excluding tax")}</dt>
+                    <dd>
+                      {formatAmount(
+                        result.session.amountSubtotal,
+                        currency,
+                        tSite.locale,
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{tSite("Tax")}</dt>
+                    <dd>
+                      {formatAmount(
+                        result.session.amountTax,
+                        currency,
+                        tSite.locale,
+                      )}
+                    </dd>
+                  </div>
+                </>
+              )}
             <div className={styles.amountRow}>
               <dt>{tSite("Amount")}</dt>
               <dd>{amountLabel}</dd>

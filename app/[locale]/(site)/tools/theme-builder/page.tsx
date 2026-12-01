@@ -1,11 +1,22 @@
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { MarketingHeroBand } from "@/components/marketing/hero-band";
-import { MarketingCardIllustration } from "@/components/marketing/card-illustration";
+import {
+  SCALE_STEPS,
+  generateModeScales,
+  validateThemeInput,
+} from "@pycolors/color-engine";
+import type { CSSProperties } from "react";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Check, LockKeyhole } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  LockKeyhole,
+  SwatchBook,
+} from "lucide-react";
 import { SiteButton as Button } from "@/components/site-button";
 
 import { Container } from "@/components/container";
@@ -13,7 +24,9 @@ import { UiSectionNav } from "@/components/marketing/ui-section-nav";
 import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { ThemeBuilder } from "@/components/theme-builder/theme-builder";
+import { THEME_BUILDER_PRESETS } from "@/components/theme-builder/theme-presets";
 import styles from "@/components/marketing/catalogue-hub.module.css";
+import hero from "./theme-builder-hero.module.css";
 import {
   THEME_BUILDER_DESCRIPTION,
   THEME_BUILDER_PATH,
@@ -42,6 +55,21 @@ const metadata: Metadata = {
   },
 };
 
+const sampleScales = THEME_BUILDER_PRESETS.filter((preset) =>
+  ["pycolors", "arctic-cyan", "coral-signal"].includes(preset.value),
+).map((preset) => {
+  const input = validateThemeInput(preset.draft);
+  if (!input.ok)
+    throw new Error(`Invalid Theme Builder preset: ${preset.value}`);
+  const { brandColor, neutralColor } = input.value;
+  return {
+    label: preset.label,
+    brandColor,
+    light: generateModeScales(brandColor, neutralColor, "light").scales.accent,
+    dark: generateModeScales(brandColor, neutralColor, "dark").scales.accent,
+  };
+});
+
 export default function ThemeBuilderPage() {
   const tSite = useCopy();
 
@@ -59,37 +87,74 @@ export default function ThemeBuilderPage() {
             active="themes"
             breadcrumb={<MarketingBreadcrumb route="/tools/theme-builder" />}
           />
-          <div className={styles.themeImmersiveGrid}>
-            <div className={styles.themeImmersiveCopy}>
+          <div className={hero.grid}>
+            <div>
               <PageHero
                 className={styles.themeImmersiveHero}
                 variant="compact"
                 align="left"
-                badges={[{ label: "Theme Builder", variant: "outline" }]}
-                title={tSite("Your brand. Your theme.")}
+                title={tSite("Build a theme from one color.")}
                 description={tSite(
-                  "Turn your brand color into a complete light and dark theme. Try it on real PyColors components, then take the tokens into your app.",
+                  "Choose a brand color, preview it on real components, then export your light and dark tokens as CSS, Tailwind v4 or JSON.",
                 )}
                 contentClassName="mx-0 max-w-2xl"
               />
-              <Button
-                asChild
-                variant="outline"
-                className={`w-fit shrink-0 rounded-full ${styles.themeGuideAction}`}
-              >
-                <Link href="/docs/ui/theming">
-                  <BookOpen aria-hidden="true" />
-                  {tSite("Theming guide")}
-                </Link>
-              </Button>
+              <div className={hero.actions}>
+                <Button asChild size="lg" className="rounded-full">
+                  <a href="#theme-builder-workspace">
+                    {tSite("Create a theme")}
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="lg"
+                  className="rounded-full"
+                >
+                  <Link href="/docs/ui/theming">
+                    <BookOpen aria-hidden="true" />
+                    {tSite("Theming guide")}
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <div className={styles.themeImmersiveVisual}>
-              <MarketingCardIllustration kind="tokens" />
-            </div>
+            <figure
+              className={hero.specimen}
+              aria-labelledby="sample-scales-title"
+            >
+              <figcaption className={hero.caption}>
+                <span id="sample-scales-title">
+                  <SwatchBook aria-hidden="true" />
+                  {tSite("Preset color scales")}
+                </span>
+                <span>{tSite("12 generated shades")}</span>
+              </figcaption>
+              <dl className={hero.samples}>
+                {sampleScales.map((preset) => (
+                  <div key={preset.label}>
+                    <dt className={hero.label}>{tSite(preset.label)}</dt>
+                    <dd>
+                      <code className={hero.hex}>{preset.brandColor}</code>
+                      <div aria-hidden="true" className={hero.scale}>
+                        {SCALE_STEPS.map((step) => (
+                          <span
+                            key={step}
+                            style={
+                              {
+                                "--shade-light": preset.light[step].srgbHex,
+                                "--shade-dark": preset.dark[step].srgbHex,
+                              } as CSSProperties
+                            }
+                          />
+                        ))}
+                      </div>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </figure>
           </div>
-          <div
-            className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground ${styles.proofStrip} ${styles.themeProductProof}`}
-          >
+          <div className={hero.proof}>
             <span className="inline-flex items-center gap-2">
               <Check className="size-3.5" aria-hidden="true" />
               {tSite("Free, no account needed")}

@@ -4,9 +4,8 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import * as React from "react";
 import { Link } from "@/lib/i18n/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
-import { ArrowUpRight, Menu } from "lucide-react";
-import { MobileMenuAppearance } from "@/components/appearance-controls";
-import { FooterPalette as SitePalettePicker } from "@/components/footer-palette";
+import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
+import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 
 import { Container } from "@/components/container";
 import {
@@ -105,13 +104,19 @@ function ProductGroups({ activeHref, onNavigate }: NavigationContentProps) {
                       <span className={styles.productHeading}>
                         <span className={styles.productName}>
                           {tSite(item.label)}
-                        </span>
+                        </span>{" "}
                         {item.badge ? (
-                          <span className={styles.productPrice}>
-                            {tSite(item.badge)}
+                          <span
+                            className={
+                              item.badge.kind === "price"
+                                ? styles.productPrice
+                                : styles.productStatus
+                            }
+                          >
+                            {tSite(item.badge.label)}
                           </span>
                         ) : null}
-                      </span>
+                      </span>{" "}
                       <span className={styles.productDescription}>
                         {tSite(item.description)}
                       </span>
@@ -213,6 +218,7 @@ function DesktopNavigationMenu({
         className={cn(styles.primaryLink, focusRing)}
       >
         {tSite(label)}
+        <ChevronDown aria-hidden="true" className={styles.disclosureChevron} />
       </button>
       <div ref={panelRef} id={panelId} hidden={!open} className={styles.panel}>
         <div className={styles.panelFrame}>{tSite(children)}</div>
@@ -434,41 +440,34 @@ export function SiteHeader({
                       }
                     >
                       {item.menu === "products" ? (
-                        <>
-                          <div className={styles.menuBody}>
-                            <div className={styles.productMenu}>
-                              <ProductGroups
+                        <div className={styles.menuBody}>
+                          <div className={styles.productMenu}>
+                            <ProductGroups
+                              activeHref={activeProductHref}
+                              onNavigate={onNavigate}
+                            />
+                            <aside
+                              className={cn(
+                                styles.menuGuide,
+                                styles.productGuide,
+                              )}
+                            >
+                              <div>
+                                <p className={styles.menuGuideEyebrow}>
+                                  {tSite("One shared design system.")}
+                                </p>
+                                <p className={styles.menuGuideTitle}>
+                                  {tSite("Choose your starting point")}
+                                </p>
+                              </div>
+                              <NavigationLinks
+                                items={PRODUCT_MENU_SECONDARY_ITEMS}
                                 activeHref={activeProductHref}
                                 onNavigate={onNavigate}
                               />
-                              <aside
-                                className={cn(
-                                  styles.menuGuide,
-                                  styles.productGuide,
-                                )}
-                              >
-                                <div>
-                                  <p className={styles.menuGuideEyebrow}>
-                                    {tSite("One shared design system.")}
-                                  </p>
-                                  <p className={styles.menuGuideTitle}>
-                                    {tSite("Choose your starting point")}
-                                  </p>
-                                </div>
-                                <NavigationLinks
-                                  items={PRODUCT_MENU_SECONDARY_ITEMS}
-                                  activeHref={activeProductHref}
-                                  onNavigate={onNavigate}
-                                />
-                              </aside>
-                            </div>
+                            </aside>
                           </div>
-                          <div className={styles.menuFooter}>
-                            <div className="ml-auto shrink-0">
-                              <SitePalettePicker />
-                            </div>
-                          </div>
-                        </>
+                        </div>
                       ) : (
                         <div className={styles.menuBody}>
                           <ResourceLinks
@@ -484,41 +483,45 @@ export function SiteHeader({
               <div
                 className={cn(
                   styles.headerActions,
-                  "hidden items-center lg:flex",
+                  "ml-auto flex shrink-0 items-center",
                 )}
               >
-                <LanguageSwitcher />
-                {tSite(desktopActions)}
-                <Button
-                  asChild
-                  size="default"
-                  className="site-primary-action rounded-md font-medium"
-                >
-                  <Link href="/starters">{tSite("Choose a starter")}</Link>
-                </Button>
-              </div>
-              <div className="ml-auto flex shrink-0 items-center gap-2 lg:hidden">
-                <LanguageSwitcher />
-                {tSite(mobileActions)}
-                <SheetTrigger asChild>
-                  <button
-                    type="button"
-                    ref={mobileButtonRef}
-                    aria-label={tSite("Open navigation menu")}
-                    onClick={onMobileMenuOpen}
-                    className={cn(
-                      styles.mobileTrigger,
-                      "inline-flex size-11 items-center justify-center",
-                      focusRing,
-                    )}
+                <div className={styles.preferences}>
+                  <HeaderAppearanceMenu />
+                  <LanguageSwitcher />
+                </div>
+                <div className="hidden items-center gap-2 lg:flex">
+                  {tSite(desktopActions)}
+                  <Button
+                    asChild
+                    size="default"
+                    className="site-primary-action rounded-md font-medium"
                   >
-                    <Menu
-                      aria-hidden="true"
-                      className="size-5"
-                      strokeWidth={1.5}
-                    />
-                  </button>
-                </SheetTrigger>
+                    <Link href="/starters">{tSite("Choose a starter")}</Link>
+                  </Button>
+                </div>
+                <div className="flex items-center gap-2 lg:hidden">
+                  {tSite(mobileActions)}
+                  <SheetTrigger asChild>
+                    <button
+                      type="button"
+                      ref={mobileButtonRef}
+                      aria-label={tSite("Open navigation menu")}
+                      onClick={onMobileMenuOpen}
+                      className={cn(
+                        styles.mobileTrigger,
+                        "inline-flex size-11 items-center justify-center",
+                        focusRing,
+                      )}
+                    >
+                      <Menu
+                        aria-hidden="true"
+                        className="size-5"
+                        strokeWidth={1.5}
+                      />
+                    </button>
+                  </SheetTrigger>
+                </div>
               </div>
             </div>
           </Container>
@@ -545,7 +548,7 @@ export function SiteHeader({
         }}
         className={cn(
           styles.mobileSheet,
-          "inset-0 flex h-dvh w-full flex-col gap-0 overflow-hidden border-0 bg-background p-0 shadow-none transition-none [&>button]:right-3 [&>button]:top-1.5 [&>button]:flex [&>button]:size-11 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-md",
+          "inset-0 flex h-dvh w-full flex-col gap-0 overflow-hidden border-0 bg-background p-0 shadow-none transition-none [&>button]:right-3 [&>button]:flex [&>button]:size-11 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-md",
         )}
       >
         <div className="flex min-h-(--site-header-height) shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border-subtle py-1.5 pl-4 pr-16">
@@ -585,7 +588,6 @@ export function SiteHeader({
           </nav>
         </div>
         <div className="shrink-0 border-t border-border-subtle px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
-          <MobileMenuAppearance />
           <Button
             asChild
             className="site-primary-action h-auto w-full whitespace-normal rounded-md text-center"

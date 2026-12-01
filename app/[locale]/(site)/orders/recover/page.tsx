@@ -114,6 +114,11 @@ export default function RecoverOrderPage() {
                   </li>
                 ))}
               </ol>
+              <p className={styles.description}>
+                {tSite(
+                  "For Projects, select PyColors UI Pro — Projects. Open the new link, choose an eligible version, and start with README.md in the download.",
+                )}
+              </p>
             </section>
 
             <section

@@ -95,24 +95,15 @@ function CodePanel({
 }: CodePanelProps) {
   const tSite = useCopy();
 
-  const isDark = colorScheme === "dark";
-  const surfaceClassName = isDark
-    ? "border-white/15 bg-black text-white"
-    : "border-border-subtle bg-white text-black";
-  const headerClassName = isDark ? "border-white/15" : "border-border-subtle";
-  const mutedTextClassName = isDark ? "text-white/65" : "text-muted-foreground";
-
   return (
     <div
       data-theme-builder-code-panel
-      className={`min-w-0 overflow-hidden rounded-[5px] border ${surfaceClassName}`}
+      className="min-w-0 overflow-hidden rounded-[5px] border border-border-subtle bg-white text-black dark:border-white/15 dark:bg-black dark:text-white"
     >
-      <div
-        className={`flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${headerClassName}`}
-      >
+      <div className="flex flex-col gap-3 border-b border-border-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/15">
         <div className="space-y-0.5">
           <p className="text-sm font-medium">{tSite(title)}</p>
-          <p className={`text-xs ${mutedTextClassName}`}>
+          <p className="text-xs text-muted-foreground dark:text-white/65">
             {tSite("Complete output for light and dark modes.")}
           </p>
         </div>

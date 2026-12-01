@@ -8,6 +8,17 @@ export const BLOCK_CATEGORIES = [
   { slug: "feedback", label: "Feedback & states" },
 ] as const;
 
+export const CHANGELOG_BLOCK = {
+  id: "data/changelog-page",
+  title: "Changelog page",
+  category: "Data & records",
+  description:
+    "Highlight the latest release and let readers expand earlier notes in a compact timeline.",
+  href: "/docs/blocks/data/changelog-page",
+} as const;
+
+export const changelogShowcaseHref = "/blocks/marketing/changelog-page";
+
 export const BLOCKS_CATALOG = [
   {
     id: "app-shells/ai-chat",
@@ -49,6 +60,7 @@ export const BLOCKS_CATALOG = [
       "Present a recovery form, status, errors and help content while your application owns reset tokens, email delivery and password updates.",
     href: "/docs/blocks/auth/password-recovery",
   },
+  CHANGELOG_BLOCK,
   {
     id: "data/stats-overview",
     title: "Stats overview",

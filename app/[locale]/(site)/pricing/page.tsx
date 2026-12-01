@@ -35,11 +35,13 @@ import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
 import { StarterSourceComparison } from "@/components/starters/starter-source-comparison";
 import { StarterProImplementation } from "@/components/starters/starter-pro-readiness";
+import { ProjectsCodeDialog } from "@/components/ui-pro/projects-code-dialog";
+import { projectsPackHref } from "@/lib/products/projects-catalog";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Pricing",
   description:
-    "Compare templates, Starter Free and Starter Pro Web, Mobile and Fullstack source licences, with secure checkout and purchase recovery.",
+    "Compare templates and Starter Pro Web, Mobile and Fullstack licences. Explore the separate UI Pro Projects source licence, currently in private preview.",
   alternates: {
     canonical: "/pricing",
     languages: localizedAlternates("pricing", "en").languages,
@@ -49,8 +51,6 @@ const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: "fr_FR",
     title: "Next.js SaaS Pricing",
-    description:
-      "Compare templates, Starter Free, and Starter Pro for modern Next.js SaaS products with auth, secure checkout, purchase recovery, dashboards, and production-ready architecture.",
     url: "/pricing",
     siteName: "PyColors",
     type: "website",
@@ -60,8 +60,6 @@ const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Next.js SaaS Pricing",
-    description:
-      "Compare PyColors products for building and launching modern SaaS applications faster.",
     images: ["/seo/twitter-main.png"],
   },
 };
@@ -366,6 +364,7 @@ export default function PricingPage() {
             ["#pricing-offers", "Starter Pro"],
             ["#source-licences", "Compare source licences"],
             ["#other-products", "Other starting points"],
+            ["#ui-pro-projects", "PyColors UI Pro"],
             ["#pricing-preview", "Product preview"],
             ["#implementation", "Services"],
             ["#pricing-faq", "FAQ"],
@@ -488,12 +487,10 @@ export default function PricingPage() {
         >
           <header className={styles.otherHeading}>
             <p>{tSite("Other starting points")}</p>
-            <h2 id="other-products-heading">
-              {tSite("Start with a page. Or explore for free.")}
-            </h2>
+            <h2 id="other-products-heading">{tSite("Other ways to start")}</h2>
             <span>
               {tSite(
-                "A focused landing template or a frontend to try before choosing your app foundation.",
+                "Choose a marketing template, a free frontend or a workflow for an existing app. Prices for Starter Pro include VAT.",
               )}
             </span>
           </header>
@@ -569,6 +566,58 @@ export default function PricingPage() {
                 </article>
               ))}
           </div>
+          <aside
+            id="ui-pro-projects"
+            aria-labelledby="projects-preview-licence"
+            tabIndex={-1}
+            className="mt-6 grid scroll-mt-24 gap-6 rounded-[var(--marketing-card-radius)] border border-border-subtle bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10"
+          >
+            <div>
+              <Badge variant="outline">{tSite("Private preview")}</Badge>
+              <h3
+                id="projects-preview-licence"
+                className="mt-3 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                {tSite("PyColors UI Pro · Projects")}
+              </h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+                {tSite(
+                  "Add a project directory, Kanban board and activity feed to your React app. The separate Projects licence covers the TypeScript source, demo and integration guide.",
+                )}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+                <MarketingCheckItem>
+                  One developer, multiple projects
+                </MarketingCheckItem>
+                <MarketingCheckItem>
+                  12 months of pack updates
+                </MarketingCheckItem>
+              </ul>
+            </div>
+            <div className="flex flex-col justify-center border-t border-border-subtle pt-5 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
+              <p className="text-2xl font-semibold tracking-tight">
+                {tSite("€99 excluding tax")}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {tSite("One-time payment")}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <ProjectsCodeDialog dismissLabel={tSite("Back to pricing")} />
+                <Link
+                  href={`${projectsPackHref}#projects-licence`}
+                  data-catalog-action="product"
+                  data-catalog-product="projects"
+                  className={cn(styles.sourceLink, focusRing)}
+                >
+                  {tSite("View licence details")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                {tSite("Public sales will open later.")}
+              </p>
+            </div>
+          </aside>
         </section>
 
         <MarketingSectionShell

@@ -2,9 +2,24 @@
 
 import { useCopy } from "@/lib/i18n/use-copy";
 import { useSyncExternalStore } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun, SunMoon } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@pycolors/ui";
 import { useTheme } from "fumadocs-ui/provider/base";
-import { FooterPalette } from "./footer-palette";
+import { resolveSitePalette } from "@/lib/site-palette";
+import {
+  FooterPalette,
+  PALETTE_OPTIONS,
+  setSitePalette,
+  useSitePalette,
+} from "./footer-palette";
 import styles from "./footer.module.css";
 
 const OPTIONS = [
@@ -22,17 +37,90 @@ const subscribe = () => () => {};
 const getSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function AppearanceControls({
-  locale = "en",
-}: {
-  locale?: "en" | "fr";
-}) {
-  const tSite = useCopy();
-
-  const fr = locale === "fr";
+export function HeaderAppearanceMenu() {
+  const t = useCopy();
   const { theme, setTheme } = useTheme();
-  // The server cannot know the saved preference. Keep the same three controls
-  // during hydration, then reveal the selected state without a layout shift.
+  const palette = useSitePalette();
+
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          data-slot="header-appearance-trigger"
+          aria-label={t("Appearance")}
+          title={t("Appearance")}
+        >
+          <SunMoon aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        collisionPadding={12}
+        aria-label={t("Appearance")}
+        className="w-48 max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto motion-reduce:animate-none"
+      >
+        <DropdownMenuLabel className="text-foreground">
+          {t("Color theme")}
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          aria-label={t("Color theme")}
+          value={theme}
+          onValueChange={setTheme}
+        >
+          {OPTIONS.map(({ value, shortLabel, icon: Icon }) => (
+            <DropdownMenuRadioItem
+              key={value}
+              value={value}
+              onSelect={(event) => event.preventDefault()}
+              className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
+            >
+              <Icon
+                aria-hidden="true"
+                className="size-3.5 text-muted-foreground"
+              />
+              {t(shortLabel)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-foreground">
+          {t("Site palette")}
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          aria-label={t("Site palette")}
+          value={palette ?? ""}
+          onValueChange={(value) => setSitePalette(resolveSitePalette(value))}
+        >
+          {PALETTE_OPTIONS.map(({ value, label }) => (
+            <DropdownMenuRadioItem
+              key={value}
+              value={value}
+              onSelect={(event) => event.preventDefault()}
+              className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-grid size-3.5 place-items-center"
+              >
+                <span
+                  data-palette-swatch={value}
+                  className={styles.paletteSwatch}
+                />
+              </span>
+              {t(label)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export function AppearanceControls() {
+  const tSite = useCopy();
+  const { theme, setTheme } = useTheme();
+  // Footer controls render before the saved preference is available.
   const mounted = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -41,80 +129,29 @@ export function AppearanceControls({
 
   return (
     <div className={styles.preferences}>
-      <FooterPalette locale={locale} />
+      <FooterPalette />
       <div
         role="group"
-        aria-label={tSite(fr ? "Thème de couleur" : "Color theme")}
+        aria-label={tSite("Color theme")}
         className={styles.appearance}
       >
         {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
           <button
             key={value}
             type="button"
-            aria-label={tSite(
-              fr
-                ? (
-                    {
-                      light: "Thème clair",
-                      dark: "Thème sombre",
-                      system: "Thème système",
-                    } as const
-                  )[value]
-                : label,
-            )}
-            title={tSite(
-              fr
-                ? (
-                    {
-                      light: "Clair",
-                      dark: "Sombre",
-                      system: "Système",
-                    } as const
-                  )[value]
-                : label,
-            )}
+            aria-label={tSite(label)}
+            title={tSite(label)}
             aria-pressed={mounted && theme === value}
             disabled={!mounted}
             onClick={() => setTheme(value)}
           >
             <Icon className="size-3.5" aria-hidden="true" />
             <span className={styles.appearanceLabel} aria-hidden="true">
-              {tSite(
-                fr
-                  ? (
-                      {
-                        light: "Clair",
-                        dark: "Sombre",
-                        system: "Système",
-                      } as const
-                    )[value]
-                  : shortLabel,
-              )}
+              {tSite(shortLabel)}
             </span>
           </button>
         ))}
       </div>
     </div>
-  );
-}
-
-/** Shared settings area for the marketing and documentation mobile sheets. */
-export function MobileMenuAppearance({
-  locale = "en",
-}: {
-  locale?: "en" | "fr";
-}) {
-  const tSite = useCopy();
-
-  return (
-    <section
-      aria-label={tSite(locale === "fr" ? "Apparence" : "Appearance")}
-      className="mb-3 space-y-2"
-    >
-      <p className="text-xs font-medium text-muted-foreground">
-        {tSite(locale === "fr" ? "Apparence" : "Appearance")}
-      </p>
-      <AppearanceControls locale={locale} />
-    </section>
   );
 }

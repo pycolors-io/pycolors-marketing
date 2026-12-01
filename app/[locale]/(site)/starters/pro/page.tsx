@@ -1101,6 +1101,20 @@ export default function StarterProPage() {
               </Link>
             </div>
           </div>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-muted-foreground">
+            {tSite(
+              "Already have a React web app? The Projects workflow has a separate UI Pro licence. Starter Pro Web, Mobile and Fullstack licences do not include it.",
+            )}{" "}
+            <Link
+              href="/ui-pro/projects"
+              data-catalog-action="product"
+              data-catalog-product="projects"
+              className={textLink}
+            >
+              {tSite("Explore the Projects pack")}{" "}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </p>
         </MarketingSectionShell>
 
         <MarketingSectionShell

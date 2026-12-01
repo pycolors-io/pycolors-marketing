@@ -20,6 +20,7 @@ const GROUPS = [
     links: [
       { label: "UI Library", href: "/ui" },
       { label: "Blocks", href: "/blocks" },
+      { label: "PyColors UI Pro", href: "/ui-pro" },
       { label: "Theme Builder", href: "/tools/theme-builder" },
       { label: "Starter Free", href: "/starters/free" },
       { label: "Starter Pro", href: "/starters/pro" },
@@ -43,7 +44,7 @@ const GROUPS = [
       { label: "Tabs", href: "/docs/ui/tabs" },
       { label: "AI Composer", href: "/docs/ui/ai-composer" },
     ],
-    more: { label: "View all components", href: "/docs/ui" },
+    more: { label: "View all components", href: "/ui/components" },
   },
   {
     title: "Blocks",

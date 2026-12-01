@@ -1,5 +1,11 @@
 import * as React from "react";
-import { render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import PricingPage, {
@@ -65,7 +71,7 @@ describe("Starter Pro pricing screenshots", () => {
       name: "See the screens you can build on",
     });
     const otherProducts = screen.getByRole("region", {
-      name: "Start with a page. Or explore for free.",
+      name: "Other ways to start",
     });
     for (const [name, product, caption] of [
       ["NA-AI Landing", "na-ai-landing", "Illustrative content"],
@@ -158,7 +164,7 @@ describe("Starter Pro pricing screenshots", () => {
       "Starter Pro Fullstack",
     ]);
     const otherProducts = screen.getByRole("region", {
-      name: "Start with a page. Or explore for free.",
+      name: "Other ways to start",
     });
     expect(within(otherProducts).getAllByRole("article")).toHaveLength(2);
     expect(
@@ -211,6 +217,42 @@ describe("Starter Pro pricing screenshots", () => {
     ).toBeVisible();
   });
 
+  it("opens the private Projects code offer on pricing and returns focus to its trigger", async () => {
+    render(<PricingPage />);
+    const navigation = within(
+      screen.getByRole("navigation", { name: "Pricing sections" }),
+    );
+    const offer = screen.getByRole("complementary", {
+      name: "PyColors UI Pro · Projects",
+    });
+    expect(
+      navigation.getByRole("link", { name: "PyColors UI Pro" }),
+    ).toHaveAttribute("href", `#${offer.id}`);
+    const card = within(offer);
+    expect(card.getByText("€99 excluding tax")).toBeVisible();
+    expect(card.getByText("Public sales will open later.")).toBeVisible();
+    expect(
+      card.getByRole("link", { name: "View licence details" }),
+    ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
+    const trigger = card.getByRole("button", { name: "Get the code" });
+    fireEvent.click(trigger);
+    const dialog = within(
+      screen.getByRole("dialog", { name: "Get the Projects source" }),
+    );
+    expect(dialog.getByText("One developer, multiple projects")).toBeVisible();
+    expect(dialog.getByText("12 months of pack updates")).toBeVisible();
+    expect(
+      dialog.getByRole("link", { name: "Explore the Projects pack" }),
+    ).toHaveAttribute("href", "/ui-pro/projects");
+    expect(
+      dialog.getByRole("link", { name: "I already purchased" }),
+    ).toHaveAttribute("href", "/orders/recover");
+    expect(dialog.queryByRole("button", { name: /buy|checkout/i })).toBeNull();
+    fireEvent.click(dialog.getByRole("button", { name: "Back to pricing" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
   it("provides keyboard access to the comparison and valid section anchors", () => {
     render(<PricingPage />);
     const comparison = screen.getByRole("region", {
@@ -255,6 +297,8 @@ describe("Starter Pro pricing screenshots", () => {
       expect(link).toHaveAttribute("href", "/demo");
     }
     expect(metadata.alternates?.canonical).toBe("/pricing");
+    expect(metadata.description).toMatch(/UI Pro Projects.*private preview/);
+    expect(metadata.openGraph?.description).toBe(metadata.description);
   });
 
   it("connects screen previews to guides and labels the native concept honestly", () => {

@@ -43,7 +43,11 @@ vi.mock("fumadocs-ui/layouts/shared/slots/search-trigger", () => ({
     </button>
   ),
 }));
-const appearance = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
+const appearance = vi.hoisted(() => ({
+  theme: "system",
+  resolvedTheme: "light",
+  setTheme: vi.fn(),
+}));
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => appearance }));
 
 let viewportWidth = 1440;
@@ -148,6 +152,22 @@ afterEach(async () => {
 });
 
 describe("Shared navigation in documentation", () => {
+  it("changes the site theme from the main row without opening docs or site navigation", () => {
+    resize(390);
+    render(<Fixture />);
+    fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
+    const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+    expect(
+      menu.getByRole("menuitemradio", { name: "System", checked: true }),
+    ).toBeVisible();
+    fireEvent.click(menu.getByRole("menuitemradio", { name: "Dark" }));
+    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Browse documentation" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("uses the marketing brand and global navigation with search in the mobile Docs row", () => {
     render(<Fixture />);
     const logo = screen.getByRole("link", { name: "PyColors" });
@@ -272,16 +292,18 @@ describe("Shared navigation in documentation", () => {
 
   it("keeps the shared palette available and preserves native navigation", () => {
     render(<Fixture />);
-    const products = openDesktop();
-    const palette = within(
-      products.getByRole("group", { name: "Site palette" }),
-    );
-    fireEvent.click(palette.getByRole("button", { name: "Monochrome" }));
+    fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
+    const palette = within(screen.getByRole("group", { name: "Site palette" }));
+    const monochrome = palette.getByRole("menuitemradio", {
+      name: "Monochrome",
+    });
+    fireEvent.click(monochrome);
     expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
       "monochrome",
     );
-    expect(panel()).toBeVisible();
     expect(appearance.setTheme).not.toHaveBeenCalled();
+    fireEvent.keyDown(monochrome, { key: "Escape" });
+    const products = openDesktop();
     const link = products.getByRole("link", { name: /^UI Library/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
@@ -295,6 +317,7 @@ describe("Shared navigation in documentation", () => {
     const nav = within(dialog);
     for (const href of [
       "/ui",
+      "/ui/components",
       "/blocks",
       "/starters/free",
       "/starters/pro",
@@ -320,9 +343,6 @@ describe("Shared navigation in documentation", () => {
       "href",
       "/starters",
     );
-    const settings = within(nav.getByRole("region", { name: "Appearance" }));
-    fireEvent.click(settings.getByRole("button", { name: "Dark theme" }));
-    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
     fireEvent.click(nav.getByRole("button", { name: "Close" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),

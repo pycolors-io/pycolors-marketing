@@ -1,0 +1,347 @@
+.brandBar,
+.navLink,
+.partner,
+.sample,
+.panelHeader,
+.titleRow {
+  display: flex;
+  align-items: center;
+}
+.brandBar {
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0.75rem clamp(0.75rem, 2cqi, 1.5rem);
+  border-bottom: 1px solid var(--border);
+}
+.brandMark,
+.monogram {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--preview-radius);
+}
+.brandMark {
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.wordmark {
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.sample,
+.count {
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+}
+.brandDivider {
+  height: 0.85rem;
+  border-inline-start: 1px solid var(--border);
+}
+.sample {
+  margin-inline-start: auto;
+}
+.navLink {
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.navLink:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.navLink:focus-visible,
+.segment label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.canvas {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.875rem;
+  padding: clamp(0.65rem, 2cqi, 1.65rem);
+  background-color: color-mix(in srgb, var(--background) 94%, var(--primary));
+}
+.canvas [id] {
+  scroll-margin-block-start: 5rem;
+}
+.titleRow,
+.panelHeader {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.625rem 1rem;
+}
+.titleRow {
+  align-items: flex-start;
+}
+.titleRow h3 {
+  font-size: clamp(1.3rem, 4cqi, 1.85rem);
+  line-height: 1.15;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+}
+.titleRow p {
+  margin-top: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--preview-radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.metrics > div {
+  min-width: 0;
+  padding: clamp(0.6rem, 2.1cqi, 1.15rem);
+}
+.metrics > div + div {
+  border-inline-start: 1px solid var(--border);
+}
+.metrics dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.metrics dt svg {
+  flex: none;
+}
+.metrics dd {
+  margin-top: 0.6rem;
+  font-size: clamp(1.3rem, 4.2cqi, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--preview-radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.panelHeader {
+  padding: clamp(0.65rem, 2.5cqi, 1.125rem);
+}
+.panelHeader h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.segment {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.15rem;
+  background: var(--muted);
+  border-radius: var(--preview-radius);
+}
+.segment label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 1.85rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--preview-radius);
+  font-size: 0.72rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.segment label:has(input:checked) {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.segment input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.7rem;
+  row-gap: 0.45rem;
+  padding: 0.5rem clamp(1.05rem, 3cqi, 1.6rem) 0.875rem
+    clamp(0.65rem, 2.5cqi, 1.125rem);
+  font-size: 0.67rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  line-height: 0;
+}
+.plot {
+  position: relative;
+  min-width: 0;
+  height: clamp(6.75rem, 19cqi, 11.25rem);
+  border-block: 1px dashed var(--border);
+}
+.plot::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed var(--border);
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dot {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  background: var(--card);
+  transform: translate(-50%, -50%);
+}
+.ticks {
+  position: relative;
+  grid-column: 2;
+  min-height: 1rem;
+}
+.ticks span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ticks :first-child {
+  transform: none;
+}
+.ticks :last-child {
+  transform: translateX(-100%);
+}
+.directory > div {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--preview-radius) var(--preview-radius);
+}
+.directory table {
+  width: 100%;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.directory th {
+  height: auto;
+  padding: 0.45rem 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+}
+.directory td {
+  padding: 0.6rem;
+}
+.directory :is(th, td):not(:first-child) {
+  text-align: end;
+}
+.directory tr {
+  border-color: var(--border);
+}
+.partner {
+  gap: 0.55rem;
+}
+.partner strong,
+.partner small {
+  display: block;
+  white-space: normal;
+}
+.partner strong {
+  font-weight: 550;
+}
+.partner small {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+}
+.monogram {
+  width: 1.8rem;
+  height: 1.8rem;
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  border: 1px solid var(--border);
+  color: var(--card-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.compactConversions {
+  display: none;
+}
+@container (max-width: 29rem) {
+  .metrics dt {
+    display: block;
+    font-size: 0.67rem;
+  }
+  .metrics dt svg {
+    display: none;
+  }
+  .metrics dd {
+    font-size: 1.25rem;
+  }
+  .monogram {
+    display: none;
+  }
+  .directory :is(th, td):nth-child(3) {
+    display: none;
+  }
+  .directory :is(th, td) {
+    padding-inline: 0.4rem;
+  }
+  .compactConversions {
+    display: inline;
+  }
+  .panelHeader h4 {
+    font-size: 0.875rem;
+  }
+}
+@container (max-width: 18rem) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .metrics > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .metrics > div + div {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .metrics dd {
+    margin: 0;
+  }
+}
+@media (pointer: coarse) {
+  .segment label,
+  .navLink {
+    min-height: 2.75rem;
+  }
+}
+@media (forced-colors: active) {
+  .segment label:has(input:checked) {
+    outline: 1px solid Highlight;
+  }
+  .plot svg path[stroke] {
+    stroke: CanvasText;
+  }
+}

@@ -9,24 +9,22 @@ import { THEME_BUILDER_PRESETS } from "./theme-presets";
 import { ThemeAppearanceControls } from "./theme-appearance-controls";
 
 import * as React from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowDown,
   Check,
   ChevronDown,
   LockKeyhole,
   Maximize2,
+  Minimize2,
   RotateCcw,
   SlidersHorizontal,
+  Type,
 } from "lucide-react";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
@@ -93,13 +91,10 @@ function FontFamilyControl({
             aria-describedby={`${id}-help`}
             className="group mt-2 min-h-10 w-full justify-start gap-2.5 rounded-[4px] border-border-subtle bg-background px-3 text-sm font-normal data-[state=open]:bg-surface-muted"
           >
-            <span
+            <Type
               aria-hidden="true"
-              style={{ fontFamily: font.previewFamily }}
-              className="flex size-6 shrink-0 items-center justify-center border-r border-border-subtle pr-2 text-base text-muted-foreground"
-            >
-              {tSite("Aa")}
-            </span>
+              className="size-4 shrink-0 text-muted-foreground"
+            />
             <span id={`${id}-value`} className="truncate">
               {tSite(font.label)}
             </span>
@@ -156,6 +151,12 @@ function FontFamilyControl({
   );
 }
 
+const PREVIEW_TAB_LABELS: Record<PreviewTab, string> = {
+  dashboard: "Dashboard",
+  components: "Components",
+  palette: "Palette",
+};
+
 function PreviewTabs() {
   const tSite = useCopy();
 
@@ -168,9 +169,9 @@ function PreviewTabs() {
         <TabsTrigger
           key={tab}
           value={tab}
-          className="min-h-8 rounded-[3px] px-2.5 text-xs capitalize data-[state=active]:bg-surface-muted data-[state=active]:text-foreground data-[state=active]:shadow-none"
+          className="min-h-8 rounded-[3px] px-2.5 text-xs data-[state=active]:bg-surface-muted data-[state=active]:text-foreground data-[state=active]:shadow-none"
         >
-          {tSite(tab.charAt(0).toUpperCase() + tab.slice(1))}
+          {tSite(PREVIEW_TAB_LABELS[tab])}
         </TabsTrigger>
       ))}
     </TabsList>
@@ -240,20 +241,43 @@ export function ThemeBuilder() {
     );
   }
 
+  function changeMode(mode: typeof state.previewMode) {
+    setState((current) => selectThemeBuilderMode(current, mode));
+  }
+
   return (
     <div className="space-y-6">
       <section
+        id="theme-builder-workspace"
+        tabIndex={-1}
         aria-label={tSite("Theme Builder workspace")}
-        className="overflow-hidden rounded-[5px] border border-border-subtle bg-background"
+        className="scroll-mt-[calc(var(--site-header-height,3.5rem)+1rem)] overflow-hidden rounded-xl border border-border-subtle bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3 sm:px-5">
-          <div>
-            <h2 className="text-sm font-semibold">
-              {tSite("Theme workspace")}
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {tSite("Customize, preview, export.")}
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle px-4 py-5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <div
+              aria-hidden="true"
+              className="grid h-11 w-10 shrink-0 grid-cols-[1.4fr_1fr] overflow-hidden rounded-lg border border-border-subtle"
+            >
+              <span
+                className="row-span-2"
+                style={{ backgroundColor: preview.semantic.primary.srgbHex }}
+              />
+              <span
+                style={{ backgroundColor: preview.semantic.muted.srgbHex }}
+              />
+              <span
+                style={{ backgroundColor: preview.semantic.background.srgbHex }}
+              />
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                {tSite("Theme workspace")}
+              </h2>
+              <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+                {tSite("Try your brand on a dashboard, then export its theme.")}
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-start gap-2">
             <ThemeConfigurationControls
@@ -464,7 +488,7 @@ export function ThemeBuilder() {
                   setPreviewTab(value as PreviewTab);
               }}
             >
-              <Dialog
+              <Dialog.Root
                 open={expanded}
                 onOpenChange={(open) => {
                   if (open)
@@ -483,28 +507,21 @@ export function ThemeBuilder() {
                       {tSite("Preview open in full screen")}
                     </span>
                   )}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <ThemeModeControl
-                      value={state.previewMode}
-                      onChange={(mode) =>
-                        setState((current) =>
-                          selectThemeBuilderMode(current, mode),
-                        )
-                      }
-                    />
-                    <DialogTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="rounded-[5px]"
-                        aria-label={tSite("Open full screen preview")}
-                      >
-                        <Maximize2 className="size-3.5" aria-hidden="true" />
-                        <span>{tSite("Full screen")}</span>
-                      </Button>
-                    </DialogTrigger>
-                  </div>
+                  <ThemeModeControl
+                    value={state.previewMode}
+                    onChange={changeMode}
+                    action={
+                      <Dialog.Trigger asChild>
+                        <button
+                          type="button"
+                          aria-label={tSite("Open full screen preview")}
+                        >
+                          <Maximize2 size={14} aria-hidden="true" />
+                          {tSite("Full screen")}
+                        </button>
+                      </Dialog.Trigger>
+                    }
+                  />
                 </div>
                 <div
                   ref={inlinePreviewRef}
@@ -513,37 +530,41 @@ export function ThemeBuilder() {
                 >
                   {tSite(!expanded ? renderPreview() : null)}
                 </div>
-                <DialogContent
-                  style={{ top: 0, borderRadius: 0 }}
-                  className="left-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden border-0 bg-background p-0 motion-reduce:animate-none [&>button]:right-3 [&>button]:top-3 [&>button]:grid [&>button]:size-10 [&>button]:place-items-center"
-                >
-                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border-subtle py-4 pr-16 pl-4 sm:pl-6">
-                    <div>
-                      <DialogTitle className="text-sm">
-                        {tSite("Theme preview")}
-                      </DialogTitle>
-                      <DialogDescription className="mt-1 text-xs">
-                        {tSite("Your colors and typography · Live preview")}
-                      </DialogDescription>
+                <Dialog.Portal>
+                  <Dialog.Overlay className="fixed inset-0 z-50 bg-background" />
+                  <Dialog.Content className="fixed inset-0 z-50 flex h-dvh min-w-0 flex-col overflow-hidden bg-background text-foreground outline-none">
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3 sm:px-6">
+                      <div>
+                        <Dialog.Title className="text-sm font-semibold">
+                          {tSite("Theme preview")}
+                        </Dialog.Title>
+                        <Dialog.Description className="mt-1 text-xs text-muted-foreground">
+                          {tSite("Your colors and typography · Live preview")}
+                        </Dialog.Description>
+                      </div>
+                      {expanded ? <PreviewTabs /> : null}
+                      <ThemeModeControl
+                        idPrefix="theme-builder-fullscreen-mode"
+                        value={state.previewMode}
+                        onChange={changeMode}
+                        action={
+                          <Dialog.Close asChild>
+                            <button type="button">
+                              <Minimize2 size={14} aria-hidden="true" />
+                              {tSite("Exit full screen")}
+                            </button>
+                          </Dialog.Close>
+                        }
+                      />
                     </div>
-                    {expanded ? <PreviewTabs /> : null}
-                    <ThemeModeControl
-                      idPrefix="theme-builder-fullscreen-mode"
-                      value={state.previewMode}
-                      onChange={(mode) =>
-                        setState((current) =>
-                          selectThemeBuilderMode(current, mode),
-                        )
-                      }
-                    />
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-surface-muted/30 p-2 sm:p-5">
-                    <div className="mx-auto max-w-400 overflow-hidden rounded-[5px] border border-border-subtle">
-                      {tSite(expanded ? renderPreview(true) : null)}
+                    <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-surface-muted/30 p-2 sm:p-5">
+                      <div className="mx-auto max-w-400 overflow-hidden rounded-[5px] border border-border-subtle">
+                        {tSite(expanded ? renderPreview(true) : null)}
+                      </div>
                     </div>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              </Dialog.Root>
             </Tabs>
           </div>
         </div>

@@ -174,7 +174,7 @@ describe("Theme Builder exploration", () => {
     ).toBeChecked();
     selectView("Palette");
     fireEvent.click(screen.getByRole("button", { name: "Inspect ring" }));
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Exit full screen" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );

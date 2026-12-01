@@ -55,6 +55,8 @@ const trails = {
     { label: "Theme Builder", href: "/tools/theme-builder" },
   ],
   "/ui": [ui],
+  "/ui/components": [ui, { label: "UI Components", href: "/ui/components" }],
+  "/ui-pro": [{ label: "PyColors UI Pro", href: "/ui-pro" }],
   "/ui/examples": [ui, { label: "UI examples", href: "/ui/examples" }],
   "/ui/patterns": [ui, { label: "UI patterns", href: "/ui/patterns" }],
   "/upgrade": [starters, { label: "Upgrade to Pro", href: "/upgrade" }],

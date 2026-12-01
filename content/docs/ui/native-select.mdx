@@ -1,0 +1,49 @@
+---
+title: NativeSelect
+description: A themed HTML select for dashboard filters and forms.
+lastUpdated: "2026-12-01"
+appliesTo: UI
+---
+
+import { NativeSelect } from "@pycolors/ui";
+
+`NativeSelect` lets someone choose from a known set of options using the browser’s picker. The component is available in the local workspace and is planned for the next public release after 1.7.1.
+
+## Preview
+
+<label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+  Project status
+  <NativeSelect name="status" defaultValue="active">
+    <option value="active">Active</option>
+    <option value="paused">Paused</option>
+    <option value="archived">Archived</option>
+  </NativeSelect>
+</label>
+
+## Usage [#basic-usage]
+
+```tsx
+import { NativeSelect } from "@pycolors/ui";
+
+export function StatusField() {
+  return (
+    <label>
+      Project status
+      <NativeSelect name="status" defaultValue="active">
+        <option value="active">Active</option>
+        <option value="paused">Paused</option>
+      </NativeSelect>
+    </label>
+  );
+}
+```
+
+## API
+
+The component accepts the HTML `select` props, including `value`, `defaultValue`, `onChange`, `required`, `disabled` and `form`. Supply `option` or `optgroup` children. Use `value` with `onChange` to control a dashboard filter in React. The ref points to the `HTMLSelectElement`. Pass `className` to style the select and set the width on its parent.
+
+Set `multiple` for several selections. The numeric `size` sets the number of visible rows. Listboxes omit the dropdown chevron. With multiple selection, read every submitted value with `formData.getAll(name)`.
+
+## Accessibility
+
+Give the select a visible label. Native keyboard navigation, option search and the mobile picker follow the user's browser. For an invalid selection, set `aria-invalid` and connect an explanatory message with `aria-describedby`.

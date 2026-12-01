@@ -30,9 +30,12 @@ export function UiExplorerLink({
     <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
       <DocsSectionLinks items={sections} label={tSite("Component sections")} />
       {slug?.[1] &&
-      ["ai-message", "ai-message-actions", "ai-conversation"].includes(
-        slug[1],
-      ) ? (
+      [
+        "ai-message",
+        "ai-message-actions",
+        "ai-conversation",
+        "native-select",
+      ].includes(slug[1]) ? (
         <VerifiedExplorerLink
           href={href}
           storyId={new URL(href).searchParams

@@ -1,0 +1,181 @@
+.access {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+.access a {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.65rem, 2vw, 1rem);
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.access a:hover {
+  background: var(--surface-muted);
+}
+.access a[aria-current] {
+  background: var(--foreground);
+  color: var(--background);
+}
+.access a span {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.access a:focus-visible,
+.proCard a:focus-visible,
+.empty a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.meta {
+  margin-bottom: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+.proGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(17rem, 30%)), 1fr)
+  );
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-bottom: 2.5rem;
+}
+.proCard {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+.proCard > a {
+  position: relative;
+  display: grid;
+}
+.proCard > a:focus-visible {
+  z-index: 1;
+}
+.cardBar,
+.availability,
+.previewAction {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.cardBar {
+  justify-content: space-between;
+  min-height: 2.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.availability {
+  color: var(--muted-foreground);
+}
+.previewAction {
+  gap: 0.3rem;
+  font-weight: 550;
+}
+.previewAction svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.proCard > a:is(:hover, :focus-visible) .previewAction {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.proCard > a > [data-category] {
+  --preview-padding: clamp(0.9rem, 2vw, 1.5rem);
+  padding: var(--preview-padding);
+  background-color: var(--surface-muted);
+  background-image: radial-gradient(var(--border) 0.7px, transparent 0.8px);
+  background-size: 0.625rem 0.625rem;
+}
+@media (min-width: 48rem) {
+  .proCard > a > [data-category] {
+    --preview-height: clamp(12rem, 63cqw, 21rem);
+    height: var(--preview-height);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .proCard > a picture {
+    display: contents;
+  }
+  .proCard picture img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(var(--preview-height) - 2 * var(--preview-padding) - 1px);
+    border-radius: 0.5rem;
+    box-shadow:
+      0 0 0 1px var(--border-subtle),
+      0 0.35rem 0.9rem rgb(0 0 0 / 8%);
+  }
+}
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem clamp(1rem, 2vw, 1.35rem) 0.75rem;
+}
+.cardBody h4 a,
+.cardBody > a,
+.empty a {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.cardBody h4 {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.cardBody h4 svg,
+.cardBody > a svg,
+.empty a svg {
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+}
+.cardBody > p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+.cardBody > a,
+.empty a {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cardBody > a {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+.cardBody a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.empty {
+  padding-block: 1rem;
+}

@@ -10,7 +10,7 @@ import {
 import styles from "./footer.module.css";
 
 const PALETTE_CHANGE_EVENT = "pycolors:site-palette-change";
-const OPTIONS = [
+export const PALETTE_OPTIONS = [
   { value: "pycolors", label: "PyColors" },
   { value: "monochrome", label: "Monochrome" },
 ] as const;
@@ -42,7 +42,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function setPalette(palette: SitePalette) {
+export function setSitePalette(palette: SitePalette) {
   document.documentElement.dataset.sitePalette = palette;
   try {
     window.localStorage.setItem(SITE_PALETTE_STORAGE_KEY, palette);
@@ -52,18 +52,22 @@ function setPalette(palette: SitePalette) {
   window.dispatchEvent(new Event(PALETTE_CHANGE_EVENT));
 }
 
-export function FooterPalette({ locale = "en" }: { locale?: "en" | "fr" }) {
+export function useSitePalette() {
+  return useSyncExternalStore(subscribe, getPalette, getServerPalette);
+}
+
+export function FooterPalette() {
   const tSite = useCopy();
 
-  const palette = useSyncExternalStore(subscribe, getPalette, getServerPalette);
+  const palette = useSitePalette();
 
   return (
     <div
       role="group"
-      aria-label={tSite(locale === "fr" ? "Palette du site" : "Site palette")}
+      aria-label={tSite("Site palette")}
       className={styles.palette}
     >
-      {OPTIONS.map(({ value, label }) => (
+      {PALETTE_OPTIONS.map(({ value, label }) => (
         <button
           key={value}
           type="button"
@@ -71,7 +75,7 @@ export function FooterPalette({ locale = "en" }: { locale?: "en" | "fr" }) {
           title={tSite(label)}
           aria-pressed={palette === value}
           disabled={palette === null}
-          onClick={() => setPalette(value)}
+          onClick={() => setSitePalette(value)}
         >
           <span
             aria-hidden="true"

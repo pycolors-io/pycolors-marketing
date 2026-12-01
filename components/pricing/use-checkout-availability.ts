@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { getCheckoutAvailability } from "@/lib/api/client";
+import { PROJECTS_SLUG } from "@/lib/products/projects-preview";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 
 type Availability = "checking" | "available" | "unavailable";
@@ -126,7 +127,7 @@ function readAvailability(force = false) {
       throw new Error("Checkout availability is unavailable.");
     const result: PublicAvailability = {};
     for (const [slug, product] of Object.entries(value.products)) {
-      if (!getPublicProduct(slug)) continue;
+      if (slug !== PROJECTS_SLUG && !getPublicProduct(slug)) continue;
       if (
         !product ||
         typeof product !== "object" ||

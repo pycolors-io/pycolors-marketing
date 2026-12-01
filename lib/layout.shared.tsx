@@ -3,6 +3,7 @@ import {
   Boxes,
   BookOpen,
   Code2,
+  Component,
   History,
   Layers3,
   LayoutTemplate,
@@ -31,8 +32,8 @@ export type ProductMenuGroupItem = {
   href: string;
   description: string;
   icon: LucideIcon;
-  badge?: string;
-  documentation: {
+  badge?: { kind: "price" | "status"; label: string };
+  documentation?: {
     href: string;
     description: string;
     label?: string;
@@ -70,14 +71,27 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         },
       },
       {
+        label: "UI Components",
+        href: "/ui/components",
+        description: "Live previews and component guides.",
+        icon: Component,
+      },
+      {
         label: "Blocks",
         href: "/blocks",
-        description: "Reusable application patterns.",
+        description: "Discover Free and Pro compositions.",
         icon: Boxes,
         documentation: {
           href: "/docs/blocks",
           description: "Compose application screens and flows.",
         },
+      },
+      {
+        label: "PyColors UI Pro",
+        href: "/ui-pro",
+        description: "UI packs for existing React web apps.",
+        icon: PanelsTopLeft,
+        badge: { kind: "status", label: "Private preview" },
       },
     ],
   },
@@ -89,7 +103,7 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         href: "/starters/free",
         description: "SaaS screens with mocked flows.",
         icon: Layers3,
-        badge: STARTER_FREE_PRICE_LABEL,
+        badge: { kind: "price", label: STARTER_FREE_PRICE_LABEL },
         documentation: {
           href: "/docs/starter",
           description: "Set up the frontend SaaS starter.",
@@ -100,7 +114,10 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         href: "/starters/pro",
         description: "Better Auth and Stripe foundations.",
         icon: Rocket,
-        badge: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+        badge: {
+          kind: "price",
+          label: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+        },
         documentation: {
           label: "Starter Pro",
           href: "/docs/starter-pro",
@@ -112,7 +129,10 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         href: "/starters/mobile",
         description: "Native app and compatible backend source.",
         icon: Smartphone,
-        badge: PRODUCT_DISPLAY["starter-pro-mobile"].priceLabel,
+        badge: {
+          kind: "price",
+          label: PRODUCT_DISPLAY["starter-pro-mobile"].priceLabel,
+        },
         documentation: {
           href: "/docs/starter-pro/mobile",
           description: "Set up native source and its backend.",
@@ -123,7 +143,10 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         href: "/starters/fullstack",
         description: "Web, Mobile and shared API source.",
         icon: Layers3,
-        badge: PRODUCT_DISPLAY["starter-pro-fullstack"].priceLabel,
+        badge: {
+          kind: "price",
+          label: PRODUCT_DISPLAY["starter-pro-fullstack"].priceLabel,
+        },
         documentation: {
           href: "/docs/starter-pro/fullstack",
           description: "Connect Web and Mobile to one backend.",
@@ -150,7 +173,10 @@ const PRODUCT_FAMILIES: ProductMenuGroup[] = [
         href: "/templates/na-ai-landing",
         description: "Landing page for AI and SaaS.",
         icon: LayoutTemplate,
-        badge: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+        badge: {
+          kind: "price",
+          label: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+        },
         documentation: {
           label: "NA-AI Landing",
           href: "/docs/templates/na-ai-landing",
@@ -176,7 +202,13 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
   {
     title: "Build your interface",
     items: products.filter((item) =>
-      ["/ui", "/blocks", "/tools/theme-builder"].includes(item.href),
+      [
+        "/ui",
+        "/ui/components",
+        "/blocks",
+        "/ui-pro",
+        "/tools/theme-builder",
+      ].includes(item.href),
     ),
   },
   {

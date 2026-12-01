@@ -94,7 +94,7 @@ export function CopyableCommand({ command, className }: CopyableCommandProps) {
       </div>
       <pre
         className="overflow-x-auto px-4 py-4 leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-        aria-label="Terminal command"
+        aria-label={tSite("Terminal command")}
         tabIndex={0}
       >
         <code className="font-mono text-sm text-foreground">{command}</code>

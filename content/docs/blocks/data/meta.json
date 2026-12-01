@@ -1,4 +1,4 @@
 {
   "title": "Data & records",
-  "pages": ["stats-overview", "data-table"]
+  "pages": ["stats-overview", "data-table", "changelog-page"]
 }

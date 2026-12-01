@@ -1,3 +1,101 @@
+.showcase {
+  container-type: inline-size;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.toolbar,
+.tabs,
+.commands,
+.viewports {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem clamp(0.55rem, 1.6vw, 1rem);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--surface);
+}
+
+.tabs {
+  gap: 0.12rem;
+  padding: 0.15rem;
+  border-radius: 0.65rem;
+  background: var(--surface-muted);
+}
+
+.tab,
+.control {
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.tab {
+  min-height: 2rem;
+  padding-inline: clamp(0.6rem, 1.3vw, 0.9rem);
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.commands,
+.viewports {
+  gap: 0.1rem;
+}
+
+.viewports {
+  margin-inline-end: 0.25rem;
+  border-inline-end: 1px solid var(--border-subtle);
+  padding-inline-end: 0.35rem;
+}
+
+.control {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+}
+
+.control svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 1.75;
+}
+
+.control:hover,
+.control[aria-pressed="true"],
+.control[aria-expanded="true"] {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.toolbar :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.optionsToggle,
+.optionLabel {
+  display: none;
+}
+
+.showcase > [role="tabpanel"] {
+  overflow: clip;
+  border-radius: 0 0 1rem 1rem;
+}
+
 .stage {
   background: linear-gradient(
     135deg,
@@ -6,18 +104,77 @@
   );
 }
 
-.preview:fullscreen {
+.showcase:fullscreen {
   overflow: auto;
+  border-radius: 0;
   background: var(--background);
 }
 
-.preview:fullscreen .stage {
-  min-height: 100dvh;
+.showcase:fullscreen .toolbar {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  border-radius: 0;
 }
 
-@media (pointer: coarse), (max-width: 639px) {
-  .control {
-    min-width: 44px;
-    min-height: 44px;
+@container (max-width: 34rem) {
+  .options {
+    position: relative;
+  }
+
+  .optionsToggle {
+    display: grid;
+  }
+
+  .commands {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: calc(100% + 0.3rem);
+    inset-inline-end: 0;
+    display: none;
+    width: max-content;
+    max-width: 92cqi;
+    max-height: 65dvh;
+    overflow: auto;
+    padding: 0.3rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: 0 0.6rem 1.8rem rgb(0 0 0 / 14%);
+  }
+
+  .commands[data-open="true"],
+  .viewports {
+    display: grid;
+  }
+
+  .viewports {
+    margin: 0 0 0.1rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 0 0.2rem;
+  }
+
+  .commands .control {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    gap: 0.65rem;
+    align-items: center;
+    padding-inline: 0.65rem;
+    text-align: start;
+  }
+
+  .commands .optionLabel {
+    display: inline;
+    font-size: 0.81rem;
+  }
+}
+
+@media (pointer: coarse), (max-width: 39.99rem) {
+  .control,
+  .tab {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
 }
