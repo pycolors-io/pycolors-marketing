@@ -20,6 +20,12 @@ it("shows the private Projects preview and directs enquiries to the existing con
   const main = within(screen.getByRole("main"));
   const hero = main.getByRole("region", { name: "PyColors UI Pro" });
   expect(
+    within(hero).getByRole("heading", {
+      level: 1,
+      name: "Build your project workspace with PyColors UI Pro.",
+    }),
+  ).toBeVisible();
+  expect(
     within(hero).getByText("Private preview", { exact: true }),
   ).toBeVisible();
   expect(within(hero).getByText("Pro")).toBeVisible();

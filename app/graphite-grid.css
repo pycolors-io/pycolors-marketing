@@ -1,0 +1,47 @@
+/* Draw the grid on the outermost introduction. Nested hero compositions
+   and product previews share the same background. */
+@media screen and (forced-colors: none) {
+  :root[data-site-palette="graphite"]
+    :where(
+      [data-hero-surface="diffuse"],
+      [data-hero-composition],
+      [data-home-hero],
+      [data-graphite-grid]
+    ):not(
+      :where(
+          [data-hero-surface="diffuse"],
+          [data-home-hero],
+          [data-graphite-grid]
+        )
+        *
+    ) {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      max-height: 34rem;
+      pointer-events: none;
+      background-image: var(--marketing-grid);
+      background-size: 2rem 2rem;
+      background-position: top center;
+      color: var(--foreground);
+      opacity: 0.09;
+      mask-image: radial-gradient(
+        ellipse 72% 105% at 50% 0,
+        black 12%,
+        transparent 98%
+      );
+    }
+  }
+
+  /* Full-width bands and the home atmosphere already own the viewport edges.
+     Inset the grid locally in split heroes, documentation and compact cards. */
+  :root[data-site-palette="graphite"]
+    :is([data-hero-surface="diffuse"], [data-home-hero])::after {
+    inset-inline: calc(50% - 50vw);
+  }
+}

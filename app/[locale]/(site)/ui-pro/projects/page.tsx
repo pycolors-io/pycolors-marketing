@@ -68,6 +68,7 @@ export default async function ProjectsPackPage() {
           className={styles.packHero}
           badges={[...projectsPreviewBadges, { label: "Projects pack" }]}
           title={t("The Projects workspace")}
+          titleAccent="Projects"
           description={t(
             "Find and edit records in the directory, move them in Kanban, follow changes in Activity, and jump back into a filtered list from Overview.",
           )}

@@ -3,6 +3,7 @@ import { DocsDescription, DocsTitle } from "fumadocs-ui/page";
 import { Badge } from "@pycolors/ui";
 import { Clock, Layers3 } from "lucide-react";
 import { DocsBreadcrumb } from "@/components/docs/docs-breadcrumb";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import styles from "./docs-design.module.css";
 
 type DocsBreadcrumbItem = Readonly<{
@@ -28,12 +29,14 @@ export function DocsPageHeader({
   const tSite = useCopy();
 
   return (
-    <header className={styles.articleHeader}>
+    <header className={styles.articleHeader} data-graphite-grid>
       {breadcrumbs.length > 0 ? (
         <DocsBreadcrumb items={breadcrumbs} className={styles.breadcrumb} />
       ) : null}
 
-      <DocsTitle className={styles.articleTitle}>{tSite(title)}</DocsTitle>
+      <DocsTitle className={styles.articleTitle}>
+        <GraphiteTitle tone="teal">{tSite(title)}</GraphiteTitle>
+      </DocsTitle>
 
       {description ? (
         <DocsDescription className={styles.articleDescription}>

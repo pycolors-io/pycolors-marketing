@@ -41,6 +41,8 @@ export default async function ProductReleasesPage() {
             maxWidth="5xl"
             badges={[{ label: tSite("Product releases"), variant: "outline" }]}
             title={tSite("Know your version. Plan your update.")}
+            titleAccent={tSite("your version")}
+            titleTone="teal"
             description={tSite(
               "Find the documented versions, release notes and guides for the PyColors products you own.",
             )}

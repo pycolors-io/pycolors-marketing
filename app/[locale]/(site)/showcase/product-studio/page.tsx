@@ -86,6 +86,8 @@ export default function ProductStudioPage() {
             contentClassName="mx-0"
             badges={[{ label: productStudio.label, variant: "outline" }]}
             title={tSite("From a release plan to shared delivery.")}
+            titleAccent={tSite("shared delivery")}
+            titleTone="blue"
             description={tSite(productStudio.summary)}
             actions={
               <>

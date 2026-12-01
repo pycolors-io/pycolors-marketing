@@ -4,6 +4,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { Badge } from "@pycolors/ui";
 import { Container } from "@/components/container";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import { MarketingHeroBand } from "@/components/marketing/hero-band";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import type { BreadcrumbItem } from "@/lib/seo/breadcrumb";
@@ -15,6 +16,7 @@ type GuideLink = Readonly<{ title: string; href: string }>;
 type GuidePageShellProps = Readonly<{
   badge?: string;
   title: string;
+  titleAccent: string;
   description: string;
   tags?: string[];
   toc: TocItem[];
@@ -28,6 +30,7 @@ type GuidePageShellProps = Readonly<{
 export function GuidePageShell({
   badge = "Guide",
   title,
+  titleAccent,
   description,
   tags = ["Next.js", "SaaS"],
   toc,
@@ -75,7 +78,9 @@ export function GuidePageShell({
               id="guide-title"
               className="mt-5 max-w-4xl text-balance font-brand text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl"
             >
-              {tSite(title)}
+              <GraphiteTitle phrase={titleAccent} tone="teal">
+                {tSite(title)}
+              </GraphiteTitle>
             </h1>
             <p className="mt-5 max-w-3xl text-[15px] leading-7 text-muted-foreground sm:text-base sm:leading-8">
               {tSite(description)}

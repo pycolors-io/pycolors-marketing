@@ -1291,6 +1291,8 @@ export default function RoadmapPage() {
                 },
               ]}
               title={tSite("The work ahead. The progress so far.")}
+              titleAccent={tSite("The work ahead")}
+              titleTone="teal"
               description={tSite(
                 "Follow the evolution of PyColors, from UI foundations to product experiences. See the active work, the planned next steps and what has already shipped.",
               )}

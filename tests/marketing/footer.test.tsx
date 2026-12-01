@@ -352,6 +352,7 @@ describe("marketing footer", () => {
 
   it("changes the shared theme preference and exposes the selected option", () => {
     const { rerender } = render(<FooterAppearance />);
+    fireEvent.click(screen.getByRole("button", { name: "PyColors" }));
     const controls = screen.getByRole("group", { name: "Color theme" });
     for (const [value, label] of [
       ["light", "Light theme"],
@@ -459,7 +460,7 @@ describe("marketing footer", () => {
     const container = document.createElement("div");
     container.innerHTML = html;
     const buttons = container.querySelectorAll("button");
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(3);
     for (const button of buttons) {
       expect(button).toHaveAttribute("disabled");
       expect(button).toHaveAttribute("aria-pressed", "false");

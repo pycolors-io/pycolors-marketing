@@ -30,6 +30,10 @@
   --hero-wash-first: color-mix(in srgb, var(--foreground) 5%, transparent);
   --hero-wash-second: color-mix(in srgb, var(--foreground) 3%, transparent);
 }
+:global(html[data-site-palette="graphite"])
+  .surface[data-hero-surface="diffuse"]::before {
+  display: none;
+}
 @media (forced-colors: active) {
   .surface[data-hero-surface="diffuse"] {
     background: Canvas;

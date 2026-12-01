@@ -194,6 +194,8 @@ export default function UpgradePage() {
               { label: "Starter Free → Starter Pro", variant: "outline" },
             ]}
             title={tSite("Your next step: real accounts and payments.")}
+            titleAccent={tSite("accounts and payments")}
+            titleTone="blue"
             description={tSite(
               "Move beyond demo flows with authentication, Stripe billing and a PostgreSQL foundation. Bring your interface work into Starter Pro, configure your services and keep building your product.",
             )}

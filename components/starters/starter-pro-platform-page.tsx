@@ -106,6 +106,8 @@ export function StarterProPlatformPage({
                   ? "Your product. Native from the start."
                   : "One foundation for Web and native apps.",
               )}
+              titleAccent={tSite(isMobile ? "Native" : "native apps")}
+              titleTone="blue"
               description={tSite(offer.description)}
               actions={
                 <>

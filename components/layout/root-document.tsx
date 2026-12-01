@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from "next-intl";
 import clientKeys from "@/messages/client-keys.json";
 import fr from "@/messages/fr.json";
 import { docsUI } from "@/lib/i18n/docs";
-import { RootProvider } from "fumadocs-ui/provider/next";
 import { Analytics } from "@vercel/analytics/react";
 
 import "@/app/global.css";
@@ -18,6 +17,8 @@ import {
   SITE_DEFAULT_TWITTER_IMAGE,
 } from "@/lib/seo/website";
 import { PrivacyConsentBanner } from "@/components/privacy/privacy-consent-banner";
+import { DEFAULT_SITE_PALETTE } from "@/lib/site-palette";
+import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
 import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
@@ -105,9 +106,10 @@ export function RootDocument({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} dark`}
+      style={{ colorScheme: "dark" }}
       data-scroll-behavior="smooth"
-      data-site-palette="pycolors"
+      data-site-palette={DEFAULT_SITE_PALETTE}
     >
       {/* eslint-disable-next-line @next/next/no-head-element -- Shared App Router root document; native head preserves pre-hydration palette setup. */}
       <head>
@@ -126,22 +128,11 @@ export function RootDocument({
           timeZone="UTC"
           messages={locale === "fr" ? clientFrenchMessages : { site: {} }}
         >
-          <RootProvider
-            i18n={docsUI.provider(locale)}
-            theme={{
-              defaultTheme: "system",
-              enableSystem: true,
-              attribute: "class",
-              storageKey: "theme",
-              // Initialization is a shared render-blocking resource in the head.
-              // Keep next-themes' inline bootstrap inert on client remounts.
-              scriptProps: { type: "text/plain" },
-            }}
-          >
+          <SiteAppearanceProvider i18n={docsUI.provider(locale)}>
             {children}
             <ConsentGatedGtm gtmId={GTM_ID} />
             <PrivacyConsentBanner locale={locale} />
-          </RootProvider>
+          </SiteAppearanceProvider>
           <Analytics />
         </NextIntlClientProvider>
       </body>

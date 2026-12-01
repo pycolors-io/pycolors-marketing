@@ -116,7 +116,9 @@
 }
 
 @media not all and (forced-colors: active) {
-  :global(html[data-site-palette="monochrome"])
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
     .nextSteps
     > .nextStepCard:last-child {
     --marketing-action-fill: var(--foreground);
@@ -127,7 +129,9 @@
       var(--background)
     );
   }
-  :global(html[data-site-palette="monochrome"])
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
     .nextSteps
     > .nextStepCard:last-child
     :global(.site-primary-action) {

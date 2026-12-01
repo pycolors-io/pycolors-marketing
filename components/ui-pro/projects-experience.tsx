@@ -232,7 +232,7 @@ export function ProjectsExperience({
               </TabsTrigger>
               <TabsTrigger value="code" className={styles.tab}>
                 <SourceIcon aria-hidden="true" />
-                {token ? t("Code") : t("Code access")}
+                {token ? t("Code") : t("Get the code")}
               </TabsTrigger>
             </TabsList>
           }

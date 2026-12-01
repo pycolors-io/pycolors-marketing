@@ -730,6 +730,8 @@ export default function StarterProPage() {
               extraClassName={styles.heroExtra}
               badges={[{ label: "Starter Pro", variant: "outline" }]}
               title={tSite("The foundation for your next SaaS.")}
+              titleAccent={tSite("next SaaS")}
+              titleTone="blue"
               description={tSite(
                 "Accounts, workspaces, billing and a real project workflow in one Next.js codebase. Start with connected foundations, inspect their checks and adapt the product to your market.",
               )}

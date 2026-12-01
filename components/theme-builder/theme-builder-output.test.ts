@@ -156,11 +156,11 @@ test("highlights local token exports with Rehype Pretty Code", () => {
     outputSource,
     /const \[codeVisible, setCodeVisible\] = useState\(false\)/u,
   );
-  assert.match(outputSource, /useTheme/u);
+  assert.match(outputSource, /useEffectiveTheme/u);
   assert.match(outputSource, /resolvedTheme === "light" \? "light" : "dark"/u);
   assert.match(outputSource, /colorScheme=\{codeColorScheme\}/u);
   assert.match(outputSource, /bg-white text-black/u);
-  assert.match(outputSource, /bg-black text-white/u);
+  assert.match(outputSource, /dark:bg-black dark:text-white/u);
   assert.match(outputSource, /View generated code/u);
   assert.match(outputSource, /Hide generated code/u);
   assert.match(outputSource, /aria-expanded=\{codeVisible\}/u);

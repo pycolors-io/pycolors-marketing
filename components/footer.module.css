@@ -341,6 +341,9 @@
 .paletteSwatch[data-palette-swatch="pycolors"] {
   background: #6a30d4;
 }
+.paletteSwatch[data-palette-swatch="graphite"] {
+  background: linear-gradient(135deg, #242426 58%, #b69af7 58%);
+}
 .paletteSwatch[data-palette-swatch="monochrome"] {
   background: linear-gradient(135deg, #fff 50%, #111 50%);
 }
@@ -779,6 +782,20 @@
     --border: #414147;
     --border-subtle: #303035;
     --border-strong: #686870;
+  }
+
+  :global(html[data-site-palette="graphite"]) .footer.publicFooter {
+    --footer-surface: var(--background);
+    --background: inherit;
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+    --secondary: inherit;
+    --border: inherit;
+    --border-subtle: inherit;
+    --border-strong: inherit;
+    --ring: inherit;
   }
 
   :global(html[data-site-palette="monochrome"]) .footer.publicFooter {

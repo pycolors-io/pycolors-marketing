@@ -96,6 +96,8 @@ export default function BlogTagsPage() {
                 },
               ]}
               title={tSite("Explore blog topics")}
+              titleAccent={tSite("blog topics")}
+              titleTone="teal"
               subtitle={tSite("across SaaS, engineering, and product design.")}
               description={tSite(
                 "Tags help you explore specific technical ideas across multiple articles — from Next.js architecture and SaaS billing to UI systems, developer experience, and product strategy.",

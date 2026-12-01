@@ -80,7 +80,7 @@ it("resizes one live preview and preserves its frame when visitors inspect code 
       { type: "pycolors-projects:reset" },
       origin,
     );
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Code access" }), {
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Get the code" }), {
       button: 0,
     });
     expect(

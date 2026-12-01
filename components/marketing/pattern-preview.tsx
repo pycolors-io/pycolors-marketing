@@ -274,33 +274,19 @@ export function PatternAnatomy() {
     <figure className={styles.anatomy}>
       <div className={styles.anatomyHeading}>
         <span>
-          <LayoutDashboard size={14} aria-hidden="true" />
-          {tSite("A screen, with a system.")}
+          <LayoutDashboard size={16} aria-hidden="true" />
+          {tSite("Workspace dashboard")}
         </span>
-        <span>{tSite("UI / 01")}</span>
       </div>
       <div className={styles.anatomyStage}>
         <PatternPreview kind="dashboard" featured />
       </div>
-      <figcaption>
-        <ol className={styles.anatomyLegend}>
-          <li>
-            <span>01</span>
-            <strong>{tSite("Navigation")}</strong>
-            <small>{tSite("Know where you are")}</small>
-          </li>
-          <li>
-            <span>02</span>
-            <strong>{tSite("Information")}</strong>
-            <small>{tSite("See what matters")}</small>
-          </li>
-          <li>
-            <span>03</span>
-            <strong>{tSite("Action")}</strong>
-            <small>{tSite("Know what to do next")}</small>
-          </li>
-        </ol>
-        <p>{tSite("Illustrative layout · Sample data")}</p>
+      <figcaption className={styles.anatomyCaption}>
+        <span>{tSite("Illustrative layout · Sample data")}</span>
+        <a href="#pattern-workflow" className={styles.textLink}>
+          {tSite("See how to assemble it")}{" "}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
       </figcaption>
     </figure>
   );

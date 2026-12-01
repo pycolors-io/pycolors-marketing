@@ -384,6 +384,13 @@
   outline-offset: 4px;
 }
 @media not all and (forced-colors: active) {
+  :global(html[data-site-palette="graphite"]) .resources {
+    --foreground: inherit;
+    --ring: inherit;
+    --resources-fill: var(--card);
+    --resources-wash: var(--card);
+    --resources-ink: var(--foreground);
+  }
   :global(html[data-site-palette="monochrome"]) .resources {
     --resources-fill: #171717;
     --resources-wash: #171717;

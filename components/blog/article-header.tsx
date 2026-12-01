@@ -5,6 +5,7 @@ import { AuthorBadge } from "./author-badge";
 import { TagList } from "./tag-list";
 import { ShareArticle } from "./share-article";
 import { formatDate, normalizeTaxonomy } from "@/lib/blog/utils";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 
 type ArticleHeaderProps = {
@@ -29,6 +30,16 @@ export function ArticleHeader({
   category,
 }: ArticleHeaderProps) {
   const tSite = useCopy();
+  const heading = tSite(title);
+  const topics = tags.filter(Boolean).map((tag) => RegExp.escape(tSite(tag)));
+  const topic = topics.length
+    ? heading.match(
+        new RegExp(
+          `(?<![\\p{L}\\p{N}])(?:${topics.join("|")})(?![\\p{L}\\p{N}])`,
+          "iu",
+        ),
+      )?.[0]
+    : undefined;
 
   return (
     <header className={resourceStyles.hero}>
@@ -58,7 +69,13 @@ export function ArticleHeader({
         id="article-title"
         className="mt-5 max-w-5xl text-balance font-brand text-3xl font-semibold leading-[1.15] tracking-[-0.035em] sm:text-[40px]"
       >
-        {tSite(title)}
+        {topic ? (
+          <GraphiteTitle phrase={topic} tone="teal">
+            {heading}
+          </GraphiteTitle>
+        ) : (
+          heading
+        )}
       </h1>
       <p className="mt-5 max-w-[65ch] text-pretty text-[15px] leading-7 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
         {tSite(description)}

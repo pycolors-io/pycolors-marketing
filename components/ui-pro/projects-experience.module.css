@@ -65,6 +65,11 @@
   content: "";
 }
 
+:global(html[data-site-palette="graphite"]) .tab[data-state="active"]::after,
+:global(html[data-site-palette="graphite"]) .previewLabel::after {
+  background: var(--ring);
+}
+
 .tab svg,
 .previewLabel svg,
 .action svg {

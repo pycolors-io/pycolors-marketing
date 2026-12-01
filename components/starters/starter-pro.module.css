@@ -46,11 +46,17 @@
 }
 
 :global(html.dark) .productPage,
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-soft: var(--surface-muted);
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-ink: var(--foreground);
   --starter-pro-copy: var(--muted-foreground);
   --starter-pro-sun: var(--foreground);
@@ -4817,6 +4823,10 @@
   font-weight: 400;
 }
 
+:global(html[data-site-palette="graphite"]) .sectionNavIndex {
+  opacity: 1;
+}
+
 .productPage .sectionNavLink[aria-current="location"] {
   border-color: transparent;
   background: color-mix(in srgb, var(--primary) 7%, transparent);
@@ -5115,7 +5125,10 @@
   --starter-pro-tile-action-ink: #241b34;
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-tile-lilac: var(--surface-muted);
   --starter-pro-tile-sun: var(--surface-muted);
   --starter-pro-tile-peach: var(--surface-muted);
@@ -5246,7 +5259,10 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(html[data-site-palette="monochrome"]) .productPage {
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
+    .productPage {
     --starter-pro-tile-lilac: Canvas;
     --starter-pro-tile-sun: Canvas;
     --starter-pro-tile-peach: Canvas;
@@ -5316,7 +5332,10 @@
   --starter-pro-vivid-gold-accent: #f4d98c;
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-vivid-cobalt: var(--surface-muted);
   --starter-pro-vivid-cobalt-ink: var(--foreground);
   --starter-pro-vivid-violet: var(--surface-muted);
@@ -5418,7 +5437,10 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(html[data-site-palette="monochrome"]) .productPage {
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
+    .productPage {
     --starter-pro-vivid-cobalt: Canvas;
     --starter-pro-vivid-cobalt-ink: CanvasText;
     --starter-pro-vivid-violet: Canvas;
@@ -5515,7 +5537,10 @@
   --starter-pro-faq-surface: #211b2d;
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-faq-surface: var(--surface-muted);
 }
 
@@ -5549,7 +5574,10 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(html[data-site-palette="monochrome"]) .productPage {
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
+    .productPage {
     --starter-pro-faq-surface: Canvas;
   }
 
@@ -5583,7 +5611,10 @@
   --starter-pro-graphite: #191b23;
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .productPage {
   --starter-pro-graphite: var(--surface-muted);
   --starter-pro-graphite-ink: var(--foreground);
 }
@@ -5754,7 +5785,10 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(html[data-site-palette="monochrome"]) .productPage {
+  :global(
+      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+    )
+    .productPage {
     --starter-pro-graphite: Canvas;
     --starter-pro-graphite-ink: CanvasText;
   }

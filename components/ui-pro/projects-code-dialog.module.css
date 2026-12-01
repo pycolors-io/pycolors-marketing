@@ -6,6 +6,15 @@
   backdrop-filter: blur(5px);
 }
 
+:global(html[data-site-palette="graphite"]) .trigger {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:global(html[data-site-palette="graphite"]) .trigger:hover {
+  background: var(--brand-primary-hover);
+}
+
 /* The site applies a mobile top offset to generic dialogs. Center this studio
    dialog in its viewport, including when the studio is in full screen. */
 .dialog[role="dialog"][data-state] {
@@ -60,6 +69,10 @@
 
 :global([data-site-palette="pycolors"]) .cover {
   --cover-tone: #695c8e;
+}
+
+:global([data-site-palette="graphite"]) .cover {
+  --cover-tone: #382855;
 }
 
 .mark,

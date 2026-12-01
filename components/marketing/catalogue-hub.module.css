@@ -943,6 +943,14 @@
   --blocks-art-sun: #c7c7c7;
   --blocks-gallery-surface: var(--surface-muted);
 }
+:global(html[data-site-palette="graphite"]) .blocksPage {
+  --blocks-gallery-surface: var(--card);
+}
+:global(html[data-site-palette="graphite"]) .blocksPage .blocksHero {
+  --primary: inherit;
+  --primary-foreground: inherit;
+}
+
 .blocksPage .blocksHero {
   --primary: var(--blocks-art-plum);
   --primary-foreground: #ffffff;

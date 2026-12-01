@@ -68,6 +68,7 @@ export default function GuideSaaSAuthFlowsPage() {
   return (
     <GuidePageShell
       title={tSite("Authentication flows for SaaS")}
+      titleAccent={tSite("Authentication flows")}
       description={tSite(
         "Learn the core authentication flows behind a modern SaaS product — from login and registration to password reset, email verification, protected routes, and sessions.",
       )}

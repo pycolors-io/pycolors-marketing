@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
+import {
+  SITE_PALETTE_STORAGE_KEY,
+  LEGACY_UI_PRO_PALETTE_STORAGE_KEY,
+  resolveSitePalette,
+} from "@/lib/site-palette";
 
 const script = readFileSync(
   resolve(import.meta.dirname, "../../public/site-appearance.js"),
@@ -13,6 +17,9 @@ function bootstrap(
   saved: string | null,
   systemDark: boolean,
   storageBlocked = false,
+  pathname = "/",
+  site: string | null = "monochrome",
+  scoped: string | null = null,
 ) {
   const classes = new Set(["light", "font-geist"]);
   const root = {
@@ -26,11 +33,14 @@ function bootstrap(
   };
   runInNewContext(script, {
     document: { documentElement: root },
+    location: { pathname },
     matchMedia: () => ({ matches: systemDark }),
     localStorage: {
       getItem: (key: string) => {
         if (storageBlocked) throw new Error("Storage blocked");
-        return key === SITE_PALETTE_STORAGE_KEY ? "monochrome" : saved;
+        if (key === SITE_PALETTE_STORAGE_KEY) return site;
+        if (key === LEGACY_UI_PRO_PALETTE_STORAGE_KEY) return scoped;
+        return saved;
       },
     },
   });
@@ -54,9 +64,49 @@ describe("appearance before hydration", () => {
       expect(root.dataset.sitePalette).toBe("monochrome");
     },
   );
-  it("uses the system preference when browser storage is blocked", () => {
-    const { root } = bootstrap(null, true, true);
+  it.each([
+    ["/", null, null, "graphite"],
+    ["/fr/docs", null, null, "graphite"],
+    ["/fr/ui-pro/projects", null, null, "graphite"],
+    ["/templates", "graphite", "pycolors", "graphite"],
+    ["/en/ui-pro/components/projects-list", "pycolors", null, "pycolors"],
+    ["/ui-pro/", "monochrome", "slate", "monochrome"],
+    ["/ui-pro", "invalid", "invalid", "graphite"],
+    ["/fr/ui-pro", "monochrome", "pycolors", "monochrome"],
+    ["/ui/patterns", null, "monochrome", "monochrome"],
+    ["/", null, "slate", "graphite"],
+    ["/ui/examples", "invalid", "pycolors", "pycolors"],
+    ["/fr/ui/examples", "slate", "monochrome", "graphite"],
+  ] as const)(
+    "resolves the palette on %s with global=%s and scoped=%s before paint",
+    (pathname, site, scoped, expected) => {
+      const { root } = bootstrap(null, true, false, pathname, site, scoped);
+      expect(root.dataset.sitePalette).toBe(expected);
+      expect(resolveSitePalette(site, scoped)).toBe(expected);
+    },
+  );
+
+  it.each(["light", "system", "dark", null])(
+    "paints Graphite dark with %s on a light OS",
+    (saved) => {
+      const { root, classes } = bootstrap(
+        saved,
+        false,
+        false,
+        "/fr/templates",
+        "graphite",
+      );
+      expect(classes.has("dark")).toBe(true);
+      expect(classes.has("light")).toBe(false);
+      expect(root.style.colorScheme).toBe("dark");
+    },
+  );
+  it("uses dark Graphite when browser storage is blocked", () => {
+    const { root } = bootstrap(null, false, true);
     expect(root.style.colorScheme).toBe("dark");
-    expect(root.dataset.sitePalette).toBe("pycolors");
+    expect(root.dataset.sitePalette).toBe("graphite");
+    expect(
+      bootstrap(null, true, true, "/fr/ui-pro").root.dataset.sitePalette,
+    ).toBe("graphite");
   });
 });

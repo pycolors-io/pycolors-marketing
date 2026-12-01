@@ -168,6 +168,8 @@ export default function AboutPage() {
                 className={styles.hero}
                 badges={[{ label: "About PyColors" }]}
                 title={tSite("Ship credible SaaS products faster.")}
+                titleAccent={tSite("SaaS")}
+                titleTone="violet"
                 description={tSite(
                   "Thoughtful interfaces. Connected foundations. PyColors gives developers a consistent starting point for the products they want to build.",
                 )}

@@ -68,6 +68,8 @@ export default function RecoverOrderPage() {
             },
           ]}
           title={tSite("Recover your purchase access.")}
+          titleAccent={tSite("purchase access")}
+          titleTone="blue"
           description={tSite(
             "Missing your claim email or using an expired access link? Request a fresh link with the email used at checkout and select your product.",
           )}

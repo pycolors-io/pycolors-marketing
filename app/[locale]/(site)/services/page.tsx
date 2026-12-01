@@ -214,6 +214,8 @@ export default function ServicesPage() {
             contentClassName="mx-0"
             badges={[{ label: "PyColors Services" }]}
             title={tSite("Build the software your business needs.")}
+            titleAccent={tSite("the software")}
+            titleTone="blue"
             description={tSite(
               "PyColors designs and develops client portals, internal tools and SaaS applications around your business workflows. Agree on the scope, review the software, then receive a documented handover.",
             )}

@@ -193,7 +193,7 @@ export default function UiPage() {
           breadcrumb={<MarketingBreadcrumb route="/ui" />}
         />
       </Container>
-      <Container className={styles.uiHeroWorkbench}>
+      <Container className={styles.uiHeroWorkbench} data-graphite-grid>
         <div className={styles.uiIntroduction}>
           <div className={styles.uiPackageMeta}>
             <a
@@ -221,6 +221,7 @@ export default function UiPage() {
             variant="compact"
             align="left"
             title="PyColors UI"
+            titleAccent="UI"
             description={tSite(
               "Tables, forms and chat components for React. Try them here, then use them in your own app.",
             )}

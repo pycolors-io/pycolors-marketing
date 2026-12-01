@@ -462,6 +462,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
           )}
           maxWidth="5xl"
           title={tSite("Find your next interface.")}
+          titleAccent={tSite("next interface")}
         />
 
         <div

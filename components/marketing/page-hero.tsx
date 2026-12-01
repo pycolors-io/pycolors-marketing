@@ -1,6 +1,7 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import * as React from "react";
 import { Badge, cn } from "@pycolors/ui";
+import { GraphiteTitle, type GraphiteTitleTone } from "./graphite-title";
 import styles from "./presentation.module.css";
 
 type PageHeroBadge = {
@@ -16,7 +17,10 @@ export type PageHeroProps = {
   /** Keep an established hero composition outside shared editorial refinements. */
   composition?: "editorial" | "original";
   badges?: PageHeroBadge[];
-  title: string;
+  title: string | React.ReactElement;
+  /** Exact phrase in the localized title. Short product names can stand alone. */
+  titleAccent?: string;
+  titleTone?: GraphiteTitleTone;
   subtitle?: string;
   description?: string;
   actions?: React.ReactNode;
@@ -61,6 +65,8 @@ export function PageHero({
   composition = "editorial",
   badges = [],
   title,
+  titleAccent,
+  titleTone,
   subtitle,
   description,
   actions,
@@ -140,10 +146,15 @@ export function PageHero({
             badges.length > 0 ? (isCompact ? "mt-5" : "mt-7") : "mt-0",
           )}
         >
-          {tSite(title)}
+          <GraphiteTitle phrase={titleAccent} tone={titleTone}>
+            {tSite(title)}
+          </GraphiteTitle>
 
           {subtitle ? (
-            <span className="mt-3 block font-medium tracking-[-0.025em] text-muted-foreground">
+            <span
+              data-hero-subtitle
+              className="mt-3 block font-medium tracking-[-0.025em] text-muted-foreground"
+            >
               {tSite(subtitle)}
             </span>
           ) : null}

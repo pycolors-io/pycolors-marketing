@@ -190,6 +190,8 @@ export default function GuidesPage() {
               contentClassName="mx-auto max-w-5xl"
               badges={[{ label: "Guides", variant: "outline" }]}
               title={tSite("SaaS building guides for developers.")}
+              titleAccent={tSite("SaaS")}
+              titleTone="teal"
               description={tSite(
                 "Make the architecture and product decisions behind your SaaS. Explore Web, native Mobile and shared APIs, from product design to setup documentation.",
               )}

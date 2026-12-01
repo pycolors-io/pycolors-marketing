@@ -18,6 +18,23 @@
   --faq-section-surface: var(--surface-muted);
 }
 
+:global(html[data-site-palette="graphite"]) .section {
+  --faq-section-surface: var(--background);
+}
+:global(html[data-site-palette="graphite"]) .list {
+  gap: 0;
+}
+:global(html[data-site-palette="graphite"]) .item {
+  padding-inline: 0.5rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:global(html[data-site-palette="graphite"]) .summary {
+  min-height: 3.75rem;
+}
+
 .root {
   display: grid;
   min-width: 0;

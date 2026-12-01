@@ -78,12 +78,13 @@ export function NoResults() {
           active="components"
           breadcrumb={<MarketingBreadcrumb route="/ui/components" />}
         />
-        <header className={styles.intro}>
+        <header className={styles.intro} data-graphite-grid>
           <div className={styles.overview}>
             <PageHero
               align="left"
               variant="compact"
               title={title}
+              titleAccent={t("Components")}
               description={t(
                 "Search {count} public React components across {groups} categories, or explore workspace components from the Projects pack.",
                 {

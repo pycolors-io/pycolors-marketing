@@ -395,6 +395,7 @@ export default function HomePage() {
                   ]}
                   actionsClassName={styles.heroActions}
                   title={tSite(SITE_TAGLINE)}
+                  titleAccent={tSite("SaaS")}
                   description={tSite(
                     "Components and starters for your next SaaS. Built with React and Next.js, on one shared design system.",
                   )}

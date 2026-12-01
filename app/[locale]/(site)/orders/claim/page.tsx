@@ -45,7 +45,10 @@ function StatusShell({
       className={`${containerClassName} mt-10 py-16 sm:py-20`}
     >
       <div className="overflow-hidden rounded-[28px] border bg-card shadow-xl shadow-black/5">
-        <div className="border-b bg-[radial-gradient(circle_at_top,rgba(120,119,198,0.10),transparent_35%)] px-6 py-10 sm:px-8">
+        <div
+          className="border-b bg-[radial-gradient(circle_at_top,rgba(120,119,198,0.10),transparent_35%)] px-6 py-10 sm:px-8"
+          data-graphite-grid
+        >
           <Badge
             variant="outline"
             className="rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em]"
@@ -195,7 +198,7 @@ export default async function ClaimOrderPage({
         status="ready"
       />
       <div className="mx-auto max-w-2xl space-y-6 sm:space-y-8">
-        <header className="space-y-2">
+        <header className="space-y-2" data-graphite-grid>
           <h1 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <CircleCheck
               aria-hidden="true"

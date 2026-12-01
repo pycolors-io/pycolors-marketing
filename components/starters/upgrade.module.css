@@ -247,6 +247,17 @@
   background: #17181d;
   color: #fff;
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .heroLayout {
+    --background: var(--marketing-graphite);
+    background: var(--background);
+  }
+  :global(html[data-site-palette="graphite"]) .heroLayout .offerPanel {
+    --background: #0a0a0a;
+    background: var(--background);
+  }
+}
+
 :global(html[data-site-palette="monochrome"]) .heroLayout {
   background:
     radial-gradient(ellipse at 100% 0, #41414b, transparent 70%), #11121c;

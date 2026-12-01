@@ -43,6 +43,7 @@ const approved = new Set([
   "components/marketing/card-illustration.tsx",
   "components/marketing/card-illustration.module.css",
   "components/marketing/page-hero.tsx",
+  "components/marketing/graphite-title.tsx",
   "components/marketing/section-header.tsx",
   "components/marketing/section-shell.tsx",
   "components/marketing/product-studio-reference.tsx",

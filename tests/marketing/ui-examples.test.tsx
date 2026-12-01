@@ -76,7 +76,31 @@ describe("UI Examples page", () => {
       screen.getByRole("link", { name: "Explore the screens" }),
     ).toHaveAttribute("href", "#example-screens");
     expect(document.getElementById("example-screens")).toHaveAccessibleName(
-      "One application. Six everyday workflows.",
+      "Six screens from Starter Free",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("sorts and paginates the public table in the introduction", () => {
+    render(<ExamplesPage />);
+    const demo = within(
+      screen.getByRole("region", { name: "Interactive data table" }),
+    );
+    const rows = () => demo.getAllByRole("row").slice(1);
+    expect(rows()[0]).toHaveTextContent("Northwind");
+    fireEvent.click(demo.getByRole("button", { name: "Next page" }));
+    expect(demo.getByText("Page 2 of 3")).toBeVisible();
+    expect(rows()[0]).toHaveTextContent("Fabrikam");
+    fireEvent.click(
+      demo.getByRole("button", { name: /Record.*Sort ascending/ }),
+    );
+    expect(demo.getByText("Page 1 of 3")).toBeVisible();
+    expect(rows()[0]).toHaveTextContent("Adventure Works");
+    fireEvent.click(demo.getByRole("button", { name: "Reset sort" }));
+    expect(rows()[0]).toHaveTextContent("Northwind");
+    expect(demo.getByRole("link", { name: "View source" })).toHaveAttribute(
+      "href",
+      "/docs/blocks/data/data-table",
     );
     expect(fetch).not.toHaveBeenCalled();
   });

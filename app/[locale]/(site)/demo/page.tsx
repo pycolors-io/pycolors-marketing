@@ -143,6 +143,8 @@ export default function DemoPage() {
               contentClassName="mx-0 max-w-4xl"
               badges={[{ label: "Product demos", variant: "outline" }]}
               title={tSite("See it work. Make it yours.")}
+              titleAccent={tSite("Make it yours")}
+              titleTone="blue"
               description={tSite(
                 "Open the demos, explore the workflows and find the right starting point for your product.",
               )}

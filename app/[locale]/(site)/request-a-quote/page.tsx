@@ -56,6 +56,8 @@ export default async function QuoteRequestPage({
               contentClassName="mx-0 max-w-4xl"
               badges={[{ label: "PyColors Services" }]}
               title={tSite("A clear scope for your next product.")}
+              titleAccent={tSite("clear scope")}
+              titleTone="blue"
               description={tSite(
                 "Tell us what you’re building. We’ll review your workflow, define the deliverables and prepare a written proposal.",
               )}

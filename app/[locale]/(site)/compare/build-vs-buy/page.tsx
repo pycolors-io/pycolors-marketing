@@ -250,6 +250,8 @@ export default function BuildVsBuyComparisonPage() {
                   },
                 ]}
                 title={tSite("Build from scratch. Or start with Pro.")}
+                titleAccent={tSite("start with Pro")}
+                titleTone="blue"
                 description={tSite(
                   "Choose where your engineering time goes. Compare building your own SaaS foundation with adapting Starter Pro — from the first integration to the work you still own after launch.",
                 )}

@@ -84,6 +84,8 @@ export default function BlogPage() {
               contentClassName="mx-auto max-w-5xl"
               badges={[{ label: "Blog", variant: "outline" }]}
               title={tSite("Technical articles for developers")}
+              titleAccent={tSite("Technical articles")}
+              titleTone="teal"
               description={tSite(
                 "Architecture decisions, implementation notes and lessons from building PyColors. Practical reading for your next SaaS product.",
               )}

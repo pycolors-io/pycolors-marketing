@@ -67,6 +67,8 @@ export default function PurchaseSupportPage() {
               },
             ]}
             title={tSite("Get help with your purchase")}
+            titleAccent={tSite("your purchase")}
+            titleTone="blue"
             description={tSite(
               "A missing access email, an unavailable download or a payment question. Find the right next step for your PyColors purchase.",
             )}

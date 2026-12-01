@@ -33,6 +33,7 @@ import { MarketingResourceCard } from "@/components/marketing/resource-card";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { StarterFreePreview } from "@/components/starters/starter-free-preview";
+import { DataTableSortingExample } from "@/components/docs/blocks/data-table-example";
 import styles from "@/components/marketing/ui-examples.module.css";
 
 const description =
@@ -220,11 +221,11 @@ const nextSteps = [
 ] as const;
 const actionClass = "rounded-[5px] shadow-none";
 
-function AvailableNowCard() {
+function StarterScreenGallery() {
   const tSite = useCopy();
 
   return (
-    <div className="overflow-hidden rounded-[5px] border border-border-subtle bg-background">
+    <div className={styles.gallery}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-center gap-3">
           <h3 className="text-base font-semibold tracking-normal">
@@ -264,7 +265,7 @@ function AvailableNowCard() {
                     styles.previewStage,
                   )}
                 >
-                  <ProductPreviewWindow label={tSite("Starter Free")}>
+                  <ProductPreviewWindow label={screen.route}>
                     <div className="relative aspect-16/10 bg-white">
                       <Image
                         src={screen.image}
@@ -287,11 +288,10 @@ function AvailableNowCard() {
                 <figcaption
                   className={`${styles.screenDetails} flex flex-col p-5 sm:p-7`}
                 >
-                  <div className="flex items-center justify-between gap-3 font-mono text-[10px] text-muted-foreground">
-                    <span>0{tSite(index + 1)} / 06</span>
-                    <span>{tSite(screen.route)}</span>
-                  </div>
-                  <h4 className="mt-5 text-xl font-semibold tracking-subheading">
+                  <span className={styles.screenLabel}>
+                    {tSite(screen.label)}
+                  </span>
+                  <h4 className="mt-2 text-xl font-semibold tracking-subheading">
                     {tSite(screen.title)}
                   </h4>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -325,10 +325,11 @@ function AvailableNowCard() {
                       )}
                       className={styles.textLink}
                     >
-                      {tSite("Try ")}
-                      {tSite(screen.label).toLocaleLowerCase(tSite.locale)}{" "}
-                      {tSite(" demo")}
-                      {tSite("  ")}
+                      {tSite("Try {value0} demo", {
+                        value0: tSite(screen.label).toLocaleLowerCase(
+                          tSite.locale,
+                        ),
+                      })}{" "}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
                     <Link
@@ -382,16 +383,20 @@ export default function ExamplesPage() {
           active="examples"
           breadcrumb={<MarketingBreadcrumb route="/ui/examples" />}
         />
-        <div className={heroSurface.surface} data-hero-surface="diffuse">
+        <div
+          className={cn(styles.heroLayout, heroSurface.surface)}
+          data-hero-surface="diffuse"
+        >
           <PageHero
             className={styles.hero}
             variant="compact"
             align="left"
             contentClassName="mx-0 max-w-4xl"
-            badges={[{ label: "PyColors UI / Examples", variant: "outline" }]}
-            title={tSite("See the components become a product.")}
+            actionsClassName={styles.heroActions}
+            title={tSite("SaaS interface examples")}
+            titleAccent={tSite("interface examples")}
             description={tSite(
-              "Explore a dashboard, project workflows and account screens built with PyColors UI. Try the runnable Starter Free demo, inspect the source and bring the parts you need into your own app.",
+              "Sort and browse sample records here, then explore six screens from the open-source Starter Free demo.",
             )}
             actions={
               <>
@@ -406,36 +411,43 @@ export default function ExamplesPage() {
                     <ArrowDown className="size-4" aria-hidden="true" />
                   </Link>
                 </Button>
-                <Button
-                  size="lg"
-                  asChild
-                  variant="outline"
-                  className={actionClass}
+                <a
+                  href={AVAILABLE_NOW.demoHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={tSite("Open live demo (opens in a new tab)")}
+                  className={styles.textLink}
                 >
-                  <a
-                    href={AVAILABLE_NOW.demoHref}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={tSite("Open live demo (opens in a new tab)")}
-                  >
-                    {tSite("Open live demo")}
-                    {tSite("  ")}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                </Button>
+                  {tSite("Open live demo")}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
               </>
             }
-            extra={
-              <p className="text-xs leading-6 text-muted-foreground">
-                {tSite(
-                  "Six screens · Full source code · Demo data · No account required",
-                )}
-              </p>
-            }
           />
+          <section
+            aria-labelledby="example-table-title"
+            className={styles.tableDemo}
+          >
+            <div className={styles.tableHeader}>
+              <h2 id="example-table-title">
+                <Table2 aria-hidden="true" size={18} />
+                {tSite("Interactive data table")}
+              </h2>
+              <Link
+                href="/docs/blocks/data/data-table"
+                className={styles.textLink}
+              >
+                <Code2 aria-hidden="true" size={15} />
+                {tSite("View source")}
+              </Link>
+            </div>
+            <div className={styles.tableBody}>
+              <DataTableSortingExample />
+            </div>
+          </section>
         </div>
         <MarketingSectionShell
-          divider="pattern"
+          spacing="compact"
           id="example-screens"
           aria-labelledby="example-screens-title"
           width="full"
@@ -444,23 +456,23 @@ export default function ExamplesPage() {
           <MarketingSectionHeader
             align="left"
             titleId="example-screens-title"
-            title={tSite("One application. Six everyday workflows.")}
+            title={tSite("Six screens from Starter Free")}
             description={tSite(
-              "Select a screen to see the layout, understand its scope and open the corresponding demo.",
+              "Choose a screen to inspect its layout, open the demo or read the implementation guide.",
             )}
           />
-          <AvailableNowCard />
+          <StarterScreenGallery />
         </MarketingSectionShell>
         <MarketingSectionShell
           id="example-components"
           aria-labelledby="example-components-title"
           width="full"
-          className="border-t border-border-subtle"
+          className="scroll-mt-24 border-t border-border-subtle"
         >
           <MarketingSectionHeader
             align="left"
             titleId="example-components-title"
-            title={tSite("Find the pieces behind the interface.")}
+            title={tSite("Build similar screens with Blocks")}
             description={tSite(
               "Explore related source-copy blocks and the primitives you can compose in your own product.",
             )}
@@ -490,7 +502,7 @@ export default function ExamplesPage() {
                       <ul
                         className="flex flex-wrap gap-x-4 gap-y-1"
                         aria-label={tSite("{value0} components", {
-                          value0: block.title,
+                          value0: tSite(block.title),
                         })}
                       >
                         {block.components.map(([label, slug]) => (
@@ -530,7 +542,7 @@ export default function ExamplesPage() {
                   }
                   action={
                     <Link href={block.href} className={styles.textLink}>
-                      {block.link}{" "}
+                      {tSite(block.link)}{" "}
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
                   }
@@ -543,12 +555,12 @@ export default function ExamplesPage() {
           id="example-setup"
           aria-labelledby="example-setup-title"
           width="full"
-          className="border-t border-border-subtle"
+          className="scroll-mt-24 border-t border-border-subtle"
         >
           <MarketingSectionHeader
             align="left"
             titleId="example-setup-title"
-            title={tSite("Take the example into your editor.")}
+            title={tSite("Run Starter Free locally")}
             description={tSite(
               "Run the public Starter Free repository locally. No database or API keys are needed to explore the included demo flows.",
             )}
@@ -626,7 +638,7 @@ export default function ExamplesPage() {
                   className:
                     "m-0 flex flex-1 flex-col rounded-none border-0 bg-transparent shadow-none [&>div:first-child]:h-14 [&_button]:size-11",
                   viewportProps: {
-                    "aria-label": "Example setup commands",
+                    "aria-label": tSite("Example setup commands"),
                     className:
                       "flex-1 py-7 [&_pre]:text-xs [&_pre]:leading-8 sm:[&_pre]:text-sm",
                   },
@@ -642,7 +654,7 @@ export default function ExamplesPage() {
         <MarketingSectionShell
           aria-labelledby="example-next-title"
           width="full"
-          className="border-t border-border-subtle"
+          className="scroll-mt-24 border-t border-border-subtle"
         >
           <MarketingSectionHeader
             align="left"

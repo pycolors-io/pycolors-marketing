@@ -277,6 +277,8 @@ export default function OpenSourcePage() {
                 },
               ]}
               title={tSite("Read the code. Build with confidence.")}
+              titleAccent={tSite("the code")}
+              titleTone="teal"
               description={tSite(
                 "UI components, semantic tokens and tools you can inspect and use. Start with the open foundations behind PyColors, then make them part of your product.",
               )}

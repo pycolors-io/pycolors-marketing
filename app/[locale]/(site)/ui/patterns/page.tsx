@@ -8,9 +8,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Blocks,
-  Code2,
-  Layers3,
-  Palette,
+  ChartNoAxesColumn,
+  PanelLeft,
+  Table2,
 } from "lucide-react";
 import { Badge, cn } from "@pycolors/ui";
 import heroSurface from "@/components/marketing/hero-surface.module.css";
@@ -23,7 +23,6 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import { MarketingScrollStory } from "@/components/marketing/marketing-scroll-story";
 import {
   PatternAnatomy,
   PatternPreview,
@@ -146,67 +145,50 @@ const patterns: readonly Pattern[] = [
 
 const workflow = [
   {
-    number: "01",
-    title: "Choose the structure",
+    title: "Keep navigation in a shared shell",
     description:
-      "Start with the job your user needs to do. Pick the pattern that gives information and actions a clear order.",
-    href: "#pattern-library",
-    link: "Browse the patterns",
-    icon: Layers3,
+      "Give the sidebar your workspace routes and the active item. It keeps navigation available on desktop and opens a drawer on mobile.",
+    href: "/docs/blocks/app-shells/responsive-sidebar",
+    component: "ResponsiveSidebar",
+    icon: PanelLeft,
   },
   {
-    number: "02",
-    title: "Make it your own",
+    title: "Summarize the reporting period",
     description:
-      "Open the related Block for its example and source. Apply your tokens and adapt the content to your product.",
-    href: "/tools/theme-builder",
-    link: "Open Theme Builder",
-    icon: Palette,
+      "Pass the period, formatted values and comparison labels to the overview so people can see what changed.",
+    href: "/docs/blocks/data/stats-overview",
+    component: "StatsOverview",
+    icon: ChartNoAxesColumn,
   },
   {
-    number: "03",
-    title: "Connect the behavior",
+    title: "Put the records under the summary",
     description:
-      "Wire up your data, permissions, and actions. Review loading, empty, error, and success states in your application.",
-    href: "/docs/blocks",
-    link: "Read the integration docs",
-    icon: Code2,
+      "Define columns and row actions for your projects. Your app handles search and pagination and passes the resulting rows to the table.",
+    href: "/docs/blocks/data/data-table",
+    component: "DataTable",
+    icon: Table2,
   },
 ] as const;
 
-function PatternCard({ pattern, index }: { pattern: Pattern; index: number }) {
+function PatternCard({ pattern }: { pattern: Pattern }) {
   const tSite = useCopy();
 
   return (
     <article
-      data-scroll-story-item
       id={`pattern-${pattern.id}`}
       tabIndex={-1}
       aria-labelledby={`pattern-${pattern.id}-title`}
       className={styles.patternCard}
     >
       <div className={styles.previewStage}>
-        <div className={styles.previewMeta} aria-hidden="true">
-          <span>
-            {tSite("Pattern ")}
-            {tSite(String(index + 1).padStart(2, "0"))}
-          </span>
-          <span>{tSite(pattern.category)}</span>
-        </div>
         <PatternPreview kind={pattern.id} />
       </div>
       <div className={styles.cardContent}>
-        <div className={styles.cardHeading}>
-          <h3 id={`pattern-${pattern.id}-title`}>{tSite(pattern.title)}</h3>
-          <Badge variant="outline" className={styles.category}>
-            {tSite(pattern.category)}
-          </Badge>
-        </div>
-        <p className={styles.useLabel}>{tSite("When to use it")}</p>
+        <p className={styles.categoryName}>{tSite(pattern.category)}</p>
+        <h3 id={`pattern-${pattern.id}-title`} className={styles.cardTitle}>
+          {tSite(pattern.title)}
+        </h3>
         <p className={styles.cardDescription}>{tSite(pattern.description)}</p>
-        <p className={styles.includesLabel}>
-          {tSite("What the layout covers")}
-        </p>
         <ul className={styles.checks}>
           {pattern.points.map((point) => (
             <MarketingCheckItem key={point} className={styles.checkItem}>
@@ -243,24 +225,11 @@ export default function PatternsPage() {
               align="left"
               className={styles.hero}
               contentClassName="!max-w-none"
-              badges={[
-                {
-                  label: "SaaS screen layouts",
-                  variant: "outline",
-                  icon: <Layers3 size={13} aria-hidden="true" />,
-                },
-              ]}
-              title={tSite("The right structure for every SaaS screen.")}
+              title={tSite("SaaS screen patterns")}
+              titleAccent={tSite("screen patterns")}
               description={tSite(
-                "A pattern shows how to organize a screen. Choose a dashboard, settings or billing layout, then open its Block to get the example and source code.",
+                "Choose a layout for the task your users need to complete. Each pattern pairs a screen preview with design decisions and the source of a public Block.",
               )}
-              extra={
-                <p className={styles.heroNote}>
-                  {tSite(
-                    "Illustrative previews. Free Block source. Your data and services to connect.",
-                  )}
-                </p>
-              }
               actions={
                 <>
                   <MarketingLinkButton>
@@ -306,10 +275,7 @@ export default function PatternsPage() {
             <MarketingSectionHeader
               align="left"
               titleId="pattern-library-title"
-              title={tSite("Six screens. A concrete starting point.")}
-              description={tSite(
-                "Each preview explains a screen structure. The linked Block provides the interface code; you connect your data and services.",
-              )}
+              title={tSite("Choose a screen pattern")}
               action={
                 <Link href="/blocks" className={styles.textLink}>
                   {tSite("Browse all Blocks")}
@@ -317,20 +283,11 @@ export default function PatternsPage() {
                 </Link>
               }
             />
-            <MarketingScrollStory
-              count={patterns.length}
-              className={styles.patternStory}
-              labels={{
-                hint: tSite("Scroll to explore"),
-                previous: tSite("Previous sections"),
-                next: tSite("Next sections"),
-                gallery: tSite("Pattern categories"),
-              }}
-            >
-              {patterns.map((pattern, index) => (
-                <PatternCard key={pattern.id} pattern={pattern} index={index} />
+            <div className={styles.patternGrid}>
+              {patterns.map((pattern) => (
+                <PatternCard key={pattern.id} pattern={pattern} />
               ))}
-            </MarketingScrollStory>
+            </div>
             <p className={styles.scopeNote}>
               {tSite(
                 "The Blocks provide interface structure. Your application supplies data, authentication, permissions, and payment behavior.",
@@ -339,35 +296,46 @@ export default function PatternsPage() {
           </section>
 
           <section
+            id="pattern-workflow"
+            tabIndex={-1}
             aria-labelledby="pattern-workflow-title"
             className={cn(styles.section, styles.workflowSection)}
           >
             <MarketingSectionHeader
               align="left"
               titleId="pattern-workflow-title"
-              title={tSite("From a useful pattern to your product.")}
+              title={tSite("Assemble a workspace dashboard")}
               description={tSite(
-                "Keep the structure consistent while making the experience specific to your users.",
+                "Combine three public Blocks into a dashboard for tracking projects.",
               )}
             />
             <ol className={styles.workflow}>
               {workflow.map(
-                ({ number, title, description, href, link, icon: Icon }) => (
-                  <li key={number}>
+                ({ title, description, href, component, icon: Icon }) => (
+                  <li key={component}>
                     <div className={styles.stepMeta}>
-                      <span>{tSite(number)}</span>
                       <Icon size={17} aria-hidden="true" />
                     </div>
                     <h3>{tSite(title)}</h3>
                     <p>{tSite(description)}</p>
                     <Link href={href} className={styles.textLink}>
-                      {tSite(link)}
+                      <code>{component}</code>
                       <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </li>
                 ),
               )}
             </ol>
+            <div className={styles.workflowLinks}>
+              <Link href="/docs/blocks" className={styles.textLink}>
+                {tSite("Read the integration docs")}{" "}
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link href="/tools/theme-builder" className={styles.textLink}>
+                {tSite("Open Theme Builder")}{" "}
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
           </section>
 
           <section

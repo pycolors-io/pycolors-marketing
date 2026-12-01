@@ -1,11 +1,18 @@
-export type SitePalette = "pycolors" | "monochrome";
+export type SitePalette = "graphite" | "pycolors" | "monochrome";
 
+export const DEFAULT_SITE_PALETTE = "graphite";
 export const SITE_PALETTE_STORAGE_KEY = "pycolors:site-palette:v1";
+// Older releases stored a separate palette for the UI Pro collection.
+export const LEGACY_UI_PRO_PALETTE_STORAGE_KEY = "pycolors:ui-pro-palette:v1";
 
-export function resolveSitePalette(value: string | null): SitePalette {
-  return value === "monochrome" ? "monochrome" : "pycolors";
+export function resolveSitePalette(
+  sitePreference: string | null,
+  legacyUiProPreference: string | null,
+): SitePalette {
+  for (const value of [sitePreference, legacyUiProPreference]) {
+    if (value === "slate") return "graphite";
+    if (value === "graphite" || value === "pycolors" || value === "monochrome")
+      return value;
+  }
+  return DEFAULT_SITE_PALETTE;
 }
-
-// Static, trusted script: apply the saved palette before the body can paint.
-// If storage is unavailable, the server-rendered PyColors default stays active.
-export const SITE_PALETTE_INIT_SCRIPT = `try{document.documentElement.dataset.sitePalette=localStorage.getItem(${JSON.stringify(SITE_PALETTE_STORAGE_KEY)})==="monochrome"?"monochrome":"pycolors"}catch{}`;

@@ -320,6 +320,8 @@ export default function StartersPage() {
               actionsClassName={styles.heroActions}
               badges={[{ label: "SaaS starters", variant: "outline" }]}
               title={tSite("The foundation for your next product.")}
+              titleAccent={tSite("next product")}
+              titleTone="blue"
               description={tSite(
                 "Build for the Web, iOS or Android. Choose your source, inspect the guides and make it your product.",
               )}

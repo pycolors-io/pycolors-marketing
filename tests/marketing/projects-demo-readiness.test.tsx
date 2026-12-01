@@ -4,7 +4,9 @@ import { afterEach, expect, it, vi } from "vitest";
 import { ProjectsDemoStage } from "@/components/ui-pro/projects-demo-stage";
 
 const origin = "https://demo.example.com";
-const site = vi.hoisted((): { resolvedTheme?: "light" | "dark" } => ({}));
+const site = vi.hoisted(
+  (): { resolvedTheme?: "light" | "dark"; forcedTheme?: "dark" } => ({}),
+);
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => site }));
 
 function stage(url: string, priority = false) {
@@ -57,6 +59,7 @@ function observeProximity() {
 
 afterEach(() => {
   site.resolvedTheme = undefined;
+  site.forcedTheme = undefined;
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -73,7 +76,7 @@ it("applies the latest site theme when ready and preserves local theme choices u
     .spyOn(frame.contentWindow!, "postMessage")
     .mockImplementation(() => {});
 
-  site.resolvedTheme = "dark";
+  site.forcedTheme = "dark";
   rerender(stage(url, true));
   confirmDemo(frame, "https://other.example.com");
   expect(send).not.toHaveBeenCalled();
@@ -97,8 +100,12 @@ it("applies the latest site theme when ready and preserves local theme choices u
   rerender(stage(url, true));
   expect(send).not.toHaveBeenCalled();
 
-  site.resolvedTheme = "light";
+  site.forcedTheme = undefined;
   rerender(stage(url, true));
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "light" },
+    origin,
+  );
   site.resolvedTheme = "dark";
   rerender(stage(url, true));
   expect(send).toHaveBeenLastCalledWith(

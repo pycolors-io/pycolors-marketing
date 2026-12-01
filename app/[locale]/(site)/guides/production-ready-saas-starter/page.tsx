@@ -71,6 +71,7 @@ export default function GuideProductionReadySaaSStarterPage() {
       title={tSite(
         "What a Production-Ready SaaS Starter Should Actually Include",
       )}
+      titleAccent={tSite("Production-Ready")}
       description={tSite(
         "A practical breakdown of the product surfaces and architectural foundations that make a SaaS starter genuinely useful — without unnecessary complexity.",
       )}

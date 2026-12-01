@@ -107,6 +107,8 @@ export default function ImplementationExamplePage() {
             contentClassName="mx-0"
             badges={[{ label: "Starter Pro · Example delivery" }]}
             title={tSite("A delivery your team can take over.")}
+            titleAccent={tSite("your team")}
+            titleTone="blue"
             description={tSite(
               "See how an agreed scope becomes a configured environment, recorded acceptance checks and a practical handover.",
             )}

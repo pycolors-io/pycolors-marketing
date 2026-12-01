@@ -693,6 +693,15 @@
     --primary-foreground: #19355d;
     --ring: #aac7ff;
   }
+  :global(html[data-site-palette="graphite"])
+    .page[data-pro-editorial][data-starter-product] {
+    --pro-panel-surface: var(--card);
+    --pro-offer-surface: var(--card);
+    --pro-offer-background: var(--card);
+    --pro-offer-ink: var(--foreground);
+    --pro-offer-muted: var(--muted-foreground);
+    --pro-offer-border: var(--border);
+  }
   :global(html[data-site-palette="monochrome"])
     .page[data-pro-editorial][data-starter-product] {
     --pro-hero-background: radial-gradient(

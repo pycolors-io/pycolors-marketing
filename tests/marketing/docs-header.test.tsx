@@ -108,7 +108,7 @@ function openMobile() {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "pycolors";
+  document.documentElement.dataset.sitePalette = "graphite";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
   route.pathname = "/docs";
@@ -157,6 +157,8 @@ describe("Shared navigation in documentation", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+    expect(menu.getByText("Graphite uses dark mode.")).toBeVisible();
+    fireEvent.click(menu.getByRole("menuitemradio", { name: "PyColors" }));
     expect(
       menu.getByRole("menuitemradio", { name: "System", checked: true }),
     ).toBeVisible();
@@ -294,6 +296,9 @@ describe("Shared navigation in documentation", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
     const palette = within(screen.getByRole("group", { name: "Site palette" }));
+    expect(
+      palette.getByRole("menuitemradio", { name: "Graphite", checked: true }),
+    ).toBeVisible();
     const monochrome = palette.getByRole("menuitemradio", {
       name: "Monochrome",
     });

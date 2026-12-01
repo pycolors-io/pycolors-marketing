@@ -92,6 +92,8 @@ export default async function ContactPage({
               className={styles.hero}
               badges={[{ label: "Get in touch" }]}
               title={tSite("Contact PyColors.")}
+              titleAccent={tSite("PyColors")}
+              titleTone="teal"
               description={tSite(
                 "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
               )}

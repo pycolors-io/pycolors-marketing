@@ -99,6 +99,8 @@ export default function BlogCategoriesPage() {
                 },
               ]}
               title={tSite("Explore blog categories")}
+              titleAccent={tSite("blog categories")}
+              titleTone="teal"
               subtitle={tSite("by product surface and technical domain.")}
               description={tSite(
                 "Browse PyColors writing by topic to go deeper into SaaS architecture, product UX, implementation patterns, frontend systems, and production-ready engineering decisions.",

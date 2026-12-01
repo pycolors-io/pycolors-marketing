@@ -36,7 +36,7 @@
   font-size: clamp(2.25rem, 4.75vw, 4.25rem);
   line-height: 1.06;
 }
-.page .hero h1 > span {
+.page .hero h1 > [data-hero-subtitle] {
   max-width: 34ch;
   margin-inline: auto;
   font-size: clamp(1.5rem, 2.8vw, 2rem);
@@ -271,6 +271,17 @@
     border-color: var(--border-subtle);
     background: var(--background);
     color: var(--foreground);
+  }
+  :global(html[data-site-palette="graphite"])
+    .page
+    :is(.panel, [data-resource-tone], [data-source-doc], .ink) {
+    --background: var(--surface-elevated);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --border-subtle: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+    --ring: inherit;
   }
   .page [data-resource-check] {
     width: 1.125rem;

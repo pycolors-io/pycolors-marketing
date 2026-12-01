@@ -73,6 +73,11 @@
 .cta :global([data-slot="button"]) {
   border-radius: 100px;
 }
+:global(html[data-site-palette="graphite"])
+  :is(.heroActions, .cta)
+  :global([data-slot="button"]) {
+  border-radius: 0.5rem;
+}
 
 .sectionHeading {
   font-size: clamp(1.875rem, 3.4vw, 3rem);
@@ -567,6 +572,21 @@
   --chapter-warm: var(--surface-muted);
   --chapter-middle: var(--surface);
   --chapter-end: var(--surface-muted);
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .diagonalChapter::before {
+    inset-block: 0;
+    transform: translateX(-50%);
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-muted);
+  }
+  :global(html[data-site-palette="graphite"]) .diagonalChapter::after {
+    display: none;
+  }
+  :global(html[data-site-palette="graphite"]) .diagonalPanel > div {
+    background: var(--card);
+    box-shadow: none;
+  }
 }
 @media (forced-colors: active) {
   .diagonalChapter::before,

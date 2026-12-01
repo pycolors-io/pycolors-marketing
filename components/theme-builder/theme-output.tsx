@@ -11,7 +11,7 @@ import {
 import { createStarterProAppearanceFile } from "./starter-pro-appearance-file";
 import { useState } from "react";
 import { ArrowRight, Code2 } from "lucide-react";
-import { useTheme } from "fumadocs-ui/provider/base";
+import { useEffectiveTheme } from "@/lib/use-effective-theme";
 
 import {
   serializeTheme,
@@ -166,7 +166,7 @@ export function ThemeOutput({
 }: ThemeOutputProps) {
   const tSite = useCopy();
 
-  const { resolvedTheme } = useTheme();
+  const resolvedTheme = useEffectiveTheme();
   const [activeFormat, setActiveFormat] = useState<ExportTab>("css");
   const [codeVisible, setCodeVisible] = useState(false);
   const css = outputArtifact(theme, "css");

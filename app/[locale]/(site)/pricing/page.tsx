@@ -349,6 +349,8 @@ export default function PricingPage() {
             contentClassName={styles.heroContent}
             badges={[{ label: "Pricing", variant: "outline" }]}
             title={tSite("One foundation. Your next product.")}
+            titleAccent={tSite("next product")}
+            titleTone="blue"
             description={tSite(
               "Choose Web, native Mobile, or both. Get the source code, keep control of your application, and build on a connected foundation.",
             )}

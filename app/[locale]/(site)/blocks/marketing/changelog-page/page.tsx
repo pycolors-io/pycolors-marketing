@@ -44,6 +44,7 @@ export default async function ChangelogShowcasePage() {
           className="py-9 sm:py-12"
           badges={[{ label: "PyColors Blocks" }, { label: "Public source" }]}
           title="Make every release easy to discover."
+          titleAccent={t("every release")}
           description="A featured release, followed by a quiet timeline. Preview the page and copy the React source into your app."
           actions={
             <MarketingActionGroup align="center">

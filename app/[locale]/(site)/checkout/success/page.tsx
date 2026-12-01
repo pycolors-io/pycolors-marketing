@@ -249,7 +249,7 @@ export default async function CheckoutSuccessPage({
         {tSite(pageEvent)}
         <Card className={styles.unconfirmed}>
           <CircleHelp className={styles.unconfirmedIcon} aria-hidden="true" />
-          <CardHeader className="space-y-4 p-6 sm:p-8">
+          <CardHeader className="space-y-4 p-6 sm:p-8" data-graphite-grid>
             <Badge variant="outline" className="w-fit">
               {tSite("Payment not confirmed")}
             </Badge>
@@ -314,7 +314,7 @@ export default async function CheckoutSuccessPage({
     >
       {tSite(pageEvent)}
       <div className={styles.hero}>
-        <header className={styles.intro}>
+        <header className={styles.intro} data-graphite-grid>
           <span className={styles.confirmationMark}>
             <Check aria-hidden="true" />
           </span>

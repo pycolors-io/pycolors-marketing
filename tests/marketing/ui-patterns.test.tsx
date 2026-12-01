@@ -36,7 +36,7 @@ describe("UI Patterns page", () => {
     expect(metadata.openGraph?.url).toBe("/ui/patterns");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "The right structure for every SaaS screen.",
+      "SaaS screen patterns",
     );
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
@@ -74,6 +74,33 @@ describe("UI Patterns page", () => {
         `#pattern-${id}`,
       );
       expect(existsSync(resolve("content", `${docs.slice(1)}.mdx`))).toBe(true);
+    }
+  });
+
+  it("links the dashboard preview to a recipe using three documented Blocks", () => {
+    render(<PatternsPage />);
+    const recipe = screen.getByRole("region", {
+      name: "Assemble a workspace dashboard",
+    });
+    expect(
+      screen.getByRole("link", { name: "See how to assemble it" }),
+    ).toHaveAttribute("href", `#${recipe.id}`);
+    expect(recipe).toHaveAttribute("tabindex", "-1");
+    const steps = within(within(recipe).getByRole("list")).getAllByRole(
+      "listitem",
+    );
+    const blocks = [
+      ["ResponsiveSidebar", "/docs/blocks/app-shells/responsive-sidebar"],
+      ["StatsOverview", "/docs/blocks/data/stats-overview"],
+      ["DataTable", "/docs/blocks/data/data-table"],
+    ] as const;
+    expect(steps).toHaveLength(blocks.length);
+    for (const [index, [name, path]] of blocks.entries()) {
+      expect(within(steps[index]!).getByRole("link", { name })).toHaveAttribute(
+        "href",
+        path,
+      );
+      expect(existsSync(resolve("content", `${path.slice(1)}.mdx`))).toBe(true);
     }
   });
 

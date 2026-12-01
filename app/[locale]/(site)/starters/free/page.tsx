@@ -277,6 +277,8 @@ export default function StarterFreePage() {
               { label: "Open source · MIT", variant: "outline" },
             ]}
             title={tSite("Your next SaaS starts here.")}
+            titleAccent={tSite("next SaaS")}
+            titleTone="blue"
             description={tSite(
               "A free Next.js starter with a dashboard, project flows, auth screens and a shared design system. Shape your product with demo data, then connect the backend you choose.",
             )}

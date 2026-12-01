@@ -243,6 +243,8 @@ export default function NaAiTemplatePage() {
               { label: "Frontend template", variant: "outline" },
             ]}
             title={tSite("A complete landing page for your AI product.")}
+            titleAccent={tSite("AI product")}
+            titleTone="teal"
             description={tSite(
               "Give your AI, analytics or SaaS product a considered marketing page. NA-AI Landing brings the sections, visuals and editable Next.js source. Make it your own, then connect your services.",
             )}

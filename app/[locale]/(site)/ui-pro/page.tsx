@@ -216,16 +216,27 @@ export default async function UiProPage() {
             <PageHero
               variant="compact"
               align="left"
-              contentClassName="mx-0"
+              contentClassName={styles.heroCopy}
+              badgesClassName={styles.heroBadges}
               badges={[
                 ...projectsPreviewBadges,
                 { label: projectsCatalogProduct.packLabel },
               ]}
-              title={projectsCatalogProduct.range}
+              title={
+                <>
+                  {t("Build your")}{" "}
+                  <span data-graphite-mark="violet">
+                    {t("project workspace")}
+                  </span>{" "}
+                  <span className={styles.heroSignature}>
+                    {t("with PyColors UI Pro.")}
+                  </span>
+                </>
+              }
               description={
                 demoOrigin
                   ? t(
-                      "Explore a React workspace for managing projects. Move a card on the board, inspect assignments by owner or follow the next milestone on the roadmap.",
+                      "Move cards on the Kanban, inspect assignments by owner and track milestones on the roadmap.",
                     )
                   : t(
                       "Explore {count} React compositions for managing projects, from a Kanban board to a milestone roadmap and an allocation matrix.",
@@ -234,6 +245,16 @@ export default async function UiProPage() {
               }
             />
             <div className={styles.heroLinks}>
+              <SiteButton asChild size="default">
+                <Link
+                  href={projectsPackHref}
+                  data-catalog-action="product"
+                  data-catalog-product="projects"
+                >
+                  {t("Explore the Projects pack")}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </SiteButton>
               <SiteButton asChild size="sm" variant="outline">
                 <a href="#components">
                   {t("{count} compositions", {
@@ -242,15 +263,6 @@ export default async function UiProPage() {
                   <ArrowDown aria-hidden="true" />
                 </a>
               </SiteButton>
-              <Link
-                className={styles.packLink}
-                href={projectsPackHref}
-                data-catalog-action="product"
-                data-catalog-product="projects"
-              >
-                {t("Explore the Projects pack")}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
             </div>
           </div>
           <section

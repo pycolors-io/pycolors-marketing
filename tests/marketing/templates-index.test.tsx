@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import {
-  act,
   fireEvent,
   render,
   screen,
@@ -55,6 +54,9 @@ describe("Templates discovery page", () => {
     expect(metadata.alternates?.canonical).toBe("/templates");
     expect(metadata.openGraph?.url).toBe("/templates");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      "PyColors website templates",
+    );
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
     expect(screen.getAllByRole("article")).toHaveLength(1);
@@ -83,58 +85,47 @@ describe("Templates discovery page", () => {
       within(product).getByRole("link", { name: "View template details" }),
     ).toHaveAttribute("href", "/templates/na-ai-landing");
     expect(
-      within(product).getByRole("link", { name: "Review the license" }),
+      within(product).getByRole("link", { name: "Read the license" }),
     ).toHaveAttribute("href", "/license");
   });
 
-  it("shows the matching real capture for each appearance with only one accessible panel", () => {
+  it("shows the two distinct template captures together inside the product card", () => {
     render(<TemplatesPage />);
-    expect(
-      screen.getByRole("tablist", { name: "Template color mode" }),
-    ).toBeVisible();
-    expect(screen.getByRole("tab", { name: "Dark" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    for (const label of ["Light", "Dark"]) {
-      const mode = label.toLowerCase();
-      const tab = screen.getByRole("tab", { name: label });
-      fireEvent.mouseDown(tab, { button: 0, ctrlKey: false });
-      expect(tab).toHaveAttribute("aria-selected", "true");
-      expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
-      const panel = screen.getByRole("tabpanel", { name: label });
-      expect(tab).toHaveAttribute("aria-controls", panel.id);
-      const image = within(panel).getByRole("img", {
+    const card = within(screen.getByRole("article", { name: "NA-AI Landing" }));
+    const captures = card
+      .getAllByRole("figure")
+      .map((figure) => within(figure).getByRole("img"));
+    expect(captures).toHaveLength(2);
+    expect(card.queryByRole("tablist")).toBeNull();
+    for (const mode of ["light", "dark"]) {
+      const image = card.getByRole("img", {
         name: `NA-AI Landing hero and illustrative analytics preview in ${mode} mode`,
       });
+      expect(image).toBeVisible();
+      expect(captures).toContain(image);
       const src = new URL(image.getAttribute("src")!, "http://localhost");
       const path = src.searchParams.get("url") ?? src.pathname;
       expect(path).toBe(
         `/templates/na-ai/na-ai-analytics-workspace-${mode}.webp`,
       );
       expect(existsSync(resolve("public", path.slice(1)))).toBe(true);
-      expect(within(panel).getByRole("link")).toHaveAttribute(
-        "href",
-        "/templates/na-ai-landing",
-      );
-      expect(panel).toHaveTextContent(
-        "Template preview · Illustrative content",
-      );
     }
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("supports arrow-key selection and keeps focus on the appearance controls", async () => {
+  it("links the hero to a focusable catalog containing the available product", () => {
     render(<TemplatesPage />);
-    const dark = screen.getByRole("tab", { name: "Dark" });
-    const light = screen.getByRole("tab", { name: "Light" });
-    act(() => dark.focus());
-    fireEvent.keyDown(dark, { key: "ArrowRight" });
-    await waitFor(() => expect(light).toHaveFocus());
-    expect(light).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(light, { key: "Home" });
-    await waitFor(() => expect(dark).toHaveFocus());
-    expect(dark).toHaveAttribute("aria-selected", "true");
+    const browse = screen.getByRole("link", { name: "Explore the template" });
+    expect(browse).toBeInstanceOf(HTMLAnchorElement);
+    expect(browse).toHaveAttribute("href", "#templates");
+    expect(browse.tabIndex).toBe(0);
+    const catalog = document.getElementById("templates")!;
+    expect(catalog).toHaveAttribute("tabindex", "-1");
+    expect(catalog).toContainElement(
+      screen.getByRole("article", { name: "NA-AI Landing" }),
+    );
+    catalog.focus();
+    expect(catalog).toHaveFocus();
   });
 
   it("keeps valid internal destinations and an explicitly labelled external demo", () => {
@@ -255,13 +246,9 @@ describe("Templates discovery page", () => {
     expect(navigateToCheckout).not.toHaveBeenCalled();
   });
 
-  it("has no automated accessibility violations in either preview or the expanded FAQ", async () => {
+  it("has no automated accessibility violations with both previews or the expanded FAQ", async () => {
     const { container } = render(<TemplatesPage />);
     expect(await axe(container)).toHaveNoViolations();
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "Light" }), {
-      button: 0,
-      ctrlKey: false,
-    });
     for (const row of container.querySelectorAll("details"))
       fireEvent.click(row.querySelector("summary")!);
     expect(await axe(container)).toHaveNoViolations();

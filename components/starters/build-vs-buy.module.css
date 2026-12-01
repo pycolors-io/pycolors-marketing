@@ -345,6 +345,12 @@
     radial-gradient(ellipse at 100% 0, rgb(104 155 255 / 28%), transparent 65%),
     linear-gradient(145deg, #2059bf, #17366f);
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .page .proOption {
+    background: var(--marketing-graphite);
+  }
+}
+
 .comparisonTable thead th:last-child {
   --foreground: #fff;
   --muted-foreground: #c8c8d0;

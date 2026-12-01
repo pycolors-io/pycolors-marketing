@@ -159,6 +159,34 @@
 :global(html[data-site-palette="monochrome"]) .heroAtmosphere {
   opacity: 0.1;
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .hero {
+    --home-hero-apricot: #28252f;
+    --home-hero-sun: #302d37;
+    --home-hero-rose: #38234e;
+    --home-hero-orchid: #352844;
+    --home-hero-violet: #492c68;
+    --home-hero-blue: #25222e;
+    --home-hero-cyan: #252428;
+    --surface-muted: var(--muted);
+    color: var(--foreground);
+  }
+  :global(html[data-site-palette="graphite"]) .heroAtmosphere {
+    opacity: 1;
+  }
+  :global(html[data-site-palette="graphite"])
+    .heroActions
+    a[data-slot="button"]:not(:global(.site-primary-action)) {
+    border-color: var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+  :global(html[data-site-palette="graphite"])
+    .heroActions
+    a[data-slot="button"]:not(:global(.site-primary-action)):hover {
+    background: var(--accent);
+  }
+}
 @keyframes hero-atmosphere-drift {
   from {
     transform: translate3d(-1.5%, 0, 0) scale(1.02);
@@ -2458,6 +2486,12 @@
 :global(html[data-site-palette="monochrome"]) .colorChapter {
   --scroll-canvas: var(--surface-muted);
   --scroll-ink: var(--foreground);
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .colorChapter {
+    --scroll-canvas: var(--marketing-canvas);
+    --scroll-ink: var(--foreground);
+  }
 }
 :global(html[data-site-palette="monochrome"]) .journeySection {
   --home-card-border: #303030;

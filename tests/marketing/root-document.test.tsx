@@ -39,6 +39,13 @@ describe("locale root document", () => {
         );
       });
       expect(frame.contentDocument!.documentElement.lang).toBe("fr");
+      expect(frame.contentDocument!.documentElement).toHaveClass("dark");
+      expect(frame.contentDocument!.documentElement.style.colorScheme).toBe(
+        "dark",
+      );
+      expect(frame.contentDocument!.documentElement.dataset.sitePalette).toBe(
+        "graphite",
+      );
       expect(
         frame.contentDocument!.querySelector(
           'script[type="application/ld+json"]',

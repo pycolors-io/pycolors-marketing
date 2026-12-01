@@ -88,7 +88,7 @@ Contact and GitHub. The Templates catalogue appears once under Other starting
 points, alongside Starter Free and NA-AI.
 
 The shared Marketing/Docs footer is light in PyColors light mode, and dark when
-the appearance is dark or the palette is Monochrome (including Monochrome light).
+the appearance is dark or the palette is Monochrome (including Monochrome light). Graphite uses the same dark canvas throughout.
 Local roles keep text, controls and the footer language popup readable without
 changing page preferences. The separate gradient invitation retains its colors;
 forced colors uses the system canvas. Native directory groups remain open in
@@ -110,7 +110,7 @@ hero and becomes neutral in Monochrome. Three direct journeys cover Dashboard,
 Members and the Free → Pro plan preview; the source action leads to the existing
 Pro licence offer. Page anchors provide access to Pro, Mobile, Free and NA-AI.
 Free and NA-AI retain their separate frontend demos. Captures follow the site's
-light/dark mode and retain their colors in both palettes.
+light/dark mode and retain their colors in all palettes.
 
 The Mobile entry describes the canonical source licence and links to its product
 page and setup guide. Its schematic phones are labelled as a concept illustration.
@@ -170,7 +170,7 @@ source layers assemble on entry when scroll timelines are supported, with a stat
 reduced-motion fallback. Alternative licences use large concept illustrations and
 a single card link per product. Hover movement is limited to fine pointers with
 no reduced-motion preference. Images and decorative source illustrations keep
-their colours in both palettes and themes; surrounding panels follow the site
+their colours in all palettes and themes; surrounding panels follow the site
 palette. Forced colors uses the system accessibility colors.
 
 The Web product page at `/starters/pro` shares this editorial hierarchy while
@@ -189,13 +189,13 @@ keyboard scrolling. On phones the complete table scrolls so each cell remains
 readable. Screen captures retain their full-size links and separate captions.
 Pricing uses one coordinated colour per panel. Comparison and preview surfaces
 follow the appearance: light surfaces in light mode and deep neutral or tinted
-surfaces in dark mode. Small inclusion checks stay green on white in both
+surfaces in dark mode. Small inclusion checks stay green on white in all
 palettes; forced colours uses system colours.
 
 The Resources pages (Demos, Guides, Services, Blog, Product releases, Changelog and
 Roadmap) share `components/marketing/resource-editorial.module.css`. Its scoped
 hero, heading and panel classes coordinate typography, compact actions and solid
-panel colours. Dark appearance keeps reading panels and invitations dark in both
+panel colours. Dark appearance keeps reading panels and invitations dark in all
 palettes. Images and decorative artwork retain their original colours. Articles
 keep their reading width, while native tables of contents, archives, filters and
 disclosures retain their navigation behaviour.
@@ -270,20 +270,26 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
-The sun/moon button beside the language selector switches the site between light
-and dark. The footer and mobile menu also offer the System setting to follow the
-device. A running Projects demo follows site theme changes and keeps its edits.
-Its preview toolbar can still change the demo's appearance independently.
+Graphite is the default dark appearance across Marketing and the shared Docs
+shell. The header, page canvas and footer share a near-black background, while
+cards use charcoal. The home keeps its gradient and Fibonacci shapes. Product
+screenshots retain their own colors.
 
-The footer, mobile navigation menus, and shared desktop Products menu offer two
-site palettes: **PyColors** (violet, the default) and **Monochrome** (black, white, and
-neutral grays). This choice is separate from the Light, Dark, and System
-appearance controls.
+In Graphite, a fine grid fades behind each page introduction. UI Pro and Blocks
+use violet title highlights, Starters use blue, and Templates and Guides use
+teal. The grid and title decoration are omitted in print and forced colors.
 
-Preferences are saved in the browser and shared across marketing pages, the
-blog, and documentation. If browser storage is unavailable, palette changes
-still apply for the current visit. Theme Builder previews and exports keep
-their own configured colors.
+The header and footer offer the same three palettes. Graphite always renders
+dark, including on a device with a light system theme. Selecting PyColors or
+Monochrome restores the visitor’s saved Light, Dark or System preference.
+A running Projects demo follows the effective site appearance and keeps its
+edits. Its toolbar also lets the visitor change the demo’s appearance.
+
+A selection is saved in `pycolors:site-palette:v1` and follows navigation
+and reloads. When there is no valid site-wide selection, the earlier UI Pro
+preference is used. The former `slate` value maps to Graphite. If storage is
+unavailable, the choice lasts for the current document. Product screenshots
+keep their colors, and Theme Builder previews and exports use their own settings.
 
 ---
 

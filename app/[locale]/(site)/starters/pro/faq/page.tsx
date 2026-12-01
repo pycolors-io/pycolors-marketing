@@ -72,6 +72,8 @@ export default function StarterProFaqPage() {
           align="left"
           maxWidth="5xl"
           title={tSite("Starter Pro questions, answered.")}
+          titleAccent={tSite("Starter Pro")}
+          titleTone="blue"
           description={tSite(
             "Find an answer before choosing Starter Pro or setting up your purchase. Browse by topic, search the existing buyer answers, and follow the relevant documentation.",
           )}

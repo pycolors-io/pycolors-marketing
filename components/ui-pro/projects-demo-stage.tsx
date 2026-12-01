@@ -20,7 +20,7 @@ import {
   Tablet,
 } from "lucide-react";
 import { TabsContent } from "@pycolors/ui";
-import { useTheme } from "fumadocs-ui/provider/base";
+import { useEffectiveTheme } from "@/lib/use-effective-theme";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { trackProjects } from "./projects-events";
 import styles from "./projects-experience.module.css";
@@ -55,7 +55,7 @@ export function ProjectsDemoStage({
   children?: ReactNode;
 }) {
   const t = useCopy();
-  const { resolvedTheme } = useTheme();
+  const resolvedTheme = useEffectiveTheme();
   const [width, setWidth] = useState<(typeof widths)[number]["width"]>("100%");
   const [appearance, setAppearance] = useState<{
     url: string;

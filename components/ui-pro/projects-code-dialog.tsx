@@ -31,7 +31,7 @@ export function ProjectsCodeDialog({
         <SiteButton
           type="button"
           size="sm"
-          className="min-h-8 whitespace-nowrap rounded-md bg-foreground text-background hover:bg-foreground/85"
+          className={`${styles.trigger} min-h-8 whitespace-nowrap rounded-md bg-foreground text-background hover:bg-foreground/85`}
         >
           <Code2 aria-hidden="true" />
           {t("Get the code")}

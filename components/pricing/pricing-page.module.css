@@ -893,6 +893,30 @@
     --background: #121215;
     --primary-foreground: #121215;
   }
+  :global(html[data-site-palette="graphite"])
+    .page
+    :is(
+      .sourceCard,
+      .offer,
+      .futureMobile,
+      .helpPanel,
+      .sourceComparison,
+      .comparisonSection,
+      .screenshotCard,
+      .productProof,
+      .productProofCard
+    ) {
+    --background: var(--surface-elevated);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --border-subtle: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+    --ring: inherit;
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--foreground);
+  }
   .sourceFeatures li > span:first-child,
   .page :global([data-pricing-included="true"]),
   .page :global(#implementation) article ul > li > svg,

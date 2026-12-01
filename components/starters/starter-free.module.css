@@ -240,7 +240,10 @@
   --free-action-edge: var(--marketing-graphite-ink, #ffffff);
 }
 
-:global(html[data-site-palette="monochrome"]) .page {
+:global(
+    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
+  )
+  .page {
   --free-action-cobalt: var(--primary);
   --free-action-cobalt-ink: var(--primary-foreground);
   --free-action-gold: var(--primary);

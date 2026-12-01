@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDownToLine, ArrowUpRight, FileText } from "lucide-react";
 import { Container } from "@/components/container";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { SiteButton } from "@/components/site-button";
 import { ProposalPrintButton } from "@/components/quotes/proposal-print-button";
@@ -100,13 +101,17 @@ export default async function ProposalTemplatePage({
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
       <Container className="pb-16 pt-24 sm:pt-28">
-        <header className={styles.hero}>
+        <header className={styles.hero} data-graphite-grid>
           <div>
             <Link href="/services" className={styles.back}>
               {tSite("PyColors Services")}{" "}
               <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
-            <h1>{tSite("Your project. Clearly scoped.")}</h1>
+            <h1>
+              <GraphiteTitle phrase={tSite("Your project")} tone="blue">
+                {tSite("Your project. Clearly scoped.")}
+              </GraphiteTitle>
+            </h1>
             <p>
               {tSite(
                 "Share your project. PyColors prepares a written proposal covering the scope, deliverables, timeline and budget. This preview shows its structure.",

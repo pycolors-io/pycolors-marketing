@@ -106,7 +106,7 @@ function resize(desktop: boolean) {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "pycolors";
+  document.documentElement.dataset.sitePalette = "graphite";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
   appearance.theme = "system";
@@ -296,6 +296,7 @@ describe("Desktop navigation hover", () => {
 
 describe("Marketing product discovery navigation", () => {
   it("exposes the saved theme independently of the resolved color at desktop and mobile widths", () => {
+    document.documentElement.dataset.sitePalette = "pycolors";
     appearance.resolvedTheme = "dark";
     const { rerender } = render(<Fixture />);
     const trigger = screen.getByRole("button", { name: "Appearance" });
@@ -494,7 +495,7 @@ describe("Marketing product discovery navigation", () => {
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
     const monochrome = menu.getByRole("menuitemradio", { name: "Monochrome" });
     expect(
-      menu.getByRole("menuitemradio", { name: "PyColors", checked: true }),
+      menu.getByRole("menuitemradio", { name: "Graphite", checked: true }),
     ).toBeVisible();
     act(() => monochrome.focus());
     fireEvent.keyDown(monochrome, { key: "Enter" });

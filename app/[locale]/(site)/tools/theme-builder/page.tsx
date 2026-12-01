@@ -94,6 +94,8 @@ export default function ThemeBuilderPage() {
                 variant="compact"
                 align="left"
                 title={tSite("Build a theme from one color.")}
+                titleAccent={tSite("one color")}
+                titleTone="teal"
                 description={tSite(
                   "Choose a brand color, preview it on real components, then export your light and dark tokens as CSS, Tailwind v4 or JSON.",
                 )}
