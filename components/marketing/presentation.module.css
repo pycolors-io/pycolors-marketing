@@ -263,49 +263,6 @@
     --primary: inherit;
     --primary-foreground: inherit;
   }
-
-  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="violet"] {
-    --cta-canvas: #5422b5;
-    --cta-muted: #eee5ff;
-    --cta-line: rgb(255 255 255 / 30%);
-    --cta-gradient: linear-gradient(130deg, #6b2fd4, #4c22a5);
-  }
-
-  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="blue"] {
-    --cta-canvas: #153d85;
-    --cta-muted: #e5efff;
-    --cta-line: rgb(255 255 255 / 30%);
-    --cta-gradient: linear-gradient(130deg, #2059bf, #133876);
-  }
-
-  :global(html[data-site-palette="pycolors"]) .cta[data-gradient="coral"] {
-    --cta-canvas: #ffe3ce;
-    --cta-ink: #2b1724;
-    --cta-muted: #604250;
-    --cta-line: rgb(43 23 36 / 24%);
-    --cta-gradient: linear-gradient(130deg, #ffe8d5, #f8b6b6 60%, #eabbdc);
-  }
-
-  :global(html[data-site-palette="pycolors"].dark)
-    .cta[data-gradient="violet"] {
-    --cta-canvas: #302349;
-    --cta-muted: #d6c9eb;
-    --cta-line: #68537d;
-    --cta-gradient: linear-gradient(130deg, #3b2066, #2c2149);
-  }
-  :global(html[data-site-palette="pycolors"].dark) .cta[data-gradient="blue"] {
-    --cta-canvas: #172b4d;
-    --cta-muted: #c2cdec;
-    --cta-line: #425a80;
-    --cta-gradient: linear-gradient(130deg, #17345c, #15243b);
-  }
-  :global(html[data-site-palette="pycolors"].dark) .cta[data-gradient="coral"] {
-    --cta-canvas: #40273c;
-    --cta-ink: #fff1f8;
-    --cta-muted: #dfc1d5;
-    --cta-line: #77566d;
-    --cta-gradient: linear-gradient(130deg, #4b253a, #353254);
-  }
 }
 
 @media (forced-colors: active) {
@@ -601,12 +558,6 @@
   --chapter-warm: #3d527e;
   --chapter-middle: #615086;
   --chapter-end: #294f99;
-}
-:global(html[data-site-palette="monochrome"]) .diagonalChapter {
-  --chapter-start: var(--surface-muted);
-  --chapter-warm: var(--surface-muted);
-  --chapter-middle: var(--surface);
-  --chapter-end: var(--surface-muted);
 }
 @media (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .diagonalChapter::before {

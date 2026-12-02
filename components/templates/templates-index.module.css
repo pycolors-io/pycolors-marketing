@@ -8,43 +8,10 @@
   background: var(--background);
 }
 
-/* The other palettes keep the catalogue's dark product showcase. */
-@media (forced-colors: none) {
-  :global(html:not([data-site-palette="graphite"])) .catalog {
-    --background: #0a0a0a;
-    --card: #161616;
-    --border: #343434;
-    --foreground: #fafafa;
-    --muted-foreground: #b6b6b6;
-    --primary: #f0f0f0;
-    --primary-foreground: #141414;
-    --accent: #303030;
-    --ring: #c4a4ff;
-    color-scheme: dark;
-  }
-}
-
 .hero {
   position: relative;
   isolation: isolate;
   padding-block: clamp(2.4rem, 5.5vw, 5.5rem) clamp(2.8rem, 5vw, 5rem);
-}
-:global(html:not([data-site-palette="graphite"])) .hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  color: var(--foreground);
-  opacity: 0.075;
-  background-image: var(--marketing-grid);
-  background-position: top center;
-  background-size: 32px 32px;
-  mask-image: radial-gradient(
-    ellipse 66% 110% at 50% 0,
-    black 6%,
-    transparent 92%
-  );
 }
 .hero h1 {
   font-size: clamp(2.35rem, 4.7vw, 4.5rem);
@@ -320,12 +287,6 @@
 }
 .faq summary {
   min-height: 3.75rem;
-}
-:global(html.dark:not([data-site-palette="graphite"])) .page {
-  --background: #0a0a0a;
-  --surface-muted: #151515;
-  --border: #343434;
-  --border-subtle: #2b2b2b;
 }
 @media screen and (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .templateCard {

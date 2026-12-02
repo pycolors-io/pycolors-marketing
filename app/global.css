@@ -5,7 +5,6 @@
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
 @import "./appearance-fonts.css";
-@import "./site-palettes.css";
 @import "./graphite-grid.css";
 @import "./graphite-overlap.css";
 
@@ -137,21 +136,21 @@
   --shadow-strong: 0 24px 64px oklch(0 0 0 / 40%);
 }
 
-/* App-owned Graphite surfaces. Product images keep their original colors. */
+/* PyColors pairs Graphite surfaces with the brand violet in both appearances. */
 :root[data-site-palette="graphite"] {
   --background: #f5f6fa;
   --foreground: #202431;
   --card: #ffffff;
   --muted: #e9ecf3;
   --muted-foreground: #505a6c;
-  --primary: #57438a;
+  --primary: #6b2fd4;
   --primary-foreground: #ffffff;
-  --graphite-action-hover: #45336f;
+  --graphite-action-hover: #5523ac;
   --accent: #e5e4f1;
   --border: #c9cfdb;
   --border-subtle: #dce0e9;
   --border-strong: #788295;
-  --ring: #654c98;
+  --ring: #6b2fd4;
   --graphite-selected-surface: #ece6f9;
   --graphite-selected-ink: #49356e;
   --graphite-selected-border: #8b74ad;
@@ -167,9 +166,9 @@
   --muted: #262626;
   --muted-foreground: #b3b3b3;
   --surface: color-mix(in srgb, var(--muted) 40%, var(--background));
-  --primary: #c4b5fd;
-  --primary-foreground: #20192f;
-  --graphite-action-hover: #d3c7ff;
+  --primary: #9d7cff;
+  --primary-foreground: #111117;
+  --graphite-action-hover: #b69aff;
   --accent: var(--muted);
   --border: #2e2e2e;
   --border-subtle: #242424;
@@ -280,26 +279,6 @@
   }
 }
 
-/* Neutralize decorative product tones when the visitor chooses Monochrome. */
-:root[data-site-palette="monochrome"] {
-  --brand-platform: var(--foreground);
-  --brand-platform-hover: var(--brand-primary-hover);
-  --brand-accent: var(--foreground);
-  --brand-accent-hover: var(--brand-primary-hover);
-  --brand-platform-muted: var(--surface-muted);
-  --brand-accent-muted: var(--surface-muted);
-  --pro-border: var(--border-strong);
-  --pro-border-subtle: var(--border);
-  --pro-surface: var(--surface);
-  --pro-surface-muted: var(--surface-muted);
-  --platform-border: var(--border-strong);
-  --platform-border-subtle: var(--border);
-  --platform-surface-muted: var(--surface-muted);
-  --accent-border: var(--border-strong);
-  --accent-border-subtle: var(--border);
-  --accent-surface-muted: var(--surface-muted);
-}
-
 /* Fumadocs' sidebar declares local neutrals; keep it on the shared palette. */
 :root[data-site-palette] #nd-sidebar {
   --color-fd-muted: var(--muted);
@@ -346,18 +325,8 @@ samp {
 }
 
 /* Keep Pro content surfaces neutral while retaining the shared tone vocabulary. */
-:root[data-site-palette="monochrome"] .site-pro-surface {
-  --pro-border: var(--border-strong);
-  --pro-border-subtle: var(--border);
-  --pro-surface: var(--surface);
-  --pro-surface-muted: var(--surface-muted);
-}
 
 /* Decorative marketing tones stay separate from functional success feedback. */
-:root[data-site-palette="monochrome"] .site-success-surface {
-  --brand-success-muted: var(--surface-muted);
-  --success-border-subtle: var(--border-subtle);
-}
 
 span[data-slot="badge"] {
   border-radius: 20px;

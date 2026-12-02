@@ -454,9 +454,6 @@
     color-mix(in srgb, var(--surface-muted) 96%, var(--stage-tone))
   );
 }
-:global([data-site-palette="pycolors"]) .stage {
-  --stage-tone: var(--primary);
-}
 .stage::before {
   position: absolute;
   z-index: -1;

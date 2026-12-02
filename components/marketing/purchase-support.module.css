@@ -468,9 +468,7 @@
   color: var(--primary-foreground);
 }
 
-:global(:where(html.dark, html:not([data-site-palette="graphite"])))
-  .page
-  .contactCard {
+:global(:where(html.dark)) .page .contactCard {
   --background: #000;
   --foreground: #fff;
   --muted-foreground: #c8c8d0;
@@ -481,10 +479,7 @@
   background: #000;
   color: #fff;
 }
-:global(:where(html.dark, html:not([data-site-palette="graphite"])))
-  .page
-  .contactCard
-  .icon {
+:global(:where(html.dark)) .page .contactCard .icon {
   background: #24242a;
   color: #fff;
 }

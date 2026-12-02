@@ -497,7 +497,7 @@
   margin-top: 1rem;
 }
 
-:global(:where(html.dark, html:not([data-site-palette="graphite"])))
+:global(:where(html.dark))
   .page
   :is(.purposeHeading, .principle:nth-child(2), .cta) {
   --background: #000;

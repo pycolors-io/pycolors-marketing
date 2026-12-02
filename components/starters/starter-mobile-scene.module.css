@@ -549,8 +549,7 @@
 
 @media (forced-colors: active) {
   .scene,
-  :global(html.dark) .scene,
-  :global(html[data-site-palette="pycolors"]) .scene {
+  :global(html.dark) .scene {
     --mobile-canvas: Canvas;
     --mobile-surface: Canvas;
     --mobile-ink: CanvasText;

@@ -8,12 +8,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@pycolors/ui";
 import { useTheme } from "fumadocs-ui/provider/base";
-import { FooterPalette } from "./footer-palette";
-import { useSitePalette } from "./site-palette-preference";
+import { useSyncExternalStore } from "react";
 import styles from "./footer.module.css";
 
 const OPTIONS = [
@@ -30,7 +28,6 @@ const OPTIONS = [
 export function HeaderAppearanceMenu() {
   const t = useCopy();
   const { theme, setTheme } = useTheme();
-  const { palette, options, select } = useSitePalette();
 
   return (
     <DropdownMenu modal={false}>
@@ -73,70 +70,47 @@ export function HeaderAppearanceMenu() {
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-foreground">
-          {t("Site palette")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          aria-label={t("Site palette")}
-          value={palette ?? ""}
-          onValueChange={select}
-        >
-          {options.map(({ value, label }) => (
-            <DropdownMenuRadioItem
-              key={value}
-              value={value}
-              onSelect={(event) => event.preventDefault()}
-              className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
-            >
-              <span
-                aria-hidden="true"
-                className="inline-grid size-3.5 place-items-center"
-              >
-                <span
-                  data-palette-swatch={value}
-                  className={styles.paletteSwatch}
-                />
-              </span>
-              {t(label)}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }
 
+// Match the server markup until the saved preference can be read on the client.
+const subscribe = () => () => undefined;
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export function AppearanceControls() {
   const tSite = useCopy();
   const { theme, setTheme } = useTheme();
-  const { palette } = useSitePalette();
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    clientSnapshot,
+    serverSnapshot,
+  );
 
   return (
-    <div className={styles.preferences}>
-      <FooterPalette />
-      <div
-        role="group"
-        aria-label={tSite("Color theme")}
-        className={styles.appearance}
-      >
-        {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
-          <button
-            key={value}
-            type="button"
-            aria-label={tSite(label)}
-            title={tSite(label)}
-            disabled={palette === null}
-            aria-pressed={palette !== null && theme === value}
-            onClick={() => setTheme(value)}
-          >
-            <Icon className="size-3.5" aria-hidden="true" />
-            <span className={styles.appearanceLabel} aria-hidden="true">
-              {tSite(shortLabel)}
-            </span>
-          </button>
-        ))}
-      </div>
+    <div
+      role="group"
+      aria-label={tSite("Color theme")}
+      className={styles.appearance}
+    >
+      {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={tSite(label)}
+          title={tSite(label)}
+          disabled={!hydrated}
+          aria-pressed={hydrated && theme === value}
+          onClick={() => setTheme(value)}
+        >
+          <Icon className="size-3.5" aria-hidden="true" />
+          <span className={styles.appearanceLabel} aria-hidden="true">
+            {tSite(shortLabel)}
+          </span>
+        </button>
+      ))}
     </div>
   );
 }

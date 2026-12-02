@@ -13,10 +13,7 @@
   --starter-feature-ink: #2f214a;
   --starter-feature-muted: #514269;
 }
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .page {
+:global(html[data-site-palette="graphite"]) .page {
   --starter-feature-surface: var(--surface-muted);
   --starter-feature-depth: var(--background);
   --starter-feature-ink: var(--foreground);
@@ -1540,86 +1537,7 @@
   margin-top: 1.25rem;
   padding-inline: 0.25rem;
 }
-:global(html[data-site-palette="pycolors"])
-  .page[data-starter-product]
-  :is(
-    .technologyCard[data-technology-layer="native"],
-    .technologyCard[data-technology-layer="web"],
-    .alternative[data-source-alternative="starter-pro"]
-  ) {
-  --card-art-start: #e9e6fc;
-  --card-art-end: #edf3ff;
-}
-:global(html[data-site-palette="pycolors"])
-  .page[data-starter-product]
-  :is(
-    .technologyCard[data-technology-layer="backend"],
-    .alternative[data-source-alternative="starter-pro-fullstack"],
-    .alternative[data-source-alternative="starter-pro-mobile"]
-  ) {
-  --card-art-start: #dceee9;
-  --card-art-end: #eaf1fc;
-}
 @media (forced-colors: none) {
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .archivePanel {
-    --background: #3c3b8d;
-    --foreground: #ffffff;
-    --muted-foreground: #eef0ff;
-    --border-subtle: rgb(255 255 255 / 22%);
-    --ring: #ffffff;
-    border-color: transparent;
-    background:
-      radial-gradient(ellipse at 100% 0, #515eab, transparent 65%),
-      linear-gradient(145deg, #50318b, #244e88);
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .archiveRoot {
-    background: rgb(255 255 255 / 8%);
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupSteps {
-    --background: #f7fffc;
-    --foreground: #173e3b;
-    --muted-foreground: #45635f;
-    --border-subtle: #c6dfd8;
-    --ring: #175b52;
-    background: linear-gradient(145deg, #eef9f2, #e2eff8);
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupSteps
-    li {
-    --setup-step-accent: #5a39a1;
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupSteps
-    li:nth-child(2) {
-    --setup-step-accent: #2458a6;
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupSteps
-    li:nth-child(3) {
-    --setup-step-accent: #217267;
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupStepNumber {
-    border-color: transparent;
-    background: var(--setup-step-accent);
-    color: #ffffff;
-  }
-  :global(html[data-site-palette="pycolors"])
-    .page[data-starter-product]
-    .setupSteps
-    li:not(:last-child)::before {
-    background: color-mix(in srgb, var(--setup-step-accent) 30%, transparent);
-  }
   :global(html.dark)
     .page[data-starter-product]
     :is(
@@ -1641,88 +1559,6 @@
     --card-art-end: #202e49;
     background: var(--background);
     color: var(--foreground);
-  }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product]
-    :is(
-      .scopeCard[data-platform-feature="web"],
-      .scopeCard[data-platform-feature="native"]
-    ) {
-    --background: #172b4d;
-    --foreground: #eef2ff;
-    --muted-foreground: #b6c7e7;
-    --border-subtle: #425a80;
-    --primary: #aac7ff;
-    --primary-foreground: #19355d;
-    --ring: #aac7ff;
-    background: linear-gradient(135deg, #203e6b, #11213c);
-  }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product="starter-pro-fullstack"]
-    .scopeCard[data-platform-feature="native"] {
-    --background: #2c243b;
-    --foreground: #f2ebff;
-    --muted-foreground: #cbbade;
-    --border-subtle: #574568;
-    --primary: #d4b8ff;
-    --primary-foreground: #2c1744;
-    --ring: #d4b8ff;
-    background: linear-gradient(135deg, #352747, #262039);
-  }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product]
-    :is(.scopeCard[data-platform-feature="backend"], .setupSteps) {
-    --background: #17342f;
-    --foreground: #e7f7f2;
-    --muted-foreground: #afd2c9;
-    --border-subtle: #39635a;
-    --primary: #99e0cd;
-    --primary-foreground: #143a30;
-    --ring: #99e0cd;
-    background: linear-gradient(145deg, #17342f, #202e49);
-  }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product]
-    .archivePanel {
-    --background: #292844;
-    --foreground: #f5f2ff;
-    --muted-foreground: #c9c9e8;
-    --border-subtle: #555575;
-    --primary: #d4b8ff;
-    --primary-foreground: #2c1744;
-    --ring: #d4b8ff;
-    background: linear-gradient(145deg, #352747, #17385c);
-  }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product]
-    :is(
-      .technologyCard[data-technology-layer="backend"],
-      .alternative[data-source-alternative="starter-pro-fullstack"],
-      .alternative[data-source-alternative="starter-pro-mobile"]
-    ) {
-    --card-art-start: #17342f;
-    --card-art-end: #202e49;
-  }
-  :global(html[data-site-palette="monochrome"].dark)
-    .page[data-starter-product]
-    :is(
-      .technologyCard,
-      .alternative,
-      .archivePanel,
-      .setupSteps,
-      .scopeCard[data-platform-feature]
-    ) {
-    --background: #1b1b1f;
-    --surface-muted: #242428;
-    --foreground: #f5f5f7;
-    --muted-foreground: #b5b5bd;
-    --border-subtle: #414149;
-    --primary: #f5f5f7;
-    --primary-foreground: #1b1b1f;
-    --ring: #f5f5f7;
-    --card-art-start: #242428;
-    --card-art-end: #1b1b1f;
-    background: var(--background);
   }
   :global(html.dark) .page[data-starter-product] .scopeCard .scopeIcon {
     background: color-mix(in srgb, var(--foreground) 8%, var(--background));
@@ -1757,58 +1593,6 @@
     --hero-rose: var(--muted-foreground);
     --hero-sun: var(--foreground);
   }
-  :global(html[data-site-palette="pycolors"].dark)
-    .page[data-starter-product]
-    .purchasePanel {
-    --background: #172340;
-    --muted-foreground: #c2cdec;
-    --border-subtle: #405273;
-    background: linear-gradient(120deg, #302349, #17385c 70%, #174449);
-  }
-}
-:global(html[data-site-palette="monochrome"])
-  .page[data-starter-product]
-  .platformHeroBand {
-  --hero-blue: var(--foreground);
-  --hero-violet: var(--foreground);
-  --hero-rose: var(--foreground);
-  --hero-sun: var(--foreground);
-}
-:global(html[data-site-palette="monochrome"])
-  .page[data-starter-product]
-  .scopeCard[data-platform-feature="native"],
-:global(html[data-site-palette="monochrome"])
-  .page[data-starter-product]
-  .scopeCard[data-platform-feature="web"],
-:global(html[data-site-palette="monochrome"])
-  .page[data-starter-product]
-  .scopeCard[data-platform-feature="backend"] {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted-foreground: #626262;
-  --border-subtle: #dedede;
-  border: 1px solid var(--border-subtle);
-  background: var(--background);
-  color: var(--foreground);
-}
-:global(html[data-site-palette="monochrome"])
-  .page[data-starter-product]
-  .purchasePanel {
-  --background: #181818;
-  --foreground: #ffffff;
-  --muted-foreground: #c7c7c7;
-  --border-subtle: #424242;
-  background: var(--background);
-}
-:global(html[data-site-palette="monochrome"].dark)
-  .page[data-starter-product]
-  .purchasePanel {
-  --background: #121215;
-  --foreground: #f5f5f7;
-  --muted-foreground: #b5b5bd;
-  --border-subtle: #414149;
-  --ring: #f5f5f7;
-  background: var(--background);
 }
 @media (min-width: 64rem) {
   .page[data-starter-product] .scopeCard {
@@ -1910,12 +1694,6 @@
 }
 @media (forced-colors: active) {
   .page[data-starter-product] .scopeCard[data-platform-feature],
-  :global(html[data-site-palette="monochrome"])
-    .page[data-starter-product]
-    .scopeCard[data-platform-feature],
-  :global(html[data-site-palette="monochrome"].dark)
-    .page[data-starter-product]
-    .purchasePanel,
   .page[data-starter-product]
     :is(
       .scopeCard,
@@ -1924,10 +1702,7 @@
       .purchasePanel,
       .purchaseActions,
       .alternativesPanel
-    ),
-  :global(html[data-site-palette="monochrome"])
-    .page[data-starter-product]
-    :is(.scopeCard, .purchasePanel) {
+    ) {
     --background: Canvas;
     --foreground: CanvasText;
     --muted-foreground: CanvasText;

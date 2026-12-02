@@ -284,8 +284,7 @@
   align-items: center;
   gap: 0.625rem 0.75rem;
 }
-.appearance,
-.palette {
+.appearance {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -295,8 +294,7 @@
   border-radius: 999px;
   background: color-mix(in oklab, var(--surface-muted) 60%, var(--background));
 }
-.appearance button,
-.palette button {
+.appearance button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -306,15 +304,6 @@
   border: 1px solid transparent;
   color: var(--muted-foreground);
   cursor: pointer;
-}
-.palette button {
-  width: auto;
-  gap: 0.375rem;
-  padding-inline: 0.625rem;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  white-space: nowrap;
 }
 .appearance {
   border-radius: var(--site-radius-panel);
@@ -331,50 +320,17 @@
   line-height: 1.25rem;
   white-space: nowrap;
 }
-.paletteSwatch {
-  width: 0.5rem;
-  height: 0.5rem;
-  flex-shrink: 0;
-  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
-  border-radius: 50%;
-}
-.paletteSwatch[data-palette-swatch="pycolors"] {
-  background: #6a30d4;
-}
-.paletteSwatch[data-palette-swatch="graphite"] {
-  background: linear-gradient(135deg, #242426 58%, #b69af7 58%);
-}
-.paletteSwatch[data-palette-swatch="monochrome"] {
-  background: linear-gradient(135deg, #fff 50%, #111 50%);
-}
-.appearance button[aria-pressed="true"],
-.palette button[aria-pressed="true"] {
+.appearance button[aria-pressed="true"] {
   border-color: var(--border-subtle);
   background: var(--background);
   color: var(--foreground);
   box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent);
 }
-:global([data-site-palette="monochrome"])
-  :is(.appearance, .palette)
-  button[aria-pressed="true"] {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
-  box-shadow: none;
-}
-:global([data-site-palette="monochrome"])
-  .palette
-  button[aria-pressed="true"]
-  .paletteSwatch {
-  border-color: color-mix(in oklab, var(--background) 40%, transparent);
-}
-.appearance button:focus-visible,
-.palette button:focus-visible {
+.appearance button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
 }
-.appearance button:disabled,
-.palette button:disabled {
+.appearance button:disabled {
   cursor: default;
 }
 @media (hover: hover) {
@@ -384,8 +340,7 @@
   .versions:hover {
     color: var(--foreground);
   }
-  .appearance button:not(:disabled):not([aria-pressed="true"]):hover,
-  .palette button:not(:disabled):not([aria-pressed="true"]):hover {
+  .appearance button:not(:disabled):not([aria-pressed="true"]):hover {
     background: var(--surface-muted);
     color: var(--foreground);
   }
@@ -393,9 +348,6 @@
 @media (pointer: coarse) {
   .appearance button {
     width: 2.75rem;
-    height: 2.75rem;
-  }
-  .palette button {
     height: 2.75rem;
   }
 }
@@ -417,37 +369,22 @@
   .appearanceLabel {
     display: inline;
   }
-  .palette {
-    width: 100%;
-  }
-  .palette button {
-    flex: 1;
-    min-width: 0;
-    height: 2.75rem;
-  }
   .footer .preferences {
     display: flex;
     width: auto;
     gap: 0.75rem;
   }
-  .footer .appearance,
-  .footer .palette {
+  .footer .appearance {
     display: inline-flex;
     width: auto;
   }
-  .footer .appearance button,
-  .footer .palette button {
+  .footer .appearance button {
     flex: none;
     width: 2.75rem;
     padding-inline: 0;
   }
-  .footer .appearanceLabel,
-  .footer .paletteLabel {
+  .footer .appearanceLabel {
     display: none;
-  }
-  .footer .paletteSwatch {
-    width: 0.75rem;
-    height: 0.75rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -455,8 +392,7 @@
   .repositories a,
   .legal a,
   .versions,
-  .appearance button,
-  .palette button {
+  .appearance button {
     transition:
       color 150ms ease,
       background-color 150ms ease,
@@ -539,10 +475,6 @@
       )
       0 0 / 100% 24rem no-repeat,
     var(--background);
-}
-
-:global(html[data-site-palette="monochrome"]) .publicFooter {
-  --footer-glow: var(--primary);
 }
 
 .publicFooter .invitation {
@@ -712,18 +644,6 @@
 }
 
 @media not all and (forced-colors: active) {
-  :global(html[data-site-palette="pycolors"]) .promotion .invitation {
-    --invitation-canvas: #6b2fd4;
-    --invitation-muted: #ede5ff;
-    --invitation-line: rgb(255 255 255 / 24%);
-    background: linear-gradient(130deg, var(--invitation-canvas), #2059bf);
-  }
-  :global(html[data-site-palette="pycolors"].dark) .promotion .invitation {
-    --invitation-canvas: #302349;
-    --invitation-muted: #d6d3ed;
-    --invitation-line: #655b80;
-    background: linear-gradient(130deg, #45226e, #183b68);
-  }
   :global(html[data-site-palette="graphite"]:not(.dark))
     .promotion
     .invitation {
@@ -739,7 +659,7 @@
   }
 }
 
-/* The shared footer follows appearance in Graphite and PyColors. */
+/* The shared footer follows the site color mode. */
 @media (forced-colors: none) {
   .footer.publicFooter {
     --footer-surface: #ffffff;
@@ -783,8 +703,7 @@
     color: var(--foreground);
   }
 
-  :global(html.dark) .footer.publicFooter,
-  :global(html[data-site-palette="monochrome"]) .footer.publicFooter {
+  :global(html.dark) .footer.publicFooter {
     --footer-surface: #111113;
     --background: #111113;
     --foreground: #f5f5f7;
@@ -809,19 +728,6 @@
     --border-subtle: inherit;
     --border-strong: inherit;
     --ring: inherit;
-  }
-
-  :global(html[data-site-palette="monochrome"]) .footer.publicFooter {
-    --footer-surface: #0a0a0a;
-    --background: #0a0a0a;
-    --foreground: #f5f5f5;
-    --muted-foreground: #a8a8a8;
-    --primary: #f5f5f5;
-    --primary-foreground: #0a0a0a;
-    --secondary: #171717;
-    --border: #3a3a3a;
-    --border-subtle: #2e2e2e;
-    --border-strong: #686868;
   }
 }
 
@@ -999,11 +905,6 @@
 .publicFooter .actions a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
-}
-
-:global(html[data-site-palette="monochrome"]) .publicFooter {
-  --footer-action-fill: var(--foreground);
-  --footer-action-ink: var(--background);
 }
 
 .publicFooter .directory {
@@ -1219,8 +1120,7 @@
   gap: 0.5rem;
 }
 
-.publicFooter .appearance,
-.publicFooter .palette {
+.publicFooter .appearance {
   padding: 1px;
   border-color: transparent;
   border-radius: 999px;
@@ -1233,21 +1133,11 @@
   border-radius: 50%;
 }
 
-.publicFooter .palette button {
-  min-height: 1.75rem;
-  height: 1.75rem;
-  border-radius: 999px;
-}
-
-.publicFooter :is(.appearance, .palette) button[aria-pressed="true"] {
+.publicFooter .appearance button[aria-pressed="true"] {
   border-color: var(--foreground);
   background: var(--foreground);
   color: var(--background);
   box-shadow: none;
-}
-
-.publicFooter .palette button[aria-pressed="true"] .paletteSwatch {
-  border-color: currentColor;
 }
 
 .publicFooter .preferences button[data-variant="footer"] {
@@ -1345,11 +1235,6 @@
     height: 2.75rem;
   }
 
-  .publicFooter .palette button {
-    min-height: 2.75rem;
-    height: 2.75rem;
-  }
-
   .publicFooter .preferences button[data-variant="footer"],
   .publicFooter .actions a {
     min-height: 2.75rem;
@@ -1381,14 +1266,6 @@
 
   .publicFooter .utilities > .preferences {
     width: 100%;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .publicFooter .preferences .preferences {
-    width: auto;
-    max-width: 100%;
-    flex-wrap: nowrap;
   }
 }
 
@@ -1442,7 +1319,7 @@
     background: Canvas;
     color: CanvasText;
   }
-  .publicFooter :is(.appearance, .palette) button[aria-pressed="true"] {
+  .publicFooter .appearance button[aria-pressed="true"] {
     border-color: Highlight;
     background: Highlight;
     color: HighlightText;
@@ -1513,7 +1390,6 @@
   .publicFooter .actions a,
   .publicFooter .repositories a,
   .publicFooter .appearance,
-  .publicFooter .palette,
   .publicFooter .preferences button[data-variant="footer"] {
     border-color: ButtonText;
     box-shadow: none;

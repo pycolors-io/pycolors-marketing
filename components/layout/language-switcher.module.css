@@ -65,25 +65,13 @@
     color: var(--foreground);
   }
 
-  :global(html.dark) .content[data-variant="footer"],
-  :global(html[data-site-palette="monochrome"])
-    .content[data-variant="footer"] {
+  :global(html.dark) .content[data-variant="footer"] {
     --background: #111113;
     --foreground: #f5f5f7;
     --muted-foreground: #a7a7ad;
     --surface-muted: #252529;
     --border-subtle: #414147;
     --ring: #b49bff;
-  }
-
-  :global(html[data-site-palette="monochrome"])
-    .content[data-variant="footer"] {
-    --background: #0a0a0a;
-    --foreground: #f5f5f5;
-    --muted-foreground: #a8a8a8;
-    --surface-muted: #242424;
-    --border-subtle: #3a3a3a;
-    --ring: #f5f5f5;
   }
 }
 

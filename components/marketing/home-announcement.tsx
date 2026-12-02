@@ -25,7 +25,7 @@ export function HomeAnnouncement() {
       className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 px-1 text-center text-xs leading-5 sm:gap-x-4"
     >
       <Link href={MARKETING_RELEASE_HREF} className={linkClassName}>
-        <span className="text-primary/80">{tSite("Latest release")}</span>
+        <span className="text-primary">{tSite("Latest release")}</span>
         <span className="text-[13px]">{tSite("What’s new in PyColors")}</span>
         <span className="sr-only">
           {" · "}v{LATEST_MARKETING_RELEASE.version}

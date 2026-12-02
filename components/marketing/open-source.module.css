@@ -690,7 +690,7 @@
   }
 }
 
-:global(:where(html.dark, html:not([data-site-palette="graphite"]))) .page {
+:global(:where(html.dark)) .page {
   --marketing-lilac: #17181d;
   --marketing-lilac-ink: #fff;
   --marketing-peach: #17181d;
@@ -714,15 +714,11 @@
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
-:global(:where(html.dark, html:not([data-site-palette="graphite"])))
-  .page
-  .tokenRepo {
+:global(:where(html.dark)) .page .tokenRepo {
   background: #17181d;
   color: #fff;
 }
-:global(:where(html.dark, html:not([data-site-palette="graphite"])))
-  .page
-  .modelIntro {
+:global(:where(html.dark)) .page .modelIntro {
   background: #000;
   --background: #000;
 }

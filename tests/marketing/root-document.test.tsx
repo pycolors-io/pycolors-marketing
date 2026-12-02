@@ -1,6 +1,7 @@
 import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { HeadManagerContext } from "next/dist/shared/lib/head-manager-context.shared-runtime";
 import { RootDocument } from "@/components/layout/root-document";
@@ -21,6 +22,21 @@ vi.mock("@/components/privacy/consent-gated-gtm", () => ({
 }));
 
 describe("locale root document", () => {
+  it.each(["en", "fr"] as const)(
+    "renders the site palette on the %s document before scripts execute",
+    (locale) => {
+      const html = renderToStaticMarkup(
+        <RootDocument locale={locale}>
+          <main>PyColors</main>
+        </RootDocument>,
+      );
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      expect(doc.documentElement.dataset.sitePalette).toBe("graphite");
+      const init = doc.head.querySelector('script[src="/site-appearance.js"]');
+      expect(init?.getAttribute("blocking")).toBe("render");
+    },
+  );
+
   it("can remount without an executable native-script React warning", async () => {
     const error = vi
       .spyOn(console, "error")

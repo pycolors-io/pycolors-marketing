@@ -51,36 +51,6 @@
   --marketing-action-hover: var(--brand-primary-hover);
 }
 
-:global(html[data-site-palette="monochrome"]) .frame {
-  --marketing-canvas: var(--surface-muted);
-  --marketing-graphite: var(--surface-muted);
-  --marketing-graphite-ink: var(--foreground);
-  --marketing-cobalt: var(--surface-muted);
-  --marketing-cobalt-ink: var(--foreground);
-  --marketing-action-fill: var(--primary);
-  --marketing-action-ink: var(--primary-foreground);
-  --marketing-action-hover: var(--brand-primary-hover);
-  --marketing-gold: var(--surface-muted);
-  --marketing-gold-ink: var(--foreground);
-  --marketing-lilac: var(--surface-muted);
-  --marketing-lilac-ink: var(--foreground);
-  --marketing-peach: var(--surface-muted);
-  --marketing-peach-ink: var(--foreground);
-  /* Status labels and icons retain their meaning without a colored treatment. */
-  --success: var(--foreground);
-  --success-foreground: var(--background);
-  --brand-success: var(--foreground);
-  --brand-success-hover: var(--brand-primary-hover);
-  --brand-success-muted: var(--surface-muted);
-  --success-border: var(--border-strong);
-  --success-border-subtle: var(--border);
-  --success-surface-muted: var(--surface-muted);
-  --warning: var(--foreground);
-  --warning-foreground: var(--background);
-  --destructive: var(--foreground);
-  --destructive-foreground: var(--background);
-}
-
 .frame::after,
 .frame > :global(header.site-frame)::after {
   display: none;
@@ -102,8 +72,7 @@
 @media (forced-colors: active) {
   .frame,
   :global(html.dark) .frame,
-  :global(html[data-site-palette="graphite"]) .frame,
-  :global(html[data-site-palette="monochrome"]) .frame {
+  :global(html[data-site-palette="graphite"]) .frame {
     --marketing-canvas: Canvas;
     --marketing-graphite: Canvas;
     --marketing-graphite-ink: CanvasText;
@@ -122,7 +91,7 @@
   scroll-margin-top: 5rem;
 }
 
-/* Starter discovery actions follow the selected palette, independently of panel color. */
+/* Starter discovery actions keep their contrast across panel colors. */
 .frame
   :global(a[data-slot="button"]):is(
     [href$="/starters/pro"],
@@ -145,8 +114,7 @@
 }
 @media (forced-colors: active) {
   .frame,
-  :global(html[data-site-palette="graphite"]) .frame,
-  :global(html[data-site-palette="monochrome"]) .frame {
+  :global(html[data-site-palette="graphite"]) .frame {
     --marketing-action-fill: ButtonFace;
     --marketing-action-ink: ButtonText;
     --marketing-action-hover: ButtonFace;

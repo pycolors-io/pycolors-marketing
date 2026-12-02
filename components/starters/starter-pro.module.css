@@ -42,33 +42,12 @@
   }
 }
 
-/* PyColors actions sit beside an apricot, orchid and golden artwork palette. */
-:global(html[data-site-palette="pycolors"]:not(.dark)) .productPage,
-:global(html[data-site-palette="pycolors"]:not(.dark))
-  :global(.site-frame):has(.productPage) {
-  --foreground: #252137;
-  --muted-foreground: #616579;
-  --primary: #6b2fd4;
-  --primary-foreground: #ffffff;
-  --ring: var(--primary);
-  --card: #ffffff;
-  --card-foreground: var(--foreground);
-  --border: #e7e6ef;
-  --border-subtle: #efedf5;
-}
-
 :global(html.dark) .productPage,
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-soft: var(--surface-muted);
 }
 
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-ink: var(--foreground);
   --starter-pro-copy: var(--muted-foreground);
   --starter-pro-sun: var(--foreground);
@@ -1929,10 +1908,6 @@
 }
 :global(html.dark) .productPage .heroAtmosphere {
   opacity: 0.55;
-}
-/* Keep gray artwork behind the copy subtle in either Monochrome appearance. */
-:global(html[data-site-palette="monochrome"]) .productPage .heroAtmosphere {
-  opacity: 0.12;
 }
 
 :global(html.dark) .productPage .visualFoundation {
@@ -5109,12 +5084,6 @@
   padding-bottom: 0;
 }
 
-:global(html[data-site-palette="monochrome"]) .productPage .closingCta {
-  --closing-fill: var(--foreground);
-  --closing-ink: var(--background);
-  background: var(--closing-fill);
-}
-
 @media (forced-colors: active) {
   .productPage .closingCta,
   :global(html.dark) .productPage .closingCta {
@@ -5147,10 +5116,7 @@
   --starter-pro-tile-action-ink: #241b34;
 }
 
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-tile-lilac: var(--surface-muted);
   --starter-pro-tile-sun: var(--surface-muted);
   --starter-pro-tile-peach: var(--surface-muted);
@@ -5281,10 +5247,7 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(
-      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-    )
-    .productPage {
+  :global(html[data-site-palette="graphite"]) .productPage {
     --starter-pro-tile-lilac: Canvas;
     --starter-pro-tile-sun: Canvas;
     --starter-pro-tile-peach: Canvas;
@@ -5354,10 +5317,7 @@
   --starter-pro-vivid-gold-accent: #f4d98c;
 }
 
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-vivid-cobalt: var(--surface-muted);
   --starter-pro-vivid-cobalt-ink: var(--foreground);
   --starter-pro-vivid-violet: var(--surface-muted);
@@ -5442,10 +5402,6 @@
   filter: drop-shadow(0 18px 22px rgb(25 16 43 / 14%));
 }
 
-:global(html[data-site-palette="monochrome"]) .productIllustration {
-  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 10%));
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .productIllustration {
     transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -5459,10 +5415,7 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(
-      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-    )
-    .productPage {
+  :global(html[data-site-palette="graphite"]) .productPage {
     --starter-pro-vivid-cobalt: Canvas;
     --starter-pro-vivid-cobalt-ink: CanvasText;
     --starter-pro-vivid-violet: Canvas;
@@ -5559,10 +5512,7 @@
   --starter-pro-faq-surface: #211b2d;
 }
 
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-faq-surface: var(--surface-muted);
 }
 
@@ -5596,10 +5546,7 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(
-      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-    )
-    .productPage {
+  :global(html[data-site-palette="graphite"]) .productPage {
     --starter-pro-faq-surface: Canvas;
   }
 
@@ -5633,10 +5580,7 @@
   --starter-pro-graphite: #191b23;
 }
 
-:global(
-    html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-  )
-  .productPage {
+:global(html[data-site-palette="graphite"]) .productPage {
   --starter-pro-graphite: var(--surface-muted);
   --starter-pro-graphite-ink: var(--foreground);
 }
@@ -5807,10 +5751,7 @@
 @media (forced-colors: active) {
   .productPage,
   :global(html.dark) .productPage,
-  :global(
-      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-    )
-    .productPage {
+  :global(html[data-site-palette="graphite"]) .productPage {
     --starter-pro-graphite: Canvas;
     --starter-pro-graphite-ink: CanvasText;
   }

@@ -938,11 +938,6 @@
 :global(html.dark) .blocksPage {
   --blocks-gallery-surface: #19191e;
 }
-:global(html[data-site-palette="monochrome"]) .blocksPage {
-  --blocks-art-plum: #929292;
-  --blocks-art-sun: #c7c7c7;
-  --blocks-gallery-surface: var(--surface-muted);
-}
 :global(html[data-site-palette="graphite"]) .blocksPage {
   --blocks-gallery-surface: var(--card);
 }

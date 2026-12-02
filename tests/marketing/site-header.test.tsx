@@ -12,12 +12,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderToString } from "react-dom/server";
 
-import {
-  AppearanceControls,
-  HeaderAppearanceMenu,
-} from "@/components/appearance-controls";
+import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 import { SiteHeader } from "@/components/layout/site-header";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 import {
   MOBILE_BROWSE_NAV_ITEMS,
   PRODUCT_MENU_GROUPS,
@@ -106,7 +102,6 @@ function resize(desktop: boolean) {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "graphite";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
   appearance.theme = "system";
@@ -124,7 +119,6 @@ beforeEach(() => {
 afterEach(async () => {
   cleanup();
   vi.useRealTimers();
-  document.documentElement.removeAttribute("data-site-palette");
   // Radix restores focus on the next task after the modal unmounts.
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -296,7 +290,6 @@ describe("Desktop navigation hover", () => {
 
 describe("Marketing product discovery navigation", () => {
   it("exposes the saved theme independently of the resolved color at desktop and mobile widths", () => {
-    document.documentElement.dataset.sitePalette = "pycolors";
     appearance.resolvedTheme = "dark";
     const { rerender } = render(<Fixture />);
     const trigger = screen.getByRole("button", { name: "Appearance" });
@@ -321,7 +314,7 @@ describe("Marketing product discovery navigation", () => {
     }
     resize(false);
     expect(screen.getByRole("button", { name: "Appearance" })).toBe(trigger);
-    expect(document.documentElement.dataset.sitePalette).toBe("pycolors");
+    expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
@@ -477,44 +470,21 @@ describe("Marketing product discovery navigation", () => {
     expect(panel()).not.toBeVisible();
   });
 
-  it("keeps the header and footer palettes in sync and returns focus on Escape", async () => {
-    render(
-      <>
-        <Fixture />
-        <AppearanceControls />
-      </>,
-    );
+  it("selects a theme from the keyboard and returns focus on Escape", async () => {
+    render(<Fixture />);
     const appearanceTrigger = screen.getByRole("button", {
       name: "Appearance",
     });
-    const footerPalette = within(
-      screen.getByRole("group", { name: "Site palette" }),
-    );
     appearanceTrigger.focus();
     fireEvent.keyDown(appearanceTrigger, { key: "ArrowDown" });
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
-    const monochrome = menu.getByRole("menuitemradio", { name: "Monochrome" });
-    expect(
-      menu.getByRole("menuitemradio", { name: "Graphite", checked: true }),
-    ).toBeVisible();
-    act(() => monochrome.focus());
-    fireEvent.keyDown(monochrome, { key: "Enter" });
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "monochrome",
-    );
-    expect(monochrome).toBeChecked();
-    expect(
-      footerPalette.getByRole("button", { name: "Monochrome", pressed: true }),
-    ).toBeVisible();
-    expect(appearance.setTheme).not.toHaveBeenCalled();
-    fireEvent.keyDown(monochrome, { key: "Escape" });
+    const dark = menu.getByRole("menuitemradio", { name: "Dark" });
+    act(() => dark.focus());
+    fireEvent.keyDown(dark, { key: "Enter" });
+    expect(appearance.setTheme).toHaveBeenLastCalledWith("dark");
+    fireEvent.keyDown(dark, { key: "Escape" });
     await waitFor(() => expect(appearanceTrigger).toHaveFocus());
     expect(screen.queryByRole("menu")).toBeNull();
-    fireEvent.click(footerPalette.getByRole("button", { name: "PyColors" }));
-    fireEvent.keyDown(appearanceTrigger, { key: "ArrowDown" });
-    expect(
-      screen.getByRole("menuitemradio", { name: "PyColors", checked: true }),
-    ).toBeVisible();
   });
 
   it("closes on Escape and restores focus to the disclosure trigger", () => {

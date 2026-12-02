@@ -467,8 +467,7 @@
   }
 
   .scene,
-  :global(html.dark) .scene,
-  :global(html[data-site-palette="monochrome"]) .scene {
+  :global(html.dark) .scene {
     --sequence-accent: CanvasText;
     --sequence-accent-ink: Canvas;
   }

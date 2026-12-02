@@ -4,7 +4,6 @@ import {
   RootProvider,
   type RootProviderProps,
 } from "fumadocs-ui/provider/next";
-import { SitePaletteScope } from "@/components/site-palette-preference";
 
 export function SiteAppearanceProvider({
   children,
@@ -22,7 +21,6 @@ export function SiteAppearanceProvider({
         scriptProps: { type: "text/plain" },
       }}
     >
-      <SitePaletteScope />
       {children}
     </RootProvider>
   );

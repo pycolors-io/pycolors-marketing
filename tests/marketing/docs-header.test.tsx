@@ -18,7 +18,6 @@ import {
 } from "fumadocs-ui/components/sidebar/base";
 
 import { DocsHeader } from "@/components/docs-header";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 import {
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_SECONDARY_ITEMS,
@@ -108,7 +107,6 @@ function openMobile() {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "graphite";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
   route.pathname = "/docs";
@@ -143,7 +141,6 @@ beforeEach(() => {
 afterEach(async () => {
   cleanup();
   vi.useRealTimers();
-  document.documentElement.removeAttribute("data-site-palette");
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
@@ -157,9 +154,7 @@ describe("Shared navigation in documentation", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
-    expect(
-      menu.getByRole("menuitemradio", { name: "Graphite", checked: true }),
-    ).toBeVisible();
+    expect(menu.getAllByRole("menuitemradio")).toHaveLength(3);
     expect(
       menu.getByRole("menuitemradio", { name: "System", checked: true }),
     ).toBeVisible();
@@ -293,22 +288,14 @@ describe("Shared navigation in documentation", () => {
     },
   );
 
-  it("keeps the shared palette available and preserves native navigation", () => {
+  it("keeps the theme picker and native navigation independent", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
-    const palette = within(screen.getByRole("group", { name: "Site palette" }));
-    expect(
-      palette.getByRole("menuitemradio", { name: "Graphite", checked: true }),
-    ).toBeVisible();
-    const monochrome = palette.getByRole("menuitemradio", {
-      name: "Monochrome",
-    });
-    fireEvent.click(monochrome);
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "monochrome",
-    );
-    expect(appearance.setTheme).not.toHaveBeenCalled();
-    fireEvent.keyDown(monochrome, { key: "Escape" });
+    const themes = within(screen.getByRole("group", { name: "Color theme" }));
+    const light = themes.getByRole("menuitemradio", { name: "Light" });
+    fireEvent.click(light);
+    expect(appearance.setTheme).toHaveBeenLastCalledWith("light");
+    fireEvent.keyDown(light, { key: "Escape" });
     const products = openDesktop();
     const link = products.getByRole("link", { name: /^UI Library/ });
     fireEvent.click(link, { ctrlKey: true });

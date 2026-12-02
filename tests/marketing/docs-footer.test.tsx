@@ -181,13 +181,7 @@ describe("documentation footer", () => {
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     vi.stubGlobal("scrollY", 1400);
     render(<DocsFooter />);
-    const palettes = screen.getByRole("group", { name: "Site palette" });
-    expect(
-      within(palettes).getByRole("button", { name: "Graphite" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    expect(
-      within(palettes).getByRole("button", { name: "Monochrome" }),
-    ).toBeEnabled();
+    expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
     const themes = screen.getByRole("group", { name: "Color theme" });
     expect(within(themes).getAllByRole("button")).toHaveLength(3);
     fireEvent.click(

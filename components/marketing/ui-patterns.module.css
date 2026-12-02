@@ -783,11 +783,7 @@
   }
 }
 @media not all and (forced-colors: active) {
-  :global(
-      html:is([data-site-palette="monochrome"], [data-site-palette="graphite"])
-    )
-    .starterOption
-    + .starterOption {
+  :global(html[data-site-palette="graphite"]) .starterOption + .starterOption {
     --primary: var(--foreground);
     --primary-foreground: var(--background);
   }

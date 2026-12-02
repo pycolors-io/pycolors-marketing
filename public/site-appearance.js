@@ -1,29 +1,12 @@
-// Resolve the palette and its effective color mode before first paint.
+// The document supplies the site colors. Resolve its light or dark mode before paint.
 (() => {
   const root = globalThis.document.documentElement;
   let theme = "system";
-  let palette = "graphite";
   try {
     theme = globalThis.localStorage.getItem("theme") || "system";
-    for (const key of [
-      "pycolors:site-palette:v1",
-      "pycolors:ui-pro-palette:v1",
-    ]) {
-      const value = globalThis.localStorage.getItem(key);
-      if (
-        value === "slate" ||
-        value === "graphite" ||
-        value === "pycolors" ||
-        value === "monochrome"
-      ) {
-        palette = value === "slate" ? "graphite" : value;
-        break;
-      }
-    }
   } catch {
-    // Keep the default palette when storage is unavailable.
+    // Follow the system preference when storage is unavailable.
   }
-  root.dataset.sitePalette = palette;
   const resolved =
     theme === "light" || theme === "dark"
       ? theme

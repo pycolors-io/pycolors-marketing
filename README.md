@@ -54,8 +54,7 @@ ecosystem:
 
 Products, Resources and the secondary company pages use the opt-in
 `hero-surface.module.css` atmosphere: one subtle violet/blue wash spans each
-complete intro, with neutral stops in Monochrome and no decorative layer in
-forced colors. `MarketingHeroBand` applies it automatically; custom intros add
+complete intro and disappears in forced colors. `MarketingHeroBand` applies it automatically; custom intros add
 its `surface` class and `data-hero-surface="diffuse"` to their full-width wrapper.
 Keep content panels transparent and preserve each illustration's own colors.
 
@@ -66,7 +65,7 @@ content. Decorative phones and objects retain their original drawn perspective.
 The homepage, shared `PageHero`, product-media defaults and global design tokens
 remain independent. The Home uses `composition="original"`; it does not opt into
 the secondary-page atmosphere. Check its source dependencies and compare the
-same viewport, palette, theme and motion state before changing shared styles.
+same viewport, color mode and motion state before changing shared styles.
 
 ## Global navigation
 
@@ -87,8 +86,7 @@ belong to the documentation sidebar; on small screens, search shares the existin
 Contact and GitHub. The Templates catalogue appears once under Other starting
 points, alongside Starter Free and NA-AI.
 
-The shared Marketing/Docs footer follows the active mode in Graphite and
-PyColors. Monochrome keeps a dark footer in both modes.
+The shared Marketing/Docs footer follows the reader’s color mode.
 Local roles keep text, controls and the footer language popup readable without
 changing page preferences. The separate gradient invitation retains its colors;
 forced colors uses the system canvas. Native directory groups remain open in
@@ -106,11 +104,11 @@ Marketing links to the public Pro demo at
 `https://pro-demo.pycolors.io/demo`. `/demo` leads with an actual Pro workspace
 capture and a tracked action to try it. The capture keeps its full aspect ratio,
 without browser chrome or a colored panel; a diffuse gradient spans the entire
-hero and becomes neutral in Monochrome. Three direct journeys cover Dashboard,
+hero. Three direct journeys cover Dashboard,
 Members and the Free → Pro plan preview; the source action leads to the existing
 Pro licence offer. Page anchors provide access to Pro, Mobile, Free and NA-AI.
 Free and NA-AI retain their separate frontend demos. Captures follow the site's
-light/dark mode and retain their colors in all palettes.
+light/dark mode and retain their colors.
 
 The Mobile entry describes the canonical source licence and links to its product
 page and setup guide. Its schematic phones are labelled as a concept illustration.
@@ -141,7 +139,7 @@ or demonstrate production readiness.
 Below the desktop breakpoint, project details start collapsed to keep the product
 entry points within easier reach. The labelled disclosure toggles the panel;
 selecting a project also opens its details. Desktop keeps the detail panel visible.
-The homepage uses the active palette for primary actions and a tighter mobile
+The homepage uses the brand violet for primary actions and a tighter mobile
 spacing scale while preserving touch targets and keyboard access.
 
 The foundation composition progresses from components to reusable blocks and an
@@ -170,8 +168,8 @@ source layers assemble on entry when scroll timelines are supported, with a stat
 reduced-motion fallback. Alternative licences use large concept illustrations and
 a single card link per product. Hover movement is limited to fine pointers with
 no reduced-motion preference. Images and decorative source illustrations keep
-their colours in all palettes and themes; surrounding panels follow the site
-palette. Forced colors uses the system accessibility colors.
+their colours in both modes. Surrounding panels follow the reading surface.
+Forced colors uses the system accessibility colors.
 
 The Web product page at `/starters/pro` shares this editorial hierarchy while
 retaining its real Dashboard captures, product tour, preview carousel and
@@ -181,22 +179,21 @@ cards share their scoped styling with the pricing page.
 
 Pricing uses the same typography, compact actions and scoped service-card styles.
 Web, Mobile and Fullstack keep their catalogue prices, checkout SKUs and feature
-boundaries; coloured plan surfaces remain neutral in Monochrome while the concept
-illustrations and real product captures keep their colours.
+boundaries. Concept illustrations and real product captures keep their colours.
 Comparisons and media previews use coordinated panel colours. Comparison tables
 keep opaque, fixed feature columns on larger screens and native horizontal
 keyboard scrolling. On phones the complete table scrolls so each cell remains
 readable. Screen captures retain their full-size links and separate captions.
 Pricing uses one coordinated colour per panel. Comparison and preview surfaces
 follow the appearance: light surfaces in light mode and deep neutral or tinted
-surfaces in dark mode. Small inclusion checks stay green on white in all
-palettes; forced colours uses system colours.
+surfaces in dark mode. Small inclusion checks stay green on white in both modes.
+Forced colours uses system colours.
 
 The Resources pages (Demos, Guides, Services, Blog, Product releases, Changelog and
 Roadmap) share `components/marketing/resource-editorial.module.css`. Its scoped
 hero, heading and panel classes coordinate typography, compact actions and solid
-panel colours. Dark appearance keeps reading panels and invitations dark in all
-palettes. Images and decorative artwork retain their original colours. Articles
+panel colours. Dark appearance keeps reading panels and invitations dark.
+Images and decorative artwork retain their original colours. Articles
 keep their reading width, while native tables of contents, archives, filters and
 disclosures retain their navigation behaviour.
 
@@ -206,7 +203,7 @@ The global header shows the compact `Pycolors` wordmark alone in local Plus
 Jakarta Sans, with a fixed family, weight and spacing independent of application
 font preferences. Its link has the accessible name `PyColors` and a 44px-tall
 target. The footer shows the same wordmark alone. Favicons and mobile icons use a compact geometric P
-in white on violet (`#6A30D4`), independently of the selected site palette.
+in white on violet (`#6A30D4`) in both modes.
 Regenerate the marketing
 SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
 
@@ -270,35 +267,29 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
-Graphite is the default palette across Marketing and the shared Docs shell.
-In light mode it uses a cool grey canvas, white cards, graphite text and deep
-violet primary actions with white labels. Dark mode uses a near-black canvas,
-neutral charcoal cards, subtly darker editorial panels and lavender primary
-actions with dark text. Selected
-controls use a violet tint in both modes. Monochrome dark uses a white
-panel for the Starter Pro licence comparison on the pricing page. The home
-keeps its gradient and Fibonacci shapes. Product
-screenshots retain their own colors.
+Marketing and Docs share one PyColors identity. A cool grey canvas and white
+cards support the brand violet in light mode. Dark mode pairs charcoal
+surfaces with a lighter violet for primary actions. The home hero keeps its
+multicolor gradient and Fibonacci geometry. Product screenshots retain their
+own colors.
 
-In Graphite, a fine grid fades behind marketing introductions. UI Pro and Blocks
+A fine grid fades behind marketing introductions. UI Pro and Blocks
 use violet title highlights, Starters use blue, and Templates and Guides use
-teal. In Graphite light, the first preview, form or content panel overlaps the
+teal. In light mode, the first preview, form or content panel overlaps the
 dark introduction. Both the Home dashboard and the UI Pro Kanban use the
 visitor’s selected mode. The Docs home and article introductions share the reading
-canvas and show the grid and title highlight only in Graphite dark. Print and
+canvas and show the grid and title highlight only in dark mode. Print and
 forced colors use the normal reading layout.
 
-The header and footer offer the same three palettes and the same Light, Dark
-and System controls. The saved mode applies across palette changes and reloads.
-System is the initial preference and follows changes to the device’s appearance.
+The header and footer offer Light, Dark and System. The `theme` preference
+follows navigation and reloads. System is the default and follows device changes.
 A running Projects demo follows the effective site appearance and keeps its
 edits. Its toolbar also lets the visitor change the demo’s appearance.
 
-A selection is saved in `pycolors:site-palette:v1` and follows navigation
-and reloads. When there is no valid site-wide selection, the earlier UI Pro
-preference is used. The former `slate` value maps to Graphite. If storage is
-unavailable, the choice lasts for the current document. Product screenshots
-keep their colors, and Theme Builder previews and exports use their own settings.
+The server renders the internal CSS identifier `data-site-palette="graphite"`.
+The former site and UI Pro palette keys are ignored. Theme Builder retains its
+ten editable presets, including PyColors, Monochrome and Graphite Atlas.
+The selection applies to its preview and exports.
 
 ---
 
@@ -391,7 +382,7 @@ commands and code examples remain unchanged by translation.
 
 The shared document initializes appearance through `public/site-appearance.js`
 before the first paint, including localized 404s. Keep its `theme` storage key,
-class-based light/dark modes and palette key aligned with `RootProvider`.
+class-based light/dark modes aligned with `RootProvider`.
 The provider retains theme state and system-preference updates; its inline
 bootstrap is inert so client remounts do not render executable scripts.
 
@@ -425,7 +416,7 @@ Run Marketing lint, types, tests and a production build. `i18n:check` is include
 in the existing test command and rejects missing messages, changed placeholders
 and a stale client catalogue. It also checks field hints and requires placeholders
 for interpolated copy. Regression tests cover shared layouts, translated FAQ
-search, MDX/code preservation, documentation tabs, locale links and the root palette script.
+search, MDX/code preservation, documentation tabs, locale links and the color-mode bootstrap.
 Check desktop/mobile rendering and the browser console before public delivery.
 
 The Next.js `skipProxyUrlNormalize` flag preserves the incoming URL for locale

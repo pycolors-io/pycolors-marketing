@@ -398,15 +398,6 @@
     --resources-wash: var(--card);
     --resources-ink: var(--foreground);
   }
-  :global(html[data-site-palette="monochrome"]) .resources {
-    --resources-fill: #171717;
-    --resources-wash: #171717;
-    --resources-ink: #ffffff;
-  }
-  :global(html[data-site-palette="pycolors"].dark) .resources {
-    --resources-fill: #17342f;
-    --resources-wash: #172b4d;
-  }
 }
 @media (min-width: 48rem) {
   .resourceGrid {

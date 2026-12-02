@@ -462,10 +462,6 @@
   border-color: rgb(255 255 255 / 20%);
   background: rgb(255 255 255 / 10%);
 }
-:global(html[data-site-palette="monochrome"]) .windowControls > span {
-  background: currentColor;
-  opacity: 0.6;
-}
 @media (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .page .heroAction {
     background: var(--marketing-action-fill);
@@ -508,11 +504,6 @@
     > div:last-child {
     background: var(--surface-muted);
   }
-}
-
-:global(html[data-site-palette="monochrome"]) .page .deliveryPanel {
-  background: linear-gradient(125deg, #17181d, #37373e);
-  --background: #17181d;
 }
 @media (min-width: 40rem) {
   .sourcePanel dl > div {

@@ -17,7 +17,6 @@ import {
   SITE_DEFAULT_TWITTER_IMAGE,
 } from "@/lib/seo/website";
 import { PrivacyConsentBanner } from "@/components/privacy/privacy-consent-banner";
-import { DEFAULT_SITE_PALETTE } from "@/lib/site-palette";
 import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
 import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
 
@@ -108,9 +107,9 @@ export function RootDocument({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
-      data-site-palette={DEFAULT_SITE_PALETTE}
+      data-site-palette="graphite"
     >
-      {/* eslint-disable-next-line @next/next/no-head-element -- Shared App Router root document; native head preserves pre-hydration palette setup. */}
+      {/* eslint-disable-next-line @next/next/no-head-element -- Resolve the color mode before the first paint. */}
       <head>
         <script
           id="site-appearance-init"

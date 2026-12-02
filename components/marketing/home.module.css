@@ -20,10 +20,6 @@
   --home-card-surface: #1c1c1e;
 }
 
-:global(html[data-site-palette="monochrome"]) .page {
-  --home-card-surface: var(--surface-muted);
-}
-
 .hero {
   --home-hero-apricot: #f7a365;
   --home-hero-sun: #f3d479;
@@ -144,36 +140,13 @@
 :global(html.dark) .heroAtmosphere {
   opacity: 0.55;
 }
-:global(html.dark) .hero {
-  --home-hero-rose: var(--primary);
-  --home-hero-violet: var(--primary);
-}
-:global(html[data-site-palette="monochrome"]) .hero {
-  --home-hero-apricot: var(--foreground);
-  --home-hero-sun: var(--foreground);
-  --home-hero-rose: var(--foreground);
-  --home-hero-orchid: var(--foreground);
-  --home-hero-violet: var(--foreground);
-  --home-hero-blue: var(--foreground);
-  --home-hero-cyan: var(--foreground);
-}
-:global(html[data-site-palette="monochrome"]) .heroAtmosphere {
-  opacity: 0.1;
-}
 @media (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .hero {
-    --home-hero-apricot: #28252f;
-    --home-hero-sun: #302d37;
-    --home-hero-rose: #38234e;
-    --home-hero-orchid: #352844;
-    --home-hero-violet: #492c68;
-    --home-hero-blue: #25222e;
-    --home-hero-cyan: #252428;
     --surface-muted: var(--muted);
     color: var(--foreground);
   }
   :global(html[data-site-palette="graphite"]) .heroAtmosphere {
-    opacity: 1;
+    opacity: 0.65;
   }
   :global(html[data-site-palette="graphite"])
     .heroActions
@@ -441,10 +414,6 @@
   justify-self: end;
   color: var(--muted-foreground);
   stroke-width: 1.5;
-}
-:global(html[data-site-palette="monochrome"]) .heroWindowControls > span {
-  background: var(--muted-foreground);
-  opacity: 0.6;
 }
 .heroPreviewImage {
   position: relative;
@@ -1483,17 +1452,6 @@
   --ring: var(--foreground);
   color: var(--foreground);
 }
-/* A graphite editorial panel in either Monochrome appearance. */
-:global(html[data-site-palette="monochrome"]) .closing {
-  --background: #242424;
-  --foreground: #f5f5f7;
-  --border: #3b3b3b;
-  --border-subtle: #3b3b3b;
-  --marketing-action-fill: #f5f5f7;
-  --marketing-action-ink: #242424;
-  --marketing-action-hover: #dfdfdf;
-  border-color: var(--border-subtle);
-}
 .closing h2 {
   max-width: 23ch;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -1572,8 +1530,7 @@
 }
 @media (forced-colors: active) {
   .proCard,
-  .closing,
-  :global(html[data-site-palette="monochrome"]) .closing {
+  .closing {
     --marketing-action-fill: ButtonFace;
     --marketing-action-ink: ButtonText;
     --marketing-action-hover: ButtonFace;
@@ -1591,13 +1548,13 @@
   width: 100%;
 }
 .heroActions :global(.site-primary-action) {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
   box-shadow: none;
 }
 .heroActions :global(.site-primary-action):hover {
-  background: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  background: var(--brand-primary-hover);
 }
 .starterCard > h3,
 .starterCard > div > h3 {
@@ -2444,8 +2401,7 @@
   .journeySection,
   .freeStarterCard,
   .productionScroll .proCard,
-  :global(html.dark) .productionScroll,
-  :global(html[data-site-palette="monochrome"]) .productionScroll {
+  :global(html.dark) .productionScroll {
     --background: Canvas;
     --foreground: CanvasText;
     --muted-foreground: CanvasText;
@@ -2484,64 +2440,7 @@
   }
 }
 
-/* Both branded palettes use their primary action in the hero. */
-:global(html:is([data-site-palette="pycolors"], [data-site-palette="graphite"]))
-  .heroActions
-  :global(.site-primary-action) {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-:global(html:is([data-site-palette="pycolors"], [data-site-palette="graphite"]))
-  .heroActions
-  :global(.site-primary-action):hover {
-  background: var(--brand-primary-hover);
-}
-:global(html[data-site-palette="pycolors"]) .connectedProduct {
-  background: var(--marketing-lilac);
-}
-:global(html[data-site-palette="pycolors"])
-  .connectedProduct[data-native-product="starter-pro-fullstack"] {
-  background: var(--marketing-peach);
-}
-:global(html[data-site-palette="pycolors"]) .connectedPrimary,
-:global(html[data-site-palette="pycolors"])
-  .foundationHeader
-  a[data-slot="button"] {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-:global(html[data-site-palette="pycolors"]) .connectedPrimary:hover,
-:global(html[data-site-palette="pycolors"])
-  .foundationHeader
-  a[data-slot="button"]:hover {
-  background: var(--brand-primary-hover);
-}
-:global(html[data-site-palette="pycolors"]) .foundationScroll {
-  --scroll-canvas: var(--marketing-lilac);
-}
-:global(html[data-site-palette="pycolors"]) .freeStarterCard {
-  --home-button-fill: #6b2fd4;
-  --home-button-ink: #ffffff;
-}
-:global(html[data-site-palette="pycolors"]) .proCard .starterMedia {
-  background: radial-gradient(
-    ellipse at 65% 35%,
-    #2059bf,
-    #0a204e 65%,
-    #101321
-  );
-}
-:global(html[data-site-palette="pycolors"]) .themeChapter .themeTeaser {
-  background: var(--marketing-lilac);
-}
-
 /* Neutral roles include tinted canvases and focus, not only primary actions. */
-:global(html[data-site-palette="monochrome"]) .colorChapter {
-  --scroll-canvas: var(--surface-muted);
-  --scroll-ink: var(--foreground);
-}
 @media (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .colorChapter {
     --scroll-canvas: var(--marketing-canvas);
@@ -2608,47 +2507,8 @@
     color: var(--muted-foreground);
   }
 }
-:global(html[data-site-palette="monochrome"]) .journeySection {
-  --home-card-border: #303030;
-}
-:global(html[data-site-palette="monochrome"]) .productJourney .startingPoint {
-  --background: #111111;
-  --muted-foreground: #c4c4c4;
-  border-color: #303030;
-}
-:global(html[data-site-palette="monochrome"]) .productJourney .productHeading p,
-:global(html[data-site-palette="monochrome"])
-  .productJourney
-  .productDescription
-  > p:last-child {
-  color: #c4c4c4;
-}
-:global(html[data-site-palette="monochrome"]) .freeStarterCard {
-  --foreground: #141414;
-  --muted-foreground: #5b5b5b;
-  --border-subtle: #e4e4e4;
-  --home-button-fill: #141414;
-  --primary: #141414;
-  --ring: #141414;
-}
-:global(html[data-site-palette="monochrome"]) .productionScroll .proCard {
-  --background: #0b0b0b;
-  --muted-foreground: #bcbcbc;
-  --border-subtle: #303030;
-  --primary-foreground: #0b0b0b;
-}
-:global(html[data-site-palette="monochrome"]) .starterCard .starterMedia {
-  background: #ededed;
-}
-:global(html[data-site-palette="monochrome"]) .proCard .starterMedia {
-  background: #171717;
-}
-:global(html[data-site-palette="monochrome"])
-  .implementationService[data-service="business-adaptation"] {
-  --ring: var(--foreground);
-}
 
-/* Product panels follow dark appearance independently of the selected palette. */
+/* Product panels use their own dark surfaces. */
 @media (forced-colors: none) {
   :global(html.dark) .page .freeStarterCard,
   :global(html.dark) .page .foundationScroll,

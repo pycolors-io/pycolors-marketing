@@ -2,11 +2,9 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
 import { AppearanceControls } from "@/components/appearance-controls";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 
 afterEach(() => {
   localStorage.clear();
-  document.documentElement.removeAttribute("data-site-palette");
   document.documentElement.classList.remove("dark", "light");
   document.documentElement.style.colorScheme = "";
   vi.restoreAllMocks();
@@ -29,7 +27,7 @@ function expectMode(mode: "light" | "dark") {
   expect(document.documentElement.style.colorScheme).toBe(mode);
 }
 
-it("applies the saved mode, hotkey, storage and system changes in Graphite across palette switches", () => {
+it("applies the saved mode, hotkey, storage and system changes without remounting the page", () => {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const listeners = new Set<(event: MediaQueryListEvent) => void>();
   let dark = false;
@@ -74,8 +72,6 @@ it("applies the saved mode, hotkey, storage and system changes in Graphite acros
     );
   });
   expectMode("light");
-  fireEvent.click(screen.getByRole("button", { name: "PyColors" }));
-  expectMode("light");
   expect(
     screen.getByRole("button", { name: "Light theme", pressed: true }),
   ).toBeVisible();
@@ -85,22 +81,12 @@ it("applies the saved mode, hotkey, storage and system changes in Graphite acros
     changeSystemMode(false);
   });
   expectMode("light");
-  act(() => {
-    localStorage.setItem(SITE_PALETTE_STORAGE_KEY, "graphite");
-    window.dispatchEvent(
-      new StorageEvent("storage", {
-        key: SITE_PALETTE_STORAGE_KEY,
-        newValue: "graphite",
-      }),
-    );
-  });
-  expectMode("light");
   expect(localStorage.getItem("theme")).toBe("system");
   expect(screen.getByRole("textbox")).toBe(draft);
   expect(draft).toHaveValue("Still editing");
 });
 
-it("supports in-memory theme and palette choices when storage is denied", () => {
+it("supports in-memory theme changes when storage is denied", () => {
   for (const method of ["getItem", "setItem"] as const) {
     vi.spyOn(Storage.prototype, method).mockImplementation(() => {
       throw new DOMException("Storage denied", "SecurityError");
@@ -110,10 +96,7 @@ it("supports in-memory theme and palette choices when storage is denied", () => 
   expectMode("light");
   fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expectMode("dark");
-  fireEvent.click(screen.getByRole("button", { name: "Monochrome" }));
-  expectMode("dark");
   fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
-  fireEvent.click(screen.getByRole("button", { name: "Graphite" }));
   expectMode("light");
   act(() => window.dispatchEvent(new StorageEvent("storage", { key: null })));
 });

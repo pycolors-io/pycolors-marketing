@@ -574,19 +574,6 @@
     color-mix(in srgb, var(--preview-ink) 6%, var(--surface-muted));
 }
 
-:global([data-site-palette="pycolors"])
-  .thumbnail[data-category="project-organization"] {
-  --preview-ink: var(--color-violet-500);
-}
-:global([data-site-palette="pycolors"])
-  .thumbnail[data-category="details-and-forms"] {
-  --preview-ink: var(--color-amber-600, #b79067);
-}
-:global([data-site-palette="pycolors"])
-  .thumbnail[data-category="tracking-and-activity"] {
-  --preview-ink: var(--color-blue-400);
-}
-
 .thumbnail picture {
   display: block;
   width: min(100%, 32rem);

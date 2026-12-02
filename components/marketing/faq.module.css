@@ -14,10 +14,6 @@
   --faq-section-surface: #211b2d;
 }
 
-:global(html[data-site-palette="monochrome"]) .section {
-  --faq-section-surface: var(--surface-muted);
-}
-
 :global(html[data-site-palette="graphite"]) .section {
   --faq-section-surface: var(--background);
 }
@@ -207,8 +203,7 @@
 
 @media (forced-colors: active) {
   .section,
-  :global(html.dark) .section,
-  :global(html[data-site-palette="monochrome"]) .section {
+  :global(html.dark) .section {
     --faq-section-surface: Canvas;
     background: Canvas;
     color: CanvasText;
