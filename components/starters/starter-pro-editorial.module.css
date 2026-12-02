@@ -23,7 +23,7 @@
 }
 
 .page[data-pro-editorial][data-starter-product] [data-pro-hero] {
-  padding-block: 1rem clamp(3.5rem, 6vw, 6rem);
+  padding-block: var(--site-breadcrumb-gap) clamp(3.5rem, 6vw, 6rem);
   background: transparent;
   box-shadow: none;
 }

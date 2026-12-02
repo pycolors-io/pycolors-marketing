@@ -20,6 +20,7 @@ export function HomeAnnouncement() {
 
   return (
     <aside
+      data-home-announcement
       aria-label={tSite("Latest release")}
       className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 px-1 text-center text-xs leading-5 sm:gap-x-4"
     >

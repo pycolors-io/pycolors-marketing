@@ -1,7 +1,10 @@
 .root {
   position: relative;
+  display: grid;
   min-width: 0;
+  min-height: var(--site-breadcrumb-height);
   max-width: 100%;
+  align-content: center;
   color: var(--muted-foreground);
 }
 
@@ -16,10 +19,13 @@
   min-width: 0;
 }
 
+.root li :is(a, button) {
+  min-height: var(--site-breadcrumb-height);
+}
+
 .root a,
 .root button {
   display: inline-flex;
-  min-height: 2rem;
   align-items: center;
   justify-content: center;
   padding-inline: 0.25rem;
@@ -59,7 +65,6 @@
   .root a,
   .root button {
     min-width: 2.75rem;
-    min-height: 2.75rem;
   }
 
   .menu [role="menuitem"] {

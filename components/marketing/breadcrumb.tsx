@@ -91,7 +91,7 @@ export function MarketingBreadcrumb({
         href: localizedHref(item.href, locale),
       }))}
       renderJsonLd={!pagesWithBreadcrumbJsonLd.has(route)}
-      className={cn("mb-6 sm:mb-8", className)}
+      className={cn("mb-(--site-breadcrumb-gap)", className)}
     />
   );
 }

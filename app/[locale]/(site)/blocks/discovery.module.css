@@ -180,3 +180,86 @@
 .empty {
   padding-block: 1rem;
 }
+
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .proCard {
+    --entry-rule: color-mix(in srgb, var(--border-strong) 32%, var(--border));
+    border-color: var(--entry-rule);
+    background-color: var(--card);
+
+    &:focus-within {
+      --entry-rule: var(--graphite-selected-border);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --entry-rule: var(--graphite-selected-border);
+      }
+    }
+
+    & .cardBar {
+      border-color: var(--entry-rule);
+      background: var(--card);
+    }
+
+    & .availability {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    & > a > [data-category] {
+      border-bottom: 1px solid var(--entry-rule);
+      background-color: var(--background);
+      background-image: var(--marketing-grid);
+      background-size: 1.5rem 1.5rem;
+      background-position: center;
+      color: var(--site-pattern-ink);
+    }
+
+    & picture {
+      color: var(--foreground);
+    }
+
+    & .cardBody {
+      padding-bottom: 0;
+    }
+
+    & .cardBody > p {
+      margin-bottom: 1rem;
+    }
+
+    & .cardBody > a {
+      align-self: stretch;
+      justify-content: space-between;
+      padding-block: 0.625rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    & a:is(:hover, :focus-visible) {
+      color: var(--graphite-selected-ink);
+    }
+  }
+
+  :global(html[data-site-palette="graphite"])
+    [data-catalog-access="free"]:has(.meta) {
+    & > div:first-child {
+      padding-inline-start: clamp(0.75rem, 1.5vw, 1.25rem);
+      border-inline-start: 2px solid var(--border-strong);
+    }
+
+    &:focus-within > div:first-child {
+      border-inline-start-color: var(--graphite-selected-border);
+    }
+
+    @media (hover: hover) {
+      &:hover > div:first-child {
+        border-inline-start-color: var(--graphite-selected-border);
+      }
+    }
+
+    & .meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+  }
+}

@@ -246,9 +246,7 @@ export default function PatternsPage() {
                 </>
               }
             />
-            <div data-graphite-panel className={styles.heroComposition}>
-              <PatternAnatomy />
-            </div>
+            <PatternAnatomy />
           </div>
 
           <nav

@@ -1,5 +1,6 @@
 .frame {
   --marketing-panel-radius: clamp(1.25rem, 2.5vw, 2rem);
+  --marketing-hero-figure-radius: clamp(2rem, 4vw, 3rem);
   --marketing-card-radius: 1.5rem;
   --marketing-canvas: #f5f5f7;
   --marketing-graphite: #17181d;
@@ -164,8 +165,12 @@
 .frame :global(.marketing-page-intro) {
   padding-top: calc(var(--site-header-height, 3.5rem) + 1rem);
 }
+.frame
+  :global(.marketing-page-intro):has(:global([data-marketing-breadcrumb])) {
+  padding-top: calc(var(--site-header-height) + var(--site-breadcrumb-gap));
+}
 .frame :global([data-marketing-breadcrumb]) {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--site-breadcrumb-gap);
 }
 
 /* Content is visible by default; the client only prepares offscreen entries. */

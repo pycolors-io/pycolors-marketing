@@ -27,6 +27,8 @@
     var(--starter-pro-action) 88%,
     var(--foreground)
   );
+  /* Let the product bar take its place below the fixed site header in normal flow. */
+  padding-block-start: var(--site-header-height);
   font-family: var(--font-sans);
 }
 
@@ -6141,8 +6143,4 @@
     --primary-foreground: Canvas;
     border-color: CanvasText;
   }
-}
-
-.productPage .hero {
-  padding-top: 1rem;
 }

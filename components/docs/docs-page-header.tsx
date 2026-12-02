@@ -29,11 +29,7 @@ export function DocsPageHeader({
   const tSite = useCopy();
 
   return (
-    <header
-      className={styles.articleHeader}
-      data-graphite-intro="inset"
-      data-graphite-grid
-    >
+    <header className={styles.articleHeader} data-graphite-grid="dark">
       {breadcrumbs.length > 0 ? (
         <DocsBreadcrumb items={breadcrumbs} className={styles.breadcrumb} />
       ) : null}

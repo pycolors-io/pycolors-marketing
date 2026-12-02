@@ -101,9 +101,23 @@
 }
 
 .breadcrumb {
-  margin-bottom: 1.5rem;
-  font-size: 0.75rem;
-  line-height: 1.6;
+  margin-bottom: var(--site-breadcrumb-gap);
+}
+
+/* Docs introductions share the article canvas in light mode. */
+@media screen and (forced-colors: none) {
+  :global(:root[data-site-palette="graphite"]:not(.dark))
+    .frame
+    header[data-graphite-grid="dark"] {
+    &::after {
+      content: none;
+    }
+
+    & h1 [data-graphite-mark] {
+      padding-inline: 0;
+      background-image: none;
+    }
+  }
 }
 
 .articleTitle {

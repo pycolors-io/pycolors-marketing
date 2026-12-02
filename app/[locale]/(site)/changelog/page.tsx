@@ -2668,14 +2668,13 @@ export default function ChangelogPage() {
             className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
             data-hero-surface="diffuse"
           >
-            <div className={styles.breadcrumb}>
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Changelog", href: "/changelog" },
-                ]}
-              />
-            </div>
+            <Breadcrumb
+              className={styles.breadcrumb}
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Changelog", href: "/changelog" },
+              ]}
+            />
 
             <div className={styles.heroLayout}>
               <PageHero

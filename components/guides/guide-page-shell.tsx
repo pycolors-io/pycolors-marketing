@@ -56,8 +56,8 @@ export function GuidePageShell({
       data-resource-page="guide"
     >
       <MarketingHeroBand tone="warm" data-graphite-intro>
-        <Container className={styles.heroContainer}>
-          <Breadcrumb className={`${styles.breadcrumb} mb-8`} items={items} />
+        <Container className={`marketing-page-intro ${styles.heroContainer}`}>
+          <Breadcrumb className={styles.breadcrumb} items={items} />
           <header className={`${styles.heroHeader} ${resourceStyles.hero}`}>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <Badge

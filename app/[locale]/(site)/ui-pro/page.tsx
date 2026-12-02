@@ -206,7 +206,7 @@ export default async function UiProPage() {
   return (
     <main id="content" tabIndex={-1}>
       <Container className="marketing-page-intro">
-        <MarketingBreadcrumb route="/ui-pro" className="mb-1 sm:mb-4" />
+        <MarketingBreadcrumb route="/ui-pro" />
         <section
           className={`${styles.hero} ${heroSurface.surface}`}
           aria-label={projectsCatalogProduct.range}

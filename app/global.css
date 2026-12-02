@@ -67,6 +67,8 @@
       3px center / 1px 7px no-repeat;
   --site-header-height: 3.75rem;
   --site-header-row-height: calc(var(--site-header-height) - 1px);
+  --site-breadcrumb-height: 2.5rem;
+  --site-breadcrumb-gap: 0.5rem;
   --fd-nav-height: var(--site-header-height) !important;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -88,6 +90,12 @@
 @media (min-width: 64rem) {
   :root {
     --site-header-height: 4rem;
+  }
+}
+
+@media (pointer: coarse), (max-width: 39.999rem) {
+  :root {
+    --site-breadcrumb-height: 2.75rem;
   }
 }
 
@@ -170,9 +178,9 @@
   --graphite-selected-surface: #312a45;
   --graphite-selected-ink: #e2d9ff;
   --graphite-selected-border: #8e7ab9;
-  --graphite-mark-violet: #441c82;
-  --graphite-mark-blue: #1c407a;
-  --graphite-mark-teal: #11534e;
+  --graphite-mark-violet: #4b278b;
+  --graphite-mark-blue: #214782;
+  --graphite-mark-teal: #175751;
 }
 
 :root[data-site-palette="graphite"].dark {
@@ -248,12 +256,19 @@
     --graphite-mark: var(--graphite-mark-violet);
     padding-inline: 0.055em;
     color: var(--foreground);
-    background-image: linear-gradient(
-      179deg,
-      transparent 9%,
-      var(--graphite-mark) 9.5% 92%,
-      transparent 92.5%
-    );
+    background-image:
+      linear-gradient(
+        179deg,
+        transparent 9%,
+        var(--graphite-mark) 9.5% 90%,
+        transparent 90.5%
+      ),
+      linear-gradient(
+        181deg,
+        transparent 7%,
+        color-mix(in srgb, var(--graphite-mark) 60%, transparent) 7.5% 93%,
+        transparent 93.5%
+      );
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }

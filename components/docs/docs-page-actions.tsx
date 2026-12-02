@@ -31,7 +31,7 @@ export function DocsPageActions({
     }
   }
   return (
-    <div className={styles.pageActions} data-graphite-panel="inset">
+    <div className={styles.pageActions}>
       <div className={styles.pageActionLinks}>
         <DocsAssistant />
         <button

@@ -31,11 +31,17 @@
       inset: 0;
       max-height: 34rem;
       pointer-events: none;
-      background-image: var(--marketing-grid);
-      background-size: 2rem 2rem;
+      background-image:
+        var(--marketing-grid),
+        radial-gradient(ellipse at 50% 0%, #9363e8, transparent 70%);
+      background-size:
+        2.5rem 2.5rem,
+        2.5rem 2.5rem,
+        100% 100%;
+      background-repeat: repeat, repeat, no-repeat;
       background-position: top center;
       color: var(--foreground);
-      opacity: 0.09;
+      opacity: 0.13;
       mask-image: radial-gradient(
         ellipse 72% 105% at 50% 0,
         black 12%,

@@ -121,15 +121,13 @@ export default async function BlogTagPage({ params }: PageProps) {
             data-graphite-intro
             data-hero-surface="diffuse"
           >
-            <div className="mb-6">
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Blog", href: "/blog" },
-                  { label: matchedTag, href: `/blog/tags/${tag}` },
-                ]}
-              />
-            </div>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: matchedTag, href: `/blog/tags/${tag}` },
+              ]}
+            />
 
             <PageHero
               variant="compact"

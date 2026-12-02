@@ -130,18 +130,16 @@ export default async function BlogCategoryPage({ params }: PageProps) {
             data-graphite-intro
             data-hero-surface="diffuse"
           >
-            <div className="mb-6">
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Blog", href: "/blog" },
-                  {
-                    label: matchedCategory,
-                    href: `/blog/categories/${category}`,
-                  },
-                ]}
-              />
-            </div>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                {
+                  label: matchedCategory,
+                  href: `/blog/categories/${category}`,
+                },
+              ]}
+            />
 
             <PageHero
               variant="compact"

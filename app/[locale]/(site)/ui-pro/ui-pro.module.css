@@ -114,23 +114,17 @@
     pointer-events: none;
   }
   :global(html[data-site-palette="graphite"]:not(.dark))
-    .heroIntro
-    [data-graphite-mark="violet"] {
-    --graphite-mark-violet: var(--primary);
-    color: var(--primary-foreground);
-  }
-  :global(html[data-site-palette="graphite"]:not(.dark))
     .heroBadges
     > :last-child {
     color: var(--muted-foreground);
   }
 }
 
-@media (forced-colors: none) {
+@media screen and (forced-colors: none) {
   :global(html[data-site-palette="graphite"]) .heroLinks a:first-child {
-    border: 1px solid var(--primary);
-    background: var(--primary);
-    color: var(--primary-foreground);
+    border: 1px solid var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
   }
 
   :global(html[data-site-palette="graphite"]) .heroLinks a:last-child {

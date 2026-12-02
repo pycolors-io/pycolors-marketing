@@ -127,8 +127,15 @@
     transition: none;
   }
 }
+/* The inner page intro already reserves the fixed header and reading gutter. */
+@media screen and (forced-colors: none) {
+  :global(:root[data-site-palette="graphite"]:not(.dark))
+    .page
+    > [data-marketing-hero][data-graphite-intro] {
+    padding-block-start: 0;
+  }
+}
 .heroContainer {
-  padding-top: calc(var(--site-header-height, 3.5rem) + clamp(2rem, 4vw, 4rem));
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .heroHeader {

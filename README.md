@@ -280,12 +280,13 @@ panel for the Starter Pro licence comparison on the pricing page. The home
 keeps its gradient and Fibonacci shapes. Product
 screenshots retain their own colors.
 
-In Graphite, a fine grid fades behind each page introduction. UI Pro and Blocks
+In Graphite, a fine grid fades behind marketing introductions. UI Pro and Blocks
 use violet title highlights, Starters use blue, and Templates and Guides use
 teal. In Graphite light, the first preview, form or content panel overlaps the
 dark introduction. Both the Home dashboard and the UI Pro Kanban use the
-visitor’s selected mode. Documentation keeps the transition inside the article
-column. Print and forced colors use the normal reading layout.
+visitor’s selected mode. The Docs home and article introductions share the reading
+canvas and show the grid and title highlight only in Graphite dark. Print and
+forced colors use the normal reading layout.
 
 The header and footer offer the same three palettes and the same Light, Dark
 and System controls. The saved mode applies across palette changes and reloads.

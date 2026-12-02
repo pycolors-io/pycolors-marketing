@@ -71,15 +71,13 @@ export default function BlogCategoriesPage() {
             data-graphite-intro
             data-hero-surface="diffuse"
           >
-            <div className="mb-6">
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Blog", href: "/blog" },
-                  { label: "Categories", href: "/blog/categories" },
-                ]}
-              />
-            </div>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: "Categories", href: "/blog/categories" },
+              ]}
+            />
 
             <PageHero
               variant="compact"

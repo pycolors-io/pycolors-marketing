@@ -16,13 +16,11 @@
 .hero p {
   max-width: 45ch;
 }
-.heroComposition {
-  min-width: 0;
-}
 .anatomy {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--marketing-card-radius, 1rem);
+  border-radius: var(--marketing-hero-figure-radius);
   background: var(--surface);
 }
 .anatomyHeading,
@@ -64,7 +62,7 @@
 }
 .anatomyCaption {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 0.375rem;
+  padding: 0.75rem calc(var(--marketing-hero-figure-radius) * 2 / 3);
   font-size: 0.6875rem;
   color: var(--muted-foreground);
 }
@@ -386,6 +384,17 @@
   :global(html.dark) .mock {
     --primary: var(--color-violet-400);
     --primary-foreground: #111117;
+  }
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .anatomyStage {
+    background-color: color-mix(in srgb, var(--ring) 5%, var(--surface-muted));
+  }
+
+  :global(html[data-site-palette="graphite"]) .anatomyStage .mock {
+    box-shadow: 0 0.875rem 1.75rem -1rem
+      color-mix(in srgb, var(--foreground) 22%, transparent);
   }
 }
 

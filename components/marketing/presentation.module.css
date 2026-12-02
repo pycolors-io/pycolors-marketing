@@ -69,6 +69,25 @@
   white-space: nowrap;
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .heroBadges
+    > [data-slot="badge"]:not(.proBadge) {
+    height: auto;
+    max-width: 100%;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+
 .heroActions :global([data-slot="button"]),
 .cta :global([data-slot="button"]) {
   border-radius: 100px;

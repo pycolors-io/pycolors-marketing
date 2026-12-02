@@ -68,15 +68,13 @@ export default function BlogTagsPage() {
             data-graphite-intro
             data-hero-surface="diffuse"
           >
-            <div className="mb-6">
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: "Blog", href: "/blog" },
-                  { label: "Tags", href: "/blog/tags" },
-                ]}
-              />
-            </div>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: "Tags", href: "/blog/tags" },
+              ]}
+            />
 
             <PageHero
               variant="compact"

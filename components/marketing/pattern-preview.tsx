@@ -271,7 +271,7 @@ export function PatternAnatomy() {
   const tSite = useCopy();
 
   return (
-    <figure className={styles.anatomy}>
+    <figure className={styles.anatomy} data-graphite-panel>
       <div className={styles.anatomyHeading}>
         <span>
           <LayoutDashboard size={16} aria-hidden="true" />

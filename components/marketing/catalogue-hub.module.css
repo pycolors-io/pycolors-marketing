@@ -1184,6 +1184,5 @@
 }
 
 .uiDiscoveryHeader {
-  padding-top: 1rem;
-  padding-bottom: 0.25rem;
+  padding-top: var(--site-breadcrumb-gap);
 }

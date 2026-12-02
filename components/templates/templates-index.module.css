@@ -327,6 +327,72 @@
   --border: #343434;
   --border-subtle: #2b2b2b;
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .templateCard {
+    --template-rule: color-mix(
+      in srgb,
+      var(--border-strong) 32%,
+      var(--border)
+    );
+    border-color: var(--template-rule);
+
+    &:focus-within {
+      --template-rule: var(--graphite-selected-border);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --template-rule: var(--graphite-selected-border);
+      }
+    }
+
+    & .productRow {
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+    }
+
+    & .productCopy {
+      align-self: center;
+      padding: var(--card-inset);
+    }
+
+    & .previews {
+      align-content: center;
+      padding: var(--card-inset);
+      border-block-start: 1px solid var(--template-rule);
+      background-color: var(--background);
+      background-image: var(--marketing-grid);
+      background-size: 1.5rem 1.5rem;
+      background-position: center;
+      color: var(--site-pattern-ink);
+    }
+
+    & .preview {
+      border-color: var(--template-rule);
+      background: var(--card);
+      color: var(--foreground);
+    }
+
+    & .preview figcaption,
+    & .productType {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    & .purchaseRow {
+      background: color-mix(in srgb, var(--card) 76%, var(--muted));
+    }
+
+    @media (min-width: 64rem) {
+      & .previews {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--template-rule);
+      }
+    }
+  }
+}
+
 @media (max-width: 39.999rem) {
   .hero {
     padding-block: 1.4rem 1.8rem;
