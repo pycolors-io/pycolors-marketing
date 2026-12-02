@@ -23,8 +23,10 @@
   background: var(--background);
   color: var(--foreground);
 }
-.trigger[data-state="open"] {
+.trigger[data-variant="footer"][data-state="open"] {
   background: var(--surface-muted);
+}
+.trigger:is(:focus-visible, :active, [data-state="open"]) {
   color: var(--foreground);
 }
 .trigger:focus-visible {
@@ -124,8 +126,10 @@
 }
 @media (hover: hover) {
   .trigger:hover {
-    background: var(--surface-muted);
     color: var(--foreground);
+  }
+  .trigger[data-variant="footer"]:hover {
+    background: var(--surface-muted);
   }
 }
 @media (max-width: 1023px), (pointer: coarse) {

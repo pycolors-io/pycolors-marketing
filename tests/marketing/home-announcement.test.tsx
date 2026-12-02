@@ -30,19 +30,19 @@ describe("homepage announcement", () => {
     );
   });
 
-  it("provides a direct native product anchor without adding headings or controls", () => {
+  it("keeps the release as the announcement's only destination, including in its server render", () => {
     const { container } = render(<HomeAnnouncement />);
-    expect(
-      screen.getByRole("link", { name: "Explore products" }),
-    ).toHaveAttribute("href", "#start-with-pycolors");
-    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      MARKETING_RELEASE_HREF,
+    );
     expect(container.querySelector("h1,h2,section,button,form")).toBeNull();
     expect(renderToString(<HomeAnnouncement />)).toContain(
       LATEST_MARKETING_RELEASE.dateISO,
     );
   });
 
-  it("keeps its announcement and release destinations accessible", async () => {
+  it("keeps its release announcement accessible", async () => {
     const { container } = render(<HomeAnnouncement />);
     expect(await axe(container)).toHaveNoViolations();
   });

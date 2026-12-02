@@ -94,8 +94,11 @@ describe("product homepage", () => {
     );
     const preview = images[0]!.closest("figure")!;
     expect(preview).toContainElement(images[1]!);
-    expect(preview).toHaveTextContent(
+    expect(preview.querySelector("figcaption")).toHaveTextContent(
       "Project counts, weekly creation history and team roles come from a seeded PostgreSQL workspace. These captures use demonstration data, not customer results.",
+    );
+    expect(preview.textContent).toBe(
+      preview.querySelector("figcaption")!.textContent,
     );
     expect(within(preview).queryByRole("button")).toBeNull();
   });
@@ -143,6 +146,11 @@ describe("product homepage", () => {
     render(<HomePage />);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
     expect(hero).toHaveAttribute("data-hero-composition", "original");
+    expect(
+      hero
+        .closest("[data-home-hero]")!
+        .querySelectorAll('a[href="#start-with-pycolors"]'),
+    ).toHaveLength(1);
     expect(
       within(hero)
         .getAllByRole("link")

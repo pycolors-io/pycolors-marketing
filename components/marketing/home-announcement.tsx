@@ -22,7 +22,7 @@ export function HomeAnnouncement() {
     <aside
       data-home-announcement
       aria-label={tSite("Latest release")}
-      className="flex min-w-0 flex-wrap items-center justify-center gap-x-3 px-1 text-center text-xs leading-5 sm:gap-x-4"
+      className="flex min-w-0 justify-center px-1 text-center text-xs leading-5"
     >
       <Link href={MARKETING_RELEASE_HREF} className={linkClassName}>
         <span className="text-primary">{tSite("Latest release")}</span>
@@ -33,13 +33,6 @@ export function HomeAnnouncement() {
           <time dateTime={LATEST_MARKETING_RELEASE.dateISO}>{date}</time>
         </span>
       </Link>
-      <span
-        aria-hidden="true"
-        className="hidden h-3 w-px shrink-0 bg-border-strong sm:block"
-      />
-      <a href="#start-with-pycolors" className={linkClassName}>
-        {tSite("Explore products")}
-      </a>
     </aside>
   );
 }

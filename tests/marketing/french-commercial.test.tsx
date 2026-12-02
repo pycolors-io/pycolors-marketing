@@ -56,9 +56,13 @@ describe("whole-site locale foundations", () => {
         <LanguageSwitcher />
       </NextIntlClientProvider>,
     );
-    const trigger = screen.getByRole("button", { name: "Langue : Français" });
+    const trigger = screen.getByRole("button", {
+      name: "FR · Langue : Français",
+    });
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
-    const menu = await screen.findByRole("menu", { name: "Langue : Français" });
+    const menu = await screen.findByRole("menu", {
+      name: "FR · Langue : Français",
+    });
     expect(screen.getByRole("menuitem", { name: "English" })).toHaveAttribute(
       "href",
       "/pricing?plan=pro#implementation",

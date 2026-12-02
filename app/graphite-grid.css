@@ -33,7 +33,11 @@
       pointer-events: none;
       background-image:
         var(--marketing-grid),
-        radial-gradient(ellipse at 50% 0%, #9363e8, transparent 70%);
+        radial-gradient(
+          ellipse at 50% 0%,
+          var(--graphite-grid-glow),
+          transparent 70%
+        );
       background-size:
         2.5rem 2.5rem,
         2.5rem 2.5rem,

@@ -496,7 +496,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
         width="full"
       >
         <Container>
-          <div>
+          <div className={discovery.catalogLayout}>
             <MarketingSectionHeader
               align="left"
               description={tSite(
@@ -504,7 +504,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
               )}
               title={tSite("Choose the interface you need next")}
               titleId="blocks-catalog-title"
-              className={styles.blocksHeading}
+              className={`${styles.blocksHeading} ${discovery.catalogHeading}`}
               action={
                 <MarketingLinkButton variant="outline">
                   <Link
@@ -541,7 +541,12 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
               ))}
             </nav>
             {categoryGroups.length ? (
-              <div className={styles.categoryNav}>
+              <div
+                className={`${styles.categoryNav} ${discovery.categoryIndex}`}
+              >
+                <p className={discovery.indexTitle} aria-hidden="true">
+                  {tSite("Block categories")}
+                </p>
                 <nav aria-label={tSite("Block categories")}>
                   {categoryGroups.map(({ slug, label, entries }) => (
                     <a
@@ -569,7 +574,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
               </div>
             )}
 
-            <div className="space-y-20">
+            <div className={`space-y-20 ${discovery.catalogResults}`}>
               {categoryGroups.map((category) => (
                 <section
                   aria-labelledby={`category-${category.slug}-title`}
@@ -581,7 +586,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                   <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-5">
                     <div className="flex flex-wrap items-center gap-3">
                       <h3
-                        className="text-[22px] font-semibold leading-snug tracking-subheading sm:text-2xl"
+                        className={`text-[22px] font-semibold leading-snug tracking-subheading sm:text-2xl ${discovery.categoryTitle}`}
                         id={`category-${category.slug}-title`}
                       >
                         {tSite(category.label)}

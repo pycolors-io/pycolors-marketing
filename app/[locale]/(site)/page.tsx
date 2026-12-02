@@ -314,17 +314,6 @@ function HomeProductPreview() {
   return (
     <figure className={`${styles.heroPreview} ${effects.previewEntry}`}>
       <div className={styles.heroPreviewWindow}>
-        <div className={styles.heroWindowChrome} aria-hidden="true">
-          <span className={styles.heroWindowControls}>
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className={styles.heroWindowAddress}>
-            {tSite("Starter Pro")}
-          </span>
-          <PanelsTopLeft className={styles.heroWindowSidebar} />
-        </div>
         <div className={styles.heroPreviewImage}>
           <Image
             src="/images/starters/pro/dashboard-pycolors-2x.png"
