@@ -157,8 +157,9 @@ describe("Shared navigation in documentation", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
-    expect(menu.getByText("Graphite uses dark mode.")).toBeVisible();
-    fireEvent.click(menu.getByRole("menuitemradio", { name: "PyColors" }));
+    expect(
+      menu.getByRole("menuitemradio", { name: "Graphite", checked: true }),
+    ).toBeVisible();
     expect(
       menu.getByRole("menuitemradio", { name: "System", checked: true }),
     ).toBeVisible();

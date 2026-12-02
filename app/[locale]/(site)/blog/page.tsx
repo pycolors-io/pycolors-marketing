@@ -78,6 +78,7 @@ export default function BlogPage() {
           <MarketingBreadcrumb route="/blog" />
           <div className={styles.intro}>
             <PageHero
+              data-graphite-intro
               className={resourceStyles.hero}
               variant="compact"
               align="center"
@@ -119,6 +120,7 @@ export default function BlogPage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("About the blog")}
               className={`${styles.introNote} ${resourceStyles.panel} lg:mb-1`}
               data-resource-tone="plain"

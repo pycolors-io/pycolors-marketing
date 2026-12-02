@@ -162,7 +162,11 @@ export function UiProjectPlayground() {
   const selected =
     projects.find((project) => project.id === selectedId) ?? projects[0];
   return (
-    <section className={styles.frame} aria-labelledby="ui-playground-heading">
+    <section
+      data-graphite-panel
+      className={styles.frame}
+      aria-labelledby="ui-playground-heading"
+    >
       <div className={styles.chrome}>
         <p className={styles.workspace}>
           <PanelsTopLeft size={15} aria-hidden="true" />

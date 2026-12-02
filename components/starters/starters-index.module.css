@@ -27,9 +27,9 @@
   line-height: 1.5;
 }
 .heroActions :global(.site-primary-action) {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--graphite-action-fill, var(--foreground));
+  background: var(--graphite-action-fill, var(--foreground));
+  color: var(--graphite-action-ink, var(--background));
 }
 .page .heroActions .heroSecondary[data-slot="button"] {
   border-color: var(--border);
@@ -37,7 +37,10 @@
   color: var(--foreground);
 }
 .heroActions :global(.site-primary-action):hover {
-  background: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  background: var(
+    --graphite-action-hover,
+    color-mix(in srgb, var(--foreground) 88%, var(--background))
+  );
 }
 .page .heroActions .heroSecondary[data-slot="button"]:hover {
   border-color: var(--foreground);
@@ -191,6 +194,10 @@
   box-shadow:
     0 1px 2px color-mix(in srgb, var(--foreground) 3%, transparent),
     0 24px 56px -42px color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+:global(html[data-site-palette="graphite"]) .offerCard {
+  border-color: var(--border);
+  background: var(--card);
 }
 .offerHeader {
   padding: clamp(1.5rem, 3vw, 2rem);

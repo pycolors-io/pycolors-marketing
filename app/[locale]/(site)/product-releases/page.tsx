@@ -33,6 +33,7 @@ export default async function ProductReleasesPage() {
       >
         <div
           className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+          data-graphite-intro
           data-hero-surface="diffuse"
         >
           <PageHero
@@ -51,6 +52,7 @@ export default async function ProductReleasesPage() {
         </div>
 
         <section
+          data-graphite-panel="surface"
           aria-labelledby="product-versions-heading"
           className={styles.versions}
         >

@@ -137,6 +137,7 @@ export default function DemoPage() {
           <MarketingBreadcrumb route="/demo" />
           <div className={styles.heroLayout}>
             <PageHero
+              data-graphite-intro
               className={`${styles.heroPanel} ${resourceStyles.hero}`}
               variant="compact"
               align="center"
@@ -188,6 +189,7 @@ export default function DemoPage() {
               }
             />
             <figure
+              data-graphite-panel
               className={styles.heroPreview}
               data-demo-hero
               data-marketing-reveal

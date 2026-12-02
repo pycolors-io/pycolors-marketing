@@ -373,6 +373,26 @@
   background: #17181d;
   color: #fff;
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .page
+    :is(
+      .brief,
+      .comparisonTable thead th:last-child,
+      .foundationCard:first-child
+    ) {
+    --background: var(--card);
+    --foreground: var(--surface-foreground);
+    --card-foreground: var(--foreground);
+    --muted-foreground: inherit;
+    --primary: var(--graphite-action-fill);
+    --primary-foreground: var(--graphite-action-ink);
+    --border-subtle: inherit;
+    --ring: inherit;
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
 @media (forced-colors: active) {
   .page .brief,
   .page .proOption,

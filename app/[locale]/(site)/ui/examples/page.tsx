@@ -386,8 +386,10 @@ export default function ExamplesPage() {
         <div
           className={cn(styles.heroLayout, heroSurface.surface)}
           data-hero-surface="diffuse"
+          data-graphite-split
         >
           <PageHero
+            data-graphite-ink
             className={styles.hero}
             variant="compact"
             align="left"
@@ -426,6 +428,7 @@ export default function ExamplesPage() {
           />
           <section
             aria-labelledby="example-table-title"
+            data-graphite-panel
             className={styles.tableDemo}
           >
             <div className={styles.tableHeader}>

@@ -646,8 +646,9 @@
     background: var(--surface-muted);
   }
   .categories button[aria-pressed="true"] {
-    background: var(--foreground);
-    color: var(--background);
+    border-color: var(--graphite-selected-border, transparent);
+    background: var(--graphite-selected-surface, var(--foreground));
+    color: var(--graphite-selected-ink, var(--background));
     font-weight: 550;
   }
   .filterCount {

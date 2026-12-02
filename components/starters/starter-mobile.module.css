@@ -526,12 +526,15 @@
   white-space: normal;
 }
 .purchaseActions :global(.site-primary-action) {
-  border: 1px solid var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border: 1px solid var(--graphite-action-fill, var(--foreground));
+  background: var(--graphite-action-fill, var(--foreground));
+  color: var(--graphite-action-ink, var(--background));
 }
 .purchaseActions :global(.site-primary-action):hover {
-  background: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  background: var(
+    --graphite-action-hover,
+    color-mix(in srgb, var(--foreground) 88%, var(--background))
+  );
 }
 .alternativesPanel {
   padding: clamp(1.5rem, 3.5vw, 3.5rem);
@@ -1049,12 +1052,15 @@
   margin-inline: auto;
 }
 .page[data-starter-product] .heroActions :global(.site-primary-action) {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--graphite-action-fill, var(--primary));
+  background: var(--graphite-action-fill, var(--primary));
+  color: var(--graphite-action-ink, var(--primary-foreground));
 }
 .page[data-starter-product] .heroActions :global(.site-primary-action):hover {
-  background: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+  background: var(
+    --graphite-action-hover,
+    color-mix(in srgb, var(--primary) 88%, var(--foreground))
+  );
 }
 .page[data-starter-product] .visual {
   width: min(100%, 66rem);

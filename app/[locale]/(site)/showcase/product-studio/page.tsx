@@ -79,47 +79,49 @@ export default function ProductStudioPage() {
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           {tSite("Back to Starter Pro")}
         </Link>
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_0.7fr] lg:items-end lg:gap-16">
-          <PageHero
-            variant="compact"
-            align="left"
-            contentClassName="mx-0"
-            badges={[{ label: productStudio.label, variant: "outline" }]}
-            title={tSite("From a release plan to shared delivery.")}
-            titleAccent={tSite("shared delivery")}
-            titleTone="blue"
-            description={tSite(productStudio.summary)}
-            actions={
-              <>
-                <ProDemoLink destination="/projects">
-                  {tSite("Try the project workflow")}
-                </ProDemoLink>
-                <SiteButton asChild variant="ghost" size="lg">
-                  <Link href="/docs/starter-pro/recipes/client-tracking">
-                    {tSite("Read the adaptation recipe")}
-                  </Link>
-                </SiteButton>
-              </>
-            }
-          />
-          <dl className="divide-y divide-border-subtle border-y border-border-subtle text-xs">
-            {[
-              ["Example", productStudio.name],
-              ["Built by", "PyColors"],
-              ["Foundation", "Starter Pro"],
-              ["Data", "Fictional demo fixtures"],
-            ].map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-4 py-4">
-                <dt className="text-muted-foreground">{tSite(label)}</dt>
-                <dd className="text-right font-medium">{tSite(value)}</dd>
-              </div>
-            ))}
-          </dl>
+        <div data-graphite-intro>
+          <div className="grid gap-8 lg:grid-cols-[1.5fr_0.7fr] lg:items-end lg:gap-16">
+            <PageHero
+              variant="compact"
+              align="left"
+              contentClassName="mx-0"
+              badges={[{ label: productStudio.label, variant: "outline" }]}
+              title={tSite("From a release plan to shared delivery.")}
+              titleAccent={tSite("shared delivery")}
+              titleTone="blue"
+              description={tSite(productStudio.summary)}
+              actions={
+                <>
+                  <ProDemoLink destination="/projects">
+                    {tSite("Try the project workflow")}
+                  </ProDemoLink>
+                  <SiteButton asChild variant="ghost" size="lg">
+                    <Link href="/docs/starter-pro/recipes/client-tracking">
+                      {tSite("Read the adaptation recipe")}
+                    </Link>
+                  </SiteButton>
+                </>
+              }
+            />
+            <dl className="divide-y divide-border-subtle border-y border-border-subtle text-xs">
+              {[
+                ["Example", productStudio.name],
+                ["Built by", "PyColors"],
+                ["Foundation", "Starter Pro"],
+                ["Data", "Fictional demo fixtures"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4 py-4">
+                  <dt className="text-muted-foreground">{tSite(label)}</dt>
+                  <dd className="text-right font-medium">{tSite(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p className="mt-8 max-w-3xl text-xs leading-6 text-muted-foreground">
+            {tSite(productStudio.disclosure)}
+          </p>
         </div>
-        <p className="mt-8 max-w-3xl text-xs leading-6 text-muted-foreground">
-          {tSite(productStudio.disclosure)}
-        </p>
-        <figure className="mt-8">
+        <figure data-graphite-panel className="mt-8">
           <ProductStudioCapture priority />
           <figcaption className="mt-3 text-xs leading-6 text-muted-foreground">
             {tSite(

@@ -266,8 +266,10 @@ export default function StarterFreePage() {
         <div
           className={`${styles.heroLayout} ${heroSurface.surface}`}
           data-hero-surface="diffuse"
+          data-graphite-split
         >
           <PageHero
+            data-graphite-ink
             variant="compact"
             align="center"
             className={styles.hero}
@@ -323,7 +325,7 @@ export default function StarterFreePage() {
               </p>
             }
           />
-          <figure className={styles.heroPreview}>
+          <figure data-graphite-panel className={styles.heroPreview}>
             <ProductPreviewMedia
               product="starter-free"
               priority

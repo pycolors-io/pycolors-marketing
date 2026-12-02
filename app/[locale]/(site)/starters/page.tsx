@@ -312,8 +312,9 @@ export default function StartersPage() {
       <MarketingHeroBand tone="cool">
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route="/starters" />
-          <div className={styles.heroLayout}>
+          <div data-graphite-split className={styles.heroLayout}>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               contentClassName="mx-0 max-w-3xl"
@@ -371,6 +372,7 @@ export default function StartersPage() {
             />
             <section
               aria-labelledby="starter-source-overview-title"
+              data-graphite-panel
               className={styles.sourceOverview}
             >
               <p className={styles.sourceOverviewEyebrow}>

@@ -19,12 +19,12 @@ it("shows the private Projects preview and directs enquiries to the existing con
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const main = within(screen.getByRole("main"));
   const hero = main.getByRole("region", { name: "PyColors UI Pro" });
-  expect(
-    within(hero).getByRole("heading", {
-      level: 1,
-      name: "Build your project workspace with PyColors UI Pro.",
-    }),
-  ).toBeVisible();
+  const heading = within(hero).getByRole("heading", {
+    level: 1,
+    name: "Build your project workspace with PyColors UI Pro.",
+  });
+  expect(heading).toBeVisible();
+  expect(heading.closest("[data-graphite-dark-hero]")).toBeInTheDocument();
   expect(
     within(hero).getByText("Private preview", { exact: true }),
   ).toBeVisible();
@@ -41,6 +41,7 @@ it("shows the private Projects preview and directs enquiries to the existing con
     name: "Interactive demo",
   });
   expect(preview).toHaveAttribute("id", "preview");
+  expect(preview.closest("[data-graphite-dark-hero]")).toBeNull();
   expect(within(preview).getByRole("img")).toHaveAccessibleName(
     /Projects Kanban/,
   );

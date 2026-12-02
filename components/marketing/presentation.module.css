@@ -229,6 +229,22 @@
 }
 
 @media not all and (forced-colors: active) {
+  :global(html[data-site-palette="graphite"]) .cta[data-gradient] {
+    --cta-canvas: var(--card);
+    --border: inherit;
+    --border-subtle: inherit;
+    --ring: inherit;
+    --marketing-action-fill: var(--graphite-action-fill);
+    --marketing-action-ink: var(--graphite-action-ink);
+    --marketing-action-hover: var(--graphite-action-hover);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .cta[data-gradient] {
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+  }
+
   :global(html[data-site-palette="pycolors"]) .cta[data-gradient="violet"] {
     --cta-canvas: #5422b5;
     --cta-muted: #eee5ff;

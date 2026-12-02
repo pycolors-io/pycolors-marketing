@@ -86,27 +86,37 @@ describe("appearance before hydration", () => {
     },
   );
 
-  it.each(["light", "system", "dark", null])(
-    "paints Graphite dark with %s on a light OS",
-    (saved) => {
+  it.each([
+    ["light", true, "light"],
+    ["dark", false, "dark"],
+    ["system", true, "dark"],
+    ["system", false, "light"],
+    [null, true, "dark"],
+    [null, false, "light"],
+  ] as const)(
+    "paints Graphite using %s on a dark OS=%s",
+    (saved, systemDark, expected) => {
       const { root, classes } = bootstrap(
         saved,
-        false,
+        systemDark,
         false,
         "/fr/templates",
         "graphite",
       );
-      expect(classes.has("dark")).toBe(true);
-      expect(classes.has("light")).toBe(false);
-      expect(root.style.colorScheme).toBe("dark");
+      expect(classes.has(expected)).toBe(true);
+      expect(classes.has(expected === "dark" ? "light" : "dark")).toBe(false);
+      expect(root.style.colorScheme).toBe(expected);
     },
   );
-  it("uses dark Graphite when browser storage is blocked", () => {
-    const { root } = bootstrap(null, false, true);
-    expect(root.style.colorScheme).toBe("dark");
-    expect(root.dataset.sitePalette).toBe("graphite");
-    expect(
-      bootstrap(null, true, true, "/fr/ui-pro").root.dataset.sitePalette,
-    ).toBe("graphite");
-  });
+  it.each([
+    [false, "light"],
+    [true, "dark"],
+  ] as const)(
+    "follows the OS (dark=%s) in Graphite when storage is blocked",
+    (systemDark, expected) => {
+      const { root } = bootstrap(null, systemDark, true, "/fr/ui-pro");
+      expect(root.style.colorScheme).toBe(expected);
+      expect(root.dataset.sitePalette).toBe("graphite");
+    },
+  );
 });

@@ -231,12 +231,12 @@
 .introSecondary {
   padding: 0.25rem 0.75rem;
   border-radius: 100px;
-  background: var(--marketing-canvas, var(--blog-paper));
-  color: var(--blog-ink);
+  background: var(--marketing-canvas, var(--background));
+  color: var(--foreground);
 }
 
 .introSecondary:hover {
-  background: color-mix(in srgb, var(--blog-ink) 8%, var(--blog-paper));
+  background: color-mix(in srgb, var(--foreground) 8%, var(--background));
 }
 
 .articleArchive {

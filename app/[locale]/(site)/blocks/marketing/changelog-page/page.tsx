@@ -40,6 +40,7 @@ export default async function ChangelogShowcasePage() {
           ]}
         />
         <PageHero
+          data-graphite-intro
           variant="compact"
           className="py-9 sm:py-12"
           badges={[{ label: "PyColors Blocks" }, { label: "Public source" }]}
@@ -69,6 +70,7 @@ export default async function ChangelogShowcasePage() {
           className="scroll-mt-24"
         >
           <BlockShowcaseTabs
+            data-graphite-panel
             preview={<BlockCatalogPreview blockId="changelog-page" />}
             previewHref={t.href(`/blocks/${CHANGELOG_BLOCK.id}/preview`)}
             source={readBlockSource(CHANGELOG_BLOCK)}

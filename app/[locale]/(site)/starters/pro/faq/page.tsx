@@ -68,6 +68,7 @@ export default function StarterProFaqPage() {
       <Container className="marketing-page-intro">
         <MarketingBreadcrumb route="/starters/pro/faq" />
         <PageHero
+          data-graphite-intro
           variant="compact"
           align="left"
           maxWidth="5xl"
@@ -89,7 +90,7 @@ export default function StarterProFaqPage() {
           }
         />
 
-        <div className="mx-auto mt-12 max-w-5xl">
+        <div data-graphite-panel="surface" className="mx-auto mt-12 max-w-5xl">
           <StarterProFaqExplorer />
 
           <section

@@ -173,8 +173,9 @@ export default function LicensePage() {
               { label: "License", href: "/license" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               badges={[
@@ -204,6 +205,7 @@ export default function LicensePage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("License document information")}
               className={styles.documentInfo}
             >

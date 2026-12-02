@@ -160,8 +160,9 @@ export default function AboutPage() {
               ]}
             />
 
-            <div className={styles.heroLayout}>
+            <div className={styles.heroLayout} data-graphite-split>
               <PageHero
+                data-graphite-ink
                 variant="compact"
                 align="left"
                 maxWidth="4xl"
@@ -189,6 +190,7 @@ export default function AboutPage() {
                 }
               />
               <figure
+                data-graphite-panel
                 className={styles.systemVisual}
                 aria-labelledby="about-system-caption"
               >

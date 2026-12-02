@@ -72,6 +72,7 @@ export default async function ProjectsCompositionPage({ params }: Props) {
           ]}
         />
         <PageHero
+          data-graphite-intro
           variant="compact"
           align="left"
           contentClassName="mx-0"
@@ -90,6 +91,7 @@ export default async function ProjectsCompositionPage({ params }: Props) {
           className={styles.preview}
         >
           <ProjectsExperience
+            data-graphite-panel
             demoOrigin={demoOrigin}
             version={version}
             catalogId={entry.file}

@@ -13,6 +13,7 @@ export type MarketingSectionShellProps = Readonly<{
   /** A textured full-width transition for major marketing sections. */
   divider?: "pattern";
   className?: string;
+  "data-graphite-panel"?: boolean | "surface" | "inset";
   /** Points at the id of the section heading rendered by the caller. */
   "aria-labelledby"?: string;
   "aria-label"?: string;
@@ -45,11 +46,13 @@ export function MarketingSectionShell({
   className,
   "aria-labelledby": ariaLabelledBy,
   "aria-label": ariaLabel,
+  ...surfaceAttributes
 }: MarketingSectionShellProps) {
   const tSite = useCopy();
 
   return (
     <section
+      {...surfaceAttributes}
       id={id}
       aria-labelledby={ariaLabelledBy}
       aria-label={tSite(ariaLabel)}

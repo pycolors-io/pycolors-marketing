@@ -239,8 +239,12 @@ export default function BuildVsBuyComparisonPage() {
                 { label: "Build vs Buy", href: "/compare/build-vs-buy" },
               ]}
             />
-            <div className="grid items-center gap-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-16">
+            <div
+              data-graphite-split
+              className="grid items-center gap-10 pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-16"
+            >
               <PageHero
+                data-graphite-ink
                 variant="compact"
                 align="left"
                 badges={[
@@ -283,6 +287,7 @@ export default function BuildVsBuyComparisonPage() {
                 }
               />
               <aside
+                data-graphite-panel
                 aria-labelledby="decision-brief"
                 className={`${styles.brief} rounded-[5px] border border-border-subtle p-6 sm:p-8`}
               >

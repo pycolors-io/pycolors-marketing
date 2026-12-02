@@ -27,8 +27,6 @@ const OPTIONS = [
   },
 ] as const;
 
-const graphiteModeLabel = "Graphite uses dark mode.";
-
 export function HeaderAppearanceMenu() {
   const t = useCopy();
   const { theme, setTheme } = useTheme();
@@ -52,38 +50,29 @@ export function HeaderAppearanceMenu() {
         aria-label={t("Appearance")}
         className="w-48 max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto motion-reduce:animate-none!"
       >
-        {palette === "graphite" || palette === null ? (
-          <DropdownMenuLabel className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-            <Moon className="size-3.5 shrink-0" aria-hidden="true" />
-            {t(graphiteModeLabel)}
-          </DropdownMenuLabel>
-        ) : (
-          <>
-            <DropdownMenuLabel className="text-foreground">
-              {t("Color theme")}
-            </DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              aria-label={t("Color theme")}
-              value={theme}
-              onValueChange={setTheme}
+        <DropdownMenuLabel className="text-foreground">
+          {t("Color theme")}
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          aria-label={t("Color theme")}
+          value={theme}
+          onValueChange={setTheme}
+        >
+          {OPTIONS.map(({ value, shortLabel, icon: Icon }) => (
+            <DropdownMenuRadioItem
+              key={value}
+              value={value}
+              onSelect={(event) => event.preventDefault()}
+              className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
             >
-              {OPTIONS.map(({ value, shortLabel, icon: Icon }) => (
-                <DropdownMenuRadioItem
-                  key={value}
-                  value={value}
-                  onSelect={(event) => event.preventDefault()}
-                  className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className="size-3.5 text-muted-foreground"
-                  />
-                  {t(shortLabel)}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </>
-        )}
+              <Icon
+                aria-hidden="true"
+                className="size-3.5 text-muted-foreground"
+              />
+              {t(shortLabel)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-foreground">
           {t("Site palette")}
@@ -126,34 +115,28 @@ export function AppearanceControls() {
   return (
     <div className={styles.preferences}>
       <FooterPalette />
-      {palette === "graphite" || palette === null ? (
-        <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Moon className="size-3.5 shrink-0" aria-hidden="true" />
-          {tSite(graphiteModeLabel)}
-        </p>
-      ) : (
-        <div
-          role="group"
-          aria-label={tSite("Color theme")}
-          className={styles.appearance}
-        >
-          {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
-            <button
-              key={value}
-              type="button"
-              aria-label={tSite(label)}
-              title={tSite(label)}
-              aria-pressed={theme === value}
-              onClick={() => setTheme(value)}
-            >
-              <Icon className="size-3.5" aria-hidden="true" />
-              <span className={styles.appearanceLabel} aria-hidden="true">
-                {tSite(shortLabel)}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        role="group"
+        aria-label={tSite("Color theme")}
+        className={styles.appearance}
+      >
+        {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-label={tSite(label)}
+            title={tSite(label)}
+            disabled={palette === null}
+            aria-pressed={palette !== null && theme === value}
+            onClick={() => setTheme(value)}
+          >
+            <Icon className="size-3.5" aria-hidden="true" />
+            <span className={styles.appearanceLabel} aria-hidden="true">
+              {tSite(shortLabel)}
+            </span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

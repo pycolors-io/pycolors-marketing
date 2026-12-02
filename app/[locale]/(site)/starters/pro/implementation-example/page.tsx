@@ -99,8 +99,9 @@ export default function ImplementationExamplePage() {
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           {tSite("Back to implementation services")}
         </Link>
-        <div className={styles.heroLayout}>
+        <div data-graphite-split className={styles.heroLayout}>
           <PageHero
+            data-graphite-ink
             className={styles.hero}
             variant="compact"
             align="left"
@@ -133,7 +134,7 @@ export default function ImplementationExamplePage() {
               </>
             }
           />
-          <div className={styles.documentStage}>
+          <div data-graphite-panel className={styles.documentStage}>
             <aside
               aria-labelledby="example-document-title"
               className={styles.document}

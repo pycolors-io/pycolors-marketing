@@ -29,7 +29,7 @@ function expectMode(mode: "light" | "dark") {
   expect(document.documentElement.style.colorScheme).toBe(mode);
 }
 
-it("keeps Graphite dark across storage and system events and restores the underlying preference", () => {
+it("applies the saved mode, hotkey, storage and system changes in Graphite across palette switches", () => {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const listeners = new Set<(event: MediaQueryListEvent) => void>();
   let dark = false;
@@ -58,17 +58,22 @@ it("keeps Graphite dark across storage and system events and restores the underl
   page();
   const draft = screen.getByRole<HTMLInputElement>("textbox");
   fireEvent.change(draft, { target: { value: "Still editing" } });
+  expectMode("light");
+  fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expectMode("dark");
   fireEvent.keyDown(window, { key: "d" });
-  expect(localStorage.getItem("theme")).toBe("system");
+  expectMode("light");
+  expect(localStorage.getItem("theme")).toBe("light");
+  fireEvent.click(screen.getByRole("button", { name: "System theme" }));
+  act(() => changeSystemMode(true));
+  expectMode("dark");
   act(() => {
     localStorage.setItem("theme", "light");
     window.dispatchEvent(
       new StorageEvent("storage", { key: "theme", newValue: "light" }),
     );
-    changeSystemMode(true);
   });
-  expectMode("dark");
+  expectMode("light");
   fireEvent.click(screen.getByRole("button", { name: "PyColors" }));
   expectMode("light");
   expect(
@@ -89,7 +94,7 @@ it("keeps Graphite dark across storage and system events and restores the underl
       }),
     );
   });
-  expectMode("dark");
+  expectMode("light");
   expect(localStorage.getItem("theme")).toBe("system");
   expect(screen.getByRole("textbox")).toBe(draft);
   expect(draft).toHaveValue("Still editing");
@@ -102,13 +107,13 @@ it("supports in-memory theme and palette choices when storage is denied", () => 
     });
   }
   page();
-  expectMode("dark");
-  fireEvent.click(screen.getByRole("button", { name: "Monochrome" }));
-  fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
   expectMode("light");
-  fireEvent.click(screen.getByRole("button", { name: "Graphite" }));
+  fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expectMode("dark");
   fireEvent.click(screen.getByRole("button", { name: "Monochrome" }));
+  expectMode("dark");
+  fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
+  fireEvent.click(screen.getByRole("button", { name: "Graphite" }));
   expectMode("light");
   act(() => window.dispatchEvent(new StorageEvent("storage", { key: null })));
 });

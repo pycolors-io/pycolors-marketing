@@ -58,6 +58,11 @@
 .heroActions .homeAssistant:hover {
   background: var(--surface-muted);
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .intro {
+    --docs-card: var(--card);
+  }
+}
 .quickstart > div {
   margin: 0;
   padding: 0;

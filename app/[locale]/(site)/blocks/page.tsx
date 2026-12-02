@@ -432,6 +432,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
           breadcrumb={<MarketingBreadcrumb route="/blocks" />}
         />
         <PageHero
+          data-graphite-intro
           className={`${styles.heroFrame} ${styles.splitHero} ${styles.blocksHero}`}
           background={<BlocksComposition />}
           variant="compact"
@@ -466,6 +467,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
         />
 
         <div
+          data-graphite-panel
           className={`mt-10 grid gap-4 md:grid-cols-3 ${styles.proofCards} ${styles.blocksProof}`}
         >
           {proofItems.map((item) => (

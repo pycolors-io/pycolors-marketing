@@ -30,6 +30,16 @@
   font-family: var(--font-sans);
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .heroCopy[data-graphite-intro] {
+    --starter-pro-ink: var(--foreground);
+    --starter-pro-copy: var(--muted-foreground);
+    --starter-pro-action: var(--primary);
+    --starter-pro-action-hover: var(--brand-primary-hover);
+  }
+}
+
 /* PyColors actions sit beside an apricot, orchid and golden artwork palette. */
 :global(html[data-site-palette="pycolors"]:not(.dark)) .productPage,
 :global(html[data-site-palette="pycolors"]:not(.dark))
@@ -4836,7 +4846,17 @@
 
 .sectionNavLink[aria-current="location"] .sectionNavIndex {
   opacity: 1;
-  color: var(--primary);
+  color: var(--graphite-selected-ink, var(--primary));
+}
+
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .productPage
+    .sectionNavLink[aria-current="location"] {
+    border-color: var(--graphite-selected-border);
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+  }
 }
 
 .productPage .sectionNavLink:focus-visible {

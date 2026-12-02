@@ -35,11 +35,12 @@ afterEach(() => {
 });
 
 describe("site palette preference", () => {
-  it("explains the fixed Graphite appearance and exposes the saved mode after switching palettes", () => {
+  it("exposes the saved mode with Graphite and keeps the mode independent of the selected palette", () => {
     render(<FooterAppearance />);
     const palette = screen.getByRole("group", { name: "Site palette" });
-    expect(screen.getByText("Graphite uses dark mode.")).toBeVisible();
-    expect(screen.queryByRole("group", { name: "Color theme" })).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "System theme", pressed: true }),
+    ).toBeVisible();
     const violet = within(palette).getByRole("button", { name: "PyColors" });
     const monochrome = within(palette).getByRole("button", {
       name: "Monochrome",
@@ -97,11 +98,11 @@ describe("site palette preference", () => {
 
   it("keeps controls stable during server rendering without accessing storage", () => {
     const read = vi.spyOn(Storage.prototype, "getItem");
-    const html = renderToString(<FooterPalette />);
+    const html = renderToString(<FooterAppearance />);
     const container = document.createElement("div");
     container.innerHTML = html;
     const buttons = container.querySelectorAll("button");
-    expect(buttons).toHaveLength(3);
+    expect(buttons).toHaveLength(6);
     for (const button of buttons) {
       expect(button).toHaveAttribute("disabled");
       expect(button).toHaveAttribute("aria-pressed", "false");

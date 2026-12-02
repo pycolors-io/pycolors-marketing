@@ -54,8 +54,9 @@ export default function PurchaseSupportPage() {
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
       <Container className="marketing-page-intro pb-16 pt-24 sm:pb-24 sm:pt-28">
-        <div className={styles.heroLayout}>
+        <div className={styles.heroLayout} data-graphite-split>
           <PageHero
+            data-graphite-ink
             variant="compact"
             align="left"
             className={styles.hero}
@@ -80,6 +81,7 @@ export default function PurchaseSupportPage() {
             }
           />
           <nav
+            data-graphite-panel
             aria-label={tSite("Purchase support topics")}
             className={styles.topicNav}
           >

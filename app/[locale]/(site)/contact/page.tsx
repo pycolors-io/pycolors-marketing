@@ -84,8 +84,9 @@ export default async function ContactPage({
           className={`marketing-page-intro ${heroSurface.surface}`}
         >
           <MarketingBreadcrumb route="/contact" />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               contentClassName="mx-0 max-w-4xl"
@@ -98,7 +99,11 @@ export default async function ContactPage({
                 "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
               )}
             />
-            <div className={styles.heroArtwork} aria-hidden="true">
+            <div
+              data-graphite-panel="surface"
+              className={styles.heroArtwork}
+              aria-hidden="true"
+            >
               <div className={styles.artworkOrbit} />
               <div className={styles.artworkEnvelope}>
                 <Mail strokeWidth={1.1} />

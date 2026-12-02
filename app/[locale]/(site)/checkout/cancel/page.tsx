@@ -35,33 +35,35 @@ export default function CheckoutCancelPage() {
         page="/checkout/cancel"
       />
       <Container className="pb-16 pt-28 sm:pb-24 sm:pt-32">
-        <PageHero
-          variant="compact"
-          align="left"
-          className={styles.hero}
-          contentClassName="mx-0"
-          badges={[
-            {
-              label: "Payment status unverified",
-              icon: <CircleHelp className="size-3.5" aria-hidden="true" />,
-            },
-          ]}
-          title={tSite("Checkout interrupted.")}
-          description={tSite(
-            "This page cannot confirm whether a payment went through. If you already attempted a payment, check your purchase email or contact support before paying again.",
-          )}
-        />
-
-        <div className={styles.statusNote}>
-          <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-          <p>
-            {tSite(
-              "Opening this page does not cancel a payment or change an existing order.",
+        <div data-graphite-intro>
+          <PageHero
+            variant="compact"
+            align="left"
+            className={styles.hero}
+            contentClassName="mx-0"
+            badges={[
+              {
+                label: "Payment status unverified",
+                icon: <CircleHelp className="size-3.5" aria-hidden="true" />,
+              },
+            ]}
+            title={tSite("Checkout interrupted.")}
+            description={tSite(
+              "This page cannot confirm whether a payment went through. If you already attempted a payment, check your purchase email or contact support before paying again.",
             )}
-          </p>
-        </div>
+          />
 
+          <div className={styles.statusNote}>
+            <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+            <p>
+              {tSite(
+                "Opening this page does not cancel a payment or change an existing order.",
+              )}
+            </p>
+          </div>
+        </div>
         <section
+          data-graphite-panel="surface"
           aria-labelledby="checkout-next-steps-heading"
           className={styles.nextSteps}
         >

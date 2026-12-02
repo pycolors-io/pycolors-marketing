@@ -78,7 +78,7 @@ export function NoResults() {
           active="components"
           breadcrumb={<MarketingBreadcrumb route="/ui/components" />}
         />
-        <header className={styles.intro} data-graphite-grid>
+        <header data-graphite-intro className={styles.intro} data-graphite-grid>
           <div className={styles.overview}>
             <PageHero
               align="left"

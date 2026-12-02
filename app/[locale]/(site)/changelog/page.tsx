@@ -2679,6 +2679,7 @@ export default function ChangelogPage() {
 
             <div className={styles.heroLayout}>
               <PageHero
+                data-graphite-intro
                 variant="compact"
                 align="center"
                 className={resourceStyles.hero}
@@ -2708,6 +2709,7 @@ export default function ChangelogPage() {
                 }
               />
               <aside
+                data-graphite-panel
                 aria-label={tSite("About this changelog")}
                 className={cn(styles.heroNote, resourceStyles.panel)}
                 data-resource-tone="plain"

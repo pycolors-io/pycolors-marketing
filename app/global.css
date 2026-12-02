@@ -7,6 +7,7 @@
 @import "./appearance-fonts.css";
 @import "./site-palettes.css";
 @import "./graphite-grid.css";
+@import "./graphite-overlap.css";
 
 /* ==========================================================================
    Fonts
@@ -130,21 +131,86 @@
 
 /* App-owned Graphite surfaces. Product images keep their original colors. */
 :root[data-site-palette="graphite"] {
+  --background: #f5f6fa;
+  --foreground: #202431;
+  --card: #ffffff;
+  --muted: #e9ecf3;
+  --muted-foreground: #505a6c;
+  --primary: #57438a;
+  --primary-foreground: #ffffff;
+  --graphite-action-hover: #45336f;
+  --accent: #e5e4f1;
+  --border: #c9cfdb;
+  --border-subtle: #dce0e9;
+  --border-strong: #788295;
+  --ring: #654c98;
+  --graphite-selected-surface: #ece6f9;
+  --graphite-selected-ink: #49356e;
+  --graphite-selected-border: #8b74ad;
+  --graphite-mark-violet: #ddd1f5;
+  --graphite-mark-blue: #cfe0fa;
+  --graphite-mark-teal: #c3e6df;
+}
+
+@utility graphite-dark-palette {
   --background: #0a0a0a;
   --foreground: #f5f5f5;
-  --card: #151515;
-  --muted: #1d1d1f;
-  --muted-foreground: #aaa9af;
-  --primary: #ededed;
-  --primary-foreground: #171717;
-  --accent: #272729;
-  --border: #333335;
-  --border-subtle: #252527;
-  --border-strong: #74747a;
+  --card: #171717;
+  --muted: #262626;
+  --muted-foreground: #b3b3b3;
+  --surface: color-mix(in srgb, var(--muted) 40%, var(--background));
+  --primary: #c4b5fd;
+  --primary-foreground: #20192f;
+  --graphite-action-hover: #d3c7ff;
+  --accent: var(--muted);
+  --border: #2e2e2e;
+  --border-subtle: #242424;
+  --border-strong: #888888;
   --ring: #b69af7;
+  --graphite-selected-surface: #312a45;
+  --graphite-selected-ink: #e2d9ff;
+  --graphite-selected-border: #8e7ab9;
   --graphite-mark-violet: #441c82;
   --graphite-mark-blue: #1c407a;
   --graphite-mark-teal: #11534e;
+}
+
+:root[data-site-palette="graphite"].dark {
+  @apply graphite-dark-palette;
+}
+
+@media screen and (forced-colors: none) {
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is(
+      [data-home-hero],
+      [data-graphite-dark-hero],
+      [data-graphite-intro],
+      [data-graphite-ink]
+    ) {
+    @apply graphite-dark-palette;
+    --brand-primary-hover: var(--graphite-action-hover);
+    --graphite-action-fill: var(--primary);
+    --graphite-action-ink: var(--primary-foreground);
+    --surface-muted: var(--muted);
+  }
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is([data-graphite-intro], [data-graphite-ink]) {
+    --brand-primary: var(--primary);
+    --card-foreground: var(--foreground);
+    --surface-foreground: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --color-fd-foreground: var(--foreground);
+    --color-fd-muted-foreground: var(--muted-foreground);
+  }
+}
+
+:root[data-site-palette="graphite"] {
+  /* Keep the same action colors inside panels with local primary roles. */
+  --graphite-action-fill: var(--primary);
+  --graphite-action-ink: var(--primary-foreground);
+  --brand-primary-hover: var(--graphite-action-hover);
   --card-foreground: var(--foreground);
   --surface: var(--card);
   --surface-elevated: var(--card);

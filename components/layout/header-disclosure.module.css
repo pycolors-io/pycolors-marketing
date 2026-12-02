@@ -64,6 +64,14 @@
   color: var(--foreground);
 }
 
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .primaryLink:is([data-active="true"], [aria-current="page"]) {
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+  }
+}
+
 .headerActions {
   gap: 0.375rem;
 }

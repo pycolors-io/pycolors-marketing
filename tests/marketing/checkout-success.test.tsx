@@ -75,6 +75,11 @@ describe("Checkout success", () => {
     expect(screen.queryByText("Payment received")).not.toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
     expectUnconfirmed();
+    const recoveryLink = screen.getByRole("link", {
+      name: "Recover purchase access",
+    });
+    expect(recoveryLink.closest("[data-graphite-panel]")).toBeInTheDocument();
+    expect(recoveryLink.closest("[data-graphite-intro]")).toBeNull();
   });
 
   it.each(["", "   ", [sessionId, "cs_test_other"]])(
@@ -97,6 +102,9 @@ describe("Checkout success", () => {
       "Your payment is confirmed.",
     );
     expect(screen.getByText("€199.00")).toBeInTheDocument();
+    const receipt = screen.getByRole("region", { name: "Checkout details" });
+    expect(receipt).toHaveAttribute("data-graphite-panel");
+    expect(receipt.closest("[data-graphite-ink]")).toBeNull();
     expect(
       screen.getByRole("link", { name: "Contact support" }),
     ).toHaveAttribute("href", "/orders/support");

@@ -232,8 +232,10 @@ export default function NaAiTemplatePage() {
             heroSurface.surface,
           )}
           data-hero-surface="diffuse"
+          data-graphite-split
         >
           <PageHero
+            data-graphite-ink
             className={styles.heroIntro}
             variant="compact"
             align="left"
@@ -287,6 +289,7 @@ export default function NaAiTemplatePage() {
             }
           />
           <aside
+            data-graphite-panel
             aria-label={tSite("Purchase NA-AI Landing")}
             className={cn(
               "rounded-[5px] border border-border-subtle p-5 sm:p-6",

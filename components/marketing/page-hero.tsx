@@ -12,6 +12,9 @@ type PageHeroBadge = {
 };
 
 export type PageHeroProps = {
+  "data-graphite-ink"?: boolean;
+  "data-graphite-intro"?: boolean | "inset";
+  "data-graphite-panel"?: boolean | "surface" | "inset";
   /** Compact, undecorated introduction for content-led company/trust pages. */
   variant?: "default" | "compact";
   /** Keep an established hero composition outside shared editorial refinements. */
@@ -81,6 +84,7 @@ export function PageHero({
   extraClassName,
   align = "center",
   maxWidth = "4xl",
+  ...surfaceAttributes
 }: PageHeroProps) {
   const tSite = useCopy();
 
@@ -90,6 +94,7 @@ export function PageHero({
 
   return (
     <section
+      {...surfaceAttributes}
       data-hero-composition={composition}
       className={cn(
         "relative",

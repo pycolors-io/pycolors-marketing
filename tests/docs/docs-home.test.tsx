@@ -179,6 +179,9 @@ describe("documentation home", () => {
     const setup = within(hero).getByRole("region", {
       name: "Choose your quick start",
     });
+    expect(hero).toHaveAttribute("data-graphite-split", "inset");
+    expect(setup).toHaveAttribute("data-graphite-panel", "inset");
+    expect(setup.closest("[data-graphite-ink]")).toBeNull();
     expect(within(setup).getByRole("tabpanel")).toHaveTextContent(
       "pnpm add @pycolors/ui",
     );

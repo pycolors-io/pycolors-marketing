@@ -88,6 +88,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <JsonLd id="article-jsonld" data={generateArticleJsonLd(post)} />
         <div
           className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+          data-graphite-intro
           data-hero-surface="diffuse"
         >
           <Breadcrumb
@@ -110,6 +111,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           />
         </div>
         <div
+          data-graphite-panel="surface"
           className={`grid items-start gap-8 pt-8 sm:pt-10 ${toc.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 xl:gap-20" : "max-w-4xl"}`}
         >
           {toc.length > 0 ? (

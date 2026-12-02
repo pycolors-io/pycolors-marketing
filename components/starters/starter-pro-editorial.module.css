@@ -702,6 +702,22 @@
     --pro-offer-muted: var(--muted-foreground);
     --pro-offer-border: var(--border);
   }
+  :global(html[data-site-palette="graphite"])
+    .page[data-pro-editorial][data-starter-product]
+    :is([data-pro-hero], [data-pro-offer], [data-pro-closing])
+    :global(.site-primary-action) {
+    border-color: var(--graphite-action-fill);
+    background: var(--graphite-action-fill);
+    color: var(--graphite-action-ink);
+  }
+  :global(html[data-site-palette="graphite"])
+    .page[data-pro-editorial][data-starter-product]
+    :is([data-pro-hero], [data-pro-offer], [data-pro-closing])
+    :global(.site-primary-action):enabled:hover {
+    border-color: var(--graphite-action-hover);
+    background: var(--graphite-action-hover);
+    color: var(--graphite-action-ink);
+  }
   :global(html[data-site-palette="monochrome"])
     .page[data-pro-editorial][data-starter-product] {
     --pro-hero-background: radial-gradient(

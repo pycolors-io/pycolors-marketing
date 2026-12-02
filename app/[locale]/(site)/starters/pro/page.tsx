@@ -721,6 +721,7 @@ export default function StarterProPage() {
           <MarketingBreadcrumb route="/starters/pro" />
           <div className={styles.heroGrid} data-pro-hero-layout>
             <PageHero
+              data-graphite-intro
               variant="compact"
               align="center"
               maxWidth="4xl"
@@ -775,6 +776,7 @@ export default function StarterProPage() {
             <div
               className={`${styles.heroVisual} ${effects.visual}`}
               data-pro-hero-visual
+              data-graphite-panel
             >
               <div
                 className={styles.heroArtwork}

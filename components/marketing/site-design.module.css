@@ -35,10 +35,10 @@
   --marketing-panel-radius: 1.1rem;
   --marketing-card-radius: 0.85rem;
   --marketing-canvas: var(--surface-muted);
-  --marketing-graphite: #151515;
-  --marketing-graphite-ink: #f5f5f5;
-  --marketing-cobalt: #202022;
-  --marketing-cobalt-ink: #fafafa;
+  --marketing-graphite: var(--card);
+  --marketing-graphite-ink: var(--foreground);
+  --marketing-cobalt: var(--accent);
+  --marketing-cobalt-ink: var(--foreground);
   --marketing-lilac: var(--muted);
   --marketing-peach: var(--card);
   --marketing-gold: var(--surface-muted);

@@ -39,10 +39,9 @@ describe("locale root document", () => {
         );
       });
       expect(frame.contentDocument!.documentElement.lang).toBe("fr");
-      expect(frame.contentDocument!.documentElement).toHaveClass("dark");
-      expect(frame.contentDocument!.documentElement.style.colorScheme).toBe(
-        "dark",
-      );
+      expect(frame.contentDocument!.documentElement).toHaveClass("font-geist");
+      expect(frame.contentDocument!.documentElement).not.toHaveClass("dark");
+      expect(frame.contentDocument!.documentElement.style.colorScheme).toBe("");
       expect(frame.contentDocument!.documentElement.dataset.sitePalette).toBe(
         "graphite",
       );

@@ -466,10 +466,48 @@
   background: currentColor;
   opacity: 0.6;
 }
-:global(html[data-site-palette="graphite"]) .page .deliveryPanel {
-  --background: #151515;
-  border: 1px solid #343434;
-  background: var(--background);
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .page .heroAction {
+    background: var(--marketing-action-fill);
+    color: var(--marketing-action-ink);
+  }
+  :global(html[data-site-palette="graphite"]) .page .heroAction:hover {
+    background: var(--marketing-action-hover);
+  }
+  :global(html[data-site-palette="graphite"]) .page .purchasePanel {
+    --primary: var(--marketing-action-fill);
+    --primary-foreground: var(--marketing-action-ink);
+    --background: var(--marketing-graphite);
+  }
+  :global(html[data-site-palette="graphite"]) .page .deliveryPanel {
+    --background: var(--marketing-graphite);
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .page
+    :is(
+      .purchasePanel,
+      .deliveryPanel,
+      .includedCard:nth-child(2),
+      .sourcePanel > div:first-child
+    ) {
+    --background: var(--card);
+    --foreground: var(--surface-foreground);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .deliveryPanel ol,
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .deliveryPanel
+    .stepNumber {
+    border-color: var(--border);
+    background: var(--card);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .deliveryPanel
+    > div:last-child {
+    background: var(--surface-muted);
+  }
 }
 
 :global(html[data-site-palette="monochrome"]) .page .deliveryPanel {

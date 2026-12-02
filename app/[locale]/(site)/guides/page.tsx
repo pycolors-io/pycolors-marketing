@@ -184,6 +184,7 @@ export default function GuidesPage() {
           <MarketingBreadcrumb route="/guides" />
           <div className={styles.heroLayout}>
             <PageHero
+              data-graphite-intro
               className={`${styles.heroCopy} ${resourceStyles.hero}`}
               variant="compact"
               align="center"
@@ -232,6 +233,7 @@ export default function GuidesPage() {
               }
             />
             <Link
+              data-graphite-panel
               href="/guides/production-ready-saas-starter"
               aria-labelledby="recommended-guide-title"
               aria-describedby="recommended-guide-summary"

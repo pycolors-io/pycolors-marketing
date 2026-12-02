@@ -893,6 +893,17 @@
     --background: #121215;
     --primary-foreground: #121215;
   }
+  :global(html[data-site-palette="monochrome"].dark) .page .sourceComparison {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #171717;
+    --muted-foreground: #525252;
+    --border-subtle: #d4d4d4;
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --ring: var(--foreground);
+    --pricing-table-emphasis: var(--surface-muted);
+  }
   :global(html[data-site-palette="graphite"])
     .page
     :is(

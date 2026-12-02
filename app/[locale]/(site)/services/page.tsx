@@ -206,8 +206,9 @@ export default function ServicesPage() {
         data-hero-surface="diffuse"
       >
         <MarketingBreadcrumb route="/services" />
-        <div className={styles.hero}>
+        <div className={styles.hero} data-graphite-split>
           <PageHero
+            data-graphite-ink
             className={`${styles.heroCopy} ${resourceStyles.hero}`}
             variant="compact"
             align="center"
@@ -239,6 +240,7 @@ export default function ServicesPage() {
             }
           />
           <aside
+            data-graphite-panel
             data-resource-tone="plain"
             className={`${styles.serviceBrief} ${resourceStyles.panel}`}
             aria-labelledby="services-brief-title"

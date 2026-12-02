@@ -25,13 +25,11 @@
   }
   root.dataset.sitePalette = palette;
   const resolved =
-    palette === "graphite"
-      ? "dark"
-      : theme === "light" || theme === "dark"
-        ? theme
-        : globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+    theme === "light" || theme === "dark"
+      ? theme
+      : globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
   root.classList.remove("light", "dark");
   root.classList.add(resolved);
   root.style.colorScheme = resolved;

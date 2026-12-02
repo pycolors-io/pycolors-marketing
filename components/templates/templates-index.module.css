@@ -146,7 +146,7 @@
   background: var(--accent);
 }
 .catalog .mainButton:hover {
-  background: white;
+  background: var(--graphite-action-hover, white);
 }
 .catalog :where(a, button, summary):focus-visible,
 .collection:focus-visible {

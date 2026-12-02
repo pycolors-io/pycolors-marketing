@@ -31,7 +31,9 @@ export function ArticleHeader({
 }: ArticleHeaderProps) {
   const tSite = useCopy();
   const heading = tSite(title);
-  const topics = tags.filter(Boolean).map((tag) => RegExp.escape(tSite(tag)));
+  const topics = tags
+    .filter(Boolean)
+    .map((tag) => tSite(tag).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const topic = topics.length
     ? heading.match(
         new RegExp(

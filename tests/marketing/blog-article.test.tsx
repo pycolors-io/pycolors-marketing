@@ -92,6 +92,28 @@ async function renderPage() {
 }
 
 describe("blog article reading layout", () => {
+  it("highlights the first standalone literal tag when RegExp.escape is unavailable", async () => {
+    vi.stubGlobal(
+      "RegExp",
+      Object.assign(class extends RegExp {}, { escape: undefined }),
+    );
+    const current = articles[1]!;
+    const title = "NextXjs, éSVG, SVG2 et NEXT.JS avec C++";
+    const article = {
+      ...current,
+      data: { ...current.data, title, tags: ["SVG", "C++", "Next.js"] },
+    };
+    getPages.mockReturnValue([article]);
+    getPage.mockReturnValue(article);
+
+    await renderPage();
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toBe(title);
+    expect(heading.querySelector("[data-graphite-mark]")?.textContent).toBe(
+      "NEXT.JS",
+    );
+  });
+
   it("keeps a single skip target and article title, source content, tags and author details", async () => {
     await renderPage();
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");

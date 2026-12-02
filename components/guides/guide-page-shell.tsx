@@ -55,7 +55,7 @@ export function GuidePageShell({
       className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
       data-resource-page="guide"
     >
-      <MarketingHeroBand tone="warm">
+      <MarketingHeroBand tone="warm" data-graphite-intro>
         <Container className={styles.heroContainer}>
           <Breadcrumb className={`${styles.breadcrumb} mb-8`} items={items} />
           <header className={`${styles.heroHeader} ${resourceStyles.hero}`}>
@@ -102,7 +102,10 @@ export function GuidePageShell({
         </Container>
       </MarketingHeroBand>
       <Container className={styles.contentContainer}>
-        <div className="grid items-start gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 xl:gap-20">
+        <div
+          data-graphite-panel="surface"
+          className="grid items-start gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 xl:gap-20"
+        >
           <aside className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
             <OnThisPageInline
               items={toc.map((item) => ({ ...item, label: tSite(item.label) }))}

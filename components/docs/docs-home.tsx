@@ -38,8 +38,12 @@ export function DocsHome({ children }: Readonly<{ children: ReactNode }>) {
 export function DocsHomeHero({ children }: Readonly<{ children?: ReactNode }>) {
   const tSite = useCopy();
   return (
-    <header className={styles.hero} data-graphite-grid>
-      <div className={styles.intro}>
+    <header
+      className={styles.hero}
+      data-graphite-split="inset"
+      data-graphite-grid
+    >
+      <div className={styles.intro} data-graphite-ink>
         <p className={styles.eyebrow}>{tSite("PyColors Documentation")}</p>
         <h1>
           <GraphiteTitle phrase="PyColors" tone="teal">
@@ -70,6 +74,7 @@ export function DocsHomeQuickstart({
   return (
     <section
       id="choose-your-quick-start"
+      data-graphite-panel="inset"
       className={styles.quickstart}
       aria-label={tSite("Choose your quick start")}
     >

@@ -115,7 +115,8 @@
   border-radius: var(--marketing-card-radius, 1.5rem);
 }
 
-.foundationCard:nth-child(2) {
+:where(:global(html.dark), :global(html:not([data-site-palette="graphite"])))
+  .foundationCard:nth-child(2) {
   --background: #17181d;
   --foreground: #fff;
   --muted-foreground: #c8c8d0;

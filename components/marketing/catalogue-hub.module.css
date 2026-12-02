@@ -947,6 +947,8 @@
   --blocks-gallery-surface: var(--card);
 }
 :global(html[data-site-palette="graphite"]) .blocksPage .blocksHero {
+  /* The proof cards form one compact row on desktop. */
+  --graphite-overlap: 5rem;
   --primary: inherit;
   --primary-foreground: inherit;
 }

@@ -63,6 +63,7 @@ export default async function ProjectsPackPage() {
           ]}
         />
         <PageHero
+          data-graphite-intro
           variant="compact"
           align="center"
           className={styles.packHero}
@@ -93,6 +94,7 @@ export default async function ProjectsPackPage() {
           }
         />
         <MarketingSectionShell
+          data-graphite-panel="surface"
           id="preview"
           spacing="compact"
           aria-labelledby="pack-preview"

@@ -57,6 +57,7 @@ export default function RecoverOrderPage() {
           {tSite("Purchase support")}
         </Link>
         <PageHero
+          data-graphite-intro
           variant="compact"
           align="left"
           className={styles.hero}
@@ -81,7 +82,7 @@ export default function RecoverOrderPage() {
           }
         />
 
-        <div className={styles.workspace}>
+        <div className={styles.workspace} data-graphite-panel="surface">
           <PurchaseRecoveryForm />
 
           <div className={styles.guidance}>

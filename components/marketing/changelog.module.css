@@ -38,6 +38,11 @@
   gap: 2.5rem;
 }
 
+.heroLayout > [data-graphite-intro] {
+  /* The release note becomes a short horizontal card on wide screens. */
+  --graphite-overlap: clamp(5rem, 11vw, 8rem);
+}
+
 .heroNote {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

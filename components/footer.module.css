@@ -724,9 +724,22 @@
     --invitation-line: #655b80;
     background: linear-gradient(130deg, #45226e, #183b68);
   }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .promotion
+    .invitation {
+    --background: var(--card);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --ring: inherit;
+    --border: inherit;
+    --border-subtle: inherit;
+    --footer-action-fill: var(--graphite-action-fill);
+    --footer-action-ink: var(--graphite-action-ink);
+    --marketing-action-hover: var(--graphite-action-hover);
+  }
 }
 
-/* Footer roles stay local: light in PyColors light, dark in dark or Monochrome. */
+/* The shared footer follows appearance in Graphite and PyColors. */
 @media (forced-colors: none) {
   .footer.publicFooter {
     --footer-surface: #ffffff;

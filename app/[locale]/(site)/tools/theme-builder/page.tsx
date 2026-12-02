@@ -87,8 +87,8 @@ export default function ThemeBuilderPage() {
             active="themes"
             breadcrumb={<MarketingBreadcrumb route="/tools/theme-builder" />}
           />
-          <div className={hero.grid}>
-            <div>
+          <div data-graphite-split className={hero.grid}>
+            <div data-graphite-ink>
               <PageHero
                 className={styles.themeImmersiveHero}
                 variant="compact"
@@ -121,6 +121,7 @@ export default function ThemeBuilderPage() {
               </div>
             </div>
             <figure
+              data-graphite-panel
               className={hero.specimen}
               aria-labelledby="sample-scales-title"
             >

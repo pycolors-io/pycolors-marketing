@@ -6,6 +6,8 @@ type MarketingHeroBandProps = Readonly<{
   children: ReactNode;
   tone?: "cool" | "warm";
   className?: string;
+  "data-graphite-intro"?: boolean | "inset";
+  "data-graphite-split"?: boolean | "inset";
 }>;
 
 /** A full-width atmosphere around server-rendered, caller-owned hero content. */
@@ -13,9 +15,11 @@ export function MarketingHeroBand({
   children,
   tone = "cool",
   className,
+  ...surfaceAttributes
 }: MarketingHeroBandProps) {
   return (
     <div
+      {...surfaceAttributes}
       className={cn(styles.band, className)}
       data-marketing-hero={tone}
       data-hero-surface="diffuse"

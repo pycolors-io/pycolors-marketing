@@ -212,7 +212,7 @@ export default async function UiProPage() {
           aria-label={projectsCatalogProduct.range}
           data-hero-surface="diffuse"
         >
-          <div className={styles.heroIntro}>
+          <div className={styles.heroIntro} data-graphite-dark-hero>
             <PageHero
               variant="compact"
               align="left"

@@ -460,7 +460,16 @@ describe("marketing footer", () => {
     const container = document.createElement("div");
     container.innerHTML = html;
     const buttons = container.querySelectorAll("button");
-    expect(buttons).toHaveLength(3);
+    expect(
+      Array.from(buttons, (button) => button.getAttribute("aria-label")),
+    ).toEqual([
+      "Graphite",
+      "PyColors",
+      "Monochrome",
+      "Light theme",
+      "Dark theme",
+      "System theme",
+    ]);
     for (const button of buttons) {
       expect(button).toHaveAttribute("disabled");
       expect(button).toHaveAttribute("aria-pressed", "false");

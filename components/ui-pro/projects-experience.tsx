@@ -124,7 +124,9 @@ export function ProjectsExperience({
   priority = false,
   frameTitle,
   catalogId,
+  "data-graphite-panel": graphitePanel,
 }: {
+  "data-graphite-panel"?: boolean;
   demoOrigin: string | null;
   version?: string;
   component?: string;
@@ -178,6 +180,7 @@ export function ProjectsExperience({
       <div
         id={inline ? undefined : "code"}
         ref={section}
+        data-graphite-panel={graphitePanel}
         className={styles.studio}
       >
         <ProjectsDemoStage
@@ -211,6 +214,7 @@ export function ProjectsExperience({
     <div
       id={inline ? undefined : "code"}
       ref={section}
+      data-graphite-panel={graphitePanel}
       className={styles.studio}
     >
       <Tabs value={tab} onValueChange={showPanel}>

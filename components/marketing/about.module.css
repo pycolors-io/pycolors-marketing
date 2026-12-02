@@ -314,6 +314,11 @@
   letter-spacing: -0.065em;
   color: color-mix(in srgb, var(--foreground) 40%, var(--background));
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .principleNumber {
+    color: var(--muted-foreground);
+  }
+}
 .principle:nth-child(2) {
   --background: var(--marketing-peach, var(--surface-muted));
   --foreground: var(--marketing-peach-ink, var(--surface-foreground));
@@ -492,7 +497,9 @@
   margin-top: 1rem;
 }
 
-.page :is(.purposeHeading, .principle:nth-child(2), .cta) {
+:global(:where(html.dark, html:not([data-site-palette="graphite"])))
+  .page
+  :is(.purposeHeading, .principle:nth-child(2), .cta) {
   --background: #000;
   --foreground: #fff;
   --card-foreground: #fff;

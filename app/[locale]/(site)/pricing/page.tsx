@@ -341,50 +341,53 @@ export default function PricingPage() {
         data-pricing-page
       >
         <MarketingBreadcrumb route="/pricing" />
-        <div className={heroSurface.surface} data-hero-surface="diffuse">
-          <PageHero
-            variant="compact"
-            maxWidth="5xl"
-            align="center"
-            contentClassName={styles.heroContent}
-            badges={[{ label: "Pricing", variant: "outline" }]}
-            title={tSite("One foundation. Your next product.")}
-            titleAccent={tSite("next product")}
-            titleTone="blue"
-            description={tSite(
-              "Choose Web, native Mobile, or both. Get the source code, keep control of your application, and build on a connected foundation.",
-            )}
-            className={`${styles.heroPanel} pb-10 sm:pb-12`}
-          />
+        <div data-graphite-intro>
+          <div className={heroSurface.surface} data-hero-surface="diffuse">
+            <PageHero
+              variant="compact"
+              maxWidth="5xl"
+              align="center"
+              contentClassName={styles.heroContent}
+              badges={[{ label: "Pricing", variant: "outline" }]}
+              title={tSite("One foundation. Your next product.")}
+              titleAccent={tSite("next product")}
+              titleTone="blue"
+              description={tSite(
+                "Choose Web, native Mobile, or both. Get the source code, keep control of your application, and build on a connected foundation.",
+              )}
+              className={`${styles.heroPanel} pb-10 sm:pb-12`}
+            />
+          </div>
+
+          <nav
+            aria-label={tSite("Pricing sections")}
+            className={`${styles.sectionNav} mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 py-3 text-sm`}
+          >
+            {[
+              ["#pricing-offers", "Starter Pro"],
+              ["#source-licences", "Compare source licences"],
+              ["#other-products", "Other starting points"],
+              ["#ui-pro-projects", "PyColors UI Pro"],
+              ["#pricing-preview", "Product preview"],
+              ["#implementation", "Services"],
+              ["#pricing-faq", "FAQ"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                className={cn(
+                  "inline-flex min-h-9 items-center text-muted-foreground hover:text-foreground",
+                  focusRing,
+                )}
+              >
+                {tSite(label)}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <nav
-          aria-label={tSite("Pricing sections")}
-          className={`${styles.sectionNav} mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 py-3 text-sm`}
-        >
-          {[
-            ["#pricing-offers", "Starter Pro"],
-            ["#source-licences", "Compare source licences"],
-            ["#other-products", "Other starting points"],
-            ["#ui-pro-projects", "PyColors UI Pro"],
-            ["#pricing-preview", "Product preview"],
-            ["#implementation", "Services"],
-            ["#pricing-faq", "FAQ"],
-          ].map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              className={cn(
-                "inline-flex min-h-9 items-center text-muted-foreground hover:text-foreground",
-                focusRing,
-              )}
-            >
-              {tSite(label)}
-            </a>
-          ))}
-        </nav>
-
         <section
+          data-graphite-panel="surface"
           id="pricing-offers"
           aria-label={tSite("Choose a PyColors product")}
           className={styles.sourceOffers}

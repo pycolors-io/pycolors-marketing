@@ -193,8 +193,12 @@ export default function UiPage() {
           breadcrumb={<MarketingBreadcrumb route="/ui" />}
         />
       </Container>
-      <Container className={styles.uiHeroWorkbench} data-graphite-grid>
-        <div className={styles.uiIntroduction}>
+      <Container
+        data-graphite-split
+        className={styles.uiHeroWorkbench}
+        data-graphite-grid
+      >
+        <div data-graphite-ink className={styles.uiIntroduction}>
           <div className={styles.uiPackageMeta}>
             <a
               href="https://www.npmjs.com/package/@pycolors/ui"

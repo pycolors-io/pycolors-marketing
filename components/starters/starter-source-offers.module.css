@@ -17,6 +17,10 @@
 .card[data-current] {
   border-color: color-mix(in srgb, var(--foreground) 35%, var(--border-subtle));
 }
+:global(html[data-site-palette="graphite"]) .card {
+  border-color: var(--border);
+  background: var(--card);
+}
 .visual {
   position: relative;
   height: clamp(11rem, 15vw, 13.5rem);
@@ -147,12 +151,15 @@
   line-height: 1.5;
 }
 .actions :global(.site-primary-action) {
-  border: 1px solid var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border: 1px solid var(--graphite-action-fill, var(--foreground));
+  background: var(--graphite-action-fill, var(--foreground));
+  color: var(--graphite-action-ink, var(--background));
 }
 .actions :global(.site-primary-action):not(:disabled):hover {
-  background: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  background: var(
+    --graphite-action-hover,
+    color-mix(in srgb, var(--foreground) 88%, var(--background))
+  );
 }
 .actions button:focus-visible {
   outline: 2px solid var(--ring);

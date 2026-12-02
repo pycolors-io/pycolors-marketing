@@ -249,7 +249,11 @@ export default async function CheckoutSuccessPage({
         {tSite(pageEvent)}
         <Card className={styles.unconfirmed}>
           <CircleHelp className={styles.unconfirmedIcon} aria-hidden="true" />
-          <CardHeader className="space-y-4 p-6 sm:p-8" data-graphite-grid>
+          <CardHeader
+            className="space-y-4 p-6 sm:p-8"
+            data-graphite-grid
+            data-graphite-intro="inset"
+          >
             <Badge variant="outline" className="w-fit">
               {tSite("Payment not confirmed")}
             </Badge>
@@ -260,7 +264,10 @@ export default async function CheckoutSuccessPage({
               {tSite(message.description)}
             </p>
           </CardHeader>
-          <CardContent className="space-y-6 px-6 pb-6 sm:px-8 sm:pb-8">
+          <CardContent
+            data-graphite-panel="inset"
+            className="space-y-6 px-6 pb-6 sm:px-8 sm:pb-8"
+          >
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {sessionId ? (
                 <Button className="site-primary-action" asChild>
@@ -313,8 +320,8 @@ export default async function CheckoutSuccessPage({
       className={`${containerClassName} ${styles.page}`}
     >
       {tSite(pageEvent)}
-      <div className={styles.hero}>
-        <header className={styles.intro} data-graphite-grid>
+      <div className={styles.hero} data-graphite-split>
+        <header className={styles.intro} data-graphite-grid data-graphite-ink>
           <span className={styles.confirmationMark}>
             <Check aria-hidden="true" />
           </span>
@@ -358,6 +365,7 @@ export default async function CheckoutSuccessPage({
         </header>
 
         <section
+          data-graphite-panel
           className={styles.receipt}
           aria-labelledby="checkout-details-heading"
         >

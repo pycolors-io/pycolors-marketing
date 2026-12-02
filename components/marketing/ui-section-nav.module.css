@@ -120,6 +120,20 @@
   flex-shrink: 0;
   color: var(--primary);
 }
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .item[aria-current="page"] {
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+  }
+  :global(html[data-site-palette="graphite"]) .item[aria-current="page"] svg {
+    color: currentColor;
+  }
+  :global(html[data-site-palette="graphite"])
+    .item[data-highlighted]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
 @media (max-width: 39.999rem) {
   .docs {
     width: 2.75rem;

@@ -101,7 +101,9 @@ export function BlockShowcaseTabs({
   preview,
   previewHref,
   source,
+  "data-graphite-panel": graphitePanel,
 }: Readonly<{
+  "data-graphite-panel"?: boolean;
   preview: ReactNode;
   previewHref: string;
   source: BlockSource;
@@ -230,7 +232,11 @@ export function BlockShowcaseTabs({
   );
 
   return (
-    <div ref={previewSurfaceRef} className={styles.showcase}>
+    <div
+      ref={previewSurfaceRef}
+      className={styles.showcase}
+      data-graphite-panel={graphitePanel}
+    >
       <style>{simulatedPreviewStyles}</style>
       <div className={styles.toolbar}>
         <div

@@ -23,8 +23,9 @@
   background: var(--surface-muted);
 }
 .access a[aria-current] {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--graphite-selected-surface, var(--foreground));
+  color: var(--graphite-selected-ink, var(--background));
+  box-shadow: inset 0 0 0 1px var(--graphite-selected-border, transparent);
 }
 .access a span {
   font-size: 0.75rem;

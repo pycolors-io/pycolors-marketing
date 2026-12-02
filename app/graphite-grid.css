@@ -14,6 +14,12 @@
           [data-graphite-grid]
         )
         *
+    ),
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is(
+      [data-graphite-dark-hero],
+      [data-graphite-intro],
+      [data-graphite-split]
     ) {
     position: relative;
     isolation: isolate;
@@ -38,10 +44,28 @@
     }
   }
 
+  /* In light mode the band that paints the black background owns the grid. */
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is([data-graphite-intro], [data-graphite-split])::after {
+    color: #f5f5f5;
+  }
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is([data-hero-surface], [data-graphite-grid]):has(
+      [data-graphite-intro],
+      [data-graphite-split]
+    )::after,
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is([data-graphite-intro], [data-graphite-split])
+    :is([data-hero-composition], [data-graphite-grid])::after {
+    content: none;
+  }
+
   /* Full-width bands and the home atmosphere already own the viewport edges.
      Inset the grid locally in split heroes, documentation and compact cards. */
   :root[data-site-palette="graphite"]
-    :is([data-hero-surface="diffuse"], [data-home-hero])::after {
+    :is([data-hero-surface="diffuse"], [data-home-hero])::after,
+  :root[data-site-palette="graphite"]:not(.dark)
+    [data-graphite-dark-hero]::after {
     inset-inline: calc(50% - 50vw);
   }
 }

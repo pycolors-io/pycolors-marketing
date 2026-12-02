@@ -264,8 +264,9 @@ export default function OpenSourcePage() {
               { label: "Open source", href: "/open-source" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               contentClassName="mx-0"
@@ -301,6 +302,7 @@ export default function OpenSourcePage() {
               }
             />
             <figure
+              data-graphite-panel
               className={styles.foundation}
               aria-labelledby="foundation-caption"
             >

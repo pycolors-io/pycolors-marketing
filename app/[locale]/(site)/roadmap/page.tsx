@@ -1281,6 +1281,7 @@ export default function RoadmapPage() {
           />
           <div className={styles.heroLayout}>
             <PageHero
+              data-graphite-intro
               variant="compact"
               align="center"
               className={resourceStyles.hero}
@@ -1312,6 +1313,7 @@ export default function RoadmapPage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-labelledby="roadmap-overview-heading"
               className={cn(styles.overview, resourceStyles.panel)}
               data-resource-tone="plain"

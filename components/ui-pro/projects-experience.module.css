@@ -65,9 +65,18 @@
   content: "";
 }
 
-:global(html[data-site-palette="graphite"]) .tab[data-state="active"]::after,
-:global(html[data-site-palette="graphite"]) .previewLabel::after {
-  background: var(--ring);
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    :is(.tab[data-state="active"], .previewLabel) {
+    color: var(--graphite-selected-ink);
+  }
+  :global(html[data-site-palette="graphite"])
+    .widths
+    button[aria-pressed="true"] {
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+    box-shadow: inset 0 0 0 1px var(--graphite-selected-border);
+  }
 }
 
 .tab svg,

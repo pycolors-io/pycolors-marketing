@@ -720,6 +720,24 @@
     display: none;
   }
 }
+
+/* On phones the scope and form take the place of the desktop illustration. */
+@media screen and (max-width: 39.999rem) and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .heroLayout[data-graphite-split] {
+    --graphite-split-tail: 0px;
+    border-image-outset: 0 100vw var(--graphite-overlap);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .layout[data-graphite-panel="mobile"] {
+    position: relative;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--site-radius-panel);
+    background: var(--card);
+  }
+}
 @media (forced-colors: active) {
   .briefVisual {
     display: none;

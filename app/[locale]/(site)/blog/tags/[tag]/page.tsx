@@ -118,6 +118,7 @@ export default async function BlogTagPage({ params }: PageProps) {
         <div className="relative min-w-0">
           <div
             className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+            data-graphite-intro
             data-hero-surface="diffuse"
           >
             <div className="mb-6">
@@ -182,6 +183,7 @@ export default async function BlogTagPage({ params }: PageProps) {
           </div>
 
           <MarketingSectionShell
+            data-graphite-panel="surface"
             spacing="compact"
             aria-labelledby="tag-context-heading"
           >

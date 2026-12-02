@@ -920,8 +920,9 @@ export default function TermsPage() {
               { label: "Terms", href: "/terms" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               badges={[
@@ -951,6 +952,7 @@ export default function TermsPage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("Terms document information")}
               className={styles.documentInfo}
             >

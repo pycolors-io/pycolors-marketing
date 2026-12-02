@@ -91,6 +91,7 @@ export function ComponentBrowser({ groups }: { groups: ComponentGroup[] }) {
 
   return (
     <section
+      data-graphite-panel="surface"
       id="component-catalog"
       tabIndex={-1}
       aria-label={t("UI Components")}

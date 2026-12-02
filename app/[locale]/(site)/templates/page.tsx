@@ -129,6 +129,7 @@ export default function TemplatesPage() {
         <Container className="marketing-page-intro">
           <MarketingBreadcrumb route="/templates" />
           <PageHero
+            data-graphite-intro
             variant="compact"
             composition="original"
             title={tSite("PyColors website templates")}
@@ -153,6 +154,7 @@ export default function TemplatesPage() {
             id="templates"
             tabIndex={-1}
             aria-labelledby="template-count"
+            data-graphite-panel="surface"
             className={styles.collection}
           >
             <p id="template-count" className={styles.count}>

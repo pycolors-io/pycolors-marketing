@@ -54,16 +54,6 @@ function getPalette() {
 
 const getServerPalette = () => null;
 
-// The head script resolves stored preferences before hydration. The provider
-// must use that value on its first client render to preserve the painted theme.
-function getBootstrapPalette() {
-  return typeof document === "undefined" ? DEFAULT_SITE_PALETTE : getPalette();
-}
-
-export function useDocumentPalette() {
-  return useSyncExternalStore(subscribe, getPalette, getBootstrapPalette);
-}
-
 export function SitePaletteScope() {
   useLayoutEffect(() => {
     syncFromStorage();

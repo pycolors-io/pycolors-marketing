@@ -1,5 +1,6 @@
 .page {
   --home-preview-background: var(--background);
+  --home-preview-chrome: var(--surface-muted);
   --home-preview-foreground: var(--foreground);
   --home-preview-muted: var(--muted-foreground);
   --home-preview-primary: var(--primary);
@@ -187,6 +188,17 @@
     background: var(--accent);
   }
 }
+@media print and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .hero {
+    --home-hero-apricot: var(--surface-muted);
+    --home-hero-sun: var(--card);
+    --home-hero-rose: var(--graphite-mark-violet);
+    --home-hero-orchid: var(--graphite-selected-surface);
+    --home-hero-violet: var(--graphite-mark-violet);
+    --home-hero-blue: var(--graphite-mark-blue);
+    --home-hero-cyan: var(--accent);
+  }
+}
 @keyframes hero-atmosphere-drift {
   from {
     transform: translate3d(-1.5%, 0, 0) scale(1.02);
@@ -337,6 +349,30 @@
   border-radius: clamp(0.75rem, 1.5vw, 1.25rem);
   background: var(--background);
   box-shadow: 0 24px 64px rgb(0 0 0 / 14%);
+}
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .hero {
+    background-color: var(--background);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .heroVisual {
+    position: relative;
+    isolation: isolate;
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .heroVisual::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--graphite-overlap) + clamp(1.5rem, 4vw, 3rem))
+      calc(50% - 50vw) -1rem;
+    background: var(--home-preview-background);
+    pointer-events: none;
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .heroPreviewWindow {
+    --background: var(--home-preview-background);
+    --surface-muted: var(--home-preview-chrome);
+    --muted-foreground: var(--home-preview-muted);
+    --border-subtle: var(--home-preview-border);
+  }
 }
 .heroWindowChrome {
   display: grid;
@@ -1880,7 +1916,7 @@
   }
 }
 
-/* A full-width native gallery; the black canvas never changes on scroll. */
+/* A full-width native gallery with a continuous canvas while scrolling. */
 .journeySection {
   --background: #000000;
   --foreground: #ffffff;
@@ -2429,15 +2465,15 @@
   }
 }
 
-/* PyColors keeps its brand color; Monochrome keeps the same composition. */
-:global(html[data-site-palette="pycolors"])
+/* Both branded palettes use their primary action in the hero. */
+:global(html:is([data-site-palette="pycolors"], [data-site-palette="graphite"]))
   .heroActions
   :global(.site-primary-action) {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--primary-foreground);
 }
-:global(html[data-site-palette="pycolors"])
+:global(html:is([data-site-palette="pycolors"], [data-site-palette="graphite"]))
   .heroActions
   :global(.site-primary-action):hover {
   background: var(--brand-primary-hover);
@@ -2491,6 +2527,66 @@
   :global(html[data-site-palette="graphite"]) .colorChapter {
     --scroll-canvas: var(--marketing-canvas);
     --scroll-ink: var(--foreground);
+  }
+
+  :global(html[data-site-palette="graphite"]) .productionScroll .proCard,
+  :global(html[data-site-palette="graphite"])
+    .implementationService[data-service="business-adaptation"] {
+    --background: var(--marketing-graphite);
+    --primary: var(--graphite-action-fill);
+    --primary-foreground: var(--graphite-action-ink);
+    --home-button-fill: var(--primary);
+    --home-button-ink: var(--primary-foreground);
+    --ring: inherit;
+  }
+
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .productionScroll
+    .proCard,
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .implementationService[data-service="business-adaptation"] {
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --border-subtle: inherit;
+    --border-strong: inherit;
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .proCard
+    .starterMedia {
+    background: var(--surface-muted);
+  }
+
+  :global(html[data-site-palette="graphite"]:not(.dark)) .journeySection {
+    --background: var(--surface-muted);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --primary: inherit;
+    --ring: inherit;
+    --home-card-border: var(--border);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .productJourney {
+    --journey-canvas: var(--background);
+    --journey-ink: var(--foreground);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .productJourney
+    .startingPoint {
+    --background: var(--card);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --primary: inherit;
+    --ring: inherit;
+    border-color: var(--border);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .productJourney
+    .productHeading
+    p,
+  :global(html[data-site-palette="graphite"]:not(.dark))
+    .productJourney
+    .productDescription
+    > p:last-child {
+    color: var(--muted-foreground);
   }
 }
 :global(html[data-site-palette="monochrome"]) .journeySection {

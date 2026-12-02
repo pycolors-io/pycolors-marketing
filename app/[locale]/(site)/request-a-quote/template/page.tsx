@@ -101,7 +101,7 @@ export default async function ProposalTemplatePage({
   return (
     <main id="content" tabIndex={-1} className={styles.page}>
       <Container className="pb-16 pt-24 sm:pt-28">
-        <header className={styles.hero} data-graphite-grid>
+        <header className={styles.hero} data-graphite-intro data-graphite-grid>
           <div>
             <Link href="/services" className={styles.back}>
               {tSite("PyColors Services")}{" "}
@@ -131,7 +131,7 @@ export default async function ProposalTemplatePage({
             <span>{tSite("Prepared by PyColors, reviewed with you.")}</span>
           </div>
         </header>
-        <div className={styles.layout}>
+        <div className={styles.layout} data-graphite-panel="surface">
           <aside className={styles.sidebar}>
             <nav aria-label={tSite("Proposal contents")}>
               <span className={styles.eyebrow}>

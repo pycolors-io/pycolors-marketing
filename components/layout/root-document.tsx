@@ -106,8 +106,7 @@ export function RootDocument({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} dark`}
-      style={{ colorScheme: "dark" }}
+      className={`${geistSans.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
       data-site-palette={DEFAULT_SITE_PALETTE}
     >

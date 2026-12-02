@@ -87,8 +87,8 @@ belong to the documentation sidebar; on small screens, search shares the existin
 Contact and GitHub. The Templates catalogue appears once under Other starting
 points, alongside Starter Free and NA-AI.
 
-The shared Marketing/Docs footer is light in PyColors light mode, and dark when
-the appearance is dark or the palette is Monochrome (including Monochrome light). Graphite uses the same dark canvas throughout.
+The shared Marketing/Docs footer follows the active mode in Graphite and
+PyColors. Monochrome keeps a dark footer in both modes.
 Local roles keep text, controls and the footer language popup readable without
 changing page preferences. The separate gradient invitation retains its colors;
 forced colors uses the system canvas. Native directory groups remain open in
@@ -270,18 +270,26 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
-Graphite is the default dark appearance across Marketing and the shared Docs
-shell. The header, page canvas and footer share a near-black background, while
-cards use charcoal. The home keeps its gradient and Fibonacci shapes. Product
+Graphite is the default palette across Marketing and the shared Docs shell.
+In light mode it uses a cool grey canvas, white cards, graphite text and deep
+violet primary actions with white labels. Dark mode uses a near-black canvas,
+neutral charcoal cards, subtly darker editorial panels and lavender primary
+actions with dark text. Selected
+controls use a violet tint in both modes. Monochrome dark uses a white
+panel for the Starter Pro licence comparison on the pricing page. The home
+keeps its gradient and Fibonacci shapes. Product
 screenshots retain their own colors.
 
 In Graphite, a fine grid fades behind each page introduction. UI Pro and Blocks
 use violet title highlights, Starters use blue, and Templates and Guides use
-teal. The grid and title decoration are omitted in print and forced colors.
+teal. In Graphite light, the first preview, form or content panel overlaps the
+dark introduction. Both the Home dashboard and the UI Pro Kanban use the
+visitor’s selected mode. Documentation keeps the transition inside the article
+column. Print and forced colors use the normal reading layout.
 
-The header and footer offer the same three palettes. Graphite always renders
-dark, including on a device with a light system theme. Selecting PyColors or
-Monochrome restores the visitor’s saved Light, Dark or System preference.
+The header and footer offer the same three palettes and the same Light, Dark
+and System controls. The saved mode applies across palette changes and reloads.
+System is the initial preference and follows changes to the device’s appearance.
 A running Projects demo follows the effective site appearance and keeps its
 edits. Its toolbar also lets the visitor change the demo’s appearance.
 

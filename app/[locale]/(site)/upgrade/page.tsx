@@ -184,9 +184,11 @@ export default function UpgradePage() {
       <Container className="marketing-page-intro pb-16 pt-24 sm:pt-28">
         <MarketingBreadcrumb route="/upgrade" />
         <div
+          data-graphite-split
           className={`${styles.heroLayout} grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14`}
         >
           <PageHero
+            data-graphite-ink
             variant="compact"
             align="left"
             contentClassName="mx-0 max-w-3xl"
@@ -234,6 +236,7 @@ export default function UpgradePage() {
             }
           />
           <aside
+            data-graphite-panel
             aria-label={tSite("Starter Pro purchase")}
             className={cn(
               "rounded-[5px] border border-border-subtle p-5 sm:p-6",

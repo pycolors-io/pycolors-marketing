@@ -46,6 +46,7 @@ export default function NotFound() {
           <section
             className={styles.hero}
             aria-labelledby="not-found-heading"
+            data-graphite-intro
             data-graphite-grid
           >
             <div className={styles.intro}>
@@ -80,6 +81,7 @@ export default function NotFound() {
           </section>
 
           <nav
+            data-graphite-panel="surface"
             className={styles.destinations}
             aria-labelledby="not-found-destinations"
           >

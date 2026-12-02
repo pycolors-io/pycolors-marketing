@@ -48,8 +48,9 @@ export default async function QuoteRequestPage({
           className={`marketing-page-intro ${heroSurface.surface}`}
         >
           <MarketingBreadcrumb route="/request-a-quote" />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               className={styles.hero}
               variant="compact"
               align="left"
@@ -62,7 +63,11 @@ export default async function QuoteRequestPage({
                 "Tell us what you’re building. We’ll review your workflow, define the deliverables and prepare a written proposal.",
               )}
             />
-            <div className={styles.briefVisual} aria-hidden="true">
+            <div
+              data-graphite-panel
+              className={styles.briefVisual}
+              aria-hidden="true"
+            >
               <div className={styles.briefBackdrop} />
               <div className={styles.briefPaper}>
                 <span className={styles.briefIcon}>
@@ -84,7 +89,7 @@ export default async function QuoteRequestPage({
             </div>
           </div>
         </div>
-        <div className={styles.layout}>
+        <div className={styles.layout} data-graphite-panel="mobile">
           <aside
             className={styles.context}
             aria-labelledby="quote-scope-heading"

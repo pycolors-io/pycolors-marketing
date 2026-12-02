@@ -219,8 +219,10 @@ export default function PatternsPage() {
           <div
             className={`${styles.heroLayout} ${heroSurface.surface}`}
             data-hero-surface="diffuse"
+            data-graphite-split
           >
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               className={styles.hero}
@@ -244,7 +246,7 @@ export default function PatternsPage() {
                 </>
               }
             />
-            <div className={styles.heroComposition}>
+            <div data-graphite-panel className={styles.heroComposition}>
               <PatternAnatomy />
             </div>
           </div>

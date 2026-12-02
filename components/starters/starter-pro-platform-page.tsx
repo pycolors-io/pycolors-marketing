@@ -90,8 +90,9 @@ export function StarterProPlatformPage({
       <MarketingHeroBand tone="cool" className={styles.platformHeroBand}>
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route={offer.href} />
-          <div className={styles.heroLayout}>
+          <div data-graphite-split className={styles.heroLayout}>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="center"
               contentClassName="mx-auto max-w-4xl"
@@ -159,7 +160,11 @@ export function StarterProPlatformPage({
                 </div>
               }
             />
-            <figure className={styles.visual} data-marketing-motion="off">
+            <figure
+              data-graphite-panel
+              className={styles.visual}
+              data-marketing-motion="off"
+            >
               {isMobile ? (
                 <StarterMobileScene variant="hero" />
               ) : (

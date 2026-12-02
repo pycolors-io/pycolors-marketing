@@ -47,6 +47,7 @@ function StatusShell({
       <div className="overflow-hidden rounded-[28px] border bg-card shadow-xl shadow-black/5">
         <div
           className="border-b bg-[radial-gradient(circle_at_top,rgba(120,119,198,0.10),transparent_35%)] px-6 py-10 sm:px-8"
+          data-graphite-intro="inset"
           data-graphite-grid
         >
           <Badge
@@ -66,7 +67,12 @@ function StatusShell({
         </div>
 
         {children ? (
-          <div className="px-6 py-8 sm:px-8 sm:py-10">{tSite(children)}</div>
+          <div
+            data-graphite-panel="inset"
+            className="px-6 py-8 sm:px-8 sm:py-10"
+          >
+            {tSite(children)}
+          </div>
         ) : null}
       </div>
     </main>
@@ -198,7 +204,7 @@ export default async function ClaimOrderPage({
         status="ready"
       />
       <div className="mx-auto max-w-2xl space-y-6 sm:space-y-8">
-        <header className="space-y-2" data-graphite-grid>
+        <header className="space-y-2" data-graphite-grid data-graphite-intro>
           <h1 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <CircleCheck
               aria-hidden="true"
@@ -210,7 +216,10 @@ export default async function ClaimOrderPage({
             {productName}
           </p>
         </header>
-        <Card className="gap-0 overflow-hidden border-primary/25 bg-card py-0">
+        <Card
+          data-graphite-panel
+          className="gap-0 overflow-hidden border-primary/25 bg-card py-0"
+        >
           <CardContent className="space-y-4 p-5 sm:p-7">
             <h2 className="text-lg font-semibold tracking-tight">
               {tSite("Your download")}

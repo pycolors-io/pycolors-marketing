@@ -81,6 +81,15 @@
   color: var(--foreground);
 }
 
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    :is(.tab[aria-selected="true"], .control[aria-pressed="true"]) {
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+    box-shadow: inset 0 0 0 1px var(--graphite-selected-border);
+  }
+}
+
 .toolbar :is(a, button):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;

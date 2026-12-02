@@ -181,7 +181,6 @@ describe("documentation footer", () => {
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     vi.stubGlobal("scrollY", 1400);
     render(<DocsFooter />);
-    expect(screen.getByText("Graphite uses dark mode.")).toBeVisible();
     const palettes = screen.getByRole("group", { name: "Site palette" });
     expect(
       within(palettes).getByRole("button", { name: "Graphite" }),
@@ -189,9 +188,6 @@ describe("documentation footer", () => {
     expect(
       within(palettes).getByRole("button", { name: "Monochrome" }),
     ).toBeEnabled();
-    fireEvent.click(
-      within(palettes).getByRole("button", { name: "Monochrome" }),
-    );
     const themes = screen.getByRole("group", { name: "Color theme" });
     expect(within(themes).getAllByRole("button")).toHaveLength(3);
     fireEvent.click(
