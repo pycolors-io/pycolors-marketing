@@ -440,10 +440,10 @@ export default function UpgradePage() {
               <h3 className="mt-5 text-xl font-semibold tracking-subheading">
                 {tSite("Your product work comes with you.")}
               </h3>
-              <div className={styles.pathArtwork} aria-hidden="true">
+              <div className={styles.pathArtwork}>
                 <Image
-                  src="/images/starters/pro/concepts/workflow-path-test-v1.png"
-                  alt=""
+                  src="/images/starters/free/product-preview/projects-light.png"
+                  alt={tSite("Starter Free projects")}
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 320px, 70vw"

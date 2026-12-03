@@ -101,40 +101,19 @@ describe("Starter Pro product page", () => {
     }
   });
 
-  it("keeps body illustrations decorative and preserves the six readiness guide destinations", () => {
-    const { container } = render(<StarterProPage />);
+  it("keeps the six readiness guide destinations without decorative images", () => {
+    render(<StarterProPage />);
     const readiness = screen.getByRole("region", {
       name: "More of the product journey, already connected.",
     });
-    const illustrations = readiness.querySelectorAll(
-      "[data-readiness-illustration]",
-    );
-    expect(illustrations).toHaveLength(6);
-    for (const illustration of illustrations) {
-      const image = illustration.querySelector("img");
-      expect(image).not.toBeNull();
-      expect(image).toHaveAttribute("alt", "");
-      expect(image).toHaveAttribute("loading", "lazy");
-      expect(decodeURIComponent(image?.getAttribute("src") ?? "")).toContain(
-        "/images/starters/pro/concepts/",
-      );
-    }
-    for (const artwork of [
-      ...illustrations,
-      ...container.querySelectorAll("[data-body-artwork]"),
-    ]) {
-      expect(artwork).toHaveAttribute("aria-hidden", "true");
-      expect(artwork.querySelectorAll("a, button, input, text")).toHaveLength(
-        0,
-      );
-    }
+    expect(readiness.querySelector("img")).toBeNull();
     for (const guide of within(readiness).getAllByRole("link")) {
       expect(guide.getAttribute("href")).toMatch(/^\/docs\/starter-pro\//u);
     }
     expect(within(readiness).getAllByRole("link")).toHaveLength(6);
   });
 
-  it("keeps concept artwork decorative and separate from genuine interface previews", () => {
+  it("keeps source and delivery guidance clear without mock product imagery", () => {
     render(<StarterProPage />);
     for (const [title, guide] of [
       ["Source & architecture", "Included source"],
@@ -146,31 +125,20 @@ describe("Starter Pro product page", () => {
     ] as const) {
       const heading = screen.getByRole("heading", { name: title, level: 3 });
       const card = heading.closest<HTMLElement>("[data-card-art]")!;
-      const art = card.querySelector("img");
-      expect(art).not.toBeNull();
-      expect(decodeURIComponent(art?.getAttribute("src") ?? "")).toContain(
-        "/images/starters/pro/concepts/",
-      );
-      expect(art).toHaveAttribute("alt", "");
-      expect(art).toHaveAttribute("loading", "lazy");
-      expect(art?.closest('[aria-hidden="true"]')).not.toBeNull();
-      expect(within(card).queryByRole("img")).not.toBeInTheDocument();
+      expect(card.querySelector("img")).toBeNull();
       expect(within(card).getByRole("link", { name: guide })).toHaveAttribute(
         "href",
       );
     }
   });
 
-  it("keeps setup requirements visible beside decorative configuration artwork", () => {
+  it("keeps setup requirements visible", () => {
     render(<StarterProPage />);
     const panel = screen.getByRole("heading", {
       name: "Prepare the services your app will use.",
       level: 3,
     }).parentElement!;
-    const image = panel.querySelector("img");
-    expect(image).toHaveAttribute("alt", "");
-    expect(image).toHaveAttribute("loading", "lazy");
-    expect(image?.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(panel.querySelector("img")).toBeNull();
     for (const term of ["Runtime", "Database", "Auth & email", "Payments"]) {
       expect(within(panel).getByText(term, { selector: "dt" })).toBeVisible();
     }
@@ -179,7 +147,7 @@ describe("Starter Pro product page", () => {
     ).toHaveAttribute("href");
   });
 
-  it("keeps recurring-work cards conceptual and real screenshots in the product preview", () => {
+  it("shows matching product screenshots for features with visible screens", () => {
     render(<StarterProPage />);
     const included = screen.getByRole("region", {
       name: "The recurring work, already connected.",
@@ -188,15 +156,17 @@ describe("Starter Pro product page", () => {
       "[data-foundation-card]",
     );
     expect(cards).toHaveLength(6);
-    for (const card of cards) {
-      const image = card.querySelector("img");
-      expect(image).toHaveAttribute("alt", "");
-      expect(image).toHaveAttribute("loading", "lazy");
-      expect(image?.closest('[aria-hidden="true"]')).not.toBeNull();
-      expect(decodeURIComponent(image?.getAttribute("src") ?? "")).toContain(
-        "/images/starters/pro/concepts/",
-      );
-      expect(within(card).queryByRole("img")).not.toBeInTheDocument();
+    const screens = Array.from(included.querySelectorAll("img"), (image) =>
+      decodeURIComponent(image.src),
+    );
+    expect(screens).toHaveLength(4);
+    for (const name of [
+      "auth-indigo",
+      "billing-emerald",
+      "dashboard-pycolors",
+      "project-work-coral",
+    ]) {
+      expect(screens.some((url) => url.includes(name + "-2x.png"))).toBe(true);
     }
     expect(within(included).queryByRole("figure")).not.toBeInTheDocument();
     for (const [guide, href] of [

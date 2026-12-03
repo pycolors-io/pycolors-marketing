@@ -6085,3 +6085,19 @@
     border-color: CanvasText;
   }
 }
+
+.productPage .foundationTile .foundationArtConcept {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  background: var(--surface-muted);
+}
+.productPage .foundationTile .foundationSculpture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.productPage .foundationTile .productIllustration {
+  object-fit: cover;
+  object-position: top;
+}

@@ -97,11 +97,6 @@
   min-height: 2rem;
   gap: 1rem;
 }
-.caseTop > span {
-  color: var(--muted-foreground);
-  font-family: var(--font-mono, monospace);
-  font-size: 0.875rem;
-}
 .caseCard h3 {
   margin-top: 0;
   font-size: clamp(1.75rem, 3vw, 2.75rem);
@@ -643,19 +638,6 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-}
-.caseArt {
-  position: relative;
-  height: clamp(11rem, 21vw, 15rem);
-  margin-bottom: 0;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: transparent;
-  margin-top: 1.5rem;
-}
-.caseArt img {
-  object-fit: contain;
-  padding: 0;
 }
 .engagement > a:hover {
   border-color: color-mix(in srgb, var(--primary) 88%, var(--background));

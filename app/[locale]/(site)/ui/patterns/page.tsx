@@ -26,9 +26,9 @@ import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import {
   PatternAnatomy,
   PatternPreview,
-  type PatternKind,
 } from "@/components/marketing/pattern-preview";
 import styles from "@/components/marketing/ui-patterns.module.css";
+import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 
 const description =
   "Explore six SaaS UI patterns for dashboards, billing, settings, teams, application shells, and upgrade moments. Find the related PyColors Blocks, source, and runnable examples.";
@@ -53,12 +53,12 @@ const metadata: Metadata = {
 };
 
 type Pattern = {
-  id: PatternKind;
+  id: "dashboard" | "billing" | "settings" | "team" | "shell" | "upgrade";
   title: string;
   category: string;
   description: string;
   points: readonly string[];
-  docs: string;
+  docs: BlockCatalogEntry["href"];
   docsLabel: string;
 };
 
@@ -181,7 +181,7 @@ function PatternCard({ pattern }: { pattern: Pattern }) {
       className={styles.patternCard}
     >
       <div className={styles.previewStage}>
-        <PatternPreview kind={pattern.id} />
+        <PatternPreview docs={pattern.docs} />
       </div>
       <div className={styles.cardContent}>
         <p className={styles.categoryName}>{tSite(pattern.category)}</p>

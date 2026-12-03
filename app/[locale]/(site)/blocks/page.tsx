@@ -3,6 +3,7 @@ import { Badge } from "@pycolors/ui";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import {
   ArrowRight,
@@ -107,195 +108,49 @@ const proofItems = [
   },
 ] as const;
 
-/** An abstract composition, separate from the real interactive catalog. */
-function BlocksComposition() {
+// Captures from the public checklist preview. The narrow crop shows the first two steps.
+function FeaturedBlockPreview() {
+  const tSite = useCopy();
+  const base = `/images/blocks/onboarding-checklist-${tSite.locale}`;
+
   return (
-    <div className={styles.blocksComposition} aria-hidden="true">
-      <svg viewBox="0 0 720 660" fill="none" focusable="false">
-        <defs>
-          <filter
-            id="blocks-art-shadow"
-            x="-50%"
-            y="-50%"
-            width="200%"
-            height="220%"
+    <Link
+      aria-labelledby="featured-block-title featured-block-action"
+      href="/blocks/account/onboarding-checklist/preview"
+      className={styles.blockCapture}
+      data-catalog-action="demo"
+    >
+      <figure>
+        {(["light", "dark"] as const).map((theme) => (
+          <picture
+            key={theme}
+            className={theme === "light" ? "dark:hidden" : "hidden dark:block"}
           >
-            <feDropShadow
-              dx="0"
-              dy="24"
-              stdDeviation="18"
-              floodColor="#191423"
-              floodOpacity="0.16"
+            <source
+              media="(max-width: 39.99rem)"
+              srcSet={`${base}-${theme}-mobile.webp`}
+              width={752}
+              height={tSite.locale === "fr" ? 944 : 832}
             />
-          </filter>
-          <pattern
-            id="blocks-art-grid"
-            width="36"
-            height="36"
-            patternUnits="userSpaceOnUse"
-          >
-            <path d="M36 0H0V36" stroke="currentColor" strokeOpacity="0.07" />
-          </pattern>
-        </defs>
-        <circle
-          cx="365"
-          cy="330"
-          r="266"
-          stroke="currentColor"
-          strokeOpacity="0.12"
-        />
-        <circle
-          cx="365"
-          cy="330"
-          r="218"
-          stroke="currentColor"
-          strokeOpacity="0.08"
-        />
-        <path
-          d="M365 28V632M62 330H668"
-          stroke="currentColor"
-          strokeOpacity="0.1"
-          strokeDasharray="4 8"
-        />
-        <g filter="url(#blocks-art-shadow)">
-          <g transform="rotate(-19 360 260)">
-            <rect
-              x="159"
-              y="92"
-              width="382"
-              height="320"
-              rx="24"
-              fill="var(--blocks-art-plum)"
+            <Image
+              src={`${base}-${theme}.webp`}
+              unoptimized
+              width={1164}
+              height={836}
+              alt=""
             />
-            <rect
-              x="181"
-              y="116"
-              width="338"
-              height="270"
-              rx="12"
-              fill="url(#blocks-art-grid)"
-            />
-            <path
-              d="M208 322V246L276 272L339 184L406 218L478 149"
-              stroke="white"
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="478" cy="149" r="13" fill="white" />
-          </g>
-          <g transform="rotate(-7 330 345)">
-            <rect
-              x="104"
-              y="234"
-              width="420"
-              height="274"
-              rx="24"
-              fill="var(--blocks-art-sun)"
-            />
-            <circle
-              cx="170"
-              cy="302"
-              r="24"
-              stroke="var(--blocks-art-ink)"
-              strokeWidth="8"
-            />
-            <path
-              d="M220 292H362M220 316H310M145 370H463M145 404H463M145 438H365"
-              stroke="var(--blocks-art-ink)"
-              strokeOpacity="0.3"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-          </g>
-          <g transform="rotate(11 420 424)">
-            <rect
-              x="238"
-              y="304"
-              width="368"
-              height="280"
-              rx="24"
-              fill="var(--blocks-art-paper)"
-            />
-            <rect
-              x="238.5"
-              y="304.5"
-              width="367"
-              height="279"
-              rx="23.5"
-              stroke="var(--blocks-art-ink)"
-              strokeOpacity="0.12"
-            />
-            <path
-              d="M239 350H606"
-              stroke="var(--blocks-art-ink)"
-              strokeOpacity="0.12"
-            />
-            {[268, 283, 298].map((cx) => (
-              <circle
-                key={cx}
-                cx={cx}
-                cy="328"
-                r="4"
-                fill="var(--blocks-art-ink)"
-                fillOpacity="0.3"
-              />
-            ))}
-            <rect
-              x="265"
-              y="376"
-              width="142"
-              height="82"
-              rx="12"
-              fill="var(--blocks-art-ink)"
-            />
-            <path
-              d="M287 397H327M287 435H365"
-              stroke="white"
-              strokeWidth="7"
-              strokeLinecap="round"
-            />
-            <rect
-              x="424"
-              y="376"
-              width="154"
-              height="82"
-              rx="12"
-              fill="var(--blocks-art-plum)"
-              fillOpacity="0.15"
-            />
-            <path
-              d="M448 433L470 410L492 420L549 394"
-              stroke="var(--blocks-art-plum)"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M270 487H569M270 514H569M270 541H468"
-              stroke="var(--blocks-art-ink)"
-              strokeOpacity="0.15"
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-          </g>
-        </g>
-        <circle cx="596" cy="182" r="35" fill="var(--blocks-art-ink)" />
-        <path
-          d="M583 195L609 169M585 169H609V193"
-          stroke="white"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="128" cy="548" r="13" fill="var(--blocks-art-plum)" />
-        <path
-          d="M80 148H104M92 136V160M620 555H644M632 543V567"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
-    </div>
+          </picture>
+        ))}
+        <figcaption>
+          <strong id="featured-block-title">
+            {tSite("Onboarding checklist")}
+          </strong>
+          <span id="featured-block-action">
+            {tSite("Interactive preview")} <ArrowRight aria-hidden="true" />
+          </span>
+        </figcaption>
+      </figure>
+    </Link>
   );
 }
 
@@ -431,40 +286,43 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
           active="blocks"
           breadcrumb={<MarketingBreadcrumb route="/blocks" />}
         />
-        <PageHero
+        <div
           data-graphite-intro
           className={`${styles.heroFrame} ${styles.splitHero} ${styles.blocksHero}`}
-          background={<BlocksComposition />}
-          variant="compact"
-          align="left"
-          contentClassName="mx-0"
-          actions={
-            <MarketingActionGroup align="left">
-              <MarketingLinkButton>
-                <Link href="#block-catalog">{tSite("Explore Blocks")}</Link>
-              </MarketingLinkButton>
-              <MarketingLinkButton variant="outline">
-                <Link href="/docs/blocks" data-catalog-action="guide">
-                  {tSite("Integration guide")}
-                </Link>
-              </MarketingLinkButton>
-            </MarketingActionGroup>
-          }
-          badges={[
-            {
-              label: "PyColors Blocks",
-              variant: "outline",
-              icon: <Boxes className="h-3.5 w-3.5" aria-hidden="true" />,
-            },
-            { label: "Free and Pro", variant: "outline" },
-          ]}
-          description={tSite(
-            "Find a React interface for your application. Copy the free Blocks or explore connected workflows from PyColors UI Pro.",
-          )}
-          maxWidth="5xl"
-          title={tSite("Find your next interface.")}
-          titleAccent={tSite("next interface")}
-        />
+        >
+          <PageHero
+            variant="compact"
+            align="left"
+            contentClassName="mx-0"
+            actions={
+              <MarketingActionGroup align="left">
+                <MarketingLinkButton>
+                  <Link href="#block-catalog">{tSite("Explore Blocks")}</Link>
+                </MarketingLinkButton>
+                <MarketingLinkButton variant="outline">
+                  <Link href="/docs/blocks" data-catalog-action="guide">
+                    {tSite("Integration guide")}
+                  </Link>
+                </MarketingLinkButton>
+              </MarketingActionGroup>
+            }
+            badges={[
+              {
+                label: "PyColors Blocks",
+                variant: "outline",
+                icon: <Boxes className="h-3.5 w-3.5" aria-hidden="true" />,
+              },
+              { label: "Free and Pro", variant: "outline" },
+            ]}
+            description={tSite(
+              "Find a React interface for your application. Copy the free Blocks or explore connected workflows from PyColors UI Pro.",
+            )}
+            maxWidth="5xl"
+            title={tSite("Find your next interface.")}
+            titleAccent={tSite("next interface")}
+          />
+          <FeaturedBlockPreview />
+        </div>
 
         <div
           data-graphite-panel

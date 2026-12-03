@@ -190,7 +190,7 @@ describe("NA-AI Landing product page", () => {
       const panel = screen.getByRole("tabpanel", { name: label });
       const image = within(panel).getByRole("img");
       expect(image).toHaveAccessibleName(
-        `NA-AI Landing hero and illustrative analytics preview in ${label.toLowerCase()} mode`,
+        `NA-AI Landing homepage in ${label.toLowerCase()} mode`,
       );
       const src = new URL(image.getAttribute("src")!, "http://localhost");
       expect(

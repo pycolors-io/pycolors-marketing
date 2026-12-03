@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import type { Metadata } from "next";
 import { BookOpen, FileText, PackageOpen, RefreshCw } from "lucide-react";
 
@@ -94,15 +94,10 @@ export default async function ProductReleasesPage() {
                 aria-labelledby={`release-${release.slug}`}
               >
                 <div className={styles.productIntro}>
-                  <div className={styles.artwork}>
-                    <Image
-                      src={release.artwork}
-                      alt=""
-                      width={96}
-                      height={96}
-                      sizes="96px"
-                    />
-                  </div>
+                  <ProductOfferCapture
+                    product={release.slug}
+                    sizes="(min-width: 768px) 40vw, 84vw"
+                  />
                   <div>
                     <h3 id={`release-${release.slug}`}>
                       {tSite(release.name)}

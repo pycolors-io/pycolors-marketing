@@ -474,136 +474,13 @@
 .themeVisual {
   display: grid;
   min-width: 0;
-  align-content: center;
-  gap: 1.25rem;
-  padding: 1.5rem;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
   border-top: 1px solid var(--border-subtle);
-  background:
-    radial-gradient(
-      ellipse at 50% 55%,
-      color-mix(in oklab, var(--primary) 4%, transparent),
-      transparent 75%
-    ),
-    color-mix(in oklab, var(--surface-muted) 20%, var(--background));
+  background: var(--surface-muted);
 }
-.themeVisualHeader,
-.themeVisualHeader > span,
-.themeSwatches {
-  display: flex;
-  align-items: center;
-}
-.themeVisualHeader {
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  color: var(--muted-foreground);
-}
-.themeVisualHeader > span {
-  gap: 0.5rem;
-}
-.themeVisualHeader svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  stroke-width: 1.5;
-}
-.themeSwatches {
-  flex-shrink: 0;
-  gap: 3px;
-}
-.themeSwatches i {
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
-}
-.themeSamples {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-.themeLight {
-  --sample-surface: var(--color-white);
-  --sample-ink: var(--color-neutral-950);
-}
-.themeDark {
-  --sample-surface: var(--color-neutral-950);
-  --sample-ink: var(--color-neutral-50);
-}
-.themeSample {
-  min-width: 0;
-  border: 1px solid
-    color-mix(in oklab, var(--sample-ink) 14%, var(--sample-surface));
-  border-radius: 3px;
-  background: linear-gradient(
-    150deg,
-    var(--sample-surface) 30%,
-    color-mix(in oklab, var(--primary) 3%, var(--sample-surface))
-  );
-  color: var(--sample-ink);
-}
-.themeMode {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.625rem 0.75rem;
-  border-bottom: 1px solid
-    color-mix(in oklab, var(--sample-ink) 10%, var(--sample-surface));
-  font-size: 0.625rem;
-}
-.themeMode > span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.4;
-}
-.themeSampleBody {
-  padding: 1rem 1rem 0.875rem;
-}
-.themeSpecimen {
-  display: block;
-  padding-block: 0.125rem 1rem;
-  font-size: clamp(3.5rem, 6vw, 5rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.065em;
-  color: color-mix(in oklab, var(--primary) 25%, var(--sample-ink));
-}
-.themeSampleFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.625rem;
-  color: color-mix(in oklab, var(--sample-ink) 65%, var(--sample-surface));
-}
-.themeSampleSwatches {
-  display: flex;
-  gap: 3px;
-}
-.themeSampleSwatches i {
-  width: 0.625rem;
-  height: 0.625rem;
-  border: 1px solid
-    color-mix(in oklab, var(--sample-ink) 15%, var(--sample-surface));
-  border-radius: 2px;
-  background: var(--sample-ink);
-}
-.themeSampleSwatches i:nth-child(2) {
-  background: var(--sample-surface);
-}
-.themeSampleSwatches i:nth-child(3) {
-  background: var(--primary);
-}
-.themeTokens {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1rem;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
+.themeVisual .productCapture {
+  aspect-ratio: 1200 / 1022;
 }
 .section {
   scroll-margin-top: 6rem;
@@ -780,20 +657,6 @@
 .foundationCard > div:first-child > p {
   font-size: 0.8125rem;
   line-height: 1.8;
-}
-.foundationCard > div:nth-child(2) {
-  order: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--home-card-surface);
-}
-.foundationVisual {
-  min-width: 0;
-}
-.foundationVisual > div {
-  height: 12rem;
-  padding: 1.25rem;
 }
 .foundationCard > div:last-child {
   flex: 0 0 auto;
@@ -1694,19 +1557,11 @@
   min-width: 0;
   text-align: center;
 }
-.connectedVisual > div {
-  position: relative;
-  height: clamp(11rem, 23vw, 17rem);
-  border-radius: 1rem;
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--primary) 9%, transparent),
-    transparent 70%
-  );
-}
-.connectedArtwork {
-  object-fit: contain;
-  padding: 0.5rem;
+.connectedVisual > .productCapture {
+  height: clamp(13rem, 28vw, 21rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border-radius: 0.875rem;
+  background: var(--surface-muted);
 }
 .connectedVisual figcaption {
   margin-top: 0.5rem;
@@ -2006,7 +1861,7 @@
   --ring: #ffffff;
   grid-column: auto;
   overflow: hidden;
-  min-height: 33rem;
+  min-height: 28rem;
   gap: 1rem;
   padding: clamp(1.5rem, 2.5vw, 2rem);
   border-color: #303034;
@@ -2031,7 +1886,6 @@
   color: #e1e1e4;
 }
 .productJourney .productDescription {
-  order: 2;
   margin-top: 0;
 }
 .productJourney .productDescription > p:last-child {
@@ -2040,28 +1894,34 @@
 }
 .productJourney .productVisual {
   position: relative;
-  width: 100%;
-  height: clamp(13rem, 18vw, 18rem);
-  min-height: 13rem;
-  order: 1;
-  margin-block: auto;
+  height: clamp(11rem, 55vw, 17rem);
+  flex: none;
+  margin: -0.5rem -0.5rem 0.125rem;
+  padding: clamp(0.5rem, 1vw, 0.875rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+  background: var(--surface-muted);
   pointer-events: none;
 }
 .productJourney .productLink {
-  order: 3;
+  margin-top: auto;
 }
-.productArtwork {
-  padding: 0.5rem;
+.productCapture {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.productCapture > img {
   object-fit: contain;
-  filter: drop-shadow(0 14px 26px rgb(0 0 0 / 20%));
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .productArtwork {
-    transition: transform 350ms ease;
-  }
-  .startingPoint:hover .productArtwork {
-    transform: translateY(-4px);
-  }
+.productCapture > [data-offer-capture] {
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  background: transparent;
 }
 .productJourney .startingPointsFooter {
   margin-top: 0;
@@ -2087,8 +1947,7 @@
     padding: 1.5rem;
   }
   .productJourney .productVisual {
-    height: clamp(8rem, 20vh, 13rem);
-    min-height: 8rem;
+    height: clamp(12rem, 27vh, 18rem);
   }
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
@@ -2368,7 +2227,8 @@
     color: CanvasText;
   }
   .productJourney .productVisual {
-    display: none;
+    border-color: CanvasText;
+    background: Canvas;
   }
   .productJourney .productHeading p,
   .productJourney .productDescription > p:last-child,

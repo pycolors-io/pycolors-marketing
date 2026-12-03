@@ -1080,27 +1080,6 @@
   :global(html[data-site-palette="graphite"])
     .page[data-starter-product]
     .visual {
-    &
-      > :is(
-        [data-starter-mobile-scene="hero"],
-        [data-starter-fullstack-scene="hero"]
-      ) {
-      border-radius: 0;
-      background:
-        radial-gradient(
-            circle,
-            color-mix(in srgb, var(--foreground) 13%, transparent) 0.65px,
-            transparent 0.95px
-          )
-          center / 12px 12px,
-        radial-gradient(
-          ellipse at 68% 0%,
-          color-mix(in srgb, var(--ring) 13%, var(--card)),
-          transparent 78%
-        ),
-        var(--surface-muted);
-    }
-
     & figcaption {
       align-items: baseline;
       justify-content: space-between;
@@ -1757,4 +1736,27 @@
     background: Canvas;
     color: CanvasText;
   }
+}
+
+/* The header shows the product itself; each capability below is a concise reading card. */
+.page[data-starter-product] .scopeGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.page[data-starter-product] .scopeGrid .scopeCard[data-platform-feature] {
+  display: flex;
+  grid-column: auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--card);
+  color: var(--foreground);
+}
+.page[data-starter-product] .scopeCard .scopeFeatures,
+.page[data-starter-product] .scopeCard .cardDescription {
+  color: var(--muted-foreground);
+}
+.page[data-starter-product] .alternativeArtwork {
+  background: var(--surface-muted);
 }

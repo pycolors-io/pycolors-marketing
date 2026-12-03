@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Check,
@@ -44,7 +43,6 @@ const metadata: Metadata = {
 const useCases = [
   {
     id: "client-portals",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
     tone: "neutral",
     icon: Users,
     title: "Client portals & activity tracking",
@@ -58,7 +56,6 @@ const useCases = [
   },
   {
     id: "internal-tools",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
     tone: "cobalt",
     icon: PanelsTopLeft,
     title: "Internal tools & dashboards",
@@ -72,7 +69,6 @@ const useCases = [
   },
   {
     id: "documents",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
     tone: "gold",
     icon: FileText,
     title: "Documents & automation",
@@ -86,7 +82,6 @@ const useCases = [
   },
   {
     id: "saas",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
     tone: "neutral",
     icon: Layers3,
     title: "Custom SaaS applications",
@@ -319,7 +314,7 @@ export default function ServicesPage() {
           <div className={styles.caseGrid}>
             {useCases.map(
               (
-                { id, icon: Icon, title, description, features, artwork, tone },
+                { id, icon: Icon, title, description, features, tone },
                 index,
               ) => (
                 <article
@@ -332,21 +327,11 @@ export default function ServicesPage() {
                 >
                   <div className={styles.caseTop}>
                     <Icon aria-hidden="true" className="size-5" />
-                    <span aria-hidden="true">0{index + 1}</span>
                   </div>
                   <div className={styles.caseContent}>
                     <div className={styles.caseIntro}>
                       <h3>{tSite(title)}</h3>
                       <p>{tSite(description)}</p>
-                    </div>
-                    <div className={styles.caseArt} aria-hidden="true">
-                      <Image
-                        src={artwork}
-                        alt=""
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 560px, (min-width: 640px) 44vw, 88vw"
-                      />
                     </div>
                     <ul>
                       {features.map((feature) => (

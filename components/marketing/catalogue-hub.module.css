@@ -927,12 +927,9 @@
   }
 }
 
-/* Blocks reads like a composition studio, with the real catalog below. */
+/* The catalogue opens with a capture of a shipping public Block. */
 .blocksPage {
   --blocks-art-plum: #8759e8;
-  --blocks-art-sun: #f5b85c;
-  --blocks-art-paper: #fffdfa;
-  --blocks-art-ink: #272333;
   --blocks-gallery-surface: #f7f6f3;
 }
 :global(html.dark) .blocksPage {
@@ -965,38 +962,63 @@
 .blocksPage .blocksHero p {
   max-width: 45ch;
 }
-.blocksComposition {
-  grid-area: visual;
-  position: relative;
+.blocksHero > section {
+  grid-area: copy;
   min-width: 0;
-  isolation: isolate;
-  color: var(--catalogue-ink);
 }
-
-@media (forced-colors: none) {
-  .blocksComposition {
-    --blocks-art-plum: #8759e8;
-    --blocks-art-sun: #f5b85c;
-  }
+.blockCapture {
+  grid-area: visual;
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  justify-self: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--site-radius-panel, 1rem);
+  background: var(--surface);
+  color: var(--foreground);
 }
-
-.blocksComposition::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 10%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    color-mix(in srgb, var(--blocks-art-plum) 15%, transparent),
-    transparent 70%
-  );
+.blockCapture:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
 }
-.blocksComposition svg {
+.blockCapture figure {
+  margin: 0;
+  padding: clamp(0.5rem, 1.1vw, 1rem);
+}
+.blockCapture img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  border-radius: 0.5rem;
+}
+.blockCapture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.875rem 0.25rem 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.blockCapture figcaption strong {
+  font-weight: 600;
+}
+.blockCapture figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+}
+.blockCapture figcaption svg {
+  width: 1em;
+  height: 1em;
+}
+.blockCapture:is(:hover, :focus-visible) figcaption span {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .blocksPage .blocksProof {
   gap: 0;
@@ -1154,23 +1176,14 @@
   .blocksPage .blocksHero h1 {
     font-size: clamp(2.75rem, 12vw, 4rem);
   }
-  .blocksComposition {
-    max-width: 32rem;
-    margin-inline: auto;
-  }
 }
 @media (forced-colors: active) {
   .blocksPage {
     --blocks-gallery-surface: Canvas;
   }
-  .blocksComposition {
-    display: none;
-  }
   .blocksPage .blocksHero {
     --primary: LinkText;
     --primary-foreground: Canvas;
-    grid-template-areas: "copy";
-    grid-template-columns: minmax(0, 1fr);
   }
   .blocksPage .categoryNav {
     border-color: CanvasText;

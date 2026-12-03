@@ -242,12 +242,14 @@ export default function GuidesPage() {
             >
               <div
                 className={styles.featuredArt}
-                aria-hidden="true"
+
                 data-editorial-art=""
               >
                 <Image
-                  src="/images/starters/pro/concepts/source-stack-test-v1.png"
-                  alt=""
+                  src="/images/starters/pro/demo-dashboard-indigo-light-2x.png"
+                  alt={tSite(
+                    "Starter Pro dashboard with sample projects and workspace metrics",
+                  )}
                   fill
                   quality={75}
                   sizes="(min-width: 1024px) 420px, 90vw"

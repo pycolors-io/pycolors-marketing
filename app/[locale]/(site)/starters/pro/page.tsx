@@ -148,7 +148,6 @@ const postPurchaseDetails = [
   {
     title: "Your downloadable package",
     tone: "gold",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
     description:
       "Your secure access link unlocks a Starter Pro ZIP with the full source code, documentation, and production checklist.",
     icon: Download,
@@ -166,7 +165,6 @@ const postPurchaseDetails = [
   {
     title: "Claim email and purchase recovery",
     tone: "neutral",
-    artwork: "/images/starters/pro/concepts/recovery-loop-test-v1.png",
     description:
       "Missing the purchase email or using an expired link? Request a fresh access link with the email used at checkout. Eligible purchases can be recovered without creating an account or buying again.",
     icon: Mail,
@@ -184,7 +182,6 @@ const postPurchaseDetails = [
   {
     title: "Updates and access support",
     tone: "lilac",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
     description: (
       <>
         <SiteText text={STARTER_PRO_UPDATES_SUMMARY} />{" "}
@@ -206,7 +203,6 @@ const postPurchaseDetails = [
   {
     title: "Commercial license and setup",
     tone: "neutral",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
     description:
       "Use Starter Pro for personal and commercial applications and modify the source for your own products. Redistribution, resale, sublicensing, or repackaging as a competing template or product is not permitted. The repository license remains authoritative. Setup requires dependencies, PostgreSQL, and environment variables for auth, billing, and email.",
     icon: FileText,
@@ -363,7 +359,7 @@ const includedGroups = [
   {
     title: "Authentication & access",
     tone: "neutral",
-    artwork: "/images/starters/pro/concepts/recovery-loop-test-v1.png",
+    artwork: "/images/starters/pro/auth-indigo-2x.png",
     icon: Lock,
     technology: "Better Auth",
     flow: [
@@ -387,7 +383,7 @@ const includedGroups = [
   {
     title: "Billing & subscriptions",
     tone: "cobalt",
-    artwork: "/images/starters/pro/concepts/billing-loops-test-v1.png",
+    artwork: "/images/starters/pro/billing-emerald-2x.png",
     icon: CreditCard,
     technology: "Stripe",
     flow: [
@@ -412,7 +408,7 @@ const includedGroups = [
   {
     title: "Application & mobile",
     tone: "ink",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
+    artwork: "/images/starters/pro/dashboard-pycolors-2x.png",
     icon: Smartphone,
     technology: "Responsive + PWA",
     description: "Build on a responsive product interface.",
@@ -428,7 +424,7 @@ const includedGroups = [
   {
     title: "Data & configuration",
     tone: "gold",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
+    artwork: "/images/starters/pro/project-work-coral-2x.png",
     icon: Database,
     technology: "Prisma + PostgreSQL",
     description: "Organize persistence, forms and configuration.",
@@ -444,7 +440,7 @@ const includedGroups = [
   {
     title: "Source & architecture",
     tone: "ink",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
+    artwork: undefined,
     icon: Code2,
     technology: "Next.js + TypeScript",
     description: "Inspect the code and adapt it to your product.",
@@ -459,7 +455,7 @@ const includedGroups = [
   {
     title: "Delivery & ownership",
     tone: "neutral",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
+    artwork: undefined,
     icon: Download,
     technology: "Source + License",
     description: "Understand your package and access path.",
@@ -956,22 +952,24 @@ export default function StarterProPage() {
                       {tSite(group.technology)}
                     </span>
                   </div>
-                  <div
-                    className={`${styles.foundationConcept} ${styles.foundationArtConcept}`}
-                    aria-hidden="true"
-                  >
-                    <div className={styles.foundationSculpture}>
-                      <Image
-                        src={group.artwork}
-                        alt=""
-                        fill
-                        loading="lazy"
-                        quality={75}
-                        sizes="(min-width: 1024px) 360px, (min-width: 640px) 420px, 80vw"
-                        className={styles.productIllustration}
-                      />
+                  {group.artwork && (
+                    <div
+                      className={`${styles.foundationConcept} ${styles.foundationArtConcept}`}
+                      aria-hidden="true"
+                    >
+                      <div className={styles.foundationSculpture}>
+                        <Image
+                          src={group.artwork}
+                          alt=""
+                          fill
+                          loading="lazy"
+                          quality={75}
+                          sizes="(min-width: 1024px) 360px, (min-width: 640px) 420px, 80vw"
+                          className={styles.productIllustration}
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <div className={styles.foundationTileCopy}>
                     <h3 id={`foundation-${index}-title`}>
                       {tSite(group.title)}
@@ -1296,14 +1294,7 @@ export default function StarterProPage() {
                 data-pro-delivery-grid
               >
                 {postPurchaseDetails.map(
-                  ({
-                    title,
-                    tone,
-                    artwork,
-                    description,
-                    icon: Icon,
-                    links,
-                  }) => (
+                  ({ title, tone, description, icon: Icon, links }) => (
                     <div
                       key={title}
                       data-card-tone={tone}
@@ -1312,22 +1303,8 @@ export default function StarterProPage() {
                       data-marketing-reveal
                       className={`${styles.purchaseCard} flex flex-col bg-background p-6 sm:p-7`}
                     >
-                      <div
-                        className={styles.purchaseCardArtwork}
-                        aria-hidden="true"
-                      >
-                        <Image
-                          src={artwork}
-                          alt=""
-                          fill
-                          loading="lazy"
-                          quality={75}
-                          sizes="(min-width: 1024px) 280px, (min-width: 768px) 40vw, 86vw"
-                          className={styles.productIllustration}
-                        />
-                      </div>
                       <Icon
-                        className={`${styles.purchaseFallbackIcon} mb-5 size-4 text-muted-foreground`}
+                        className="mb-5 size-5 text-muted-foreground"
                         aria-hidden="true"
                       />
                       <h3 className="text-sm font-semibold leading-6">
@@ -1491,32 +1468,6 @@ export default function StarterProPage() {
               data-marketing-reveal
               className={`${styles.configurationPanel} flex flex-col p-6 sm:p-8`}
             >
-              <div className={styles.configurationArtwork} aria-hidden="true">
-                <Image
-                  src="/images/starters/pro/concepts/workflow-path-test-v1.png"
-                  alt=""
-                  fill
-                  loading="lazy"
-                  quality={75}
-                  sizes="(min-width: 1024px) 400px, 86vw"
-                  className={styles.productIllustration}
-                />
-              </div>
-              <div className={styles.serviceOrbit} aria-hidden="true">
-                <svg
-                  className={styles.orbitConnections}
-                  viewBox="0 0 400 130"
-                  preserveAspectRatio="none"
-                  focusable="false"
-                >
-                  <path d="M20 85C110 20 250 110 380 45" />
-                </svg>
-                {[Code2, Database, Lock, CreditCard].map((Icon, index) => (
-                  <span key={index}>
-                    <Icon focusable="false" />
-                  </span>
-                ))}
-              </div>
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                 {tSite("Configuration checklist")}
               </p>

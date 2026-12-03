@@ -28,6 +28,7 @@ import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
 import { ProductPreviewWindow } from "@/components/marketing/product-preview-window";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
 import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
 import { PricingComparisonTable } from "@/components/pricing/pricing-comparison-table";
@@ -205,7 +206,6 @@ const sourceOffers = [
     name: "Starter Pro Web",
     stack: "Next.js · Web",
     description: "A connected foundation for your Web application.",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
     features: [
       "Web application interface",
       "Better Auth, revocable sessions and profile editing",
@@ -219,7 +219,6 @@ const sourceOffers = [
     name: "Starter Pro Mobile",
     stack: STARTER_PRO_MOBILE_PREVIEW.stack,
     description: "Native iOS and Android, with a compatible backend.",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
     features: [
       "Native iOS and Android source",
       "React Native · Expo",
@@ -233,7 +232,6 @@ const sourceOffers = [
     name: "Starter Pro Fullstack",
     stack: STARTER_PRO_MOBILE_PREVIEW.bundle.stack,
     description: "Web and Mobile, built around the same accounts and data.",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
     features: [
       "Web application interface",
       "Native iOS and Android source",
@@ -243,13 +241,6 @@ const sourceOffers = [
     action: STARTER_PRO_MOBILE_PREVIEW.bundle.action,
   },
 ] as const;
-
-// Decorative metaphors, kept distinct from the genuine product evidence below.
-const offerArtwork = {
-  "na-ai-landing": "/images/marketing/concepts/product-launch-v1.webp",
-  "starter-free": "/images/starters/pro/concepts/workflow-path-test-v1.png",
-  "starter-pro": "/images/marketing/concepts/modular-platform-v1.webp",
-} as const;
 
 const faqs = [
   {
@@ -417,13 +408,10 @@ export default function PricingPage() {
                   aria-labelledby={`source-${offer.id}-heading`}
                   className={styles.sourceCard}
                 >
-                  <div className={styles.sourceArtwork} aria-hidden="true">
-                    <Image
-                      src={offer.artwork}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 44vw, 90vw"
-                      className={styles.conceptImage}
+                  <div className={styles.sourceArtwork}>
+                    <ProductOfferCapture
+                      product={offer.id}
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 90vw"
                     />
                   </div>
                   <header className={styles.sourceSummary}>
@@ -510,14 +498,10 @@ export default function PricingPage() {
                   data-marketing-motion="off"
                   className={styles.offer}
                 >
-                  <div className={styles.offerArtwork} aria-hidden="true">
-                    <Image
-                      src={offerArtwork[offer.id]}
-                      alt=""
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 200px, (min-width: 768px) 44vw, 90vw"
-                      className={styles.conceptImage}
+                  <div className={styles.offerArtwork}>
+                    <ProductOfferCapture
+                      product={offer.id}
+                      sizes="(min-width: 1024px) 400px, 90vw"
                     />
                   </div>
                   <header className={styles.offerSummary}>
@@ -758,13 +742,10 @@ export default function PricingPage() {
               aria-labelledby="pricing-future-mobile-title"
               className={styles.futureMobile}
             >
-              <div className={styles.futureMobileArt} aria-hidden="true">
-                <Image
-                  src="/images/marketing/concepts/modular-platform-v1.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 400px, 90vw"
-                  className="object-contain"
+              <div className={styles.futureMobileArt}>
+                <ProductOfferCapture
+                  product="starter-pro-mobile"
+                  sizes="180px"
                 />
               </div>
               <div className={styles.futureMobileContent}>

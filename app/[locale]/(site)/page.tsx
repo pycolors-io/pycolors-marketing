@@ -26,7 +26,7 @@ import effects from "@/components/marketing/product-light.module.css";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingDetailCard } from "@/components/marketing/detail-card";
-import { MarketingCardIllustration } from "@/components/marketing/card-illustration";
+import { HomeProductCapture } from "@/components/marketing/home-product-capture";
 import {
   MarketingActionGroup,
   MarketingCtaPanel,
@@ -115,7 +115,7 @@ const connectedProducts = [
     product: mobile,
     titleId: "home-mobile-product-title",
     icon: Smartphone,
-    concept: "connected-workspace",
+    capture: "mobile",
     description: "Native iOS and Android, with a compatible backend.",
     guide: "Mobile setup guide",
     details: [
@@ -128,7 +128,7 @@ const connectedProducts = [
     product: mobile.bundle,
     titleId: "home-fullstack-product-title",
     icon: Layers3,
-    concept: "source-stack",
+    capture: "fullstack",
     description: "Web and Mobile, built around the same accounts and data.",
     guide: "Fullstack setup guide",
     details: [
@@ -142,7 +142,7 @@ const connectedProducts = [
 const startingPoints = [
   {
     product: "Templates",
-    image: "delivery-case",
+    capture: "na-ai-landing",
     situation: "Launch a focused landing page.",
     value: "Present your SaaS offer with an editable frontend.",
     detail: PRODUCT_DISPLAY["na-ai-landing"].name,
@@ -151,7 +151,7 @@ const startingPoints = [
   },
   {
     product: "PyColors UI",
-    image: "recovery-loop",
+    capture: "ui",
     situation: "Build inside your existing app.",
     value: "Compose custom screens with public components and semantic tokens.",
     detail: "Public UI foundation",
@@ -160,7 +160,7 @@ const startingPoints = [
   },
   {
     product: "Blocks",
-    image: "interface-blocks",
+    capture: "blocks",
     situation: "Add a complete interface section.",
     value: "Inspect and copy reusable layouts into your application.",
     detail: "Public, copyable sections",
@@ -169,7 +169,7 @@ const startingPoints = [
   },
   {
     product: "PyColors Starter Free",
-    image: "billing-loops",
+    capture: "starter-free",
     situation: "Explore the application experience.",
     value: "Run the SaaS frontend with mocked auth, payments and data.",
     detail: "Runnable application UX",
@@ -178,7 +178,7 @@ const startingPoints = [
   },
   {
     product: starterPro.name,
-    image: "workflow-path",
+    capture: "starter-pro",
     situation: "Connect your application foundation.",
     value:
       "Start with auth, billing, database and email. Configure and validate for production.",
@@ -188,7 +188,7 @@ const startingPoints = [
   },
   {
     product: mobile.name,
-    image: "connected-workspace",
+    capture: "mobile",
     situation: "React Native · Expo",
     value: mobile.description,
     detail: mobile.priceLabel,
@@ -197,7 +197,7 @@ const startingPoints = [
   },
   {
     product: mobile.bundle.name,
-    image: "source-stack",
+    capture: "fullstack",
     situation: "Web + Mobile + shared API",
     value: mobile.bundle.description,
     detail: mobile.bundle.priceLabel,
@@ -473,6 +473,12 @@ export default function HomePage() {
                     key={point.product}
                     className={styles.startingPoint}
                   >
+                    <div className={styles.productVisual}>
+                      <HomeProductCapture
+                        product={point.capture}
+                        sizes="(min-width: 1024px) 384px, 85vw"
+                      />
+                    </div>
                     <div className={styles.productHeading}>
                       <h3>{tSite(point.product)}</h3>
                       <p>{tSite(point.detail)}</p>
@@ -484,16 +490,6 @@ export default function HomePage() {
                       <p className="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
                         {tSite(point.value)}
                       </p>
-                    </div>
-                    <div className={styles.productVisual}>
-                      <Image
-                        src={`/images/starters/pro/concepts/${point.image}-test-v1.png`}
-                        alt=""
-                        aria-hidden="true"
-                        fill
-                        sizes="(min-width: 1400px) 28vw, (min-width: 1024px) 384px, 85vw"
-                        className={styles.productArtwork}
-                      />
                     </div>
                     <Link
                       href={point.href}
@@ -535,7 +531,7 @@ export default function HomePage() {
                   product,
                   titleId,
                   icon: Icon,
-                  concept,
+                  capture,
                   description,
                   guide,
                   details,
@@ -558,17 +554,16 @@ export default function HomePage() {
                       <p>{tSite(description)}</p>
                     </header>
                     <figure className={styles.connectedVisual}>
-                      <div>
-                        <Image
-                          src={`/images/starters/pro/concepts/${concept}-test-v1.png`}
-                          alt=""
-                          aria-hidden="true"
-                          fill
-                          sizes="(min-width: 1024px) 560px, 85vw"
-                          className={styles.connectedArtwork}
-                        />
-                      </div>
-                      <figcaption>{tSite("Concept illustration")}</figcaption>
+                      <HomeProductCapture
+                        product={capture}
+                        sizes="(min-width: 1024px) 560px, 85vw"
+                      />
+                      <figcaption>
+                        {capture === "mobile"
+                          ? tSite("Native application")
+                          : tSite("Starter Pro Web")}{" "}
+                        · iOS
+                      </figcaption>
                     </figure>
                     <ul className={styles.connectedDetails}>
                       {details.map((detail) => (
@@ -654,6 +649,26 @@ export default function HomePage() {
               className={cn(sectionHeaderClass, styles.foundationHeader)}
             />
             <HomeSystemSequence
+              captures={{
+                components: (
+                  <HomeProductCapture
+                    product="ui"
+                    sizes="(min-width: 1024px) 760px, 85vw"
+                  />
+                ),
+                blocks: (
+                  <HomeProductCapture
+                    product="blocks"
+                    sizes="(min-width: 1024px) 760px, 85vw"
+                  />
+                ),
+                application: (
+                  <HomeProductCapture
+                    product="starter-free"
+                    sizes="(min-width: 1024px) 760px, 85vw"
+                  />
+                ),
+              }}
               labels={{
                 components: tSite("UI components"),
                 blocks: tSite("Reusable blocks"),
@@ -670,12 +685,6 @@ export default function HomePage() {
                 description={tSite(
                   "Inspect component APIs, interaction states and keyboard behavior in the public UI Explorer.",
                 )}
-                meta="01"
-                visual={
-                  <div className={styles.foundationVisual}>
-                    <MarketingCardIllustration kind="components" />
-                  </div>
-                }
                 footer={
                   <ul className="divide-y divide-border-subtle">
                     <li>
@@ -704,12 +713,6 @@ export default function HomePage() {
                 description={tSite(
                   "The same semantic tokens support this page in light and dark. Adapt them to your product.",
                 )}
-                meta="02"
-                visual={
-                  <div className={styles.foundationVisual}>
-                    <MarketingCardIllustration kind="tokens" />
-                  </div>
-                }
                 footer={
                   <ul className="divide-y divide-border-subtle">
                     <li>
@@ -733,12 +736,6 @@ export default function HomePage() {
                 description={tSite(
                   "Combine primitives into your own screens, or inspect the available Starter Free application.",
                 )}
-                meta="03"
-                visual={
-                  <div className={styles.foundationVisual}>
-                    <MarketingCardIllustration kind="composition" />
-                  </div>
-                }
                 footer={
                   <ul className="divide-y divide-border-subtle">
                     <li>
@@ -1074,57 +1071,11 @@ export default function HomePage() {
                   <p>{tSite("Free · No account needed")}</p>
                 </div>
               </div>
-              <div className={styles.themeVisual} aria-hidden="true">
-                <div className={styles.themeVisualHeader}>
-                  <span>
-                    <Code2 />
-                    {tSite("theme.css")}
-                  </span>
-                  <div className={styles.themeSwatches}>
-                    {[100, 65, 30, 10].map((strength) => (
-                      <i
-                        key={strength}
-                        style={{
-                          background: `color-mix(in oklab, var(--primary) ${strength}%, var(--background))`,
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div className={styles.themeSamples}>
-                  {["Light", "Dark"].map((mode) => (
-                    <div
-                      key={mode}
-                      className={cn(
-                        styles.themeSample,
-                        mode === "Dark" ? styles.themeDark : styles.themeLight,
-                      )}
-                    >
-                      <div className={styles.themeMode}>
-                        <span />
-                        {tSite(mode)}
-                      </div>
-                      <div className={styles.themeSampleBody}>
-                        <span className={styles.themeSpecimen}>
-                          {tSite("Aa")}
-                        </span>
-                        <div className={styles.themeSampleFooter}>
-                          <span>{tSite("Interface")}</span>
-                          <span className={styles.themeSampleSwatches}>
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.themeTokens}>
-                  <code>--primary</code>
-                  <code>--background</code>
-                  <code>--foreground</code>
-                </div>
+              <div className={styles.themeVisual}>
+                <HomeProductCapture
+                  product="theme-builder"
+                  sizes="(min-width: 1024px) 650px, 90vw"
+                />
               </div>
             </div>
           </MarketingSectionShell>

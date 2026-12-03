@@ -1,3 +1,4 @@
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { ArrowDown, BookOpen } from "lucide-react";
 import { Container } from "@/components/container";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
@@ -17,8 +18,6 @@ import {
   StarterPlatformSetup,
 } from "./starter-platform-content";
 import { StarterTechnologyStack } from "./starter-technology-stack";
-import { StarterMobileScene } from "./starter-mobile-scene";
-import { StarterFullstackScene } from "./starter-fullstack-scene";
 import styles from "@/components/starters/starter-mobile.module.css";
 
 const faqs = [
@@ -165,14 +164,20 @@ export function StarterProPlatformPage({
               className={styles.visual}
               data-marketing-motion="off"
             >
-              {isMobile ? (
-                <StarterMobileScene variant="hero" />
-              ) : (
-                <StarterFullstackScene variant="hero" />
-              )}
+              <ProductOfferCapture
+                product={productSlug}
+                hero
+                sizes="(min-width: 1152px) 920px, 85vw"
+              />
               <figcaption>
                 <span>{tSite(offer.stack)}</span>
-                <span>{tSite("Concept illustration")}</span>
+                <span>
+                  {tSite(
+                    isMobile
+                      ? "iOS simulator"
+                      : "Web project workspace and native iOS welcome screen",
+                  )}
+                </span>
               </figcaption>
             </figure>
           </div>

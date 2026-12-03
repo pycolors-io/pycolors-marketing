@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import {
@@ -25,7 +24,6 @@ import implementationStyles from "./starter-pro-services.module.css";
 const foundations = [
   {
     title: "A ZIP that runs on its own",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
     tone: "gold",
     icon: Download,
     description:
@@ -35,7 +33,6 @@ const foundations = [
   },
   {
     title: "Billing that reconciles",
-    artwork: "/images/starters/pro/concepts/billing-loops-test-v1.png",
     tone: "neutral",
     icon: Webhook,
     description:
@@ -45,7 +42,6 @@ const foundations = [
   },
   {
     title: "Workflows checked together",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
     tone: "lilac",
     icon: ShieldCheck,
     description:
@@ -55,7 +51,6 @@ const foundations = [
   },
   {
     title: "A recovery path to rehearse",
-    artwork: "/images/starters/pro/concepts/recovery-loop-test-v1.png",
     tone: "neutral",
     icon: Database,
     description:
@@ -65,7 +60,6 @@ const foundations = [
   },
   {
     title: "A working business example",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
     tone: "cobalt",
     icon: Layers3,
     description:
@@ -75,7 +69,6 @@ const foundations = [
   },
   {
     title: "A baseline you can maintain",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
     tone: "brand",
     icon: BookOpen,
     description:
@@ -110,39 +103,17 @@ export function StarterProReadiness() {
         className={`${styles.readinessGrid} grid sm:grid-cols-2 xl:grid-cols-3`}
       >
         {foundations.map(
-          (
-            { title, tone, artwork, icon: Icon, description, href, link },
-            index,
-          ) => (
+          ({ title, tone, icon: Icon, description, href, link }) => (
             <article
               key={title}
               data-card-tone={tone}
-              data-card-art=""
               className={`${styles.readinessCard} flex min-w-0 flex-col bg-background`}
             >
-              <div
-                className={styles.detailGraphic}
-                data-readiness-illustration=""
-                aria-hidden="true"
-              >
-                <div className={styles.readinessArtwork}>
-                  <Image
-                    src={artwork}
-                    alt=""
-                    fill
-                    loading="lazy"
-                    quality={75}
-                    sizes="(min-width: 1280px) 360px, (min-width: 640px) 44vw, 86vw"
-                    className={styles.productIllustration}
-                  />
-                </div>
-                <Icon
-                  className={styles.readinessFallbackIcon}
-                  focusable="false"
-                />
-                <span className={styles.detailIndex}>0{tSite(index + 1)}</span>
-              </div>
               <div className={styles.readinessCopy}>
+                <Icon
+                  className="mb-4 size-5 text-muted-foreground"
+                  aria-hidden="true"
+                />
                 <h3 className="text-base font-semibold tracking-tight">
                   {tSite(title)}
                 </h3>

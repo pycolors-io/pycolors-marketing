@@ -20,6 +20,11 @@ import {
 
 import { Badge, cn } from "@pycolors/ui";
 import Image from "next/image";
+import {
+  PRODUCT_PREVIEW_MEDIA,
+  MOBILE_WELCOME_CAPTURE,
+  WEB_PROJECT_CAPTURE,
+} from "@/lib/products/product-preview-media";
 import { SiteButton as Button } from "@/components/site-button";
 import {
   PRODUCT_DISPLAY,
@@ -78,7 +83,7 @@ const sourceOverview = [
     name: "Starter Pro Web",
     scope: "Web and installable PWA",
     guide: "Open Getting Started",
-    image: "/images/starters/pro/concepts/workflow-path-test-v1.png",
+    image: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
     icon: Monitor,
   },
   {
@@ -86,7 +91,7 @@ const sourceOverview = [
     name: "Starter Pro Mobile",
     scope: "Native iOS and Android source",
     guide: "Mobile setup guide",
-    image: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
+    image: MOBILE_WELCOME_CAPTURE,
     icon: Smartphone,
   },
   {
@@ -94,7 +99,7 @@ const sourceOverview = [
     name: "Starter Pro Fullstack",
     scope: "Web and native iOS/Android",
     guide: "Fullstack setup guide",
-    image: "/images/starters/pro/concepts/source-stack-test-v1.png",
+    image: WEB_PROJECT_CAPTURE,
     icon: Layers3,
   },
 ] as const;
@@ -228,7 +233,7 @@ function StarterOfferCard({ offer }: Readonly<{ offer: StarterOffer }>) {
             {tSite(
               isFree
                 ? "Dashboard preview · Sample data"
-                : "Illustrative content",
+                : PRODUCT_PREVIEW_MEDIA["na-ai-landing"].caption,
             )}
           </span>
         </figcaption>
@@ -426,7 +431,6 @@ export default function StartersPage() {
               </ul>
               <div className={styles.sourceOverviewNote}>
                 <p>{tSite("One-time payment · VAT included")}</p>
-                <p>{tSite("Concept illustrations")}</p>
               </div>
             </section>
           </div>

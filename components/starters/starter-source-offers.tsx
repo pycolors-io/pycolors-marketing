@@ -1,5 +1,10 @@
 import Image from "next/image";
 import {
+  PRODUCT_PREVIEW_MEDIA,
+  MOBILE_WELCOME_CAPTURE,
+  WEB_PROJECT_CAPTURE,
+} from "@/lib/products/product-preview-media";
+import {
   ArrowRight,
   BookOpen,
   Layers3,
@@ -20,7 +25,7 @@ const sourceOffers = [
     headingId: "web-option-title",
     name: "Starter Pro Web",
     icon: Monitor,
-    illustration: "workflow-path",
+    screen: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
     stack: "Next.js · Web",
     description: "A connected foundation for your Web application.",
     interface: "Web and installable PWA",
@@ -33,7 +38,7 @@ const sourceOffers = [
     headingId: "mobile-option-title",
     name: "Starter Pro Mobile",
     icon: Smartphone,
-    illustration: "connected-workspace",
+    screen: MOBILE_WELCOME_CAPTURE,
     stack: mobile.stack,
     description: "Native iOS and Android, with a compatible backend.",
     interface: "Native iOS and Android interface",
@@ -46,7 +51,7 @@ const sourceOffers = [
     headingId: "bundle-option-title",
     name: "Starter Pro Fullstack",
     icon: Layers3,
-    illustration: "source-stack",
+    screen: WEB_PROJECT_CAPTURE,
     stack: mobile.bundle.stack,
     description: "Web and Mobile, built around the same accounts and data.",
     interface: "Web and native iOS/Android",
@@ -81,16 +86,21 @@ export function StarterSourceOffers({
               <figure className={styles.visual}>
                 <div className={styles.artwork} aria-hidden="true">
                   <Image
-                    src={`/images/starters/pro/concepts/${offer.illustration}-test-v1.png`}
+                    src={offer.screen}
                     alt=""
-                    width={1280}
-                    height={1280}
+                    fill
                     sizes="(min-width: 1440px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 560px, 90vw"
                     loading="lazy"
                     className={styles.illustration}
                   />
                 </div>
-                <figcaption>{tSite("Concept illustration")}</figcaption>
+                <figcaption>
+                  {tSite(
+                    offer.slug === "starter-pro-mobile"
+                      ? "iOS simulator"
+                      : "Web application",
+                  )}
+                </figcaption>
               </figure>
               <header className={styles.summary}>
                 <div className={styles.topline}>

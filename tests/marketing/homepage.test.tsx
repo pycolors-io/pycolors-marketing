@@ -218,21 +218,33 @@ describe("product homepage", () => {
     );
   });
 
-  it("uses distinct decorative artwork for all seven gallery cards and keeps real evidence in the infrastructure stories", () => {
+  it("shows each product’s own screen in the gallery and in the two infrastructure stories", () => {
     const { container } = render(<HomePage />);
     const gallery = screen.getByRole("region", { name: headings[0] });
-    const images = gallery.querySelectorAll("img");
-    expect(images).toHaveLength(7);
+    const screens = gallery.querySelectorAll("[data-home-capture]");
     expect(
-      new Set(Array.from(images, (image) => image.getAttribute("src"))).size,
-    ).toBe(7);
-    for (const image of images) {
-      expect(image).toHaveAttribute("alt", "");
-      expect(image).toHaveAttribute("aria-hidden", "true");
-      expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
-        "/images/starters/pro/concepts/",
-      );
+      Array.from(screens, (screen) => screen.getAttribute("data-home-capture")),
+    ).toEqual([
+      "na-ai-landing",
+      "ui",
+      "blocks",
+      "starter-free",
+      "starter-pro",
+      "mobile",
+      "fullstack",
+    ]);
+    for (const screen of screens) {
+      expect(screen.querySelectorAll("img").length).toBeGreaterThan(0);
+      for (const image of screen.querySelectorAll("img")) {
+        expect(image.alt).not.toBe("");
+        expect(decodeURIComponent(image.src)).not.toContain("/concepts/");
+      }
     }
+    expect(screens[2]!.querySelector("img")!.src).toContain(
+      "onboarding-checklist",
+    );
+    expect(screens[5]!.querySelector("img")!.src).toContain("native-ios");
+    expect(screens[6]!.querySelectorAll("img")).toHaveLength(2);
     const infrastructure = screen.getByRole("region", { name: headings[3] });
     expect(infrastructure).toHaveAttribute("id", "infrastructure");
     const stories = [
@@ -324,7 +336,7 @@ describe("product homepage", () => {
         card.querySelector(`a[href="${product.docsHref}"]`),
       ).toHaveAccessibleName();
       expect(within(card).getAllByRole("link")).toHaveLength(2);
-      expect(within(card).getByText("Concept illustration")).toBeVisible();
+      expect(card.querySelector("figure figcaption")).toHaveTextContent("iOS");
     }
     expect(products).toHaveTextContent(
       "Mobile includes a compatible backend. Fullstack adds the Web interface with the same accounts and data.",

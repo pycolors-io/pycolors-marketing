@@ -31,7 +31,6 @@ import {
 } from "@/components/marketing/pill-list";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingDetailCard } from "@/components/marketing/detail-card";
-import { MarketingCardIllustration } from "@/components/marketing/card-illustration";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import chapterStyles from "@/components/marketing/presentation.module.css";
 import { StarterFreePreview } from "@/components/starters/starter-free-preview";
@@ -176,7 +175,6 @@ const foundations = [
     title: "Application structure",
     icon: FolderTree,
     label: "App Router",
-    illustration: "architecture",
     description: "Start with routes and layouts you can follow.",
     items: [
       "Next.js App Router with TypeScript",
@@ -190,7 +188,6 @@ const foundations = [
     title: "A shared design system",
     icon: Layers3,
     label: "PyColors UI",
-    illustration: "components",
     description: "Keep every screen speaking the same language.",
     items: [
       "PyColors UI components included",
@@ -204,7 +201,6 @@ const foundations = [
     title: "A focused local workflow",
     icon: Code2,
     label: "Local development",
-    illustration: "workflow",
     description: "Explore the interface before choosing services.",
     items: [
       "Mock data and client-side examples",
@@ -515,7 +511,6 @@ export default function StarterFreePage() {
                 description={tSite(item.description)}
                 icon={<Icon />}
                 eyebrow={tSite(item.label)}
-                visual={<MarketingCardIllustration kind={item.illustration} />}
                 footer={
                   <Link href={item.href} className={styles.cardAction}>
                     {tSite(item.link)}

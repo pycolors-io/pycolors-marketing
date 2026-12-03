@@ -55,27 +55,9 @@
 }
 
 .productIntro {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
+  display: grid;
+  gap: 1.5rem;
   margin-bottom: 2rem;
-}
-
-.artwork {
-  flex: 0 0 5rem;
-  overflow: hidden;
-  flex-basis: 5.5rem;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 1rem;
-  background: transparent;
-}
-
-.artwork img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .productIntro h3 {
@@ -277,13 +259,6 @@
 
 .updateSteps > li > svg {
   color: var(--primary);
-}
-
-@media (max-width: 39.999rem) {
-  .productIntro {
-    flex-direction: column;
-    gap: 1.25rem;
-  }
 }
 
 @media (pointer: coarse) {

@@ -37,6 +37,30 @@
   margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .editorialHero
+    .heroTitle
+    [data-graphite-mark] {
+    padding: 0;
+    background: none;
+    color: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  }
+
+  :global(html[data-site-palette="graphite"]) .editorialHero .heroActions {
+    --graphite-action-fill: var(--foreground);
+    --graphite-action-ink: var(--background);
+    --graphite-action-hover: color-mix(
+      in srgb,
+      var(--foreground) 86%,
+      var(--background)
+    );
+    --marketing-action-fill: var(--graphite-action-fill);
+    --marketing-action-ink: var(--graphite-action-ink);
+    --marketing-action-hover: var(--graphite-action-hover);
+  }
+}
+
 :global([data-marketing-design="editorial"]) .editorialHero .heroBadges > span {
   font-size: 0.8125rem;
   font-weight: 500;
@@ -95,7 +119,7 @@
 :global(html[data-site-palette="graphite"])
   :is(.heroActions, .cta)
   :global([data-slot="button"]) {
-  border-radius: 0.5rem;
+  border-radius: 100px;
 }
 
 .sectionHeading {

@@ -3,7 +3,6 @@ import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
-import { StarterStackVisual } from "./starter-stack-visual";
 import styles from "./starter-mobile.module.css";
 
 /** Describe the delivered source, including the Mobile backend's smaller scope. */
@@ -79,9 +78,6 @@ export function StarterTechnologyStack({
             data-marketing-motion="off"
             aria-labelledby={`technology-${layer.id}-title`}
           >
-            <div className={styles.technologyVisual}>
-              <StarterStackVisual variant={layer.id} />
-            </div>
             <div className={styles.technologyCardTop}>
               <span className={styles.technologyIdentity}>
                 <span className={styles.technologyIcon} aria-hidden="true">

@@ -288,49 +288,26 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         );
         expect(stack).toHaveTextContent("React Native + Expo");
         expect(stack).toHaveTextContent("Next.js + PostgreSQL");
-        const stackIllustrations = stack.querySelectorAll(
-          "[data-starter-stack-visual]",
+        const captured = server.querySelector("[data-hero-capture]");
+        expect(captured).toHaveAttribute(
+          "data-offer-capture",
+          fullstack ? "starter-pro-fullstack" : "starter-pro-mobile",
+        );
+        const screenshots = Array.from(
+          captured!.querySelectorAll("img"),
+          (img) => decodeURIComponent(img.src),
         );
         expect(
-          Array.from(stackIllustrations, (scene) =>
-            scene.getAttribute("data-starter-stack-visual"),
+          screenshots.some((url) =>
+            url.includes("/images/starters/mobile/native-ios.webp"),
           ),
-        ).toEqual(
-          fullstack ? ["web", "native", "backend"] : ["native", "backend"],
-        );
-        const sourceIllustrations = server.querySelectorAll(
-          "[data-starter-source-visual]",
-        );
-        expect(sourceIllustrations).toHaveLength(1);
-        const mobileIllustrations = server.querySelectorAll(
-          "[data-starter-mobile-scene]",
-        );
+        ).toBe(true);
         expect(
-          Array.from(mobileIllustrations, (scene) =>
-            scene.getAttribute("data-starter-mobile-scene"),
+          screenshots.some((url) =>
+            url.includes("/images/starters/pro/project-work-coral-2x.png"),
           ),
-        ).toEqual(fullstack ? ["native"] : ["hero", "native", "backend"]);
-        const fullstackIllustrations = server.querySelectorAll(
-          "[data-starter-fullstack-scene]",
-        );
-        expect(
-          Array.from(fullstackIllustrations, (scene) =>
-            scene.getAttribute("data-starter-fullstack-scene"),
-          ),
-        ).toEqual(fullstack ? ["hero", "web", "backend"] : []);
-        for (const illustration of [
-          ...stackIllustrations,
-          ...sourceIllustrations,
-          ...mobileIllustrations,
-          ...fullstackIllustrations,
-        ]) {
-          expect(illustration).toHaveAttribute("aria-hidden", "true");
-          expect(
-            illustration.querySelector(
-              "a, button, input, select, textarea, summary, iframe, audio[controls], video[controls], [tabindex], [contenteditable], [focusable='true']",
-            ),
-          ).toBeNull();
-        }
+        ).toBe(fullstack);
+        expect(screenshots).toHaveLength(fullstack ? 2 : 1);
         expect(server.querySelector("[data-source-offer]")).toBeNull();
         expect(
           server.querySelectorAll('button[aria-live="polite"]'),
@@ -560,30 +537,20 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
     ).toEqual(["/", "/starters", "/starters/fullstack"]);
   });
 
-  it("keeps concept artwork honest and exposes purchase, upgrade and native boundaries", () => {
+  it("shows the real native welcome screen and exposes purchase, upgrade and native boundaries", () => {
     const { container } = renderPage();
-    const scene = container.querySelector(
-      '[data-starter-mobile-scene="hero"]',
-    )!;
-    expect(scene).toHaveAttribute("aria-hidden", "true");
     expect(
-      scene.querySelector(
-        "a, button, input, select, textarea, summary, iframe, audio[controls], video[controls], [tabindex], [contenteditable], [focusable='true']",
-      ),
-    ).toBeNull();
-    expect(
-      container.querySelector('img[alt=""]')?.closest('[aria-hidden="true"]'),
-    ).not.toBeNull();
+      screen.getByRole("img", {
+        name: "Starter Pro Mobile welcome screen on the iOS simulator",
+      }),
+    ).toBeVisible();
     const hero = screen
       .getByRole("heading", { level: 1 })
       .closest<HTMLElement>('[data-marketing-hero="cool"]')!;
-    expect(within(hero).getByText("Concept illustration")).toBeVisible();
+    expect(within(hero).getByText("iOS simulator")).toBeVisible();
     expect(
       existsSync(
-        resolve(
-          process.cwd(),
-          "public/images/marketing/concepts/modular-platform-v1.webp",
-        ),
+        resolve(process.cwd(), "public/images/starters/mobile/native-ios.webp"),
       ),
     ).toBe(true);
     expect(container.querySelector("form")).toBeNull();

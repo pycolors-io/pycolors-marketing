@@ -12,6 +12,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { HomeSystemSequence } from "@/components/marketing/home-system-sequence";
 
+const captures = {
+  components: "UI library capture",
+  blocks: "Public Block capture",
+  application: "Starter Free capture",
+};
+
 const labels = {
   components: "UI components",
   blocks: "Reusable blocks",
@@ -112,7 +118,9 @@ function flush() {
 }
 
 function renderSequence() {
-  const result = render(<HomeSystemSequence labels={labels} />);
+  const result = render(
+    <HomeSystemSequence labels={labels} captures={captures} />,
+  );
   const track = result.container.querySelector<HTMLElement>(
     "[data-home-system-track]",
   )!;
@@ -146,7 +154,9 @@ function expectStage(
 
 describe("home system composition", () => {
   it("lets visitors compose each layer with labelled native controls", () => {
-    const { container } = render(<HomeSystemSequence labels={labels} />);
+    const { container } = render(
+      <HomeSystemSequence labels={labels} captures={captures} />,
+    );
     const group = screen.getByRole("group", { name: labels.preview });
     const buttons = within(group).getAllByRole("button");
     expect(buttons).toHaveLength(3);
@@ -170,30 +180,38 @@ describe("home system composition", () => {
     expect(buttons[0]).toHaveAttribute("type", "button");
   });
 
-  it("renders localized controls and an explicitly illustrative server preview", () => {
+  it("renders localized controls and the product captures on the server", () => {
     const html = renderToString(
       <HomeSystemSequence
+        captures={captures}
         labels={{
           components: "Composants UI",
           blocks: "Blocs réutilisables",
           application: "Starters applicatifs",
-          preview: "Composition illustrative",
+          preview: "Composition des écrans",
         }}
       />,
     );
     expect(html).toContain("Composants UI");
     expect(html).toContain("Blocs réutilisables");
     expect(html).toContain("Starters applicatifs");
-    expect(html).toContain("Composition illustrative");
+    expect(html).toContain("Composition des écrans");
     expect(html).toContain('data-stage="components"');
     expect(html).not.toContain("Illustrative composition");
     expect(html).not.toContain('data-scroll-linked="true"');
   });
 
-  it("keeps the illustration outside the interaction tree and passes accessibility checks", async () => {
-    const { container } = render(<HomeSystemSequence labels={labels} />);
+  it("exposes only the selected product capture and keeps the preview outside the interaction tree", async () => {
+    const { container } = render(
+      <HomeSystemSequence labels={labels} captures={captures} />,
+    );
     const illustration = container.querySelector("[data-stage]")!;
-    expect(illustration).toHaveAttribute("aria-hidden", "true");
+    expect(
+      illustration.querySelector('[aria-hidden="false"]'),
+    ).toHaveTextContent(captures.components);
+    expect(
+      illustration.querySelectorAll('[data-layer][aria-hidden="true"]'),
+    ).toHaveLength(2);
     expect(
       illustration.querySelector(
         "button, a, input, select, textarea, [tabindex]",

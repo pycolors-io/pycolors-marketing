@@ -4,10 +4,10 @@
  */
 export const PRODUCT_PREVIEW_MEDIA = {
   "na-ai-landing": {
-    light: "/templates/na-ai/na-ai-analytics-workspace-light.webp",
-    dark: "/templates/na-ai/na-ai-analytics-workspace-dark.webp",
-    alt: "NA-AI Landing template with illustrative analytics content",
-    caption: "Landing page template · Illustrative content",
+    light: "/templates/na-ai/landing-light.webp",
+    dark: "/templates/na-ai/landing-dark.webp",
+    alt: "NA-AI Landing template homepage",
+    caption: "Landing page template · Demo",
   },
   "starter-free": {
     light: "/images/starters/free/product-preview/dashboard-light.png",
@@ -24,3 +24,8 @@ export const PRODUCT_PREVIEW_MEDIA = {
 } as const;
 
 export type ProductPreviewId = keyof typeof PRODUCT_PREVIEW_MEDIA;
+
+/** The portrait is captured from the native iOS build, including in the bundle. */
+export const MOBILE_WELCOME_CAPTURE = "/images/starters/mobile/native-ios.webp";
+export const WEB_PROJECT_CAPTURE =
+  "/images/starters/pro/project-work-coral-2x.png";

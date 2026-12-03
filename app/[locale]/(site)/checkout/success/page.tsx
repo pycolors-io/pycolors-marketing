@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 import { getCopy } from "@/lib/i18n/server-copy";
 import { Link } from "@/lib/i18n/navigation";
@@ -150,21 +150,6 @@ function getProductGuidance(productSlug: string | null) {
   }
 }
 
-function getProductArtwork(productSlug: string | null) {
-  switch (productSlug) {
-    case "starter-pro":
-      return "/images/starters/pro/concepts/delivery-case-test-v1.png";
-    case "starter-pro-mobile":
-      return "/images/starters/pro/concepts/connected-workspace-test-v1.png";
-    case "starter-pro-fullstack":
-      return "/images/starters/pro/concepts/source-stack-test-v1.png";
-    case "na-ai-landing":
-      return "/images/starters/pro/concepts/workflow-path-test-v1.png";
-    default:
-      return null;
-  }
-}
-
 async function getCheckoutSession(
   sessionId: string,
 ): Promise<CheckoutSessionResponse | null> {
@@ -307,7 +292,7 @@ export default async function CheckoutSuccessPage({
   const shortReference = formatSessionReference(result.session.id);
   const { productName, productSlug, amountTotal, currency } = result.session;
   const amountLabel = formatAmount(amountTotal, currency, tSite.locale);
-  const artwork = getProductArtwork(productSlug);
+  const product = getPublicProduct(productSlug);
 
   const docsHref = getProductDocsHref(productSlug);
   const guidance = getProductGuidance(productSlug);
@@ -376,14 +361,11 @@ export default async function CheckoutSuccessPage({
               {tSite("Payment received")}
             </span>
           </div>
-          {artwork ? (
+          {product ? (
             <div className={styles.artwork}>
-              <Image
-                src={artwork}
-                alt=""
-                width={320}
-                height={320}
-                sizes="(max-width: 639px) 200px, 240px"
+              <ProductOfferCapture
+                product={product.slug}
+                sizes="(min-width: 640px) 460px, 84vw"
               />
             </div>
           ) : null}

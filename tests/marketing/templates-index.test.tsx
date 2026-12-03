@@ -99,15 +99,13 @@ describe("Templates discovery page", () => {
     expect(card.queryByRole("tablist")).toBeNull();
     for (const mode of ["light", "dark"]) {
       const image = card.getByRole("img", {
-        name: `NA-AI Landing hero and illustrative analytics preview in ${mode} mode`,
+        name: `NA-AI Landing homepage in ${mode} mode`,
       });
       expect(image).toBeVisible();
       expect(captures).toContain(image);
       const src = new URL(image.getAttribute("src")!, "http://localhost");
       const path = src.searchParams.get("url") ?? src.pathname;
-      expect(path).toBe(
-        `/templates/na-ai/na-ai-analytics-workspace-${mode}.webp`,
-      );
+      expect(path).toBe(`/templates/na-ai/landing-${mode}.webp`);
       expect(existsSync(resolve("public", path.slice(1)))).toBe(true);
     }
     expect(fetch).not.toHaveBeenCalled();

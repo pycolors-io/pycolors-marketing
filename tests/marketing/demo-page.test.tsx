@@ -79,7 +79,7 @@ describe("starter demo discovery", () => {
     ).toHaveAttribute("href", "/starters/pro#purchase");
   });
 
-  it("offers native Mobile source discovery with an explicitly conceptual illustration", () => {
+  it("shows the real native iOS capture and offers source discovery", () => {
     render(<DemoPage />);
     const mobile = screen.getByRole("article", { name: "Starter Pro Mobile" });
     expect(mobile).toHaveAttribute("id", "demo-mobile");
@@ -87,7 +87,7 @@ describe("starter demo discovery", () => {
       "Native iOS and Android source with a compatible backend",
     );
     expect(mobile).toHaveTextContent("No Web purchase is required.");
-    expect(mobile).toHaveTextContent("Concept illustration");
+    expect(mobile).toHaveTextContent("iOS simulator");
     expect(mobile).toHaveTextContent("own development environment");
     expect(
       within(mobile).getByRole("link", { name: "Explore Starter Pro Mobile" }),
@@ -98,10 +98,11 @@ describe("starter demo discovery", () => {
     expect(
       within(mobile).queryByRole("link", { name: /demo|TestFlight|Expo Go/i }),
     ).not.toBeInTheDocument();
-    expect(mobile.querySelector("[data-starter-mobile-scene]")).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
+    expect(
+      within(mobile).getByRole("img", {
+        name: "Starter Pro Mobile welcome screen on the iOS simulator",
+      }),
+    ).toBeVisible();
     expect(existsSync(resolve("content/docs/starter-pro/mobile.mdx"))).toBe(
       true,
     );
@@ -177,9 +178,11 @@ describe("starter demo discovery", () => {
     const images = screen
       .getAllByRole("img")
       .filter((image) => image.tagName === "IMG");
-    expect(images).toHaveLength(4);
+    expect(images).toHaveLength(5);
     for (const image of images) {
-      expect(image).toHaveAccessibleName(/fictional data/);
+      expect(image).toHaveAccessibleName(
+        /fictional data|Starter Pro Mobile welcome screen on the iOS simulator/,
+      );
       const src = new URL(image.getAttribute("src")!, "https://pycolors.io");
       const asset = src.searchParams.get("url") ?? src.pathname;
       expect(existsSync(resolve("public", asset.slice(1))), asset).toBe(true);
@@ -211,12 +214,10 @@ describe("starter demo discovery", () => {
     const template = screen.getByRole("article", { name: "NA-AI Landing" });
     expect(
       within(template).getByRole("img", {
-        name: "NA-AI Landing template with illustrative analytics content",
+        name: "NA-AI Landing template homepage",
       }),
     ).toBeVisible();
-    expect(template).toHaveTextContent(
-      "Landing page template · Illustrative content",
-    );
+    expect(template).toHaveTextContent("Landing page template · Demo");
     expect(
       within(template).getByRole("link", { name: "Open live demo" }),
     ).toHaveAttribute("href", "https://na-ai.pycolors.io");

@@ -59,12 +59,12 @@ const previews = [
   {
     mode: "dark",
     label: "Dark",
-    src: "/templates/na-ai/na-ai-analytics-workspace-dark.webp",
+    src: "/templates/na-ai/landing-dark.webp",
   },
   {
     mode: "light",
     label: "Light",
-    src: "/templates/na-ai/na-ai-analytics-workspace-light.webp",
+    src: "/templates/na-ai/landing-light.webp",
   },
 ] as const;
 
@@ -207,12 +207,11 @@ export default function TemplatesPage() {
                     <figure key={preview.mode} className={styles.preview}>
                       <Image
                         src={preview.src}
-                        alt={tSite(
-                          "NA-AI Landing hero and illustrative analytics preview in {value0} mode",
-                          { value0: tSite(preview.mode) },
-                        )}
-                        width={2880}
-                        height={2000}
+                        alt={tSite("NA-AI Landing homepage in {value0} mode", {
+                          value0: tSite(preview.mode),
+                        })}
+                        width={1440}
+                        height={960}
                         sizes="(min-width: 1440px) 415px, (min-width: 1024px) 29vw, (min-width: 640px) 44vw, 90vw"
                       />
                       <figcaption>

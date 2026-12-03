@@ -300,10 +300,10 @@ export default function BuildVsBuyComparisonPage() {
                 >
                   {tSite("Start with the fit.")}
                 </h2>
-                <div className={styles.briefArtwork} aria-hidden="true">
+                <div className={styles.briefArtwork}>
                   <Image
-                    src="/images/starters/pro/concepts/source-stack-test-v1.png"
-                    alt=""
+                    src="/images/starters/pro/project-work-coral-2x.png"
+                    alt={tSite("Web project workspace")}
                     fill
                     loading="lazy"
                     sizes="(min-width: 1024px) 320px, 70vw"

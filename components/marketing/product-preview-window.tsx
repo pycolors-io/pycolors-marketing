@@ -9,13 +9,8 @@ export function ProductPreviewWindow({
   return (
     <div className={styles.frame}>
       <div className={styles.chrome} aria-hidden="true">
-        <span className={styles.controls}>
-          <span />
-          <span />
-          <span />
-        </span>
-        <span className={styles.address}>{label}</span>
-        <PanelsTopLeft className={styles.sidebar} />
+        <PanelsTopLeft size={14} strokeWidth={1.5} />
+        <span>{label}</span>
       </div>
       {children}
     </div>

@@ -119,6 +119,29 @@ describe("Blocks Marketing consistency", () => {
     expectLinkButton(secondary, false);
   });
 
+  it("opens the public checklist from the matching theme and mobile captures", async () => {
+    render(await catalogPage());
+    const preview = screen.getByRole("link", {
+      name: "Onboarding checklist Interactive preview",
+    });
+    const block = catalogEntries.find(
+      (entry) => entry.id === "account/onboarding-checklist",
+    );
+    expect(preview).toHaveAttribute("href", block?.demoHref);
+    for (const [index, theme] of ["light", "dark"].entries()) {
+      const picture = preview.querySelectorAll("picture")[index];
+      const file = `/images/blocks/onboarding-checklist-en-${theme}`;
+      expect(picture?.querySelector("img")).toHaveAttribute(
+        "src",
+        `${file}.webp`,
+      );
+      expect(picture?.querySelector("source")).toHaveAttribute(
+        "srcset",
+        `${file}-mobile.webp`,
+      );
+    }
+  });
+
   it("renders every canonical Block once with one documentation action and showcase", async () => {
     render(await catalogPage());
     const catalog = screen.getByRole("region", { name: sectionNames[0] });

@@ -5,7 +5,6 @@ type ProductRelease = {
   slug: PublicProductSlug;
   name: string;
   description: string;
-  artwork: string;
   packageVersion: string;
   includedComponents: readonly string[];
   links: readonly { label: string; href: string }[];
@@ -21,7 +20,6 @@ export const DOCUMENTED_PRODUCT_RELEASES = [
     slug: "starter-pro",
     name: "Starter Pro Web",
     description: "Your Web application and its compatible backend.",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
     packageVersion: PRODUCT_COMPONENT_VERSIONS.web,
     includedComponents: ["Web", "Backend"],
     links: [
@@ -39,7 +37,6 @@ export const DOCUMENTED_PRODUCT_RELEASES = [
     slug: "starter-pro-mobile",
     name: "Starter Pro Mobile",
     description: "Native Mobile source, with a compatible backend.",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
     packageVersion: PRODUCT_COMPONENT_VERSIONS.web,
     includedComponents: ["Mobile", "Backend"],
     links: [
@@ -50,7 +47,6 @@ export const DOCUMENTED_PRODUCT_RELEASES = [
     slug: "starter-pro-fullstack",
     name: "Starter Pro Fullstack",
     description: "Web and Mobile, with one shared backend.",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
     packageVersion: PRODUCT_COMPONENT_VERSIONS.web,
     includedComponents: ["Web", "Mobile", "Backend"],
     links: [
@@ -68,7 +64,6 @@ export const DOCUMENTED_PRODUCT_RELEASES = [
     slug: "na-ai-landing",
     name: "NA-AI Landing",
     description: "A focused landing-page template for your product.",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
     packageVersion: PRODUCT_COMPONENT_VERSIONS.naAi,
     includedComponents: ["Template"],
     links: [

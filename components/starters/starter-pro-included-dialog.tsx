@@ -21,7 +21,7 @@ export function StarterProIncludedDialog({
   title: string;
   description: string;
   technology: string;
-  artwork: string;
+  artwork?: string;
   href: string;
   guide: string;
   children: ReactNode;
@@ -79,15 +79,17 @@ export function StarterProIncludedDialog({
                 {description}
               </Dialog.Description>
             </div>
-            <div className={styles.artwork} aria-hidden="true">
-              <Image
-                src={artwork}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 320px, 65vw"
-                className="object-contain"
-              />
-            </div>
+            {artwork && (
+              <div className={styles.artwork} aria-hidden="true">
+                <Image
+                  src={artwork}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 320px, 65vw"
+                  className="object-contain"
+                />
+              </div>
+            )}
           </div>
           <div className={styles.content}>
             <h3>{tSite("Included in the source")}</h3>

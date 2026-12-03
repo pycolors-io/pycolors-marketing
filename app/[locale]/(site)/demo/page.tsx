@@ -22,7 +22,7 @@ import { ProductPreviewMedia } from "@/components/marketing/product-preview-medi
 import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { STARTER_PRO_MOBILE_PREVIEW } from "@/lib/products/starter-pro-mobile-preview";
-import { StarterMobileScene } from "@/components/starters/starter-mobile-scene";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { ProDemoLink } from "@/components/marketing/pro-demo-link";
 import { SiteButton as Button } from "@/components/site-button";
 import { proDemoUrl } from "@/lib/pro-demo-url";
@@ -406,8 +406,12 @@ export default function DemoPage() {
               </p>
             </div>
             <figure className={styles.mobileStage}>
-              <StarterMobileScene variant="hero" />
-              <figcaption>{tSite("Concept illustration")}</figcaption>
+              <ProductOfferCapture
+                product="starter-pro-mobile"
+                hero
+                sizes="(min-width: 768px) 320px, 85vw"
+              />
+              <figcaption>{tSite("iOS simulator")}</figcaption>
             </figure>
           </article>
 

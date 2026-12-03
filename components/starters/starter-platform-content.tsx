@@ -1,3 +1,8 @@
+import {
+  PRODUCT_PREVIEW_MEDIA,
+  MOBILE_WELCOME_CAPTURE,
+  WEB_PROJECT_CAPTURE,
+} from "@/lib/products/product-preview-media";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -15,9 +20,6 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
-import { StarterMobileScene } from "./starter-mobile-scene";
-import { StarterFullstackScene } from "./starter-fullstack-scene";
-import { StarterSourceVisual } from "./starter-source-visual";
 import styles from "./starter-mobile.module.css";
 
 type PlatformProps = Readonly<{
@@ -30,7 +32,6 @@ const nativeFeatures = [
   "English and French, with device presentation preferences.",
 ] as const;
 
-/** Product-specific proof, without presenting concept artwork as a running app. */
 export function StarterPlatformOverview({ productSlug }: PlatformProps) {
   const tSite = useCopy();
   const fullstack = productSlug === "starter-pro-fullstack";
@@ -118,18 +119,6 @@ export function StarterPlatformOverview({ productSlug }: PlatformProps) {
               data-platform-feature={id}
               data-marketing-motion="off"
             >
-              <figure className={styles.scopeVisual}>
-                {fullstack && id !== "native" ? (
-                  <StarterFullstackScene
-                    variant={id === "web" ? "web" : "backend"}
-                  />
-                ) : (
-                  <StarterMobileScene
-                    variant={id === "native" ? "native" : "backend"}
-                  />
-                )}
-                <figcaption>{tSite("Concept illustration")}</figcaption>
-              </figure>
               <div className={styles.scopeCardHeading}>
                 <span className={styles.scopeIcon} aria-hidden="true">
                   <Icon />
@@ -243,9 +232,6 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
           <div className={styles.archiveHeading}>
             <h3>{tSite("Included in your ZIP")}</h3>
           </div>
-          <div className={styles.archiveVisual}>
-            <StarterSourceVisual />
-          </div>
           <p className={styles.archiveRoot}>
             <code>
               {fullstack
@@ -306,21 +292,20 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
   const alternatives = [
     {
       ...PRODUCT_DISPLAY["starter-pro"],
-      artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
+      artwork: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
       label: "Web application",
       description: "The complete Web application and its backend.",
     },
     productSlug === "starter-pro-mobile"
       ? {
           ...PRODUCT_DISPLAY["starter-pro-fullstack"],
-          artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
+          artwork: WEB_PROJECT_CAPTURE,
           label: "Web + Mobile + shared API",
           description: "Web and native Mobile with one shared backend.",
         }
       : {
           ...PRODUCT_DISPLAY["starter-pro-mobile"],
-          artwork:
-            "/images/starters/pro/concepts/connected-workspace-test-v1.png",
+          artwork: MOBILE_WELCOME_CAPTURE,
           label: "Native application",
           description: "Native iOS and Android source with its backend.",
         },
@@ -400,7 +385,6 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
         </nav>
         <p className={styles.alternativesNote}>
           <span>{tSite("One-time payment · VAT included")}</span>
-          <span>{tSite("Concept illustration")}</span>
         </p>
       </div>
     </MarketingSectionShell>

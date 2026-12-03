@@ -109,13 +109,13 @@ describe("Starter discovery page", () => {
         image.getAttribute("src")!,
         "https://marketing.example",
       );
-      const illustration = [
-        "workflow-path",
-        "connected-workspace",
-        "source-stack",
+      const expectedScreen = [
+        "/images/starters/pro/dashboard-pycolors-2x.png",
+        "/images/starters/mobile/native-ios.webp",
+        "/images/starters/pro/project-work-coral-2x.png",
       ][index];
       expect(imageUrl.searchParams.get("url") ?? imageUrl.pathname).toBe(
-        `/images/starters/pro/concepts/${illustration}-test-v1.png`,
+        expectedScreen,
       );
       setup.focus();
       expect(setup).toHaveFocus();
@@ -123,7 +123,7 @@ describe("Starter discovery page", () => {
     expect(within(overview).getAllByRole("link")).toHaveLength(6);
     expect(within(overview).queryByRole("button")).not.toBeInTheDocument();
     expect(overview).toHaveTextContent("One-time payment · VAT included");
-    expect(overview).toHaveTextContent("Concept illustrations");
+    expect(overview).not.toHaveTextContent("Concept illustrations");
     expect(
       screen.getByRole("link", { name: "Compare source licences" }),
     ).toHaveAttribute("href", "#source-licences");
@@ -137,7 +137,7 @@ describe("Starter discovery page", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("includes all six decorative source concepts in server HTML", () => {
+  it("includes product screen previews in server HTML", () => {
     const server = document.createElement("div");
     server.innerHTML = renderToString(<StartersPage />);
     expect(server.querySelector("h1")).toHaveTextContent(
@@ -161,7 +161,11 @@ describe("Starter discovery page", () => {
     expect(within(choices).getAllByRole("article")).toHaveLength(3);
     for (const card of within(choices).getAllByRole("article")) {
       expect(card.querySelectorAll("figure img")).toHaveLength(1);
-      expect(within(card).getByText("Concept illustration")).toBeVisible();
+      expect(card.querySelector("figcaption")).toHaveTextContent(
+        card.dataset.sourceOffer === "starter-pro-mobile"
+          ? "iOS simulator"
+          : "Web application",
+      );
       expect(card.querySelector("a img, button img")).toBeNull();
       expect(within(card).getAllByRole("button")).toHaveLength(1);
       expect(within(card).getAllByRole("link")).toHaveLength(2);
@@ -268,7 +272,11 @@ describe("Starter discovery page", () => {
     render(<StartersPage />);
     for (const [name, href, caption] of [
       ["Starter Free", "/starters/free", "Dashboard preview · Sample data"],
-      ["NA-AI Landing", "/templates/na-ai-landing", "Illustrative content"],
+      [
+        "NA-AI Landing",
+        "/templates/na-ai-landing",
+        "Landing page template · Demo",
+      ],
     ]) {
       const article = screen.getByRole("article", { name });
       const preview = within(article).getByRole("link", {

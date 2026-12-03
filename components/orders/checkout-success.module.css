@@ -152,26 +152,8 @@
 }
 
 .artwork {
-  display: grid;
-  min-height: 13rem;
-  place-items: center;
-  margin-block: 1.5rem;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  background: #fff;
-}
-
-.artwork img {
-  width: 12.5rem;
-  height: 12.5rem;
-  object-fit: contain;
-}
-
-@media (forced-colors: none) {
-  :global(html.dark) .artwork {
-    background: var(--surface-muted);
-  }
+  width: min(100%, 29rem);
+  margin: 1.5rem auto;
 }
 
 .productLabel {
@@ -370,15 +352,6 @@
 
   .receipt {
     padding: 2rem;
-  }
-
-  .artwork {
-    min-height: 15rem;
-  }
-
-  .artwork img {
-    width: 15rem;
-    height: 15rem;
   }
 
   .steps {
