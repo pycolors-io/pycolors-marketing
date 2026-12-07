@@ -73,8 +73,9 @@ it("shares the saved mode between header and footer even with an older palette p
 });
 
 it("selects a site style from the keyboard independently of the reading mode", () => {
+  // Removed styles (Horizon, Azur) fall back to Monochrome.
   document.documentElement.dataset.marketingStyle = "mono";
-  localStorage.setItem("pycolors:marketing-style:v1", "azur");
+  localStorage.setItem("pycolors:site-style:v1", "azur");
   localStorage.setItem("theme", "dark");
   page();
   const trigger = screen.getByRole("button", { name: "Appearance" });
@@ -82,25 +83,26 @@ it("selects a site style from the keyboard independently of the reading mode", (
   const styles = within(screen.getByRole("group", { name: "Site style" }));
   expect(
     styles.getAllByRole("menuitemradio").map((el) => el.textContent),
-  ).toEqual(["Monochrome", "Signature", "Horizon", "Azur"]);
+  ).toEqual(["Monochrome", "Signature"]);
   expect(
     styles.getByRole("menuitemradio", { name: "Monochrome", checked: true }),
   ).toBeVisible();
-  const azur = styles.getByRole("menuitemradio", { name: "Azur" });
-  azur.focus();
-  fireEvent.keyDown(azur, { key: "Enter" });
-  expect(azur).toHaveAttribute("aria-checked", "true");
-  expect(document.documentElement.dataset.siteStyle).toBe("azur");
-  expect(document.documentElement.dataset.marketingStyle).toBe("azur");
-  expect(localStorage.getItem("pycolors:site-style:v1")).toBe("azur");
+  const signature = styles.getByRole("menuitemradio", { name: "Signature" });
+  signature.focus();
+  fireEvent.keyDown(signature, { key: "Enter" });
+  expect(signature).toHaveAttribute("aria-checked", "true");
+  expect(document.documentElement.dataset.siteStyle).toBe("signature");
+  expect(document.documentElement.dataset.marketingStyle).toBe("signature");
+  expect(localStorage.getItem("pycolors:site-style:v1")).toBe("signature");
+  // Signature keeps the saved reading preference while it shows light.
+  expect(localStorage.getItem("theme")).toBe("dark");
+  const mono = screen.getByRole("menuitemradio", { name: "Monochrome" });
+  mono.focus();
+  fireEvent.keyDown(mono, { key: "Enter" });
+  expect(document.documentElement.dataset.siteStyle).toBe("mono");
   expect(
     screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
   ).toBeVisible();
-  fireEvent.keyDown(azur, { key: "Escape" });
-  fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
-  expect(localStorage.getItem("theme")).toBe("light");
-  expect(document.documentElement.dataset.siteStyle).toBe("azur");
-  expect(document.documentElement.dataset.marketingStyle).toBe("azur");
 });
 
 it("exposes accessible header and footer controls", async () => {

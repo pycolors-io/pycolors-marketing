@@ -732,95 +732,6 @@
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     }
   }
-
-  :global(html[data-marketing-style="horizon"]) .catalogLayout {
-    & .categoryIndex {
-      width: 100%;
-      border-inline: 0;
-      border-radius: 0;
-      padding-block: 0.75rem;
-    }
-    & .proGrid {
-      gap: clamp(1rem, 3.25vw, 3rem);
-    }
-
-    @media (max-width: 51.99rem) {
-      & .proCard:nth-child(even) {
-        margin-inline-start: clamp(0.75rem, 3vw, 1.75rem);
-      }
-    }
-
-    @media (min-width: 52rem) {
-      & .proGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      & .proCard:nth-child(even) {
-        align-self: start;
-        margin-block-start: 2rem;
-      }
-      & .proCard:first-child:nth-last-child(odd) {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        grid-column: 1 / -1;
-      }
-      & .proCard:first-child:nth-last-child(odd) .cardBody {
-        justify-content: center;
-      }
-      & .proCard:first-child:nth-last-child(odd) > .proMedia {
-        border-inline-end: 1px solid var(--entry-rule, var(--border));
-      }
-      & .proCard:first-child:nth-last-child(odd) > .proMedia > [data-category] {
-        border-block-end: 0;
-      }
-      & .proCard:first-child:nth-last-child(odd) .cardBody > a {
-        margin-top: 0;
-      }
-    }
-  }
-
-  :global(html[data-marketing-style="azur"]) .catalogLayout {
-    & .categoryIndex {
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-    }
-    & .categoryIndex nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-      gap: 0.5rem;
-    }
-    & .categoryIndex a {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.65rem 0.875rem;
-      border: 1px solid var(--azur-line);
-      border-radius: var(--marketing-card-radius);
-      background: var(--azur-surface);
-    }
-    & [data-catalog-access="free"] > div:first-child {
-      padding: clamp(1rem, 2vw, 1.5rem);
-      border-inline-start: 0;
-      border-radius: var(--marketing-card-radius);
-      background: var(--azur-soft);
-    }
-
-    @media (min-width: 72rem) {
-      & [data-catalog-access="free"] {
-        display: grid;
-        grid-template-columns: minmax(13rem, 0.37fr) minmax(0, 1fr);
-        align-items: start;
-        gap: clamp(1.25rem, 2.5vw, 2.5rem);
-      }
-      & [data-catalog-access="free"] > div {
-        margin-block: 0;
-      }
-      & [data-catalog-access="free"] > div:first-child {
-        flex-direction: column;
-        align-items: start;
-      }
-    }
-  }
 }
 
 @media screen and (forced-colors: none) {
@@ -883,10 +794,7 @@
   }
 
   :global(
-      html.dark[data-site-palette="graphite"]:not(
-          [data-marketing-style="azur"],
-          [data-marketing-style="mono"]
-        )
+      html.dark[data-site-palette="graphite"]:not([data-marketing-style="mono"])
     )
     [data-catalog-access="free"]:has(.meta) {
     & > div:first-child {

@@ -119,57 +119,15 @@
     --specimen-destructive-ink: #301317;
   }
 
-  html[data-site-style="horizon"],
-  [data-product-style="horizon"]:not([data-product-style-source="site"]),
-  body:has(
-      [data-product-style="horizon"]:not([data-product-style-source="site"])
-        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
-    )
-    [data-slot="responsive-sidebar-mobile"] {
-    --specimen-background: #fbfaf8;
-    --specimen-foreground: #2b2a35;
-    --specimen-card: #fff;
-    --specimen-muted: #efeffb;
-    --specimen-muted-foreground: #595863;
-    --specimen-primary: #5c51ca;
-    --specimen-primary-foreground: #fff;
-    --specimen-chart-2: #347e85;
-    --specimen-chart-3: #9479c1;
-  }
-
-  html[data-site-style="azur"],
-  [data-product-style="azur"]:not([data-product-style-source="site"]),
-  body:has(
-      [data-product-style="azur"]:not([data-product-style-source="site"])
-        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
-    )
-    [data-slot="responsive-sidebar-mobile"] {
-    --specimen-background: #f2f7fc;
-    --specimen-foreground: #182663;
-    --specimen-card: #fff;
-    --specimen-muted: #e7eefc;
-    --specimen-muted-foreground: #4a5464;
-    --specimen-primary: #006bad;
-    --specimen-primary-foreground: #fff;
-    --specimen-chart-2: #0a827b;
-    --specimen-chart-3: #42609d;
-  }
-
   /* Signature, Horizon and Azur follow the current color theme too. */
   html.dark[data-site-style="signature"],
   .dark
     [data-product-style="signature"]:not([data-product-style-source="site"]),
-  html.dark[data-site-style="horizon"],
-  .dark [data-product-style="horizon"]:not([data-product-style-source="site"]),
-  html.dark[data-site-style="azur"],
-  .dark [data-product-style="azur"]:not([data-product-style-source="site"]),
   html.dark
     body:has(
-      :is(
-          [data-product-style="signature"],
-          [data-product-style="horizon"],
-          [data-product-style="azur"]
-        ):not([data-product-style-source="site"])
+      :is([data-product-style="signature"]):not(
+          [data-product-style-source="site"]
+        )
         [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
     )
     [data-slot="responsive-sidebar-mobile"] {
@@ -192,32 +150,6 @@
     --specimen-primary-foreground: #1d1430;
     --specimen-chart-2: #a68bcc;
     --specimen-chart-3: #e5ba86;
-  }
-
-  html.dark[data-site-style="horizon"],
-  .dark [data-product-style="horizon"]:not([data-product-style-source="site"]) {
-    --specimen-background: #15141c;
-    --specimen-foreground: #f3f2f8;
-    --specimen-card: #1d1c26;
-    --specimen-muted: #272633;
-    --specimen-muted-foreground: #b6b4c4;
-    --specimen-primary: #a59cf5;
-    --specimen-primary-foreground: #17142e;
-    --specimen-chart-2: #6cc3cb;
-    --specimen-chart-3: #bba5e3;
-  }
-
-  html.dark[data-site-style="azur"],
-  .dark [data-product-style="azur"]:not([data-product-style-source="site"]) {
-    --specimen-background: #0b1526;
-    --specimen-foreground: #e9f0fb;
-    --specimen-card: #111e33;
-    --specimen-muted: #1a2840;
-    --specimen-muted-foreground: #a9b6cb;
-    --specimen-primary: #6cbcf0;
-    --specimen-primary-foreground: #04233a;
-    --specimen-chart-2: #4fc7bf;
-    --specimen-chart-3: #8fa9dc;
   }
 
   :where(

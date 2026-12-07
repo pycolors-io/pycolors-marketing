@@ -38,11 +38,7 @@
 }
 
 @media screen and (forced-colors: none) {
-  :global(
-      html[data-site-palette="graphite"]:where(
-          :not([data-marketing-style="horizon"], [data-marketing-style="azur"])
-        )
-    )
+  :global(html[data-site-palette="graphite"])
     .editorialHero
     .heroTitle
     [data-graphite-mark] {
@@ -120,14 +116,7 @@
     }
   }
 
-  :global(
-      html:is(
-          [data-marketing-style="studio"],
-          [data-marketing-style="azur"],
-          [data-marketing-style="horizon"]
-        )
-        [data-marketing-design]
-    )
+  :global(html:is([data-marketing-style="studio"]) [data-marketing-design])
     .editorialHero
     .heroContent {
     text-align: start;
@@ -142,24 +131,6 @@
   :global(html[data-marketing-style="studio"]) .editorialHero .heroBadges {
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--border-subtle);
-  }
-  :global(html[data-marketing-style="horizon"] [data-marketing-design])
-    .editorialHero
-    .heroContent {
-    margin-inline: 0;
-    & > .heroDescription {
-      max-width: 56ch;
-    }
-    & > .heroActions > a {
-      min-height: 2.85rem;
-    }
-    & > .heroExtra > p {
-      justify-content: flex-start;
-      margin-inline: 0;
-    }
-  }
-  :global(html[data-marketing-style="azur"]) .editorialHero .heroActions {
-    flex-wrap: wrap;
   }
 }
 
@@ -180,8 +151,7 @@
     }
   }
 
-  :global(html[data-marketing-style="studio"]) .editorialHero .heroContent,
-  :global(html[data-marketing-style="azur"]) .editorialHero .heroContent {
+  :global(html[data-marketing-style="studio"]) .editorialHero .heroContent {
     display: grid;
     width: 100%;
     max-width: 76rem;
@@ -209,34 +179,8 @@
     }
   }
 
-  /* Azur makes the summary and service actions a side panel. */
-  :global(html[data-marketing-style="azur"])
-    .editorialHero
-    .heroContent:has(> .heroDescription) {
-    & > .heroTitle {
-      grid-column: 1;
-      grid-row: span 2;
-      align-self: center;
-    }
-    & > :is(.heroDescription, .heroActions) {
-      grid-column: 2;
-      margin-top: 0;
-      padding-inline-start: clamp(1.25rem, 3cqi, 3rem);
-      border-inline-start: 1px solid var(--border);
-    }
-    & > .heroActions {
-      padding-top: 1.25rem;
-    }
-    & > .heroBadges {
-      margin-bottom: 1.5rem;
-    }
-  }
-
   /* The action column echoes the Horizon home. Narrow product introductions
-     keep the same title, summary and action order in one column. */
-  :global(html[data-marketing-style="horizon"] [data-marketing-design])
-    .editorialHero
-    .heroContent {
+     keep the same title {
     max-width: none;
     & > .heroTitle {
       max-width: 21ch;
@@ -368,26 +312,6 @@
   }
 }
 
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="azur"]) .editorialSection .sectionHeading {
-    font-family: var(--azur-display);
-    font-weight: 720;
-    letter-spacing: -0.035em;
-    color: var(--azur-title);
-  }
-}
-
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="horizon"])
-    .editorialSection
-    .sectionHeading {
-    font-family: var(--horizon-display);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-  }
-}
-
 @media screen {
   :global(html[data-marketing-style="studio"] [data-marketing-design])
     .editorialSection
@@ -441,10 +365,7 @@
 }
 
 @media screen {
-  :global(
-      html:is([data-marketing-style="studio"], [data-marketing-style="azur"])
-        [data-marketing-design]
-    )
+  :global(html:is([data-marketing-style="studio"]) [data-marketing-design])
     .editorialSection:global(.text-center) {
     max-width: none;
     text-align: start;
@@ -475,11 +396,6 @@
     & > div:nth-child(2) {
       justify-content: start;
     }
-  }
-  :global(html[data-marketing-style="azur"])
-    .editorialSection:global(.text-center) {
-    border-inline-start: 3px solid var(--primary);
-    padding-inline-start: clamp(1rem, 2.5vw, 2rem);
   }
 }
 
@@ -721,12 +637,7 @@
 }
 
 @media not all and (forced-colors: active) {
-  :global(
-      html[data-site-palette="graphite"]:where(
-          :not([data-marketing-style="horizon"], [data-marketing-style="azur"])
-        )
-    )
-    .cta[data-gradient] {
+  :global(html[data-site-palette="graphite"]) .cta[data-gradient] {
     --cta-canvas: var(--card);
     --border: inherit;
     --border-subtle: inherit;
@@ -735,14 +646,7 @@
     --marketing-action-ink: var(--graphite-action-ink);
     --marketing-action-hover: var(--graphite-action-hover);
   }
-  :global(
-      html[data-site-palette="graphite"]:not(
-          .dark,
-          [data-marketing-style="horizon"],
-          [data-marketing-style="azur"]
-        )
-    )
-    .cta[data-gradient] {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .cta[data-gradient] {
     --foreground: inherit;
     --muted-foreground: inherit;
     --primary: inherit;

@@ -43,11 +43,14 @@ type SiteHeaderProps = Readonly<{
 
 // Keep this media query aligned with the header's lg responsive utilities.
 const DESKTOP_NAV_QUERY = "(min-width: 64rem)";
-const [starterLink, ...desktopNavItems] = PRIMARY_NAV_ITEMS;
-const catalogueLinks = PRODUCT_MENU_GROUPS.flatMap(
-  (group) => group.items,
-).filter((item) =>
-  ["/ui/components", "/blocks", "/templates"].includes(item.href),
+const [starterLink, ...menuNavItems] = PRIMARY_NAV_ITEMS;
+// Vercel-style desktop bar: four entries. Starters, components, blocks and
+// templates stay one click away in the Products menu and the mobile sheet.
+const desktopOrder = ["products", "/docs", "resources", "/pricing"];
+const desktopNavItems = [...menuNavItems].sort(
+  (a, b) =>
+    desktopOrder.indexOf("href" in a ? a.href : a.menu) -
+    desktopOrder.indexOf("href" in b ? b.href : b.menu),
 );
 const productHrefs = [
   ...PRODUCT_MENU_GROUPS.flatMap((group) => group.items),
@@ -318,7 +321,7 @@ export function SiteHeader({
   const activeProductHref = getMostSpecificActiveHref(pathname, productHrefs);
   const activePrimaryHref = getMostSpecificActiveHref(
     pathname,
-    PRIMARY_NAV_ITEMS.flatMap((item) => ("href" in item ? [item.href] : [])),
+    desktopNavItems.flatMap((item) => ("href" in item ? [item.href] : [])),
   );
   const activeResourceHref = getMostSpecificActiveHref(
     pathname,
@@ -392,51 +395,6 @@ export function SiteHeader({
                 aria-label={tSite("Primary")}
                 className={cn(styles.primaryNavigation, "flex items-center")}
               >
-                <Link
-                  href={starterLink.href}
-                  onClick={onNavigate}
-                  aria-label={tSite(starterLink.label)}
-                  aria-current={
-                    pathname === starterLink.href && openMenu !== "products"
-                      ? "page"
-                      : undefined
-                  }
-                  data-active={
-                    activePrimaryHref === starterLink.href || undefined
-                  }
-                  className={cn(
-                    styles.primaryLink,
-                    styles.starterLink,
-                    focusRing,
-                  )}
-                >
-                  <span className={styles.fullStarterLabel}>
-                    {tSite(starterLink.label)}
-                  </span>
-                  <span className={styles.shortStarterLabel}>SaaS</span>
-                </Link>
-                <div
-                  role="group"
-                  aria-label={tSite("Products")}
-                  className={styles.catalogueLinks}
-                >
-                  {catalogueLinks.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      prefetch={false}
-                      onClick={onNavigate}
-                      aria-current={
-                        pathname === href && openMenu !== "products"
-                          ? "page"
-                          : undefined
-                      }
-                      className={cn(styles.primaryLink, focusRing)}
-                    >
-                      {tSite(label)}
-                    </Link>
-                  ))}
-                </div>
                 {desktopNavItems.map((item) =>
                   "href" in item ? (
                     <Link

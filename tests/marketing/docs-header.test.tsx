@@ -191,18 +191,11 @@ describe("Shared navigation in documentation", () => {
       screen.queryByRole("link", { name: "PyColors Docs" }),
     ).not.toBeInTheDocument();
     const primary = screen.getByRole("navigation", { name: "Primary" });
-    const starters = within(primary).getByRole("link", {
-      name: "SaaS starters",
-    });
-    expect(starters).toHaveAttribute("href", "/starters");
-    expect(primary.firstElementChild).toBe(starters);
-    const shortcuts = within(primary).getByRole("group", { name: "Products" });
-    expect(starters.nextElementSibling).toBe(shortcuts);
     expect(
-      within(shortcuts)
-        .getAllByRole("link")
-        .map((link) => link.getAttribute("href")),
-    ).toEqual(["/ui/components", "/blocks", "/templates"]);
+      [...primary.children].map(
+        (item) => item.querySelector("button")?.textContent ?? item.textContent,
+      ),
+    ).toEqual(["Products", "Docs", "Resources", "Pricing"]);
     expect(
       within(primary).queryByRole("link", { name: "Demos" }),
     ).not.toBeInTheDocument();
@@ -285,9 +278,6 @@ describe("Shared navigation in documentation", () => {
       );
       expect(trigger()).not.toHaveAttribute("data-active");
       expect(trigger("Resources")).not.toHaveAttribute("data-active");
-      expect(
-        primary.getByRole("link", { name: "SaaS starters" }),
-      ).not.toHaveAttribute("data-active", "true");
     },
   );
 

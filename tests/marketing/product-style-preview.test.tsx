@@ -53,7 +53,7 @@ function SiteStyleProbe() {
         setSiteStyle(event.target.value as Parameters<typeof setSiteStyle>[0])
       }
     >
-      {["mono", "signature", "horizon", "azur"].map((value) => (
+      {["mono", "signature"].map((value) => (
         <option key={value} value={value}>
           {value}
         </option>
@@ -175,20 +175,20 @@ describe("site style preference", () => {
     expect(control).toHaveValue("signature");
     expect(document.documentElement.dataset.marketingStyle).toBe("signature");
     act(() => {
-      localStorage.setItem(SITE_STYLE_STORAGE_KEY, "azur");
+      localStorage.setItem(SITE_STYLE_STORAGE_KEY, "mono");
       window.dispatchEvent(
         new StorageEvent("storage", {
           key: SITE_STYLE_STORAGE_KEY,
-          newValue: "azur",
+          newValue: "mono",
           storageArea: localStorage,
         }),
       );
     });
-    expect(control).toHaveValue("azur");
+    expect(control).toHaveValue("mono");
     expect(document.documentElement).toHaveClass("dark");
-    expect(document.documentElement.dataset.marketingStyle).toBe("azur");
+    expect(document.documentElement.dataset.marketingStyle).toBe("mono");
     act(() => {
-      sessionStorage.setItem(SITE_STYLE_STORAGE_KEY, "horizon");
+      sessionStorage.setItem(SITE_STYLE_STORAGE_KEY, "signature");
       window.dispatchEvent(
         new StorageEvent("storage", {
           key: SITE_STYLE_STORAGE_KEY,
@@ -196,8 +196,9 @@ describe("site style preference", () => {
         }),
       );
     });
-    expect(control).toHaveValue("azur");
+    expect(control).toHaveValue("mono");
     act(() => {
+      localStorage.setItem(SITE_STYLE_STORAGE_KEY, "signature");
       localStorage.clear();
       window.dispatchEvent(
         new StorageEvent("storage", { key: null, storageArea: localStorage }),
@@ -219,13 +220,13 @@ describe("site style preference", () => {
     );
     const mounted = render(app);
     fireEvent.change(screen.getByRole("combobox"), {
-      target: { value: "azur" },
+      target: { value: "mono" },
     });
     mounted.unmount();
     render(app);
-    expect(screen.getByRole("combobox")).toHaveValue("azur");
-    expect(document.documentElement.dataset.siteStyle).toBe("azur");
-    expect(document.documentElement.dataset.marketingStyle).toBe("azur");
+    expect(screen.getByRole("combobox")).toHaveValue("mono");
+    expect(document.documentElement.dataset.siteStyle).toBe("mono");
+    expect(document.documentElement.dataset.marketingStyle).toBe("mono");
     expect(localStorage.getItem(SITE_STYLE_STORAGE_KEY)).toBe("signature");
   });
 });

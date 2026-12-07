@@ -354,28 +354,6 @@
       }
     }
   }
-
-  :global(html[data-marketing-style="azur"]) .count::after {
-    height: 2px;
-    background: var(--azur-spectrum);
-  }
-
-  :global(html[data-marketing-style="azur"]) .templateCard {
-    & .previews {
-      padding: clamp(1.15rem, 3vw, 3rem);
-      background: var(--azur-showcase-background);
-    }
-
-    & .preview {
-      align-self: start;
-    }
-
-    @media (min-width: 40rem) {
-      & .preview:nth-child(2) {
-        margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
-      }
-    }
-  }
 }
 
 @media (max-width: 39.999rem) {
@@ -643,48 +621,6 @@
     & .previews {
       border-inline: 0;
       border-block-start: 1px solid var(--border-subtle);
-    }
-  }
-
-  :global(html[data-marketing-style="horizon"]) .templateCard {
-    & .productRow {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    & .previews {
-      align-items: end;
-      border: 0;
-      background: var(--horizon-lavender);
-      gap: clamp(0.85rem, 2.5vw, 2.5rem);
-    }
-    & .preview:last-of-type {
-      width: 85%;
-      justify-self: end;
-    }
-
-    @media (min-width: 48rem) {
-      & .productCopy {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0 2rem;
-      }
-      & .productCopy > :not(.actions) {
-        grid-column: 1;
-      }
-      & .description {
-        max-width: 55ch;
-        margin-bottom: 0;
-      }
-      & .actions {
-        grid-column: 2;
-        grid-row: 1 / 4;
-        align-self: center;
-      }
-      & .previews {
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      }
-      & .preview:last-of-type {
-        width: 100%;
-      }
     }
   }
 }

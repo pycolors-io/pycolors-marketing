@@ -42,9 +42,7 @@ describe("locale root document", () => {
       expect(init?.getAttribute("data-standalone-preview-path")).toBe(
         standalonePreviewPattern,
       );
-      expect(init?.getAttribute("data-styles")).toBe(
-        "mono signature horizon azur",
-      );
+      expect(init?.getAttribute("data-styles")).toBe("mono signature");
       expect(init?.getAttribute("data-storage-key")).toBe(
         "pycolors:site-style:v1",
       );

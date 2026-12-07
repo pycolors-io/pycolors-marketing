@@ -94,11 +94,11 @@ describe("Blocks Marketing consistency", () => {
     );
     try {
       expect(screen.queryByRole("textbox")).toBeNull();
-      act(() => setSiteStyle("horizon"));
+      act(() => setSiteStyle("signature"));
       const input = screen.getByRole("textbox", { name: "Example draft" });
       act(() => input.focus());
       fireEvent.change(input, { target: { value: "Work in progress" } });
-      for (const style of ["mono", "azur", "signature"] as const) {
+      for (const style of ["mono", "signature"] as const) {
         act(() => setSiteStyle(style));
         expect(screen.getByRole("textbox", { name: "Example draft" })).toBe(
           input,

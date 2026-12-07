@@ -47,15 +47,6 @@
       }
     }
   }
-
-  :global(html[data-marketing-style="azur"]) .header::before {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: var(--azur-spectrum);
-    content: "";
-    pointer-events: none;
-  }
 }
 
 /* Keep the public header and its disclosure panels on the same type scale
@@ -604,24 +595,6 @@
     font-weight: 500;
     line-height: 1.375rem;
     letter-spacing: -0.025em;
-  }
-
-  :global(html[data-marketing-style="azur"]) .header {
-    & .productMenu {
-      grid-template-columns: minmax(0, 3.2fr) minmax(12rem, 1fr);
-    }
-    & .productGuide {
-      align-items: start;
-      justify-content: start;
-      flex-direction: column;
-      border: 0;
-      border-inline-start: 1px solid var(--border-subtle);
-      padding: 0 0 0 1.5rem;
-    }
-    & .productGuide .secondaryLinks {
-      display: grid;
-      gap: 0;
-    }
   }
 }
 

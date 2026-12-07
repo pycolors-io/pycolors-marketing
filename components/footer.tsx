@@ -1,19 +1,9 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  AppWindow,
-  Blocks,
-  GitBranch,
-  LayoutTemplate,
-  PanelsTopLeft,
-  SquareTerminal,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
-import { FooterProductPreview } from "@/components/marketing/footer-product-preview";
 import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
 import { SITE_TAGLINE } from "@/lib/seo/website";
@@ -218,30 +208,10 @@ const GROUPS = [
 ] as const;
 
 const STARTING_POINTS = [
-  {
-    title: "PyColors UI",
-    href: "/ui",
-    label: "For your interface",
-    icon: PanelsTopLeft,
-  },
-  {
-    title: "Blocks",
-    href: "/blocks",
-    label: "For your screens",
-    icon: Blocks,
-  },
-  {
-    title: "Templates",
-    href: "/templates",
-    label: "For your website",
-    icon: LayoutTemplate,
-  },
-  {
-    title: "SaaS starters",
-    href: "/starters",
-    label: "For your SaaS app",
-    icon: AppWindow,
-  },
+  { title: "PyColors UI", href: "/ui" },
+  { title: "Blocks", href: "/blocks" },
+  { title: "Templates", href: "/templates" },
+  { title: "SaaS starters", href: "/starters" },
 ] as const;
 
 const REPOSITORIES = [
@@ -273,66 +243,37 @@ export function FooterPromotion() {
             className={`${styles.framedCross} ${styles.framedCrossEnd}`}
             aria-hidden="true"
           />
-          <div className={styles.framedBody}>
-            <div className={styles.framedCopy} data-marketing-reveal>
-              <p className={styles.eyebrow}>
-                <SquareTerminal size={16} aria-hidden="true" />
-                {tSite("Build with PyColors")}
-              </p>
-              <h2 id="footer-invitation-title" className={styles.framedTitle}>
-                {tSite("Your next product starts here.")}
-              </h2>
-              <p className={styles.description}>
-                {tSite(
-                  "Try a dashboard, an onboarding flow or a landing page. Open the demo to see how it works in a PyColors project.",
-                )}
-              </p>
-              <div className={styles.actions}>
-                <MarketingLinkButton>
-                  <Link href="/starters/pro">
-                    {tSite("Explore Starter Pro")}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/pricing">{tSite("Compare products")}</Link>
-                </MarketingLinkButton>
-              </div>
+          <div className={styles.framedCopy} data-marketing-reveal>
+            <h2 id="footer-invitation-title" className={styles.framedTitle}>
+              {tSite("Your next product starts here.")}
+            </h2>
+            <div className={`${styles.actions} ${styles.framedActions}`}>
+              <MarketingLinkButton>
+                <Link href="/starters/pro">
+                  {tSite("Explore Starter Pro")}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/pricing">{tSite("Compare products")}</Link>
+              </MarketingLinkButton>
             </div>
-            <div className={styles.framedPreview}>
-              <FooterProductPreview />
-            </div>
+            <nav
+              className={styles.framedPoints}
+              aria-label={tSite("Choose your starting point")}
+            >
+              <ul>
+                {STARTING_POINTS.map(({ title, href }) => (
+                  <li key={href}>
+                    <Link href={href} className={styles.framedPoint}>
+                      {tSite(title)}
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-          <nav
-            className={styles.framedPoints}
-            aria-label={tSite("Choose your starting point")}
-          >
-            <ul>
-              {STARTING_POINTS.map(({ title, href, label, icon: Icon }) => (
-                <li key={href}>
-                  <Link href={href} className={styles.startingPoint}>
-                    <Icon
-                      className={styles.startingPointIcon}
-                      aria-hidden="true"
-                      size={18}
-                    />
-                    <span className={styles.startingPointCopy}>
-                      <span className={styles.startingPointLabel}>
-                        {tSite(label)}
-                      </span>
-                      <span className={styles.startingPointTitle}>
-                        {tSite(title)}
-                      </span>
-                    </span>
-                    <ArrowUpRight
-                      className={styles.pointArrow}
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </Container>
     </section>

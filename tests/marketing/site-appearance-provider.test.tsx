@@ -106,15 +106,15 @@ it("keeps the first render in Signature's effective mode and follows style chang
   expect(addClass.mock.calls.flat()).not.toContain("dark");
   expectMode("light");
   act(() => {
-    localStorage.setItem(SITE_STYLE_STORAGE_KEY, "horizon");
+    localStorage.setItem(SITE_STYLE_STORAGE_KEY, "mono");
     window.dispatchEvent(
       new StorageEvent("storage", {
         key: SITE_STYLE_STORAGE_KEY,
-        newValue: "horizon",
+        newValue: "mono",
       }),
     );
   });
-  expect(getSiteStyle()).toBe("horizon");
+  expect(getSiteStyle()).toBe("mono");
   expectMode("dark");
 });
 
@@ -153,7 +153,7 @@ it("supports in-memory theme changes when storage is denied", () => {
   expectMode("dark");
   act(() => setSiteStyle("signature"));
   expectMode("light");
-  act(() => setSiteStyle("azur"));
+  act(() => setSiteStyle("mono"));
   expectMode("dark");
   fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
   expectMode("light");

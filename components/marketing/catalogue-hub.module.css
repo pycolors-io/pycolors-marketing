@@ -368,42 +368,8 @@
     border-block: 1px solid var(--border-subtle);
     font-family: var(--font-mono), monospace;
   }
-  :global(html[data-marketing-style="horizon"]) .uiHeroWorkbench {
-    grid-template-columns: minmax(0, 1fr);
-    & > :global([data-graphite-panel]) {
-      width: 96%;
-      margin-inline-start: auto;
-    }
-  }
-  :global(html[data-marketing-style="azur"]) .uiHero .uiHeroActions {
-    padding-block-start: 1rem;
-    border-top: 1px solid var(--border-subtle);
-  }
 }
 
-@media screen and (min-width: 58rem) {
-  :global(html[data-marketing-style="horizon"]) .uiHeroWorkbench {
-    & .uiIntroduction {
-      display: grid;
-      grid-template-columns: minmax(10rem, 0.45fr) minmax(0, 1.55fr);
-      gap: 2rem;
-      align-items: start;
-    }
-    & .uiPackageMeta {
-      flex-direction: column;
-      align-items: start;
-      padding-inline-start: 1rem;
-      border-inline-start: 1px solid var(--border);
-    }
-    & .uiPackageMeta > span {
-      border: 0;
-      padding-inline: 0;
-    }
-    & > :global([data-graphite-panel]) {
-      width: min(87%, 72rem);
-    }
-  }
-}
 .uiPreviewWorkspace {
   display: contents;
 }
@@ -1416,42 +1382,6 @@
     }
     & .blocksProof > div {
       background: var(--mono-canvas);
-    }
-  }
-
-  :global(html[data-marketing-style="azur"]) .blocksPage {
-    & .blockCapture picture {
-      padding: clamp(1rem, 2vw, 1.75rem);
-      background: var(--azur-showcase-background);
-    }
-
-    & .blockCapture img {
-      border-color: var(--azur-line);
-    }
-
-    & .blockCapture figcaption {
-      padding: 0.875rem clamp(1rem, 2vw, 1.75rem);
-      border-color: var(--azur-line);
-      background: var(--azur-surface);
-    }
-
-    & .blocksProof {
-      gap: clamp(0.75rem, 1.5vw, 1.25rem);
-      border: 0;
-    }
-
-    & .blocksProof > div {
-      padding: clamp(1rem, 2vw, 1.75rem);
-      border: 1px solid var(--azur-line);
-      border-radius: var(--marketing-card-radius);
-      background: var(--azur-surface);
-      color: var(--azur-title);
-    }
-
-    & .blocksProof > div > div > span {
-      border-radius: 50%;
-      background: var(--azur-soft);
-      color: var(--azur-primary);
     }
   }
 

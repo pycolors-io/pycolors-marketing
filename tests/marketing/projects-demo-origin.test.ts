@@ -38,7 +38,7 @@ it("opens a new demo in the selected product palette while preserving the host's
   const demo = "https://demo.example.com";
   document.documentElement.classList.add("dark");
   try {
-    for (const style of ["mono", "signature", "horizon", "azur"] as const) {
+    for (const style of ["mono", "signature"] as const) {
       const url = new URL(
         projectsDemoUrl(demo, "fr", "project-editor", undefined, style)!,
       );

@@ -7,8 +7,6 @@
 @import "./appearance-fonts.css";
 @import "./graphite-grid.css";
 @import "./graphite-overlap.css";
-@import "./horizon.css";
-@import "./azur.css";
 @import "../components/marketing/product-style-tokens.css";
 
 /* ==========================================================================
@@ -106,35 +104,11 @@
   --marketing-hero-figure-radius: 0.1875rem;
 }
 
-:root[data-marketing-style="horizon"] {
-  --marketing-card-radius: 0.375rem;
-  --marketing-panel-radius: 0.5rem;
-  --marketing-hero-figure-radius: 0.25rem;
-}
-
-:root[data-marketing-style="azur"] {
-  --marketing-card-radius: 0.25rem;
-  --marketing-panel-radius: 0.375rem;
-  --marketing-hero-figure-radius: 0.25rem;
-}
-
 @media screen and (forced-colors: none) {
   :root[data-site-style="signature"],
   [data-style-swatch="signature"] {
     --site-accent-light: #68378c;
     --site-accent-dark: #d3afe9;
-  }
-
-  :root[data-site-style="horizon"],
-  [data-style-swatch="horizon"] {
-    --site-accent-light: #464896;
-    --site-accent-dark: #bcbcff;
-  }
-
-  :root[data-site-style="azur"],
-  [data-style-swatch="azur"] {
-    --site-accent-light: #075c84;
-    --site-accent-dark: #8cd9f2;
   }
 
   :root[data-site-palette][data-site-style="signature"] {
@@ -260,12 +234,7 @@
       [data-graphite-ink]
     ):not(
       :where(
-        :is(
-            [data-marketing-style="studio"],
-            [data-marketing-style="horizon"],
-            [data-marketing-style="azur"],
-            [data-marketing-style="mono"]
-          )
+        :is([data-marketing-style="studio"], [data-marketing-style="mono"])
           [data-marketing-design]
           *,
         [data-marketing-style="mono"] [data-site-shell="not-found"] > main *
@@ -280,12 +249,7 @@
   :root[data-site-palette="graphite"]:not(.dark)
     :is([data-graphite-intro], [data-graphite-ink]):not(
       :where(
-        :is(
-            [data-marketing-style="studio"],
-            [data-marketing-style="horizon"],
-            [data-marketing-style="azur"],
-            [data-marketing-style="mono"]
-          )
+        :is([data-marketing-style="studio"], [data-marketing-style="mono"])
           [data-marketing-design]
           *,
         [data-marketing-style="mono"] [data-site-shell="not-found"] > main *

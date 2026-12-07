@@ -385,12 +385,9 @@ describe("home system composition", () => {
     flush();
     expectStage(scene, "blocks");
     expect(scene).not.toHaveAttribute("data-scroll-driven");
-    act(() => setSiteStyle("horizon"));
+    act(() => setSiteStyle("signature"));
     flush();
     expect(track).toHaveAttribute("data-scroll-linked", "true");
-    expectStage(scene, "blocks");
-    act(() => setSiteStyle("azur"));
-    flush();
     expectStage(scene, "blocks");
     act(() => setSiteStyle("mono"));
     flush();

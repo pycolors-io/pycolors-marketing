@@ -102,25 +102,11 @@
   :global(html[data-site-palette="graphite"]:not(.dark)) .hero::after {
     content: none;
   }
-  :global(
-      html[data-site-palette="graphite"]:not(
-          .dark,
-          [data-marketing-style="horizon"],
-          [data-marketing-style="azur"]
-        )
-    )
-    .heroIntro {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .heroIntro {
     background: var(--background);
     color: var(--foreground);
   }
-  :global(
-      html[data-site-palette="graphite"]:not(
-          .dark,
-          [data-marketing-style="horizon"],
-          [data-marketing-style="azur"]
-        )
-    )
-    .heroIntro::before {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .heroIntro::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1407,63 +1393,6 @@
   :global(html[data-marketing-style="mono"]) .thumbnail {
     background: var(--mono-panel);
   }
-
-  :global(html[data-marketing-style="horizon"]) .catalog {
-    & .groupHeader {
-      align-items: start;
-      flex-direction: column;
-      border: 0;
-    }
-    @media (min-width: 64rem) {
-      & .catalogGroup {
-        display: grid;
-        grid-template-columns: minmax(10rem, 0.26fr) minmax(0, 1fr);
-        align-items: start;
-        gap: clamp(1.5rem, 4vw, 4rem);
-      }
-      & .groupHeader {
-        position: sticky;
-        top: var(--group-scroll-margin);
-        padding-inline-start: 1rem;
-        border-inline-start: 3px solid var(--horizon-band);
-      }
-      & .groupHeader h3 {
-        max-width: 15ch;
-        font-size: clamp(1.6rem, 2.5vw, 2.5rem);
-      }
-    }
-  }
-
-  :global(html[data-marketing-style="azur"]) .catalog {
-    & .navGroups > li {
-      display: grid;
-      align-content: start;
-      padding: 0.5rem;
-      border: 1px solid var(--azur-line);
-      border-radius: var(--marketing-card-radius);
-    }
-    & .navCategory {
-      border: 0;
-      color: var(--azur-title);
-    }
-    & .componentCaption {
-      align-content: start;
-      background: var(--azur-soft);
-    }
-    @media (min-width: 72rem) {
-      & .component {
-        display: grid;
-        grid-template-columns: minmax(13rem, 0.37fr) minmax(0, 1fr);
-      }
-      & .component > figcaption + div {
-        border-block-start: 0;
-        border-inline-start: 1px solid var(--border);
-      }
-      & .captionTitle {
-        display: grid;
-      }
-    }
-  }
 }
 
 @media screen {
@@ -1499,38 +1428,6 @@
 }
 
 @media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="azur"]) .ecosystem {
-    & .ecosystemStage {
-      padding: clamp(1.15rem, 3vw, 3rem);
-      background: var(--azur-showcase-background);
-    }
-
-    & .ecosystemChoices {
-      gap: clamp(0.75rem, 1.25vw, 1.125rem);
-      overflow: visible;
-      border: 0;
-      border-radius: 0;
-      background: none;
-    }
-
-    & .ecosystemChoices li {
-      border: 1px solid var(--azur-line);
-      border-radius: var(--marketing-card-radius);
-      background: var(--azur-surface);
-    }
-
-    & .ecosystemChoices a {
-      border-radius: inherit;
-    }
-
-    & .choiceIcon {
-      border: 0;
-      border-radius: 50%;
-      background: var(--azur-soft);
-      color: var(--azur-primary);
-    }
-  }
-
   :global(html[data-marketing-style="studio"]) .components {
     padding-block: clamp(2rem, 4vw, 3.5rem);
 

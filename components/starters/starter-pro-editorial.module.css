@@ -811,36 +811,4 @@
       border: 0;
     }
   }
-  :global(html[data-marketing-style="horizon"])
-    .page[data-pro-editorial][data-starter-product]
-    [data-pro-offer-body] {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-areas: "intro details" "intro actions";
-    align-items: start;
-
-    & [data-pro-offer-intro] {
-      max-width: 27rem;
-      align-self: center;
-    }
-    & [data-pro-offer-details] {
-      padding: 0;
-      border: 0;
-    }
-  }
-  :global(html[data-marketing-style="azur"])
-    .page[data-pro-editorial][data-starter-product]
-    [data-pro-offer-body] {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-areas: "intro actions" "details actions";
-    align-items: start;
-
-    & [data-pro-offer-details] {
-      padding: 1rem 0 0;
-      border: 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-    & [data-pro-offer-actions] {
-      align-self: stretch;
-    }
-  }
 }

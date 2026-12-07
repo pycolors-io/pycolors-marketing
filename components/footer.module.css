@@ -535,108 +535,6 @@
   }
 }
 
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="horizon"][data-site-palette])
-    .footer.publicFooter {
-    --background: var(--horizon-deep);
-    --foreground: #faf8ff;
-    --muted-foreground: #d3ccdf;
-    --primary: #c9c4ff;
-    --primary-foreground: #211a38;
-    --secondary: #302748;
-    --border: #736986;
-    --border-subtle: #4a405f;
-    --border-strong: #988da9;
-    --ring: #c9cef7;
-  }
-
-  :global(html[data-marketing-style="horizon"]) .publicFooter.promotion {
-    background: var(--horizon-canvas);
-  }
-
-  :global(html[data-marketing-style="horizon"][data-site-palette])
-    .publicFooter.promotion
-    .invitation {
-    --invitation-canvas: var(--horizon-deep);
-    --invitation-muted: #dedbed;
-    --invitation-line: #756c89;
-    --background: var(--invitation-canvas);
-    --foreground: var(--invitation-ink);
-    --muted-foreground: var(--invitation-muted);
-    --border: var(--invitation-line);
-    --border-subtle: var(--invitation-line);
-    --footer-action-fill: var(--invitation-ink);
-    --footer-action-ink: var(--invitation-canvas);
-    --marketing-action-hover: #e6e9fd;
-    --ring: #c9cef7;
-    background: var(--horizon-deep);
-  }
-
-  :global(html[data-marketing-style="horizon"]) .publicFooter .invitation h2 {
-    font-family: var(--horizon-display);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-  }
-}
-
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="azur"][data-site-palette])
-    .footer.publicFooter {
-    --background: var(--azur-canvas);
-    --foreground: var(--azur-ink);
-    --muted-foreground: var(--azur-muted);
-    --primary: var(--azur-primary);
-    --primary-foreground: var(--azur-on-primary);
-    --secondary: var(--azur-soft);
-    --border: var(--azur-line);
-    --border-subtle: var(--azur-line);
-    --border-strong: color-mix(
-      in srgb,
-      var(--azur-ink) 52%,
-      var(--azur-surface)
-    );
-    --ring: var(--azur-focus);
-    border-top: 0;
-    background:
-      var(--azur-spectrum) top left / 100% 0.25rem no-repeat,
-      var(--background);
-  }
-
-  :global(html[data-marketing-style="azur"]) .publicFooter.promotion {
-    background: var(--azur-soft);
-  }
-
-  :global(html[data-marketing-style="azur"][data-site-palette])
-    .publicFooter.promotion
-    .invitation {
-    --background: var(--azur-surface);
-    --foreground: var(--azur-title);
-    --muted-foreground: var(--azur-muted);
-    --border: var(--azur-line);
-    --border-subtle: var(--azur-line);
-    --footer-action-fill: var(--azur-primary);
-    --footer-action-ink: var(--azur-on-primary);
-    --marketing-action-hover: var(--azur-hover);
-    --ring: var(--azur-focus);
-    border: 1px solid var(--azur-line);
-    background:
-      var(--azur-spectrum) top left / 5rem 2px no-repeat,
-      var(--background);
-  }
-
-  :global(html[data-marketing-style="azur"]) .publicFooter .invitation h2 {
-    font-family: var(--azur-display);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-  }
-
-  :global(html[data-marketing-style="azur"]) .publicFooter .actions a {
-    border-radius: 0.3rem;
-  }
-}
-
 .invitationBody {
   display: grid;
   min-width: 0;
@@ -1406,85 +1304,77 @@
   height: 100%;
 }
 
-.framedBody {
-  display: grid;
-  min-width: 0;
-}
-
+/* A single centred invitation, like the closing call to action on
+   vercel.com/home: one title line, two pills and a quiet row of links. */
 .framedCopy {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
   min-width: 0;
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--framed-pad);
+  padding: clamp(5rem, 11vw, 9rem) var(--framed-pad);
+  text-align: center;
 }
 
 .framedTitle {
-  max-width: 14ch;
-  margin: 1rem 0 0;
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  font-weight: 600;
+  margin: 0;
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
+  font-weight: 450;
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.06em;
   text-wrap: balance;
   scroll-margin-block-start: calc(var(--site-header-height) + 1rem);
 }
 
-.framedPreview {
-  display: grid;
-  min-width: 0;
-  align-content: center;
-  padding: var(--framed-pad);
-  border-top: 1px solid var(--framed-line);
-  background: var(--card, var(--background));
+.publicFooter .framedActions {
+  margin: 0;
+  justify-content: center;
 }
 
-.framedPoints {
-  border-top: 1px solid var(--framed-line);
+.publicFooter.promotion .actions.framedActions a[data-slot="button"] {
+  min-height: 2.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
 }
 
 .framedPoints ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.framedPoints li:nth-child(even) {
-  border-inline-start: 1px solid var(--framed-line);
+.framedPoint {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 3px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  transition: color 150ms ease;
 }
 
-.framedPoints li:nth-child(n + 3) {
-  border-block-start: 1px solid var(--framed-line);
+.framedPoint svg {
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
-.framedPoints .startingPoint {
-  padding-inline: var(--framed-pad);
+.framedPoint:hover {
+  color: var(--foreground);
 }
 
-@media (min-width: 48rem) {
-  .framedPoints ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .framedPoints li + li {
-    border-inline-start: 1px solid var(--framed-line);
-  }
-
-  .framedPoints li:nth-child(n + 3) {
-    border-block-start: 0;
-  }
-
-  .framedPoints .startingPoint {
-    padding-inline: clamp(1rem, 2vw, 1.75rem);
-  }
+.framedPoint:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
-@media (min-width: 58rem) {
-  .framedBody {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  }
-
-  .framedPreview {
-    border-top: 0;
-    border-inline-start: 1px solid var(--framed-line);
+@media (prefers-reduced-motion: reduce) {
+  .framedPoint {
+    transition: none;
   }
 }

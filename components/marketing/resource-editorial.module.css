@@ -19,13 +19,6 @@
       border-block: 1px solid var(--border-subtle);
     }
   }
-  :global(html[data-marketing-style="horizon"]) .page .lead {
-    & > :last-child {
-      width: 92%;
-      max-width: 70rem;
-      margin-inline: auto 0;
-    }
-  }
 }
 /* Reading indexes keep one lead story beside the introduction, then open
    directly onto the list of articles or guides. */
@@ -82,22 +75,6 @@
   }
 }
 
-@media screen and (min-width: 64rem) {
-  :global(html[data-marketing-style="azur"]) .page .lead {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    align-items: center;
-    & > :last-child {
-      width: 100%;
-      min-width: 0;
-      grid-template-columns: minmax(0, 1fr);
-      text-align: start;
-    }
-    & > aside > :is(div, p) {
-      margin-inline: 0;
-      justify-content: start;
-    }
-  }
-}
 .page .hero > div {
   width: 100%;
   max-width: 64rem;
