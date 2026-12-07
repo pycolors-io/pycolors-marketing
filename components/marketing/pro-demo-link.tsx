@@ -5,21 +5,25 @@ import type { ComponentProps, ReactNode } from "react";
 import { track } from "@vercel/analytics";
 import { proDemoUrl } from "@/lib/pro-demo-url";
 import { SiteButton } from "@/components/site-button";
+import type { AppearancePalette } from "@/lib/appearance-contract";
 
 export function ProDemoLink({
   children = "Explore demo",
   appearance = "button",
   destination = "/dashboard",
   variant = "outline",
+  palette,
 }: Readonly<{
   children?: ReactNode;
   appearance?: "button" | "text";
   destination?: string;
   variant?: ComponentProps<typeof SiteButton>["variant"];
+  /** Opens the demo with this Theme Builder palette applied. */
+  palette?: AppearancePalette;
 }> = {}) {
   const tSite = useCopy();
 
-  const href = proDemoUrl(destination);
+  const href = proDemoUrl(destination, palette);
   if (!href) return null;
   const link = (
     <a

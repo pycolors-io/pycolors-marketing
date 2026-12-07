@@ -38,6 +38,8 @@ export function UiProjectsShowcase() {
   return (
     <section
       id="ui-pro-components"
+      data-mono-accent="projects"
+      tabIndex={-1}
       aria-labelledby="ui-pro-components-heading"
       className={`${hub.uiSection} ${hub.uiContentSection}`}
     >
@@ -63,7 +65,11 @@ export function UiProjectsShowcase() {
               )}
             </p>
           </div>
-          <Link href={projectsPackHref} className={styles.link}>
+          <Link
+            href={projectsPackHref}
+            className={styles.link}
+            data-mono-product-link
+          >
             {t("Explore the Projects pack")}{" "}
             <ArrowRight aria-hidden="true" size={15} />
           </Link>
@@ -93,6 +99,7 @@ export function UiProjectsShowcase() {
                 <Link
                   className={styles.link}
                   href={projectsCompositionHref(entry.file)}
+                  data-mono-product-link
                 >
                   {t("Component details")}{" "}
                   <ArrowUpRight aria-hidden="true" size={15} />

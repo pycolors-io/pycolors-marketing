@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { Badge, cn } from "@pycolors/ui";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { SiteButton as Button } from "@/components/site-button";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { getUiExplorerUrl } from "@/lib/docs/ui-explorer";
@@ -35,6 +34,8 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { StarterFreePreview } from "@/components/starters/starter-free-preview";
 import { DataTableSortingExample } from "@/components/docs/blocks/data-table-example";
 import styles from "@/components/marketing/ui-examples.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "../ui-framed.module.css";
 
 const description =
   "Explore six Next.js SaaS interface examples from PyColors Starter Free: dashboard, projects, authentication, settings, billing and admin. Try the demo and run the source locally with sample data.";
@@ -376,369 +377,387 @@ export default function ExamplesPage() {
       className={cn(
         "bg-background text-foreground focus:outline-none",
         styles.page,
+        frame.page,
+        frame.medium,
+        framed.page,
       )}
     >
-      <Container className="marketing-page-intro pb-16 pt-6 sm:pt-8">
-        <UiSectionNav
-          active="examples"
-          breadcrumb={<MarketingBreadcrumb route="/ui/examples" />}
-        />
-        <div
-          className={cn(styles.heroLayout, heroSurface.surface)}
-          data-hero-surface="diffuse"
-          data-graphite-split
-        >
-          <PageHero
-            data-graphite-ink
-            className={styles.hero}
-            variant="compact"
-            align="left"
-            contentClassName="mx-0 max-w-4xl"
-            actionsClassName={styles.heroActions}
-            title={tSite("SaaS interface examples")}
-            titleAccent={tSite("interface examples")}
-            description={tSite(
-              "Sort and browse sample records here, then explore six screens from the open-source Starter Free demo.",
-            )}
-            actions={
-              <>
-                <Button
-                  size="lg"
-                  asChild
-                  className={`site-primary-action ${actionClass}`}
-                >
-                  <Link href="#example-screens">
-                    {tSite("Explore the screens")}
-                    {tSite("  ")}
-                    <ArrowDown className="size-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <a
-                  href={AVAILABLE_NOW.demoHref}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={tSite("Open live demo (opens in a new tab)")}
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={framed.heroNav}>
+              <UiSectionNav
+                active="examples"
+                breadcrumb={<MarketingBreadcrumb route="/ui/examples" />}
+              />
+            </div>
+            <PageHero
+              className={framed.pageHero}
+              variant="compact"
+              align="center"
+              title={tSite("SaaS interface examples")}
+              titleAccent={tSite("interface examples")}
+              description={tSite(
+                "Sort and browse sample records here, then explore six screens from the open-source Starter Free demo.",
+              )}
+              actions={
+                <>
+                  <a className={styles.tryTable} href="#example-data-table">
+                    <Table2 aria-hidden="true" size={15} />
+                    {tSite("Interactive data table")}
+                  </a>
+                  <Button
+                    size="lg"
+                    asChild
+                    className={`site-primary-action ${actionClass}`}
+                  >
+                    <Link href="#example-screens">
+                      {tSite("Explore the screens")}
+                      {tSite("  ")}
+                      <ArrowDown className="size-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                  <a
+                    href={AVAILABLE_NOW.demoHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={tSite("Open live demo (opens in a new tab)")}
+                    className={styles.textLink}
+                  >
+                    {tSite("Open live demo")}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </>
+              }
+            />
+          </header>
+          <div className={cn(frame.band, framed.section)}>
+            <span className={frame.cross} aria-hidden="true" />
+            <section
+              id="example-data-table"
+              tabIndex={-1}
+              aria-labelledby="example-table-title"
+              className={styles.tableDemo}
+            >
+              <div className={styles.tableHeader}>
+                <h2 id="example-table-title">
+                  <Table2 aria-hidden="true" size={18} />
+                  {tSite("Interactive data table")}
+                </h2>
+                <Link
+                  href="/docs/blocks/data/data-table"
                   className={styles.textLink}
                 >
-                  {tSite("Open live demo")}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-              </>
-            }
-          />
-          <section
-            aria-labelledby="example-table-title"
-            data-graphite-panel
-            className={styles.tableDemo}
+                  <Code2 aria-hidden="true" size={15} />
+                  {tSite("View source")}
+                </Link>
+              </div>
+              <div className={`${styles.tableBody} pycolors-product-preview`}>
+                <DataTableSortingExample />
+              </div>
+            </section>
+          </div>
+          <MarketingSectionShell
+            spacing="compact"
+            id="example-screens"
+            aria-labelledby="example-screens-title"
+            width="full"
+            className={cn("scroll-mt-24", frame.band, framed.section)}
           >
-            <div className={styles.tableHeader}>
-              <h2 id="example-table-title">
-                <Table2 aria-hidden="true" size={18} />
-                {tSite("Interactive data table")}
-              </h2>
-              <Link
-                href="/docs/blocks/data/data-table"
-                className={styles.textLink}
-              >
-                <Code2 aria-hidden="true" size={15} />
-                {tSite("View source")}
-              </Link>
-            </div>
-            <div className={styles.tableBody}>
-              <DataTableSortingExample />
-            </div>
-          </section>
-        </div>
-        <MarketingSectionShell
-          spacing="compact"
-          id="example-screens"
-          aria-labelledby="example-screens-title"
-          width="full"
-          className="scroll-mt-24"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="example-screens-title"
-            title={tSite("Six screens from Starter Free")}
-            description={tSite(
-              "Choose a screen to inspect its layout, open the demo or read the implementation guide.",
-            )}
-          />
-          <StarterScreenGallery />
-        </MarketingSectionShell>
-        <MarketingSectionShell
-          id="example-components"
-          aria-labelledby="example-components-title"
-          width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="example-components-title"
-            title={tSite("Build similar screens with Blocks")}
-            description={tSite(
-              "Explore related source-copy blocks and the primitives you can compose in your own product.",
-            )}
-            action={
-              <Link href="/ui/patterns" className={styles.textLink}>
-                {tSite("Browse patterns")}{" "}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <div className="grid gap-4 lg:grid-cols-3">
-            {buildingBlocks.map((block) => {
-              const [componentLabel, componentSlug] = block.components[0];
-              const explorerHref = getUiExplorerUrl(["ui", componentSlug]);
-              return (
-                <MarketingFeatureCard
-                  key={block.title}
-                  title={tSite(block.title)}
-                  description={tSite(block.description)}
-                  icon={<block.icon className="size-4" />}
-                  className={cn("shadow-none", styles.componentCard)}
-                  meta={
-                    <div>
-                      <p className="mb-3 font-mono text-[10px] text-muted-foreground">
-                        {tSite(block.label)}
-                      </p>
-                      <ul
-                        className="flex flex-wrap gap-x-4 gap-y-1"
-                        aria-label={tSite("{value0} components", {
-                          value0: tSite(block.title),
-                        })}
-                      >
-                        {block.components.map(([label, slug]) => (
-                          <li key={slug}>
-                            <Link
-                              href={`/docs/ui/${slug}`}
-                              className={styles.textLink}
-                            >
-                              {tSite(label)}
-                              {tSite("  ")}
-                              <ArrowUpRight
-                                className="size-3"
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      {explorerHref ? (
-                        <a
-                          href={explorerHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-description={tSite("Opens in a new tab")}
-                          className={cn(styles.textLink, "mt-3")}
-                        >
-                          {tSite("Try {value0} in UI Explorer", {
-                            value0: tSite(componentLabel),
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              align="left"
+              className={framed.sectionHeader}
+              titleId="example-screens-title"
+              title={tSite("Six screens from Starter Free")}
+              description={tSite(
+                "Choose a screen to inspect its layout, open the demo or read the implementation guide.",
+              )}
+            />
+            <StarterScreenGallery />
+          </MarketingSectionShell>
+          <MarketingSectionShell
+            id="example-components"
+            aria-labelledby="example-components-title"
+            width="full"
+            className={cn("scroll-mt-24", frame.band, framed.section)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              align="left"
+              className={framed.sectionHeader}
+              titleId="example-components-title"
+              title={tSite("Build similar screens with Blocks")}
+              description={tSite(
+                "Explore related source-copy blocks and the primitives you can compose in your own product.",
+              )}
+              action={
+                <Link href="/ui/patterns" className={styles.textLink}>
+                  {tSite("Browse patterns")}{" "}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              }
+            />
+            <div className="grid gap-4 lg:grid-cols-3">
+              {buildingBlocks.map((block) => {
+                const [componentLabel, componentSlug] = block.components[0];
+                const explorerHref = getUiExplorerUrl(["ui", componentSlug]);
+                return (
+                  <MarketingFeatureCard
+                    key={block.title}
+                    title={tSite(block.title)}
+                    description={tSite(block.description)}
+                    icon={<block.icon className="size-4" />}
+                    className={cn("shadow-none", styles.componentCard)}
+                    meta={
+                      <div>
+                        <p className="mb-3 font-mono text-[10px] text-muted-foreground">
+                          {tSite(block.label)}
+                        </p>
+                        <ul
+                          className="flex flex-wrap gap-x-4 gap-y-1"
+                          aria-label={tSite("{value0} components", {
+                            value0: tSite(block.title),
                           })}
-                          <ArrowUpRight
-                            className="size-3.5 shrink-0"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ) : null}
-                    </div>
-                  }
-                  action={
-                    <Link href={block.href} className={styles.textLink}>
-                      {tSite(block.link)}{" "}
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
-                    </Link>
+                        >
+                          {block.components.map(([label, slug]) => (
+                            <li key={slug}>
+                              <Link
+                                href={`/docs/ui/${slug}`}
+                                className={styles.textLink}
+                              >
+                                {tSite(label)}
+                                {tSite("  ")}
+                                <ArrowUpRight
+                                  className="size-3"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        {explorerHref ? (
+                          <a
+                            href={explorerHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-description={tSite("Opens in a new tab")}
+                            className={cn(styles.textLink, "mt-3")}
+                          >
+                            {tSite("Try {value0} in UI Explorer", {
+                              value0: tSite(componentLabel),
+                            })}
+                            <ArrowUpRight
+                              className="size-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : null}
+                      </div>
+                    }
+                    action={
+                      <Link href={block.href} className={styles.textLink}>
+                        {tSite(block.link)}{" "}
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    }
+                  />
+                );
+              })}
+            </div>
+          </MarketingSectionShell>
+          <MarketingSectionShell
+            id="example-setup"
+            aria-labelledby="example-setup-title"
+            width="full"
+            className={cn("scroll-mt-24", frame.band, framed.section)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              align="left"
+              className={framed.sectionHeader}
+              titleId="example-setup-title"
+              title={tSite("Run Starter Free locally")}
+              description={tSite(
+                "Run the public Starter Free repository locally. No database or API keys are needed to explore the included demo flows.",
+              )}
+            />
+            <div
+              className={cn(
+                "grid overflow-hidden rounded-[5px] border border-border-subtle lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]",
+                styles.setupPanel,
+              )}
+            >
+              <div className="p-5 sm:p-8">
+                <ol
+                  className="space-y-6"
+                  aria-label={tSite("Run and customize the example")}
+                >
+                  {[
+                    [
+                      "Run the starter",
+                      "Use the Node.js and pnpm versions declared in the repository’s package.json.",
+                    ],
+                    [
+                      "Adapt a screen",
+                      "Replace sample content, adjust the components and try your own theme.",
+                    ],
+                    [
+                      "Connect your services",
+                      "Add real authentication, persistence and payment integrations when your product needs them.",
+                    ],
+                  ].map(([title, detail], index) => (
+                    <li key={title} className="flex items-start gap-4">
+                      <span className={styles.stepNumber} aria-hidden="true">
+                        0{tSite(index + 1)}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-medium leading-7">
+                          {tSite(title)}
+                        </h3>
+                        <p className="mt-1 text-xs leading-6 text-muted-foreground">
+                          {tSite(detail)}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-6 flex flex-wrap gap-x-5">
+                  <Link
+                    href="/docs/starter/installation"
+                    className={styles.textLink}
+                  >
+                    {tSite("Installation guide")}
+                    {tSite("  ")}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/docs/starter/project-structure"
+                    className={styles.textLink}
+                  >
+                    {tSite("Project structure")}
+                    {tSite("  ")}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <div className="flex min-w-0 flex-col border-t border-border-subtle bg-background/80 lg:border-l lg:border-t-0">
+                <DynamicCodeBlock
+                  lang="bash"
+                  code={quickStart}
+                  options={{
+                    themes: { light: "github-light", dark: "github-dark" },
+                  }}
+                  codeblock={{
+                    title: "Terminal",
+                    icon: <Terminal className="size-4" aria-hidden="true" />,
+                    allowCopy: true,
+                    className:
+                      "m-0 flex flex-1 flex-col rounded-none border-0 bg-transparent shadow-none [&>div:first-child]:h-14 [&_button]:size-11",
+                    viewportProps: {
+                      "aria-label": tSite("Example setup commands"),
+                      className:
+                        "flex-1 py-7 [&_pre]:text-xs [&_pre]:leading-8 sm:[&_pre]:text-sm",
+                    },
+                  }}
+                />
+                <div className="flex items-center gap-2 border-t border-border-subtle px-5 py-4 text-xs text-muted-foreground">
+                  <Code2 className="size-3.5 shrink-0" aria-hidden="true" />
+                  {tSite("Your local copy. Your components. Your services.")}
+                </div>
+              </div>
+            </div>
+          </MarketingSectionShell>
+          <MarketingSectionShell
+            aria-labelledby="example-next-title"
+            width="full"
+            className={cn("scroll-mt-24", frame.band, framed.section)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              align="left"
+              className={framed.sectionHeader}
+              titleId="example-next-title"
+              title={tSite("Keep building from here.")}
+              description={tSite(
+                "Bring a section into an existing app, shape your theme or start connecting the business layer.",
+              )}
+            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {nextSteps.map((step) => (
+                <MarketingResourceCard
+                  key={step.title}
+                  title={tSite(step.title)}
+                  href={step.href}
+                  description={tSite(step.description)}
+                  className={cn("p-6 shadow-none", styles.resourceCard)}
+                  meta={
+                    <span className="mb-5 flex items-center gap-2 text-xs">
+                      <step.icon
+                        className="size-4 text-primary"
+                        aria-hidden="true"
+                      />
+                      {tSite(step.label)}
+                    </span>
                   }
                 />
-              );
-            })}
-          </div>
-        </MarketingSectionShell>
-        <MarketingSectionShell
-          id="example-setup"
-          aria-labelledby="example-setup-title"
-          width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="example-setup-title"
-            title={tSite("Run Starter Free locally")}
-            description={tSite(
-              "Run the public Starter Free repository locally. No database or API keys are needed to explore the included demo flows.",
-            )}
-          />
-          <div
-            className={cn(
-              "grid overflow-hidden rounded-[5px] border border-border-subtle lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]",
-              styles.setupPanel,
-            )}
-          >
-            <div className="p-5 sm:p-8">
-              <ol
-                className="space-y-6"
-                aria-label={tSite("Run and customize the example")}
-              >
-                {[
-                  [
-                    "Run the starter",
-                    "Use the Node.js and pnpm versions declared in the repository’s package.json.",
-                  ],
-                  [
-                    "Adapt a screen",
-                    "Replace sample content, adjust the components and try your own theme.",
-                  ],
-                  [
-                    "Connect your services",
-                    "Add real authentication, persistence and payment integrations when your product needs them.",
-                  ],
-                ].map(([title, detail], index) => (
-                  <li key={title} className="flex items-start gap-4">
-                    <span className={styles.stepNumber} aria-hidden="true">
-                      0{tSite(index + 1)}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-medium leading-7">
-                        {tSite(title)}
-                      </h3>
-                      <p className="mt-1 text-xs leading-6 text-muted-foreground">
-                        {tSite(detail)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-6 flex flex-wrap gap-x-5">
-                <Link
-                  href="/docs/starter/installation"
-                  className={styles.textLink}
+              ))}
+            </div>
+            <div
+              className={cn(
+                "mt-4 grid items-center gap-7 rounded-[5px] border border-border-subtle p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_18rem]",
+                styles.proPanel,
+              )}
+            >
+              <div className="max-w-2xl">
+                <Badge
+                  variant="outline"
+                  className="mb-4 bg-background text-[11px]"
                 >
-                  {tSite("Installation guide")}
-                  {tSite("  ")}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
+                  {tSite("Starter Pro")}
+                </Badge>
+                <h3 className="text-2xl font-semibold tracking-subheading">
+                  {tSite("Ready to connect the business layer?")}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {tSite(
+                    "Explore the authentication, Stripe billing, protected routes and database foundations in Starter Pro. Review the scope before choosing your starting point.",
+                  )}
+                </p>
                 <Link
-                  href="/docs/starter/project-structure"
-                  className={styles.textLink}
+                  href="/starters/pro#free-vs-pro"
+                  className={cn("mt-3", styles.textLink)}
                 >
-                  {tSite("Project structure")}
+                  {tSite("Compare Free and Pro")}
                   {tSite("  ")}
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
-            <div className="flex min-w-0 flex-col border-t border-border-subtle bg-background/80 lg:border-l lg:border-t-0">
-              <DynamicCodeBlock
-                lang="bash"
-                code={quickStart}
-                options={{
-                  themes: { light: "github-light", dark: "github-dark" },
-                }}
-                codeblock={{
-                  title: "Terminal",
-                  icon: <Terminal className="size-4" aria-hidden="true" />,
-                  allowCopy: true,
-                  className:
-                    "m-0 flex flex-1 flex-col rounded-none border-0 bg-transparent shadow-none [&>div:first-child]:h-14 [&_button]:size-11",
-                  viewportProps: {
-                    "aria-label": tSite("Example setup commands"),
-                    className:
-                      "flex-1 py-7 [&_pre]:text-xs [&_pre]:leading-8 sm:[&_pre]:text-sm",
-                  },
-                }}
-              />
-              <div className="flex items-center gap-2 border-t border-border-subtle px-5 py-4 text-xs text-muted-foreground">
-                <Code2 className="size-3.5 shrink-0" aria-hidden="true" />
-                {tSite("Your local copy. Your components. Your services.")}
+              <div>
+                <Button
+                  asChild
+                  variant="outline"
+                  className={cn("mb-2 w-full", actionClass)}
+                >
+                  <Link href="/starters/pro">
+                    {tSite("Explore Starter Pro")}
+                  </Link>
+                </Button>
+                <BuyStarterProButton
+                  label={tSite("Buy Starter Pro — {value0}", {
+                    value0: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+                  })}
+                  className="shadow-none hover:shadow-none"
+                />
+                <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                  {tSite(
+                    "One-time purchase. Configure the integrations for your product.",
+                  )}
+                </p>
               </div>
             </div>
-          </div>
-        </MarketingSectionShell>
-        <MarketingSectionShell
-          aria-labelledby="example-next-title"
-          width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="example-next-title"
-            title={tSite("Keep building from here.")}
-            description={tSite(
-              "Bring a section into an existing app, shape your theme or start connecting the business layer.",
-            )}
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {nextSteps.map((step) => (
-              <MarketingResourceCard
-                key={step.title}
-                title={tSite(step.title)}
-                href={step.href}
-                description={tSite(step.description)}
-                className={cn("p-6 shadow-none", styles.resourceCard)}
-                meta={
-                  <span className="mb-5 flex items-center gap-2 text-xs">
-                    <step.icon
-                      className="size-4 text-primary"
-                      aria-hidden="true"
-                    />
-                    {tSite(step.label)}
-                  </span>
-                }
-              />
-            ))}
-          </div>
-          <div
-            className={cn(
-              "mt-4 grid items-center gap-7 rounded-[5px] border border-border-subtle p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_18rem]",
-              styles.proPanel,
-            )}
-          >
-            <div className="max-w-2xl">
-              <Badge
-                variant="outline"
-                className="mb-4 bg-background text-[11px]"
-              >
-                {tSite("Starter Pro")}
-              </Badge>
-              <h3 className="text-2xl font-semibold tracking-subheading">
-                {tSite("Ready to connect the business layer?")}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "Explore the authentication, Stripe billing, protected routes and database foundations in Starter Pro. Review the scope before choosing your starting point.",
-                )}
-              </p>
-              <Link
-                href="/starters/pro#free-vs-pro"
-                className={cn("mt-3", styles.textLink)}
-              >
-                {tSite("Compare Free and Pro")}
-                {tSite("  ")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-            <div>
-              <Button
-                asChild
-                variant="outline"
-                className={cn("mb-2 w-full", actionClass)}
-              >
-                <Link href="/starters/pro">{tSite("Explore Starter Pro")}</Link>
-              </Button>
-              <BuyStarterProButton
-                label={tSite("Buy Starter Pro — {value0}", {
-                  value0: PRODUCT_DISPLAY["starter-pro"].priceLabel,
-                })}
-                className="shadow-none hover:shadow-none"
-              />
-              <p className="mt-3 text-xs leading-6 text-muted-foreground">
-                {tSite(
-                  "One-time purchase. Configure the integrations for your product.",
-                )}
-              </p>
-            </div>
-          </div>
-        </MarketingSectionShell>
+          </MarketingSectionShell>
+        </div>
       </Container>
     </main>
   );

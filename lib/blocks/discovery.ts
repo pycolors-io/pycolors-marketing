@@ -61,6 +61,13 @@ export const catalogEntries = [...freeEntries, ...proEntries];
 export type CatalogEntry = (typeof catalogEntries)[number];
 export type CatalogAccess = CatalogEntry["access"] | "all";
 
+export function parseCatalogAccess(
+  value: string | string[] | undefined,
+): CatalogAccess | null {
+  if (value === undefined || value === "all") return "all";
+  return value === "free" || value === "pro" ? value : null;
+}
+
 export const projectsPackCompositions = proEntries.map(
   (entry) => entry.composition,
 );
@@ -76,6 +83,12 @@ export const projectsPackGroups = projectsCategories
 export function catalogGroups(access: CatalogAccess | null) {
   return BLOCK_CATEGORIES.map((category) => ({
     ...category,
+    description:
+      access === "pro" && category.slug === "data"
+        ? "Browse a project directory, inspect project details and edit records."
+        : access === "pro" && category.slug === "account"
+          ? "Track projects on a board and review activity across the workspace."
+          : category.description,
     entries: catalogEntries.filter(
       (entry) =>
         entry.category === category.slug &&

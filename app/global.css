@@ -7,6 +7,9 @@
 @import "./appearance-fonts.css";
 @import "./graphite-grid.css";
 @import "./graphite-overlap.css";
+@import "./horizon.css";
+@import "./azur.css";
+@import "../components/marketing/product-style-tokens.css";
 
 /* ==========================================================================
    Fonts
@@ -68,6 +71,8 @@
   --site-header-row-height: calc(var(--site-header-height) - 1px);
   --site-breadcrumb-height: 2.5rem;
   --site-breadcrumb-gap: 0.5rem;
+  /* Distance between the fixed header and the breadcrumb, on every page. */
+  --site-breadcrumb-top: clamp(1rem, 3vw, 2rem);
   --fd-nav-height: var(--site-header-height) !important;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -84,6 +89,64 @@
   --site-radius-control: 0.375rem;
   --site-radius-panel: 0.5rem;
   --site-radius-dialog: 0.75rem;
+}
+
+/* Marketing frames share a fixed scale at every viewport. Embedded products
+   own their control, device and component radii. */
+:root {
+  --marketing-card-radius: 0.5rem;
+  --marketing-panel-radius: 0.625rem;
+  --marketing-hero-figure-radius: 0.375rem;
+  --marketing-feature-radius: var(--marketing-panel-radius);
+}
+
+:root[data-marketing-style="studio"] {
+  --marketing-card-radius: 0.1875rem;
+  --marketing-panel-radius: 0.25rem;
+  --marketing-hero-figure-radius: 0.1875rem;
+}
+
+:root[data-marketing-style="horizon"] {
+  --marketing-card-radius: 0.375rem;
+  --marketing-panel-radius: 0.5rem;
+  --marketing-hero-figure-radius: 0.25rem;
+}
+
+:root[data-marketing-style="azur"] {
+  --marketing-card-radius: 0.25rem;
+  --marketing-panel-radius: 0.375rem;
+  --marketing-hero-figure-radius: 0.25rem;
+}
+
+@media screen and (forced-colors: none) {
+  :root[data-site-style="signature"],
+  [data-style-swatch="signature"] {
+    --site-accent-light: #68378c;
+    --site-accent-dark: #d3afe9;
+  }
+
+  :root[data-site-style="horizon"],
+  [data-style-swatch="horizon"] {
+    --site-accent-light: #464896;
+    --site-accent-dark: #bcbcff;
+  }
+
+  :root[data-site-style="azur"],
+  [data-style-swatch="azur"] {
+    --site-accent-light: #075c84;
+    --site-accent-dark: #8cd9f2;
+  }
+
+  :root[data-site-palette][data-site-style="signature"] {
+    --primary: var(--site-accent-light);
+    --primary-foreground: #fff;
+    --ring: var(--primary);
+  }
+
+  :root.dark[data-site-palette][data-site-style="signature"] {
+    --primary: var(--site-accent-dark);
+    --primary-foreground: #15151c;
+  }
 }
 
 @media (min-width: 64rem) {
@@ -195,6 +258,18 @@
       [data-graphite-dark-hero],
       [data-graphite-intro],
       [data-graphite-ink]
+    ):not(
+      :where(
+        :is(
+            [data-marketing-style="studio"],
+            [data-marketing-style="horizon"],
+            [data-marketing-style="azur"],
+            [data-marketing-style="mono"]
+          )
+          [data-marketing-design]
+          *,
+        [data-marketing-style="mono"] [data-site-shell="not-found"] > main *
+      )
     ) {
     @apply graphite-dark-palette;
     --brand-primary-hover: var(--graphite-action-hover);
@@ -203,7 +278,19 @@
     --surface-muted: var(--muted);
   }
   :root[data-site-palette="graphite"]:not(.dark)
-    :is([data-graphite-intro], [data-graphite-ink]) {
+    :is([data-graphite-intro], [data-graphite-ink]):not(
+      :where(
+        :is(
+            [data-marketing-style="studio"],
+            [data-marketing-style="horizon"],
+            [data-marketing-style="azur"],
+            [data-marketing-style="mono"]
+          )
+          [data-marketing-design]
+          *,
+        [data-marketing-style="mono"] [data-site-shell="not-found"] > main *
+      )
+    ) {
     --brand-primary: var(--primary);
     --card-foreground: var(--foreground);
     --surface-foreground: var(--foreground);
@@ -215,8 +302,8 @@
   }
 }
 
-:root[data-site-palette="graphite"] {
-  /* Keep the same action colors inside panels with local primary roles. */
+/* Rebind aliases where a surface introduces its own palette. */
+@utility graphite-surface-roles {
   --graphite-action-fill: var(--primary);
   --graphite-action-ink: var(--primary-foreground);
   --brand-primary-hover: var(--graphite-action-hover);
@@ -249,6 +336,33 @@
   --accent-border: var(--border-strong);
   --accent-border-subtle: var(--border);
   --accent-surface-muted: var(--muted);
+}
+
+:root[data-site-palette="graphite"] {
+  @apply graphite-surface-roles;
+}
+
+@media screen and (forced-colors: none) {
+  html[data-marketing-style="signature"]
+    [data-marketing-design]
+    [data-signature-band] {
+    @apply graphite-dark-palette graphite-surface-roles;
+    --primary: var(--site-accent-dark);
+    --primary-foreground: #15151c;
+    --ring: var(--primary);
+    --brand-primary: var(--primary);
+    --graphite-action-hover: #e4c9f3;
+    --marketing-action-fill: var(--primary);
+    --marketing-action-ink: var(--primary-foreground);
+    --marketing-action-hover: var(--graphite-action-hover);
+    --marketing-canvas: var(--card);
+    --marketing-control-border: var(--input);
+    color: var(--foreground);
+    background: var(--background);
+    border-radius: 0;
+    /* Extend only the paint. Content, focus rings and anchors stay in the page grid. */
+    border-image: linear-gradient(var(--background) 0 0) 0 fill / 0 / 0 100vw;
+  }
 }
 
 /* Keep one flat highlight per line when an accented phrase wraps. */
@@ -1416,7 +1530,7 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
 .docs-prose
   > [data-orientation="horizontal"]:not(.not-prose)
   > [role="tabpanel"]
-  > .docs-preview:only-child {
+  > :is(.docs-preview, .docs-code-block):only-child {
   border: 0;
   border-radius: 0;
 }
@@ -1669,4 +1783,68 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
   width: 0%;
   animation: carousel-progress 25s infinite linear;
   will-change: width, opacity;
+}
+
+/* Pages that must match the /starters width (Vercel content width, 1400px):
+   widen the header, page container and footer promotion, and draw the side
+   rails on the content edge, exactly where the /starters frame lines sit. */
+.site-frame:has(main[data-page-width="starters"]) {
+  --site-frame-width: 91.5rem;
+  --page-frame-max: 87.5rem;
+  --starters-rail-gutter: 1rem;
+
+  @media (min-width: 40rem) {
+    --starters-rail-gutter: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    --starters-rail-gutter: 2rem;
+  }
+}
+
+.site-frame:has(main[data-page-width="starters"])::after {
+  width: min(calc(100% - 2 * var(--starters-rail-gutter)), 87.5rem);
+}
+
+html[data-marketing-style]
+  [data-marketing-body]:has(main[data-page-width="starters"])::after {
+  inset-inline: var(--starters-rail-gutter);
+  max-inline-size: 87.5rem;
+}
+
+body:has(main[data-page-width="starters"]) header.site-frame::after {
+  display: none;
+}
+
+/* Same inner space between the rails and the content as the /starters frame. */
+[class*="max-w-(--site-frame-width)"]:has(> main[data-page-width="starters"]),
+main[data-page-width="starters"]
+  [class*="max-w-(--site-frame-width)"]:not(
+    [class*="max-w-(--site-frame-width)"] *
+  ) {
+  /* Rail gutter + the 1px rail + the /starters frame padding. */
+  padding-inline: calc(
+    var(--starters-rail-gutter, 1rem) + 1px + clamp(1.25rem, 4vw, 3rem)
+  );
+}
+
+/* One hero title style on every marketing page: the Horizon display face
+   (Plus Jakarta Sans 700, -0.035em) at a single size, 64px / 40px.
+   !important is deliberate: page modules and site styles each set their own
+   h1 sizes, and this single rule keeps every hero consistent. */
+[data-marketing-body] main h1 {
+  font-family:
+    "Plus Jakarta Sans", var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif !important;
+  font-size: clamp(2.5rem, 0.5rem + 5vw, 4rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.15 !important;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  [data-marketing-body] main h1 {
+    line-height: 1.1 !important;
+  }
 }

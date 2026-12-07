@@ -51,10 +51,6 @@
   font-size: 0.9375rem;
   line-height: 1.8;
 }
-.heroContainer {
-  padding-top: calc(var(--site-header-height, 3.5rem) + clamp(2rem, 4vw, 4rem));
-  padding-bottom: clamp(3.5rem, 6vw, 6rem);
-}
 .heroLayout {
   display: grid;
   min-width: 0;
@@ -162,7 +158,7 @@
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--marketing-hero-figure-radius);
   background: var(--marketing-canvas);
 }
 .artwork img {
@@ -903,9 +899,7 @@
     transition: transform 600ms cubic-bezier(0.22, 0.7, 0.25, 1);
   }
   .page[data-starter-product] .alternative {
-    transition:
-      transform 450ms cubic-bezier(0.22, 0.7, 0.25, 1),
-      box-shadow 450ms ease;
+    transition: border-color 150ms ease;
   }
   .page[data-starter-product]
     .technologyCard:is(:hover, :focus-within)
@@ -914,9 +908,7 @@
     transform: translateY(-4px) scale(1.025);
   }
   .page[data-starter-product] .alternative:is(:hover, :focus-visible) {
-    transform: translateY(-3px);
-    box-shadow: 0 1.5rem 3rem -2rem
-      color-mix(in srgb, var(--foreground) 20%, transparent);
+    border-color: var(--muted-foreground);
   }
   .page[data-starter-product]
     .alternative:is(:hover, :focus-visible)
@@ -932,9 +924,6 @@
   }
 }
 @media (forced-colors: active) {
-  .visual {
-    display: none;
-  }
   .heroLayout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1015,7 +1004,6 @@
   --hero-sun: #d0e6ff;
 }
 .page[data-starter-product] .heroContainer {
-  padding-top: calc(var(--site-header-height, 3.5rem) + 2rem);
   padding-bottom: clamp(2.5rem, 5vw, 5rem);
 }
 .page[data-starter-product] .heroLayout {
@@ -1062,10 +1050,7 @@
 .page[data-starter-product] .visual {
   width: min(100%, 66rem);
   margin-inline: auto;
-  overflow: clip;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-hero-figure-radius);
-  background: var(--card);
+  min-width: 0;
 }
 .page[data-starter-product] .visual figcaption {
   display: flex;
@@ -1084,9 +1069,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.125rem 1rem;
-      padding: 0.75rem calc(var(--marketing-hero-figure-radius) * 2 / 3);
-      border-top: 1px solid var(--border);
-      background: var(--card);
+      padding: 0.75rem 0.125rem;
       text-align: start;
     }
 
@@ -1127,7 +1110,7 @@
   gap: 1.25rem;
   padding: clamp(1.5rem, 4vw, 4rem);
   border: 0;
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--marketing-card-radius);
 }
 .page[data-starter-product]
   :is(
@@ -1208,7 +1191,7 @@
   min-width: 0;
   padding: var(--technology-inset);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   color: var(--foreground);
 }
@@ -1218,7 +1201,7 @@
   padding: clamp(1rem, 2vw, 1.75rem);
   overflow: hidden;
   overflow: clip;
-  border-radius: 1.75rem 1.75rem 0 0;
+  border-radius: var(--marketing-card-radius) var(--marketing-card-radius) 0 0;
   background: linear-gradient(
     135deg,
     var(--card-art-start),
@@ -1278,7 +1261,7 @@
 .page[data-starter-product] .technologyServices {
   margin-top: 1.25rem;
   padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 1.25rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--surface-muted);
 }
 .page[data-starter-product] .setupLayout {
@@ -1290,7 +1273,7 @@
   min-width: 0;
   padding: var(--archive-inset);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem;
+  border-radius: var(--marketing-panel-radius);
   background: var(--background);
   color: var(--foreground);
   box-shadow: none;
@@ -1350,7 +1333,7 @@
   min-width: 0;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem;
+  border-radius: var(--marketing-panel-radius);
   background: var(--surface-muted);
   color: var(--foreground);
 }
@@ -1405,6 +1388,7 @@
   --border-subtle: rgb(255 255 255 / 20%);
   --ring: #ffffff;
   border: 0;
+  border-radius: var(--marketing-feature-radius);
   background: linear-gradient(120deg, #383183, #1d55a7 70%, #257486);
   color: var(--foreground);
   box-shadow: none;
@@ -1417,7 +1401,7 @@
 .page[data-starter-product] .purchaseActions {
   padding: 1.5rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
+  border-radius: var(--marketing-card-radius);
   background: rgb(255 255 255 / 8%);
 }
 .page[data-starter-product]
@@ -1439,7 +1423,7 @@
   letter-spacing: -0.05em;
 }
 .page[data-starter-product] .alternatives {
-  gap: 1.25rem;
+  gap: 1rem;
 }
 .page[data-starter-product] .alternatives li {
   display: flex;
@@ -1453,9 +1437,10 @@
   flex-direction: column;
   align-items: stretch;
   gap: 0;
+  overflow: clip;
   padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   color: var(--foreground);
 }
@@ -1465,7 +1450,8 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   overflow: clip;
-  border-radius: 1.75rem 1.75rem 0 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
   background: linear-gradient(
     135deg,
     var(--card-art-start),
@@ -1660,7 +1646,7 @@
     place-items: center;
     margin: calc(-1 * var(--technology-inset));
     margin-right: 0;
-    border-radius: 1.75rem 0 0 1.75rem;
+    border-radius: var(--marketing-card-radius) 0 0 var(--marketing-card-radius);
   }
 }
 @media (max-width: 39.999rem) {
@@ -1748,8 +1734,9 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 1rem;
+  gap: 0.875rem;
   padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
   background: var(--card);
   color: var(--foreground);
 }
@@ -1759,4 +1746,171 @@
 }
 .page[data-starter-product] .alternativeArtwork {
   background: var(--surface-muted);
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="azur"])
+    .page[data-starter-product]
+    .scopeGrid {
+    & .scopeCardHeading {
+      width: 100%;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    & .scopeIcon {
+      width: 1.5rem;
+      height: 1.5rem;
+      background: transparent;
+    }
+
+    & .scopeCard[data-platform-feature]:first-child {
+      --foreground: #fff;
+      --muted-foreground: #d3e2ef;
+      --border-subtle: #6886a6;
+      border-color: var(--azur-deep);
+      background: var(--azur-deep);
+    }
+  }
+}
+
+:global(html[data-marketing-style="studio"])
+  .page[data-starter-product]
+  .scopeGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-block-start: 1px solid var(--border-subtle);
+
+  & .scopeCard[data-platform-feature] {
+    gap: 0.65rem;
+    padding: 1.25rem 0.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+  }
+  & h3 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+}
+@media screen {
+  :global(html[data-marketing-style="mono"])
+    .page[data-starter-product]
+    .scopeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block: 1px solid var(--border);
+
+    & .scopeCard[data-platform-feature] {
+      padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+      border: 0;
+      background: transparent;
+    }
+    & .scopeCard + .scopeCard {
+      border-block-start: 1px solid var(--border);
+    }
+    & .scopeCard h3 {
+      max-width: 21ch;
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.12;
+    }
+    & .scopeFeatures {
+      border: 0;
+      padding-block-start: 0;
+    }
+
+    @media (min-width: 48rem) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+
+      & .scopeCard[data-platform-feature] {
+        padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+      }
+      & .scopeCard + .scopeCard {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--border);
+      }
+    }
+  }
+}
+:global(html[data-marketing-style="signature"])
+  .page[data-starter-product]
+  .scopeGrid {
+  max-width: 54rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-inline: auto;
+
+  & .scopeCard[data-platform-feature] {
+    align-items: center;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+  }
+  & .scopeCardHeading {
+    justify-content: center;
+  }
+  & .scopeFeatures {
+    width: fit-content;
+    max-width: 100%;
+    text-align: start;
+  }
+}
+@media (min-width: 48rem) {
+  :global(
+      html:is([data-marketing-style="studio"], [data-marketing-style="horizon"])
+    )
+    .page[data-starter-product]
+    .scopeGrid
+    .scopeCard[data-platform-feature] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "label features" "title features" "copy features";
+    column-gap: clamp(1.75rem, 4vw, 3.5rem);
+    & .scopeCardHeading {
+      grid-area: label;
+    }
+    & h3 {
+      grid-area: title;
+    }
+    & .cardDescription {
+      grid-area: copy;
+    }
+    & .scopeFeatures {
+      grid-area: features;
+      margin: 0;
+      padding-block: 0;
+      padding-inline-start: clamp(1.25rem, 3vw, 2.5rem);
+      border-block: 0;
+      border-inline-start: 1px solid var(--border-subtle);
+      align-self: center;
+    }
+  }
+  :global(html[data-marketing-style="horizon"])
+    .page[data-starter-product]
+    .scopeGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(1.5rem, 3vw, 2.5rem);
+
+    & .scopeCard[data-platform-feature] {
+      grid-column: 1 / span 10;
+      padding: clamp(1.75rem, 3.5vw, 3.25rem);
+    }
+    & .scopeCard[data-platform-feature]:nth-child(even) {
+      grid-column: 3 / -1;
+    }
+  }
+  :global(html[data-marketing-style="azur"])
+    .page[data-starter-product]
+    .scopeGrid[data-layers="2"] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 64rem) {
+  :global(html[data-marketing-style="azur"])
+    .page[data-starter-product]
+    .scopeGrid[data-layers="3"] {
+    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  }
 }

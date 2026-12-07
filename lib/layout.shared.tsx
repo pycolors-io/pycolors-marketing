@@ -47,9 +47,11 @@ export type ProductMenuGroup = {
 
 export type PrimaryMenu = "products" | "resources";
 
-export const PRIMARY_NAV_ITEMS: (
-  PrimaryNavItem | { label: string; menu: PrimaryMenu }
-)[] = [
+export const PRIMARY_NAV_ITEMS: [
+  PrimaryNavItem,
+  ...(PrimaryNavItem | { label: string; menu: PrimaryMenu })[],
+] = [
+  { label: "SaaS starters", href: "/starters" },
   { label: "Products", menu: "products" },
   { label: "Pricing", href: "/pricing" },
   { label: "Docs", href: "/docs" },
@@ -236,7 +238,6 @@ export const PRODUCT_MENU_SECONDARY_ITEMS: PrimaryNavItem[] = [
 ];
 
 export const MOBILE_BROWSE_NAV_ITEMS: PrimaryNavItem[] = [
-  ...PRODUCT_MENU_SECONDARY_ITEMS,
   { label: "UI examples", href: "/ui/examples" },
   { label: "Pricing", href: "/pricing" },
 ];

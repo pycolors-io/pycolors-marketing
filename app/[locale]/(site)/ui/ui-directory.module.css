@@ -52,13 +52,12 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0.375rem;
   border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  border-radius: var(--marketing-card-radius, 0.625rem);
   background: var(--background);
 }
 .familyIntro {
-  padding: 1rem 0.875rem 0.625rem;
+  padding: 1rem 1rem 0.625rem;
 }
 .familyHeading,
 .guideLinks a {
@@ -100,8 +99,9 @@
   align-items: center;
   justify-items: center;
   padding: clamp(1rem, 2vw, 1.65rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.6rem;
+  border-block-end: 1px solid var(--border);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
   background-color: color-mix(
     in srgb,
     var(--stage-tone) 26%,
@@ -160,7 +160,7 @@
 }
 .guideLinks {
   gap: 0.35rem;
-  margin: auto 0.875rem 0.75rem;
+  margin: auto 1rem 1rem;
   padding-top: 0.25rem;
 }
 .guideLinks a {
@@ -195,6 +195,44 @@
   border: 1px dashed var(--border-strong);
   border-radius: 0.875rem;
   font-size: 0.875rem;
+}
+@media screen and (forced-colors: none) {
+  /* Use the same family key for the guide, showroom and interactive catalog. */
+  :global(html[data-marketing-style="mono"]) .familyColor {
+    --family-accent: var(--mono-violet);
+    --mono-accent: var(--family-accent);
+
+    &[data-family="forms-actions"] {
+      --family-accent: var(--mono-blue);
+    }
+    &[data-family="content-feedback"] {
+      --family-accent: var(--mono-green);
+    }
+    &[data-family="layout-navigation"] {
+      --family-accent: var(--mono-yellow);
+    }
+    &[data-family="ai-interfaces"] {
+      --family-accent: var(--mono-pink);
+    }
+  }
+
+  :global(html[data-marketing-style="mono"])
+    .showroomIndex
+    .familyColor
+    a
+    > svg:first-child,
+  :global(html[data-marketing-style="mono"]) .directory .familyHeading svg {
+    color: var(--family-accent);
+  }
+
+  :global(html[data-marketing-style="mono"]) .directory {
+    gap: 0.75rem;
+
+    & .specimen {
+      border-color: var(--border);
+      background: var(--mono-panel);
+    }
+  }
 }
 .empty > svg {
   color: var(--muted-foreground);
@@ -312,5 +350,64 @@
   .searchField,
   .familySelect select {
     min-height: 2.75rem;
+  }
+}
+.showroomIndex {
+  display: none;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .showroomIndex {
+    display: block;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--background);
+
+    & h2 {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    & li + li {
+      border-block-start: 1px solid var(--border);
+    }
+    & a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.85rem;
+      min-height: 3.5rem;
+      padding: 0.7rem 1.25rem;
+    }
+    & li:last-child a {
+      border-radius: 0 0 0.875rem 0.875rem;
+    }
+    & a:hover,
+    & a:focus-visible {
+      background: var(--muted);
+    }
+    & a:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+    & strong,
+    & small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    & strong {
+      font-size: 0.875rem;
+      font-weight: 550;
+    }
+    & small,
+    & svg {
+      color: var(--muted-foreground);
+    }
+    & small {
+      margin-top: 0.125rem;
+      font-size: 0.75rem;
+    }
   }
 }

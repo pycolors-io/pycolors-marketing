@@ -14,6 +14,7 @@ import UiPage, {
 } from "@/app/[locale]/(site)/ui/page";
 import { UI_VERSION, formatVersion } from "@/lib/version";
 import { UiSectionNav } from "@/components/marketing/ui-section-nav";
+import { uiComponentGroups } from "@/lib/docs/ui-component-groups";
 
 const metadata = await getLocalizedMetadata0({
   params: Promise.resolve({ locale: "en" }),
@@ -39,6 +40,16 @@ function openWorkspaceTab(name: string) {
     ctrlKey: false,
   });
 }
+
+it("links each showroom family to its live component section", () => {
+  render(<UiPage />);
+  const index = screen.getByRole("navigation", { name: "Browse components" });
+  expect(
+    within(index)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href")),
+  ).toEqual(uiComponentGroups.map((group) => `/ui/components#${group.id}`));
+});
 
 describe("UI overview", () => {
   it("connects the live preview, setup, and customization through native links", () => {
@@ -133,7 +144,17 @@ describe("UI overview", () => {
         target: { value: "orbit" },
       },
     );
+    fireEvent.change(
+      workshop.getByRole("combobox", { name: "Color palette" }),
+      { target: { value: "coral-signal" } },
+    );
+    expect(
+      workshop.getByRole("combobox", { name: "Selected project" }),
+    ).toHaveValue("orbit");
     fireEvent.click(workshop.getByRole("button", { name: "Edit project" }));
+    expect(
+      screen.getByRole("dialog", { name: "Edit project" }),
+    ).toHaveAttribute("data-product-palette", "coral-signal");
     let editor = within(screen.getByRole("dialog", { name: "Edit project" }));
     expect(editor.getByRole("textbox", { name: /^Project name/ })).toHaveValue(
       "Orbit",
@@ -177,6 +198,7 @@ describe("UI overview", () => {
       expect(link).not.toHaveAttribute("role", "button");
       expect(link).toHaveAccessibleName();
       expect(destination).toHaveAccessibleName();
+      expect(destination).toHaveAttribute("tabindex", "-1");
     }
     const discovery = screen.getByRole("navigation", {
       name: "PyColors UI navigation",

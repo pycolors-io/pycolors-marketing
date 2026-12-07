@@ -96,6 +96,7 @@ export function PageHero({
     <section
       {...surfaceAttributes}
       data-hero-composition={composition}
+      data-heading-align={align}
       className={cn(
         "relative",
         composition === "editorial" && styles.editorialHero,
@@ -169,6 +170,7 @@ export function PageHero({
           <p
             className={cn(
               "mt-5 max-w-[65ch] text-pretty text-[15px] leading-7 text-muted-foreground sm:mt-6 sm:text-base sm:leading-8",
+              styles.heroDescription,
               isCentered && "mx-auto",
             )}
           >
@@ -178,6 +180,7 @@ export function PageHero({
 
         {actions ? (
           <div
+            data-hero-actions
             className={cn(
               "flex flex-col gap-3 sm:flex-row sm:items-center",
               isCompact && "flex-wrap",
@@ -195,6 +198,7 @@ export function PageHero({
           <div
             className={cn(
               "mt-7 flex flex-wrap gap-2",
+              styles.heroPills,
               isCentered ? "justify-center" : "justify-start",
               pillsClassName,
             )}
@@ -206,7 +210,13 @@ export function PageHero({
         ) : null}
 
         {extra ? (
-          <div className={cn(isCompact ? "mt-6" : "mt-10", extraClassName)}>
+          <div
+            className={cn(
+              styles.heroExtra,
+              isCompact ? "mt-6" : "mt-10",
+              extraClassName,
+            )}
+          >
             {tSite(extra)}
           </div>
         ) : null}

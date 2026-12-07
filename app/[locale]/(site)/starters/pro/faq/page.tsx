@@ -4,8 +4,10 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import type { Metadata } from "next";
 import { Link } from "@/lib/i18n/navigation";
 import { Container } from "@/components/container";
-import { PageHero } from "@/components/marketing/page-hero";
-import { SiteButton } from "@/components/site-button";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@pycolors/ui";
 import { StarterProFaqExplorer } from "@/components/starters/starter-pro-faq-explorer";
 
 const title = "Starter Pro FAQ";
@@ -13,6 +15,7 @@ const description =
   "Find Starter Pro answers about setup, included features, purchase access, licensing and refunds, with links to documentation and support.";
 
 import styles from "@/components/starters/starter-pro-faq.module.css";
+import framed from "./faq-framed.module.css";
 
 const metadata: Metadata = {
   title,
@@ -63,65 +66,58 @@ export default function StarterProFaqPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} pb-14 sm:pb-20`}
+      className={cn("focus:outline-none", frame.page, frame.medium)}
     >
-      <Container className="marketing-page-intro">
-        <MarketingBreadcrumb route="/starters/pro/faq" />
-        <PageHero
-          data-graphite-intro
-          variant="compact"
-          align="left"
-          maxWidth="5xl"
-          title={tSite("Starter Pro questions, answered.")}
-          titleAccent={tSite("Starter Pro")}
-          titleTone="blue"
-          description={tSite(
-            "Find an answer before choosing Starter Pro or setting up your purchase. Browse by topic, search the existing buyer answers, and follow the relevant documentation.",
-          )}
-          actions={
-            <>
-              <SiteButton asChild>
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={frame.breadcrumb}>
+              <MarketingBreadcrumb route="/starters/pro/faq" />
+            </div>
+            <p className={frame.eyebrow}>{tSite("Starter Pro")}</p>
+            <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
+              {tSite("Starter Pro questions, answered.")}
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
+                "Find an answer before choosing Starter Pro or setting up your purchase. Browse by topic, search the existing buyer answers, and follow the relevant documentation.",
+              )}
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
                 <Link href="/starters/pro">{tSite("Explore Starter Pro")}</Link>
-              </SiteButton>
-              <SiteButton asChild variant="outline">
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
                 <Link href="/pricing">{tSite("View pricing")}</Link>
-              </SiteButton>
-            </>
-          }
-        />
+              </MarketingLinkButton>
+            </div>
+          </header>
 
-        <div data-graphite-panel="surface" className="mx-auto mt-12 max-w-5xl">
-          <StarterProFaqExplorer />
+          <div className={cn(frame.band, framed.explorer, styles.page)}>
+            <span className={frame.cross} aria-hidden="true" />
+            <StarterProFaqExplorer />
+          </div>
 
           <section
             aria-labelledby="faq-next-steps"
-            className="mt-14 border-t border-border pt-10"
+            className={cn(frame.band, framed.nextSteps)}
           >
-            <h2
-              id="faq-next-steps"
-              className="text-2xl font-semibold tracking-tight text-foreground"
-            >
+            <span className={frame.cross} aria-hidden="true" />
+            <h2 id="faq-next-steps" className={framed.nextTitle}>
               {tSite("Need a next step?")}
             </h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {nextSteps.map((step) => (
-                <li
-                  key={step.href}
-                  className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-5"
-                >
-                  <h3 className="font-medium text-foreground">
-                    {tSite(step.title)}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
-                    {tSite(step.description)}
-                  </p>
-                  <SiteButton
-                    asChild
-                    variant="outline"
-                    className="mt-5 min-h-11"
-                  >
-                    <Link href={step.href}>{tSite(step.label)}</Link>
-                  </SiteButton>
+            <ul className={framed.stepGrid}>
+              {nextSteps.map((step, index) => (
+                <li key={step.href} className={framed.step}>
+                  <span className={frame.cellLabel} aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <h3>{tSite(step.title)}</h3>
+                  <p className={frame.cellText}>{tSite(step.description)}</p>
+                  <Link href={step.href} className={frame.textLink}>
+                    {tSite(step.label)}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
                 </li>
               ))}
             </ul>

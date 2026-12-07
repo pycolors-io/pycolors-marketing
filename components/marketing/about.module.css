@@ -186,6 +186,49 @@
   font-size: 0.625rem;
   line-height: 1.5rem;
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .systemVisual {
+    background: var(--mono-panel);
+
+    & .visualGrid {
+      background: radial-gradient(var(--mono-line) 1px, transparent 1px)
+        center / 14px 14px;
+    }
+
+    & .systemCore {
+      --background: var(--mono-canvas);
+      --foreground: var(--mono-ink);
+      --muted-foreground: var(--mono-muted);
+      border-color: var(--mono-line);
+      box-shadow: none;
+    }
+
+    & .coreMark,
+    & .systemNode {
+      --node-color: var(--mono-accent, var(--mono-violet));
+      background: var(--mono-canvas);
+      border-color: var(--mono-line);
+    }
+
+    & .systemNode {
+      color: var(--mono-ink);
+    }
+
+    & .coreMark,
+    & .systemNode svg {
+      color: var(--node-color);
+    }
+
+    & .systemCore::after,
+    & .systemNode::before {
+      background: var(--mono-rule);
+    }
+  }
+
+  :global(html[data-marketing-style="mono"]) .productRow h3 svg {
+    color: var(--mono-accent);
+  }
+}
 .visualCaption span {
   color: var(--muted-foreground);
 }

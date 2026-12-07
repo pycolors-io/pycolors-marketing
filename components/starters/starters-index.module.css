@@ -12,6 +12,14 @@
   align-items: center;
   gap: clamp(2rem, 5vw, 4.5rem);
 }
+.showroom,
+.showroomPanel[data-preview-platform="fullstack"] {
+  display: contents;
+}
+.showroomPanel,
+.showroomCaption {
+  display: none;
+}
 .heroLayout h1 {
   max-width: 16ch;
   font-size: clamp(2.75rem, 5.2vw, 4.75rem);
@@ -58,14 +66,12 @@
   color: var(--muted-foreground);
 }
 .sourceOverview {
+  grid-column: 1 / -1;
   min-width: 0;
   padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid color-mix(in srgb, var(--foreground) 9%, var(--background));
-  border-radius: clamp(1.5rem, 3vw, 2.25rem);
-  background: color-mix(in srgb, var(--background) 94%, transparent);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
-    0 28px 64px -40px color-mix(in srgb, var(--foreground) 25%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--marketing-panel-radius);
+  background: var(--background);
 }
 .sourceOverviewEyebrow {
   color: var(--muted-foreground);
@@ -92,8 +98,8 @@
 }
 .sourceOverviewProduct {
   display: grid;
-  min-height: 4.5rem;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  min-height: 2.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   border-radius: 0.375rem;
@@ -107,20 +113,6 @@
 .sourceOverviewProduct:hover h3 {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
-}
-.sourceOverviewArt {
-  position: relative;
-  display: block;
-  width: 4.5rem;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background: var(--marketing-canvas);
-}
-.sourceOverviewArt img {
-  object-fit: contain;
-  padding: 0.25rem;
 }
 .sourceOverviewScope {
   display: flex;
@@ -151,7 +143,6 @@
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  margin-left: 5.25rem;
   border-radius: 0.25rem;
   color: var(--muted-foreground);
   font-size: 0.75rem;
@@ -189,11 +180,8 @@
   line-height: 1.15;
 }
 .offerCard {
-  border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
-  border-radius: clamp(1.5rem, 3vw, 2rem);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--foreground) 3%, transparent),
-    0 24px 56px -42px color-mix(in srgb, var(--foreground) 22%, transparent);
+  border-color: var(--border-subtle);
+  border-radius: var(--marketing-card-radius);
 }
 :global(html[data-site-palette="graphite"]) .offerCard {
   border-color: var(--border);
@@ -228,6 +216,7 @@
 .previewLink :global([data-product-preview]) {
   aspect-ratio: 8 / 5;
   padding: 0;
+  border-radius: 0;
   background: transparent;
 }
 .previewLink :global([data-product-preview="na-ai-landing"]) {
@@ -293,7 +282,7 @@
   min-width: 0;
   padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4rem);
   border: 1px solid var(--resources-line);
-  border-radius: clamp(1rem, 2vw, 1.75rem);
+  border-radius: var(--marketing-panel-radius);
   background: linear-gradient(
     130deg,
     var(--resources-wash),
@@ -428,6 +417,12 @@
   outline: 2px solid var(--ring);
   outline-offset: 4px;
 }
+@media (min-width: 48rem) {
+  .sourceOverviewList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+}
 @media (min-width: 64rem) {
   .heroLayout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -437,22 +432,11 @@
   .sourceOverview {
     padding: 1.25rem;
   }
-  .sourceOverviewProduct {
-    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
-    gap: 0.625rem;
-  }
-  .sourceOverviewArt {
-    width: 3.25rem;
-    border-radius: 0.75rem;
-  }
   .sourceOverviewProduct h3 {
     font-size: 0.8125rem;
   }
   .sourceOverviewPrice {
     font-size: 0.8125rem;
-  }
-  .sourceOverviewGuide {
-    margin-left: 3.875rem;
   }
 }
 @media (forced-colors: active) {
@@ -467,7 +451,6 @@
     color: CanvasText;
   }
   .sourceOverview,
-  .sourceOverviewArt,
   .offerCard,
   .previewStage,
   .resourceCard {
@@ -485,5 +468,189 @@
     transition: none;
     transform: none;
     translate: none;
+  }
+}
+
+:global(html[data-marketing-style="mono"]) .page {
+  & .heroLayout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+    background: var(--background);
+  }
+  & .heroLayout > [data-hero-composition] {
+    grid-column: 1 / -1;
+    padding: clamp(1.75rem, 5vw, 4.5rem) 0;
+    text-align: center;
+  }
+  & .heroLayout > [data-hero-composition] [data-marketing-reveal] {
+    display: block;
+    max-width: 62rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  &
+    .heroLayout
+    > [data-hero-composition]
+    [data-marketing-reveal]
+    > :is(div, p) {
+    justify-content: center;
+    margin-inline: auto;
+  }
+  & .heroLayout h1 {
+    max-width: 19ch;
+    margin-inline: auto;
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+  }
+  & .heroLayout > [data-hero-composition] [data-marketing-reveal] > h1 {
+    margin-inline: auto;
+  }
+  & .heroLayout > [data-hero-composition] [data-marketing-reveal] > p,
+  & .heroLayout .heroActions {
+    margin-block-start: 1rem;
+    padding: 0;
+    border: 0;
+  }
+  & .heroLayout [data-marketing-reveal] > div:has(.heroPlatforms) {
+    display: none;
+  }
+  & .heroActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  & .heroActions [data-slot="button"] {
+    border-radius: 0.375rem;
+  }
+  & .showroom {
+    display: block;
+    min-width: 0;
+    overflow: clip;
+    align-self: start;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--card);
+  }
+  & .showroomPanel[data-preview-platform] {
+    display: none;
+  }
+  & .showroom:has(input[value="web"]:checked) [data-preview-platform="web"],
+  &
+    .showroom:has(input[value="mobile"]:checked)
+    [data-preview-platform="mobile"],
+  &
+    .showroom:has(input[value="fullstack"]:checked)
+    [data-preview-platform="fullstack"] {
+    display: block;
+  }
+  & .showroomPanel > [data-saas-showcase] {
+    border: 0;
+    border-radius: 0;
+  }
+  & .showroomPanel [data-saas-showcase] > div:first-child {
+    aspect-ratio: 1.6;
+    max-height: none;
+  }
+  & .showroomPanel [data-saas-showcase="mobile"] [data-device] {
+    width: min(25%, 13rem);
+  }
+  & .showroomCaption {
+    display: flex;
+    min-height: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    padding: 0.25rem clamp(0.75rem, 1.5vw, 1.25rem);
+    border-block-start: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.875rem;
+  }
+  & .showroomCaption strong {
+    border-inline-start: 2px solid var(--mono-accent, currentColor);
+    padding-inline-start: 0.5rem;
+  }
+  & .showroomCaption a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+  & .showroomCaption a svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  & .showroomCaption a:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  & .showroomCaption a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  & .sourceOverview {
+    grid-column: auto;
+    padding: 0;
+    overflow: clip;
+    align-self: start;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+  }
+  & .sourceOverviewEyebrow {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    padding-inline: clamp(1rem, 2vw, 1.5rem);
+    border-block-end: 1px solid var(--border);
+    background: var(--muted);
+    font:
+      500 0.6875rem/1.35 var(--font-mono),
+      monospace;
+  }
+  & .sourceOverview h2 {
+    margin: 0;
+    padding: 1.25rem clamp(1rem, 2vw, 1.5rem);
+  }
+  & .sourceOverviewList {
+    gap: 0;
+    margin: 0;
+  }
+  & .sourceOverviewList > li,
+  & .sourceOverviewNote {
+    padding: 0.65rem clamp(1rem, 2vw, 1.5rem);
+  }
+  & .sourceOverviewPrice {
+    font-family: var(--font-mono), monospace;
+    font-weight: 500;
+  }
+  @media (min-width: 48rem) {
+    & .sourceOverviewList > li + li {
+      border-inline-start: 1px solid var(--border);
+    }
+  }
+  @media (min-width: 64rem) {
+    & .heroLayout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+    }
+    & .heroLayout > [data-hero-composition] {
+      grid-column: 1 / -1;
+    }
+    & .sourceOverview {
+      grid-column: 2;
+    }
+    & .sourceOverview h2 {
+      font-size: clamp(1.375rem, 2vw, 1.875rem);
+    }
+    & .sourceOverviewList {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .sourceOverviewList > li + li {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--border);
+    }
   }
 }

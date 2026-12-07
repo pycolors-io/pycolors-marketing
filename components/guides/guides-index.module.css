@@ -1,6 +1,6 @@
-.featuredGuide {
+.page a.featuredGuide {
   transition: border-color 180ms ease;
-  border-radius: var(--marketing-panel-radius, 2rem);
+  border-radius: var(--marketing-feature-radius);
   overflow: hidden;
 }
 
@@ -35,10 +35,9 @@
 }
 
 .guideCard {
-  border-radius: var(--marketing-card-radius, 1.5rem);
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
-  min-height: 18rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.125rem, 2vw, 1.75rem);
 }
 
 @media (forced-colors: active) {
@@ -73,7 +72,7 @@
   flex-direction: column;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   color: var(--foreground);
 }
@@ -102,7 +101,7 @@
   flex-shrink: 0;
   place-items: center;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.875rem;
+  border-radius: var(--marketing-card-radius);
   background: color-mix(in srgb, var(--foreground) 3%, var(--background));
   color: var(--foreground);
 }
@@ -405,7 +404,11 @@
 .featuredArt {
   height: auto;
   aspect-ratio: 16 / 10;
-  margin: clamp(1rem, 2vw, 1.5rem);
+  margin: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--marketing-hero-figure-radius);
+  overflow: hidden;
+  background: var(--surface-muted);
 }
 @media (min-width: 64rem) {
   .featuredGuide {

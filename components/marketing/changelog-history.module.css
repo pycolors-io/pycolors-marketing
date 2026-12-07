@@ -1,0 +1,105 @@
+.history {
+  min-inline-size: 0;
+  container: release-history / inline-size;
+}
+
+.history > ol > li[hidden] {
+  display: none;
+}
+
+.filters {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+  padding: clamp(1rem, 3cqi, 1.65rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--marketing-card-radius);
+}
+
+.filters .product {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.375rem;
+}
+
+.filters label {
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.filters :is(div:has(> input), select) {
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  border-radius: var(--site-radius-control, 0.375rem);
+  box-shadow: none;
+}
+
+.filters :is(input, select) {
+  min-inline-size: 0;
+  font-size: 1rem;
+}
+
+.filters :is(div:has(> input:focus-visible), select:focus-visible),
+.feedback button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.feedback {
+  display: flex;
+  min-block-size: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.feedback button {
+  min-block-size: 2.75rem;
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.empty {
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--border-subtle);
+  color: var(--foreground);
+}
+
+@container release-history (min-width: 32rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1.7fr) minmax(11rem, 1fr);
+  }
+
+  .filters :is(input, select) {
+    font-size: 0.875rem;
+  }
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .filters {
+    padding: 0;
+    border: 0;
+
+    & :is(div:has(> input), select) {
+      border-color: var(--mono-control, ButtonBorder);
+      background: var(--mono-canvas, Canvas);
+      color: var(--mono-ink, CanvasText);
+    }
+  }
+}
+
+@media (scripting: none) {
+  .filters {
+    display: none;
+  }
+}

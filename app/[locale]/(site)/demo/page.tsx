@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import {
+  ArrowDown,
   ArrowUpRight,
   Check,
   CreditCard,
@@ -16,13 +17,17 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/marketing/page-hero";
+import productLayout from "@/components/marketing/product-layout.module.css";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import { ProductPreviewWindow } from "@/components/marketing/product-preview-window";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
-import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
+import {
+  MOBILE_WELCOME_CAPTURE,
+  PRODUCT_PREVIEW_MEDIA,
+} from "@/lib/products/product-preview-media";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { STARTER_PRO_MOBILE_PREVIEW } from "@/lib/products/starter-pro-mobile-preview";
-import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { ProDemoLink } from "@/components/marketing/pro-demo-link";
 import { SiteButton as Button } from "@/components/site-button";
 import { proDemoUrl } from "@/lib/pro-demo-url";
@@ -69,57 +74,36 @@ const journeys = [
   },
 ] as const;
 
-function DemoCapture({
-  product,
-  light,
-  dark,
-  sizes,
-  aspectRatio = "36 / 25",
-  framed = true,
-}: Readonly<{
-  product: string;
-  light: string;
-  dark: string;
-  sizes: string;
-  aspectRatio?: string;
-  framed?: boolean;
-}>) {
-  const tSite = useCopy();
-
-  const capture = (
-    <div
-      className={`${styles.capture} relative overflow-hidden bg-background`}
-      style={{ aspectRatio }}
-    >
-      <Image
-        src={light}
-        alt={tSite("{value0} dashboard with fictional data, light theme", {
-          value0: product,
-        })}
-        fill
-        quality={product === "Starter Pro" ? 100 : 75}
-        sizes={sizes}
-        className="object-contain dark:hidden"
-      />
-      <Image
-        src={dark}
-        alt={tSite("{value0} dashboard with fictional data, dark theme", {
-          value0: product,
-        })}
-        fill
-        quality={product === "Starter Pro" ? 100 : 75}
-        sizes={sizes}
-        className="hidden object-contain dark:block"
-      />
-    </div>
-  );
-
-  return framed ? (
-    <ProductPreviewWindow label={product}>{capture}</ProductPreviewWindow>
-  ) : (
-    capture
-  );
-}
+const demoChoices = [
+  {
+    id: "demo-pro",
+    accent: "web",
+    label: "Starter Pro",
+    kind: "Interactive demo",
+    capture: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
+  },
+  {
+    id: "demo-mobile",
+    accent: "mobile",
+    label: "Starter Pro Mobile",
+    kind: "iOS simulator",
+    capture: MOBILE_WELCOME_CAPTURE,
+  },
+  {
+    id: "demo-free",
+    accent: "free",
+    label: "Starter Free",
+    kind: "Dashboard",
+    capture: PRODUCT_PREVIEW_MEDIA["starter-free"].light,
+  },
+  {
+    id: "demo-template",
+    accent: "template",
+    label: "NA-AI Landing",
+    kind: "Landing page template",
+    capture: PRODUCT_PREVIEW_MEDIA["na-ai-landing"].light,
+  },
+] as const;
 
 export default function DemoPage() {
   const tSite = useCopy();
@@ -127,6 +111,7 @@ export default function DemoPage() {
   const livePro = Boolean(proDemoUrl());
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       className={`${styles.page} ${resourceStyles.page}`}
@@ -135,7 +120,7 @@ export default function DemoPage() {
       <MarketingHeroBand tone="warm" className={styles.heroBand}>
         <Container className={`marketing-page-intro ${styles.introContainer}`}>
           <MarketingBreadcrumb route="/demo" />
-          <div className={styles.heroLayout}>
+          <div className={`${styles.heroLayout} ${productLayout.brief}`}>
             <PageHero
               data-graphite-intro
               className={`${styles.heroPanel} ${resourceStyles.hero}`}
@@ -165,7 +150,7 @@ export default function DemoPage() {
                     </Button>
                   )}
                   <Button asChild size="lg" variant="outline">
-                    <a href="#demo-mobile">
+                    <a href="#demo-mobile" className={styles.mobileShortcut}>
                       {tSite("Explore Starter Pro Mobile")}
                     </a>
                   </Button>
@@ -195,32 +180,52 @@ export default function DemoPage() {
               data-marketing-reveal
               aria-labelledby="demo-preview-caption"
             >
-              <div className={styles.heroProduct}>
-                <DemoCapture
-                  framed={false}
-                  product="Starter Pro"
-                  light="/images/starters/pro/demo-dashboard-indigo-light-2x.png"
-                  dark="/images/starters/pro/demo-dashboard-indigo-dark-2x.png"
-                  sizes="(min-width: 1200px) 1024px, 94vw"
-                />
-              </div>
+              <SaasProductShowcase
+                product="demo"
+                priority
+                sizes="(min-width: 1152px) 1024px, 94vw"
+              />
               <figcaption id="demo-preview-caption">
                 <span>{tSite("Starter Pro")}</span>
-                <span>{tSite("Indigo Ledger palette · Fictional data")}</span>
+                <span>
+                  {tSite("Desktop")} ·{" "}
+                  {tSite("Indigo Ledger palette · Fictional data")}
+                </span>
               </figcaption>
             </figure>
             <nav
               className={styles.demoNav}
               aria-label={tSite("Choose a starter demo")}
             >
-              {[
-                ["demo-pro", "Starter Pro"],
-                ["demo-mobile", "Starter Pro Mobile"],
-                ["demo-free", "Starter Free"],
-                ["demo-template", "NA-AI Landing"],
-              ].map(([id, label]) => (
-                <a key={id} href={`#${id}`}>
-                  {tSite(label)}
+              {demoChoices.map(({ id, label, kind, capture, accent }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  data-mono-accent={accent}
+                  data-mono-product-link
+                >
+                  <span className={styles.choicePreview} aria-hidden="true">
+                    <Image
+                      src={capture}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 96px, 46vw"
+                    />
+                  </span>
+                  <span className={styles.choiceLabel}>
+                    <span className={styles.choiceName}>
+                      {tSite(label)}
+                      <ArrowDown
+                        className={styles.choiceArrow}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className={styles.choiceKind}>
+                      {tSite(
+                        id === "demo-pro" && !livePro ? "Product tour" : kind,
+                      )}
+                    </span>
+                  </span>
                 </a>
               ))}
             </nav>
@@ -237,6 +242,7 @@ export default function DemoPage() {
         <Container>
           <article
             id="demo-pro"
+            tabIndex={-1}
             aria-labelledby="demo-pro-title"
             data-resource-tone="ink"
             className={`${styles.demoCard} ${resourceStyles.panel} overflow-hidden border border-border-subtle bg-surface`}
@@ -362,6 +368,7 @@ export default function DemoPage() {
 
           <article
             id="demo-mobile"
+            tabIndex={-1}
             aria-labelledby="demo-mobile-title"
             data-resource-tone="lilac"
             className={`${styles.demoCard} ${styles.mobileCard} ${resourceStyles.panel}`}
@@ -406,10 +413,9 @@ export default function DemoPage() {
               </p>
             </div>
             <figure className={styles.mobileStage}>
-              <ProductOfferCapture
-                product="starter-pro-mobile"
-                hero
-                sizes="(min-width: 768px) 320px, 85vw"
+              <SaasProductShowcase
+                product="mobile"
+                sizes="(min-width: 1024px) 440px, 85vw"
               />
               <figcaption>{tSite("iOS simulator")}</figcaption>
             </figure>
@@ -417,6 +423,7 @@ export default function DemoPage() {
 
           <article
             id="demo-free"
+            tabIndex={-1}
             aria-labelledby="demo-free-title"
             data-resource-tone="mint"
             className={`${styles.demoCard} ${styles.freeCard} ${resourceStyles.panel} grid min-w-0 overflow-hidden border border-border-subtle bg-surface lg:grid-cols-[1.15fr_0.85fr]`}
@@ -473,12 +480,9 @@ export default function DemoPage() {
             <figure
               className={`${styles.freeStage} flex min-w-0 flex-col justify-center gap-3 border-t border-border-subtle p-4 sm:p-6 lg:border-l lg:border-t-0`}
             >
-              <DemoCapture
-                product="Starter Free"
-                light="/images/starters/free/product-preview/dashboard-light.png"
-                dark="/images/starters/free/product-preview/dashboard-dark.png"
-                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, 100vw"
-                aspectRatio="8 / 5"
+              <SaasProductShowcase
+                product="free"
+                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, 90vw"
               />
               <figcaption className="text-[11px] leading-5 text-muted-foreground">
                 {tSite("Frontend demo · Fictional data")}
@@ -488,6 +492,7 @@ export default function DemoPage() {
 
           <article
             id="demo-template"
+            tabIndex={-1}
             aria-labelledby="demo-template-title"
             data-resource-tone="lilac"
             className={`${styles.demoCard} ${styles.templateCard} ${resourceStyles.panel}`}

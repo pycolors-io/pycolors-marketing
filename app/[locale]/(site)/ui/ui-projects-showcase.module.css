@@ -46,10 +46,6 @@
 }
 .exhibits {
   margin-top: 1.5rem;
-  padding: clamp(0.75rem, 2.5vw, 2.25rem);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--marketing-canvas, var(--muted));
 }
 .tabs[role="tablist"] {
   width: fit-content;

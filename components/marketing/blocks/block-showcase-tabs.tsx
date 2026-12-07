@@ -2,10 +2,12 @@
 
 import { useCopy } from "@/lib/i18n/use-copy";
 import {
+  Code2,
   ExternalLink,
   Maximize2,
   Minimize2,
   Monitor,
+  PanelsTopLeft,
   RotateCcw,
   SlidersHorizontal,
   Smartphone,
@@ -20,7 +22,15 @@ import {
   type ReactNode,
 } from "react";
 
+import {
+  ProductStyleControls,
+  ProductStylePreview,
+  ProductStyleSurface,
+  useProductPalette,
+} from "@/components/marketing/product-style-preview";
+import { demoPaletteSearch } from "@/lib/demo-palette";
 import type { BlockSource } from "@/lib/blocks/source";
+import { BlockReferenceLinks } from "./block-catalog-example";
 import { BlockSourceExplorer } from "./block-source-explorer";
 import styles from "./block-showcase.module.css";
 
@@ -97,18 +107,32 @@ function getSimulationClassName(viewport: Viewport) {
   return "";
 }
 
-export function BlockShowcaseTabs({
-  preview,
-  previewHref,
-  source,
-  "data-graphite-panel": graphitePanel,
-}: Readonly<{
+type ShowcaseProps = Readonly<{
   "data-graphite-panel"?: boolean;
   preview: ReactNode;
   previewHref: string;
+  sourceHref: string;
   source: BlockSource;
-}>) {
+}>;
+
+/** Each showcase owns its palette: choosing one never restyles the site. */
+export function BlockShowcaseTabs(props: ShowcaseProps) {
+  return (
+    <ProductStylePreview>
+      <BlockShowcaseContent {...props} />
+    </ProductStylePreview>
+  );
+}
+
+function BlockShowcaseContent({
+  preview,
+  previewHref,
+  sourceHref,
+  source,
+  "data-graphite-panel": graphitePanel,
+}: ShowcaseProps) {
   const tSite = useCopy();
+  const palette = useProductPalette();
 
   const id = useId();
   const previewSurfaceRef = useRef<HTMLDivElement>(null);
@@ -121,7 +145,6 @@ export function BlockShowcaseTabs({
   const [optionsOpen, setOptionsOpen] = useState(false);
   const options = useRef<HTMLDivElement>(null);
   const optionsButton = useRef<HTMLButtonElement>(null);
-  const fullscreenButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setFullscreenAvailable(Boolean(document.fullscreenEnabled));
@@ -131,10 +154,7 @@ export function BlockShowcaseTabs({
         if (view === "source") {
           document.getElementById(`${id}-source-tab`)?.focus();
         } else {
-          const button = optionsButton.current?.offsetWidth
-            ? optionsButton.current
-            : fullscreenButton.current;
-          button?.focus();
+          optionsButton.current?.focus();
         }
       }
       setFullscreen(active);
@@ -217,7 +237,6 @@ export function BlockShowcaseTabs({
     <button
       type="button"
       className={styles.control}
-      ref={fullscreenButton}
       aria-label={fullscreenLabel}
       title={fullscreenLabel}
       onClick={toggleFullscreen}
@@ -238,6 +257,7 @@ export function BlockShowcaseTabs({
       data-graphite-panel={graphitePanel}
     >
       <style>{simulatedPreviewStyles}</style>
+      <BlockReferenceLinks preview={previewHref} source={sourceHref} />
       <div className={styles.toolbar}>
         <div
           aria-label={tSite("Block view")}
@@ -246,6 +266,7 @@ export function BlockShowcaseTabs({
         >
           {views.map((item) => {
             const selected = view === item;
+            const Icon = item === "source" ? Code2 : PanelsTopLeft;
             return (
               <button
                 aria-controls={`${id}-${item}-panel`}
@@ -254,12 +275,16 @@ export function BlockShowcaseTabs({
                 className={styles.tab}
                 id={`${id}-${item}-tab`}
                 key={item}
-                onClick={() => setView(item)}
+                onClick={() => {
+                  setOptionsOpen(false);
+                  setView(item);
+                }}
                 onKeyDown={onTabKeyDown}
                 role="tab"
                 tabIndex={selected ? 0 : -1}
                 type="button"
               >
+                <Icon aria-hidden="true" />
                 {tSite(item === "source" ? "Code" : "Preview")}
               </button>
             );
@@ -293,10 +318,11 @@ export function BlockShowcaseTabs({
               onClick={() => setOptionsOpen(!optionsOpen)}
             >
               <SlidersHorizontal aria-hidden="true" />
+              <span>{tSite("Preview options")}</span>
             </button>
             <div
               className={styles.commands}
-              data-open={optionsOpen}
+              hidden={!optionsOpen}
               id={`${id}-options`}
               role="group"
               aria-label={tSite("Preview options")}
@@ -309,6 +335,9 @@ export function BlockShowcaseTabs({
                   closeOptions();
               }}
             >
+              <div className={styles.styleControls} data-product-style-contrast>
+                <ProductStyleControls />
+              </div>
               <div
                 role="group"
                 aria-label={tSite("Preview viewport")}
@@ -341,7 +370,7 @@ export function BlockShowcaseTabs({
               <a
                 aria-label={tSite("Open preview in new tab")}
                 className={styles.control}
-                href={previewHref}
+                href={`${previewHref}?${demoPaletteSearch(palette)}`}
                 data-catalog-action="demo"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -368,7 +397,7 @@ export function BlockShowcaseTabs({
             </div>
           </div>
         ) : (
-          <div className="flex items-center gap-2 px-2 text-xs text-muted-foreground">
+          <div className={styles.sourceMeta}>
             <span>
               {tSite(source.files.length)}{" "}
               {tSite(source.files.length === 1 ? "file" : "files")}
@@ -384,21 +413,23 @@ export function BlockShowcaseTabs({
         id={`${id}-preview-panel`}
         role="tabpanel"
       >
-        <div className={`${styles.stage} overflow-auto p-3 sm:p-6 lg:p-8`}>
-          <div
-            className="mx-auto max-w-full overflow-auto rounded-[5px] bg-background shadow-sm transition-[width] duration-200 motion-reduce:transition-none"
-            data-viewport={viewport}
-            key={previewKey}
-            style={{ width: viewportWidth }}
-          >
+        <ProductStyleSurface>
+          <div className={`${styles.stage} overflow-auto p-3 sm:p-6 lg:p-8`}>
             <div
-              className={`${previewPaddingClassName} ${simulationClassName}`}
-              data-preview-layout={viewport}
+              className="mx-auto max-w-full overflow-auto rounded-[5px] bg-background text-foreground shadow-sm transition-[width] duration-200 motion-reduce:transition-none"
+              data-viewport={viewport}
+              key={previewKey}
+              style={{ width: viewportWidth }}
             >
-              {tSite(preview)}
+              <div
+                className={`${previewPaddingClassName} ${simulationClassName}`}
+                data-preview-layout={viewport}
+              >
+                {tSite(preview)}
+              </div>
             </div>
           </div>
-        </div>
+        </ProductStyleSurface>
       </div>
 
       {fullscreenError ? (

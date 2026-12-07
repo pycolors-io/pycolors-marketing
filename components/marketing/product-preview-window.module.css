@@ -2,21 +2,31 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: clamp(0.875rem, 1.5vw, 1.25rem);
+  border-radius: var(--marketing-hero-figure-radius);
   background: var(--background);
 }
-.chrome {
+.frame [data-device-toolbar] {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.625rem clamp(0.75rem, 2vw, 1.25rem);
+  padding: 0.5rem 0.875rem;
   border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--foreground) 3%, var(--background));
   color: var(--muted-foreground);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.4;
   font-weight: 550;
 }
-.frame > [data-product-preview] {
+.frame [data-device-screen] > [data-product-preview] {
   border: 0;
   border-radius: 0;
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="signature"]) .frame[data-product-device] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
 }

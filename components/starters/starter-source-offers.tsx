@@ -89,7 +89,7 @@ export function StarterSourceOffers({
                     src={offer.screen}
                     alt=""
                     fill
-                    sizes="(min-width: 1440px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 560px, 90vw"
+                    sizes="auto, (min-width: 1440px) 600px, (min-width: 1024px) 46vw, (min-width: 640px) 560px, 90vw"
                     loading="lazy"
                     className={styles.illustration}
                   />

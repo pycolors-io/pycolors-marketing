@@ -7,8 +7,12 @@ import {
 } from "@/lib/appearance-contract";
 
 import * as React from "react";
-import { FolderOpen, Save, X } from "lucide-react";
+import { ChevronDown, FolderOpen, Link2, Save, X } from "lucide-react";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   Toast,
   ToastClose,
   ToastDescription,
@@ -19,6 +23,8 @@ import { SiteButton as Button } from "@/components/site-button";
 import type { ThemeBuilderState } from "./theme-builder-state";
 import type { ThemeFont } from "./theme-typography";
 import { downloadThemeFile } from "./theme-file";
+import { copyThemeOutput } from "./copy-button";
+import { createThemeShareLink, readThemeShareLink } from "./theme-share-link";
 import {
   createThemeConfigurationFile,
   MAX_THEME_CONFIGURATION_BYTES,
@@ -42,7 +48,13 @@ export function ThemeConfigurationControls({
 
   const input = React.useRef<HTMLInputElement>(null);
   const operation = React.useRef(0);
-  const currentEditor = React.useRef({ state, font, appearance });
+  const currentEditor = React.useRef({ state, font, appearance, onRestore });
+  const [manualLink, setManualLink] = React.useState<{
+    url: string;
+    state: ThemeBuilderState;
+    appearance: AppearancePreferences;
+    font: ThemeFont;
+  } | null>(null);
   const [reading, setReading] = React.useState(false);
   const [notice, setNotice] = React.useState({
     message: "",
@@ -59,12 +71,77 @@ export function ThemeConfigurationControls({
     [],
   );
   React.useEffect(() => {
-    currentEditor.current = { state, font, appearance };
-  }, [state, font, appearance]);
+    currentEditor.current = { state, font, appearance, onRestore };
+  }, [state, font, appearance, onRestore]);
 
   function showNotice(next: { message: string; error: boolean }) {
     setNotice((previous) => ({ ...next, id: previous.id + 1 }));
     setNoticeOpen(true);
+  }
+
+  const lastHash = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    function sync() {
+      const { hash } = window.location;
+      if (hash === lastHash.current) return;
+      lastHash.current = hash;
+      const restored = readThemeShareLink(hash);
+      if (!restored) return;
+      if (!restored.ok) {
+        showNotice({ message: restored.message, error: true });
+        return;
+      }
+      operation.current += 1;
+      setReading(false);
+      currentEditor.current.onRestore(restored.value);
+      showNotice({ message: "Shared theme opened.", error: false });
+      const workspace = document.getElementById("theme-builder-workspace");
+      workspace?.focus({ preventScroll: true });
+      workspace?.scrollIntoView?.();
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  async function shareConfiguration() {
+    let url: string | null;
+    try {
+      const configuration = createThemeConfigurationFile(
+        state,
+        font,
+        appearance,
+      );
+      url = createThemeShareLink(window.location.href, configuration.content);
+    } catch {
+      showNotice({
+        message: "The theme link could not be created.",
+        error: true,
+      });
+      return;
+    }
+    if (!url) {
+      showNotice({
+        message:
+          "This theme is too large to share by link. Save the configuration as a file.",
+        error: true,
+      });
+      return;
+    }
+    try {
+      if ((await copyThemeOutput(url)).kind === "success") {
+        setManualLink(null);
+        showNotice({ message: "Theme link copied.", error: false });
+        return;
+      }
+    } catch {
+      // Some browser policies block access to the clipboard object itself.
+    }
+    setManualLink({ url, state, font, appearance });
+    showNotice({
+      message: "Select the link to copy it manually.",
+      error: false,
+    });
   }
 
   function saveConfiguration() {
@@ -140,7 +217,7 @@ export function ThemeConfigurationControls({
       aria-label={tSite("Theme configuration")}
       className="flex min-w-0 flex-col gap-2"
     >
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
         <input
           ref={input}
           type="file"
@@ -149,11 +226,43 @@ export function ThemeConfigurationControls({
           hidden
           onChange={openConfiguration}
         />
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="min-w-11 rounded-[5px] sm:hidden"
+              disabled={reading}
+            >
+              {tSite("File")}
+              <ChevronDown aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" collisionPadding={8}>
+            <DropdownMenuItem
+              className="min-h-11"
+              onSelect={() => input.current?.click()}
+              disabled={reading}
+            >
+              <FolderOpen aria-hidden="true" />
+              {tSite("Open configuration")}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className="min-h-11"
+              onSelect={saveConfiguration}
+              disabled={hasErrors || reading}
+            >
+              <Save aria-hidden="true" />
+              {tSite("Save configuration")}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          className="rounded-[5px]"
+          className="hidden rounded-[5px] sm:inline-flex"
           disabled={reading}
           onClick={() => input.current?.click()}
         >
@@ -164,7 +273,7 @@ export function ThemeConfigurationControls({
           type="button"
           variant="outline"
           size="sm"
-          className="rounded-[5px]"
+          className="hidden rounded-[5px] sm:inline-flex"
           disabled={hasErrors || reading}
           aria-describedby={
             hasErrors ? "theme-configuration-invalid" : undefined
@@ -174,11 +283,42 @@ export function ThemeConfigurationControls({
           <Save aria-hidden="true" />
           {tSite("Save configuration")}
         </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-[5px]"
+          disabled={hasErrors || reading}
+          aria-describedby={
+            hasErrors ? "theme-configuration-invalid" : undefined
+          }
+          aria-label={[tSite("Share"), tSite("Copy theme link")].join(" — ")}
+          onClick={shareConfiguration}
+        >
+          <Link2 aria-hidden="true" />
+          <span className="sm:hidden">{tSite("Share")}</span>
+          <span className="hidden sm:inline">{tSite("Copy theme link")}</span>
+        </Button>
       </div>
+      {manualLink &&
+      manualLink.state === state &&
+      manualLink.appearance === appearance &&
+      manualLink.font === font ? (
+        <label className="grid w-0 min-w-full gap-1 text-xs">
+          {tSite("Theme link")}
+          <input
+            type="text"
+            readOnly
+            value={manualLink.url}
+            onFocus={(event) => event.currentTarget.select()}
+            className="h-9 min-w-0 rounded border border-input bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+          />
+        </label>
+      ) : null}
       {hasErrors ? (
         <p
           id="theme-configuration-invalid"
-          className="max-w-sm text-xs text-muted-foreground"
+          className="w-0 min-w-full text-xs text-muted-foreground"
         >
           {tSite(
             "Finish the highlighted fields before saving a configuration.",

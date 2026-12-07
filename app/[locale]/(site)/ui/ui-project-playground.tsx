@@ -32,6 +32,12 @@ import {
   TabsList,
   TabsTrigger,
 } from "@pycolors/ui";
+import {
+  ProductStyleControls,
+  ProductStylePreview,
+  ProductStyleSurface,
+  useProductPaletteSurface,
+} from "@/components/marketing/product-style-preview";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { ComposerSpecimen } from "./components/interactive-specimens";
@@ -86,6 +92,7 @@ function ProjectEditor({
   onSave: (updated: Project) => void;
 }) {
   const t = useCopy();
+  const paletteSurface = useProductPaletteSurface();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(project.name);
   return (
@@ -102,7 +109,7 @@ function ProjectEditor({
           {t("Edit project")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-sm">
+      <DialogContent {...paletteSurface} className="max-w-sm">
         <DialogHeader>
           <DialogTitle>{t("Edit project")}</DialogTitle>
           <DialogDescription>
@@ -155,7 +162,16 @@ function ProjectEditor({
   );
 }
 
+/** The playground owns its palette: choosing one never restyles the site. */
 export function UiProjectPlayground() {
+  return (
+    <ProductStylePreview>
+      <UiProjectPlaygroundContent />
+    </ProductStylePreview>
+  );
+}
+
+function UiProjectPlaygroundContent() {
   const t = useCopy();
   const [projects, setProjects] = useState(initialProjects);
   const [selectedId, setSelectedId] = useState<Project["id"]>("atlas");
@@ -167,119 +183,126 @@ export function UiProjectPlayground() {
       className={styles.frame}
       aria-labelledby="ui-playground-heading"
     >
-      <div className={styles.chrome}>
-        <p className={styles.workspace}>
-          <PanelsTopLeft size={15} aria-hidden="true" />
-          Northstar Studio
-        </p>
-        <h2 id="ui-playground-heading">{t("Component playground")}</h2>
+      <div className={styles.styleControls}>
+        <ProductStyleControls />
       </div>
-      <Tabs defaultValue="table">
-        <div className={styles.toolbar}>
-          <h3 className={styles.title}>{t("Projects")}</h3>
-          <TabsList
-            size="sm"
-            className={styles.tabs}
-            aria-labelledby="ui-playground-heading"
-          >
-            {Object.entries(examples).map(([slug, name]) => (
-              <TabsTrigger key={slug} value={slug} size="sm">
-                {name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+      <ProductStyleSurface>
+        <div className={styles.chrome} data-product-style-contrast>
+          <p className={styles.workspace}>
+            <PanelsTopLeft size={15} aria-hidden="true" />
+            Northstar Studio
+          </p>
+          <h2 id="ui-playground-heading">{t("Component playground")}</h2>
         </div>
-        <TabsContent value="table" className={styles.panel}>
-          <div className={styles.tableFrame}>
-            <Table aria-label={t("Projects")} className={styles.table}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("Project")}</TableHead>
-                  <TableHead>{t("Status")}</TableHead>
-                  <TableHead>{t("Owner")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {projects.map((project) => (
-                  <TableRow key={project.id}>
-                    <TableHead scope="row">
-                      <span className={styles.project}>
-                        <ProjectMark id={project.id} />
-                        {project.name}
-                      </span>
-                    </TableHead>
-                    <TableCell>
-                      <span
-                        className={styles.status}
-                        data-status={project.status}
-                      >
-                        {t(project.status)}
-                      </span>
-                    </TableCell>
-                    <TableCell>{project.owner}</TableCell>
+        <Tabs defaultValue="table">
+          <div className={styles.toolbar}>
+            <h3 className={styles.title}>{t("Projects")}</h3>
+            <TabsList
+              size="sm"
+              className={styles.tabs}
+              aria-labelledby="ui-playground-heading"
+            >
+              {Object.entries(examples).map(([slug, name]) => (
+                <TabsTrigger key={slug} value={slug} size="sm">
+                  {name}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+          <TabsContent value="table" className={styles.panel}>
+            <div className={styles.tableFrame}>
+              <Table aria-label={t("Projects")} className={styles.table}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("Project")}</TableHead>
+                    <TableHead>{t("Status")}</TableHead>
+                    <TableHead>{t("Owner")}</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <GuideLink slug="table" />
-        </TabsContent>
-        <TabsContent value="dialog" className={styles.panel}>
-          <div className={styles.stage}>
-            <label className={styles.field}>
-              {t("Selected project")}
-              <select
-                value={selected.id}
-                onChange={(event) => {
-                  const next = projects.find(
-                    (project) => project.id === event.currentTarget.value,
-                  );
-                  if (next) setSelectedId(next.id);
-                }}
-              >
-                {projects.map((project) => (
-                  <option value={project.id} key={project.id}>
-                    {project.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={16} aria-hidden="true" />
-            </label>
-            <div className={styles.selection}>
-              <div className={styles.details}>
-                <ProjectMark id={selected.id} />
-                <div>
-                  <p>{selected.name}</p>
-                  <span>
-                    {selected.owner} · {t(selected.status)}
-                  </span>
+                </TableHeader>
+                <TableBody>
+                  {projects.map((project) => (
+                    <TableRow key={project.id}>
+                      <TableHead scope="row">
+                        <span className={styles.project}>
+                          <ProjectMark id={project.id} />
+                          {project.name}
+                        </span>
+                      </TableHead>
+                      <TableCell>
+                        <span
+                          className={styles.status}
+                          data-status={project.status}
+                        >
+                          {t(project.status)}
+                        </span>
+                      </TableCell>
+                      <TableCell>{project.owner}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+            <GuideLink slug="table" />
+          </TabsContent>
+          <TabsContent value="dialog" className={styles.panel}>
+            <div className={styles.stage}>
+              <label className={styles.field}>
+                {t("Selected project")}
+                <select
+                  value={selected.id}
+                  onChange={(event) => {
+                    const next = projects.find(
+                      (project) => project.id === event.currentTarget.value,
+                    );
+                    if (next) setSelectedId(next.id);
+                  }}
+                >
+                  {projects.map((project) => (
+                    <option value={project.id} key={project.id}>
+                      {project.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </label>
+              <div className={styles.selection}>
+                <div className={styles.details}>
+                  <ProjectMark id={selected.id} />
+                  <div>
+                    <p>{selected.name}</p>
+                    <span>
+                      {selected.owner} · {t(selected.status)}
+                    </span>
+                  </div>
                 </div>
+                <ProjectEditor
+                  project={selected}
+                  onSave={(updated) =>
+                    setProjects((rows) =>
+                      rows.map((row) =>
+                        row.id === updated.id ? updated : row,
+                      ),
+                    )
+                  }
+                />
               </div>
-              <ProjectEditor
-                project={selected}
-                onSave={(updated) =>
-                  setProjects((rows) =>
-                    rows.map((row) => (row.id === updated.id ? updated : row)),
-                  )
-                }
-              />
             </div>
-          </div>
-          <GuideLink slug="dialog" />
-        </TabsContent>
-        <TabsContent value="ai-composer" className={styles.panel}>
-          <div className={styles.stage}>
-            <div>
-              <h4 className={styles.composerTitle}>{t("Message")}</h4>
-              <p className={styles.hint}>
-                {t("Changes stay in this preview.")}
-              </p>
+            <GuideLink slug="dialog" />
+          </TabsContent>
+          <TabsContent value="ai-composer" className={styles.panel}>
+            <div className={styles.stage}>
+              <div>
+                <h4 className={styles.composerTitle}>{t("Message")}</h4>
+                <p className={styles.hint}>
+                  {t("Changes stay in this preview.")}
+                </p>
+              </div>
+              <ComposerSpecimen />
             </div>
-            <ComposerSpecimen />
-          </div>
-          <GuideLink slug="ai-composer" />
-        </TabsContent>
-      </Tabs>
+            <GuideLink slug="ai-composer" />
+          </TabsContent>
+        </Tabs>
+      </ProductStyleSurface>
     </section>
   );
 }

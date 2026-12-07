@@ -8,18 +8,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  GitCommitHorizontal,
   Link2,
 } from "lucide-react";
 
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import { ChangelogHistory } from "@/components/marketing/changelog-history";
+import { ChangelogReleasePreview } from "@/components/marketing/changelog-release-preview";
 import { Container } from "@/components/container";
 import { Badge, cn } from "@pycolors/ui";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import styles from "@/components/marketing/changelog.module.css";
 import resourceStyles from "@/components/marketing/resource-editorial.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Product Changelog",
@@ -68,10 +66,9 @@ type ChangelogItem = {
 const CHANGELOG: ChangelogItem[] = [
   {
     version: `v${LATEST_MARKETING_RELEASE.version}`,
-    title:
-      "PyColors Marketing v1.35.0: choose a Starter Pro edition and follow its setup guide",
+    title: LATEST_MARKETING_RELEASE.headline,
     dateLabel: LATEST_MARKETING_RELEASE.dateLabel,
-    dateISO: "2026-11-27",
+    dateISO: LATEST_MARKETING_RELEASE.dateISO,
     status: "Stable",
     releaseWeekLabel: "Nov 2026 (weekly release)",
     summary:
@@ -2498,29 +2495,54 @@ function releaseId(entry: ChangelogItem) {
     .replace(/-$/, "")}`;
 }
 
-const monthFormatter = new Intl.DateTimeFormat("en", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
+// A release can mention several products. Match their published names and
+// package identifiers in the original notes so membership is identical in FR and EN.
+const productMentions = [
+  { key: "starter-pro", label: "Starter Pro", pattern: /\bstarter[ -]pro\b/i },
+  {
+    key: "starter-free",
+    label: "Starter Free",
+    pattern: /\bstarter[ -]free\b/i,
+  },
+  {
+    key: "ui",
+    label: "PyColors UI",
+    pattern: /@pycolors\/ui\b|\bpycolors ui\b|\bui (?:core|explorer)\b/i,
+  },
+  { key: "blocks", label: "Blocks", pattern: /\bBlocks\b|\/blocks\b/ },
+  { key: "template", label: "NA-AI Landing", pattern: /\bna-ai\b/i },
+  {
+    key: "theme-builder",
+    label: "Theme Builder",
+    pattern: /\btheme[ -]builder\b/i,
+  },
+] as const;
+
+const releaseIndex = CHANGELOG.map((entry) => {
+  const evidence = [
+    entry.title,
+    entry.version,
+    entry.summary,
+    entry.cta?.label,
+    entry.cta?.href,
+    ...entry.highlights.flatMap((block) => [block.title, ...block.items]),
+  ].join(" ");
+  return {
+    entry,
+    id: releaseId(entry),
+    products: productMentions.filter((product) =>
+      product.pattern.test(evidence),
+    ),
+  };
 });
 
-const releaseMonths = CHANGELOG.reduce<
-  Array<{ key: string; label: string; href: string; count: number }>
->((months, entry) => {
+const releaseMonths: { key: string; href: string; count: number }[] = [];
+for (const { entry, id } of releaseIndex) {
   const key = entry.dateISO.slice(0, 7);
-  const month = months.find((item) => item.key === key);
-  if (month) {
-    month.count += 1;
-  } else {
-    months.push({
-      key,
-      label: monthFormatter.format(new Date(`${entry.dateISO}T00:00:00Z`)),
-      href: `#${releaseId(entry)}`,
-      count: 1,
-    });
-  }
-  return months;
-}, []);
+  const previous = releaseMonths.at(-1);
+  if (previous?.key === key) previous.count++;
+  else releaseMonths.push({ key, href: `#${id}`, count: 1 });
+}
 
 function StatusPill({ status }: { status: ChangelogStatus }) {
   const tSite = useCopy();
@@ -2538,19 +2560,16 @@ function StatusPill({ status }: { status: ChangelogStatus }) {
 
 function ReleaseEntry({
   entry,
+  headline,
+  id,
   latest,
 }: {
   entry: ChangelogItem;
+  headline: string;
+  id: string;
   latest: boolean;
 }) {
   const tSite = useCopy();
-
-  const id = releaseId(entry);
-  const marketingPrefix = `PyColors Marketing ${entry.version}: `;
-  const headline = entry.title.startsWith(marketingPrefix)
-    ? entry.title.slice(marketingPrefix.length)
-    : entry.title;
-
   return (
     <article
       id={id}
@@ -2565,17 +2584,6 @@ function ReleaseEntry({
     >
       <header className={styles.releaseHeader}>
         <div className={styles.releaseMeta}>
-          <div className={styles.versionGroup}>
-            <Badge variant="secondary" className={styles.version}>
-              {tSite(entry.version)}
-            </Badge>
-            <StatusPill status={entry.status} />
-            {latest ? (
-              <span className={styles.latestLabel}>
-                {tSite("Latest release")}
-              </span>
-            ) : null}
-          </div>
           <time dateTime={entry.dateISO}>
             {tSite.locale === "en"
               ? entry.dateLabel
@@ -2587,31 +2595,41 @@ function ReleaseEntry({
                   timeZone: "UTC",
                 }).format(new Date(`${entry.dateISO}T00:00:00Z`))}
           </time>
+          <div className={styles.versionGroup}>
+            <span className={styles.version}>{entry.version}</span>
+            <StatusPill status={entry.status} />
+          </div>
         </div>
-        <h2 id={`${id}-title`}>
-          {tSite(headline.charAt(0).toUpperCase() + headline.slice(1))}
-        </h2>
-        <p className={styles.summary}>{tSite(entry.summary)}</p>
-        <div className={styles.releaseActions}>
-          {entry.cta ? (
-            <Link href={entry.cta.href} className={styles.textLink}>
-              {tSite(entry.cta.label)}
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+        <div className={styles.releaseStory}>
+          {latest ? (
+            <span className={styles.latestLabel}>
+              {tSite("Latest release")}
+            </span>
           ) : null}
-          <a
-            href={`#${id}`}
-            className={styles.permalink}
-            aria-label={tSite("Permanent link to {value0}", {
-              value0: entry.version,
-            })}
-          >
-            <Link2 size={15} aria-hidden="true" />
-          </a>
+          <h2 id={`${id}-title`}>{headline}</h2>
+          <p className={styles.summary}>{tSite(entry.summary)}</p>
+          <ChangelogReleasePreview version={entry.version} />
+          <div className={styles.releaseActions}>
+            {entry.cta ? (
+              <Link href={entry.cta.href} className={styles.textLink}>
+                {tSite(entry.cta.label)}
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            ) : null}
+            <a
+              href={`#${id}`}
+              className={styles.permalink}
+              aria-label={tSite("Permanent link to {value0}", {
+                value0: entry.version,
+              })}
+            >
+              <Link2 size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </header>
 
-      <details open={latest} className={styles.notes}>
+      <details className={styles.notes}>
         <summary className={styles.notesToggle}>
           <span>
             {tSite("Release notes")}
@@ -2630,22 +2648,20 @@ function ReleaseEntry({
             className={styles.notesIndicator}
           />
         </summary>
-        <div className={styles.notesContent}>
-          <div className={styles.highlights}>
-            <p className={styles.releasePeriod}>
-              {tSite(entry.releaseWeekLabel)}
-            </p>
-            {entry.highlights.map((block) => (
-              <section key={block.title} className={styles.highlight}>
-                <h3>{tSite(block.title)}</h3>
-                <ul>
-                  {block.items.map((item) => (
-                    <li key={item}>{tSite(item)}</li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+        <div className={styles.highlights}>
+          <p className={styles.releasePeriod}>
+            {tSite(entry.releaseWeekLabel)}
+          </p>
+          {entry.highlights.map((block) => (
+            <section key={block.title} className={styles.highlight}>
+              <h3>{tSite(block.title)}</h3>
+              <ul>
+                {block.items.map((item) => (
+                  <li key={item}>{tSite(item)}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </details>
     </article>
@@ -2655,8 +2671,46 @@ function ReleaseEntry({
 export default function ChangelogPage() {
   const tSite = useCopy();
 
+  const monthFormat = new Intl.DateTimeFormat(tSite.locale, {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const entries = releaseIndex.map(({ entry, id, products }, index) => {
+    // Translate the catalogue title before removing the redundant version label.
+    const title = tSite(entry.title).replace(
+      /^PyColors Marketing v[\d.]+\s*:\s*/,
+      "",
+    );
+    const headline =
+      title.charAt(0).toLocaleUpperCase(tSite.locale) + title.slice(1);
+    return {
+      id,
+      products: products.map((product) => product.key),
+      searchText: [
+        entry.version,
+        entry.dateISO,
+        headline,
+        tSite(entry.summary),
+        ...products.map((product) => tSite(product.label)),
+      ].join(" "),
+      row: (
+        <ReleaseEntry
+          entry={entry}
+          id={id}
+          headline={headline}
+          latest={index === 0}
+        />
+      ),
+    };
+  });
+  const products = productMentions
+    .filter(({ key }) => entries.some((entry) => entry.products.includes(key)))
+    .map(({ key, label }) => ({ key, label: tSite(label) }));
+
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       data-resource-page="changelog"
@@ -2664,10 +2718,7 @@ export default function ChangelogPage() {
     >
       <Container className="pb-16 sm:pb-24">
         <div className="w-full min-w-0">
-          <div
-            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
-            data-hero-surface="diffuse"
-          >
+          <div className="marketing-page-intro">
             <Breadcrumb
               className={styles.breadcrumb}
               items={[
@@ -2675,60 +2726,31 @@ export default function ChangelogPage() {
                 { label: "Changelog", href: "/changelog" },
               ]}
             />
-
-            <div className={styles.heroLayout}>
-              <PageHero
-                data-graphite-intro
-                variant="compact"
-                align="center"
-                className={resourceStyles.hero}
-                badges={[
-                  {
-                    label: "Product updates",
-                    variant: "outline",
-                    icon: <GitCommitHorizontal size={13} aria-hidden="true" />,
-                  },
-                ]}
-                title={tSite("Changelog")}
-                description={tSite(
-                  "What changed. Why it matters. Follow the improvements to PyColors UI, starters, templates, and the tools around them.",
-                )}
-                actions={
-                  <>
-                    <MarketingLinkButton>
-                      <a href={`#${releaseId(CHANGELOG[0]!)}`}>
-                        {tSite("Read the latest release")}
-                        <ArrowDown size={15} aria-hidden="true" />
-                      </a>
-                    </MarketingLinkButton>
-                    <MarketingLinkButton variant="outline">
-                      <Link href="/roadmap">{tSite("View roadmap")}</Link>
-                    </MarketingLinkButton>
-                  </>
-                }
-              />
-              <aside
-                data-graphite-panel
-                aria-label={tSite("About this changelog")}
-                className={cn(styles.heroNote, resourceStyles.panel)}
-                data-resource-tone="plain"
-              >
-                <span className={styles.noteIcon}>
-                  <GitCommitHorizontal size={19} aria-hidden="true" />
-                </span>
-                <p className={styles.eyebrow}>
-                  {tSite("A record of what ships")}
-                </p>
+            <header className={styles.masthead}>
+              <div>
+                <h1>{tSite("Changelog")}</h1>
                 <p>
                   {tSite(
-                    "Each entry keeps its original date, version, and release notes. Explore the changes, then go straight to the product or documentation.",
+                    "Updates to PyColors components, SaaS starters and developer tools.",
                   )}
                 </p>
-                <span className={styles.entryCount}>
-                  {tSite(CHANGELOG.length)} {tSite(" published entries")}
-                </span>
-              </aside>
-            </div>
+              </div>
+              <div className={styles.heroActions}>
+                {entries[0] && (
+                  <a
+                    href={`#${entries[0].id}`}
+                    aria-label={tSite("Read the latest release")}
+                  >
+                    {tSite("Latest release")}{" "}
+                    <ArrowDown size={15} aria-hidden="true" />
+                  </a>
+                )}
+                <Link href="/product-releases">
+                  {tSite("Versions by product")}{" "}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </header>
           </div>
 
           <div className={styles.historyLayout}>
@@ -2742,11 +2764,9 @@ export default function ChangelogPage() {
                   <li key={month.key}>
                     <a href={month.href}>
                       <span>
-                        {new Intl.DateTimeFormat(tSite.locale, {
-                          month: "long",
-                          year: "numeric",
-                          timeZone: "UTC",
-                        }).format(new Date(`${month.key}-01T00:00:00Z`))}
+                        {monthFormat.format(
+                          new Date(`${month.key}-01T00:00:00Z`),
+                        )}
                       </span>
                       <span className={styles.monthCount}>
                         {tSite(month.count)}
@@ -2758,32 +2778,25 @@ export default function ChangelogPage() {
                   </li>
                 ))}
               </ul>
-              <div className={styles.archiveNote}>
-                <p>{tSite("Looking ahead?")}</p>
-                <p>{tSite("See the current priorities and planned work.")}</p>
-                <Link href="/roadmap" className={styles.textLink}>
-                  {tSite("Explore the roadmap")}
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
             </nav>
 
             <div className={styles.history}>
-              <ol
-                aria-label={tSite("Release history")}
-                className={styles.releaseList}
-              >
-                {CHANGELOG.map((entry, index) => (
-                  <li key={entry.version}>
-                    <ReleaseEntry entry={entry} latest={index === 0} />
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.historyNote}>
-                {tSite(
-                  "Changelog entries reflect shipped work. Internal tasks, strategy changes, and in-progress commercial scope may be grouped or summarized.",
-                )}
-              </p>
+              <ChangelogHistory
+                entries={entries}
+                products={products}
+                listClassName={styles.releaseList}
+                labels={{
+                  history: tSite("Release history"),
+                  search: tSite("Search release notes"),
+                  placeholder: tSite("Version or keyword…"),
+                  product: tSite("Product mentioned"),
+                  allProducts: tSite("All products"),
+                  clear: tSite("Clear filters"),
+                  noResults: tSite("No releases match these filters."),
+                  release: tSite("release"),
+                  releases: tSite("releases"),
+                }}
+              />
             </div>
           </div>
 
@@ -2793,19 +2806,22 @@ export default function ChangelogPage() {
             data-resource-tone="mint"
           >
             <div>
-              <p className={styles.eyebrow}>{tSite("Keep exploring")}</p>
               <h2 id="changelog-next" className={resourceStyles.heading}>
-                {tSite("Put the updates to work.")}
+                {tSite("Documentation and support")}
               </h2>
               <p>
                 {tSite(
-                  "Find the implementation details, explore the source, or share feedback on your experience.",
+                  "Find a setup guide, check the roadmap or ask about a release.",
                 )}
               </p>
             </div>
             <div className={styles.nextLinks}>
               <Link href="/docs" className={styles.resourceLink}>
                 {tSite("Read the documentation")}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <Link href="/roadmap" className={styles.resourceLink}>
+                {tSite("Explore the roadmap")}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
               <Link href="/open-source" className={styles.resourceLink}>

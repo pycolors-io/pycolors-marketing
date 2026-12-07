@@ -165,6 +165,7 @@ export function UiWorkspacePreview({
     <section
       aria-labelledby={`${id}-title`}
       data-theme-builder-components={mode}
+      data-preview-accent={accent.id}
       className={styles.workspace}
       style={style}
     >

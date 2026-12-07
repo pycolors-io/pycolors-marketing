@@ -1,0 +1,166 @@
+.annotation,
+.inspect {
+  display: none;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"] #content) .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.75rem);
+    align-items: start;
+    max-width: 66rem;
+    margin-inline: auto;
+    padding-block: clamp(2rem, 4.5vw, 4.5rem) 0;
+    border: 0;
+    background: transparent;
+
+    & > [data-hero-composition] {
+      width: 100%;
+      max-width: 50rem;
+      margin-inline: auto;
+      padding: 0;
+    }
+
+    & > [data-hero-composition] [data-marketing-reveal] {
+      display: block;
+      max-width: none;
+      text-align: center;
+    }
+
+    & h1 {
+      max-width: 21ch;
+      margin-inline: auto;
+      font-size: clamp(2.375rem, 5.2vw, 4.5rem);
+      line-height: 1.03;
+      text-wrap: balance;
+    }
+
+    & [data-marketing-reveal] > p {
+      max-width: 56ch;
+      margin: 0.875rem auto 0;
+      padding: 0;
+      border: 0;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    & [data-marketing-reveal] :is(div, ul):not([hidden]) {
+      justify-content: center;
+    }
+
+    & [data-marketing-reveal] > div:has(> [data-slot="badge"])::after {
+      content: none;
+    }
+
+    & [data-hero-actions] {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-block-start: 1.25rem;
+    }
+
+    & > [data-graphite-panel] {
+      width: 100%;
+      max-width: none;
+      align-self: start;
+      margin: 0;
+      padding: 0;
+    }
+
+    & > [data-graphite-panel]:has([data-saas-showcase="mobile"]) {
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+
+    & [data-pro-connections] {
+      display: none;
+    }
+  }
+
+  :global(html[data-marketing-style="mono"] #content) .hero .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    & [data-saas-showcase] {
+      align-self: center;
+      border: 1px solid var(--border);
+      border-radius: var(--marketing-hero-figure-radius);
+    }
+
+    @media (max-width: 32rem) {
+      & [data-saas-showcase="mobile"] > [aria-hidden="true"] {
+        aspect-ratio: 0.68;
+        max-height: 34rem;
+      }
+
+      & [data-saas-showcase="mobile"] [data-device="front-phone"] {
+        width: min(60%, 14.5rem);
+        border-radius: min(8cqw, 1.9rem);
+      }
+    }
+  }
+
+  :global(html[data-marketing-style="mono"] #content) .hero .caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.75rem 0;
+    border-block-start: 0;
+    background: transparent;
+    text-align: start;
+
+    & > :first-child {
+      color: var(--foreground);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+    }
+
+    & > :is(p, span) {
+      margin: 0;
+      line-height: 1.6;
+      text-align: start;
+    }
+
+    & .annotation {
+      display: block;
+      flex: 1 1 15rem;
+      color: var(--muted-foreground);
+      font-size: 0.875rem;
+    }
+
+    & a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding-inline: 0.125rem;
+      color: var(--foreground);
+      font-size: 0.8125rem;
+      font-weight: 550;
+    }
+
+    & a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    & a:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+}

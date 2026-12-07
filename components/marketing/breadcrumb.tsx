@@ -17,6 +17,9 @@ const trails = {
   "/demo": [{ label: "Demos", href: "/demo" }],
   "/guides": [{ label: "Guides", href: "/guides" }],
   "/pricing": [{ label: "Pricing", href: "/pricing" }],
+  "/product-releases": [
+    { label: "Product releases", href: "/product-releases" },
+  ],
   "/request-a-quote": [
     { label: "Services", href: "/services" },
     { label: "Request a quote", href: "/request-a-quote" },

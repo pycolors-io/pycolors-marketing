@@ -50,26 +50,31 @@ describe("Starter Pro product page", () => {
 
   it("introduces the real dashboard captures with their demonstration-data context and preview destination", () => {
     render(<StarterProPage />);
+    expect(
+      screen
+        .getByText(
+          "The Next.js workspace uses Better Auth for sign-in, Prisma for data and Stripe for billing.",
+        )
+        .closest("figure"),
+    ).toHaveAttribute("data-product-flow", "web");
     const hero = screen.getByRole("figure", { name: "Dashboard" });
-    const images = within(hero).getAllByRole("img", { hidden: true });
-    expect(images).toHaveLength(2);
-    for (const [index, file] of [
-      "dashboard-pycolors-2x.png",
-      "dashboard-dark-pycolors-2x.png",
-    ].entries()) {
-      expect(images[index]?.getAttribute("src")).toContain(file);
-      expect(images[index]).toHaveAccessibleName(
-        /Starter Pro dashboard.*workspace team/u,
-      );
-    }
-    expect(hero).toHaveTextContent("seeded PostgreSQL workspace");
-    expect(hero).toHaveTextContent(
-      "These captures use demonstration data, not customer results.",
-    );
+    const preview = hero.querySelector('[data-saas-showcase="web"]')!;
+    const desktop = preview.querySelector('[data-device="desktop"]')!;
+    expect(desktop.innerHTML).toContain("web-dashboard-landscape-light.webp");
+    expect(desktop.innerHTML).toContain("web-dashboard-landscape-dark.webp");
+    expect(preview).toHaveAccessibleName(/Starter Pro Web dashboard/u);
+    expect(
+      preview.querySelector('[data-device="front-phone"] img'),
+    ).toBeTruthy();
+    expect(preview.innerHTML).not.toContain("/images/starters/mobile/");
+    expect(hero).toHaveTextContent("Dashboard preview · Sample data");
     const destination = within(hero).getByRole("link", {
       name: "Product preview",
     });
     expect(destination).toHaveAttribute("href", "#product-preview");
+    expect(
+      within(hero).getByRole("link", { name: "Review scope" }),
+    ).toHaveAttribute("href", "/docs/starter-pro/what-is-included");
     expect(document.getElementById("product-preview")).toBe(
       screen.getByRole("region", {
         name: "Inspect the screens you can build on",

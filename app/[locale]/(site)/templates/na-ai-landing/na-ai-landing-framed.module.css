@@ -1,0 +1,9 @@
+/* NA-AI Landing in the framed layout. Shell only: the purchase panel, preview
+   and sticky bar keep their own modules. */
+.flow {
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+}
+
+.flow > figure {
+  margin-block: 0;
+}

@@ -2,8 +2,30 @@
   container-type: inline-size;
   min-width: 0;
   --office-color: var(--primary);
+  --office-ink: var(--primary-foreground);
   --remote-base: color-mix(in srgb, var(--primary) 22%, var(--background));
   --remote-stripe: color-mix(in srgb, var(--primary) 47%, var(--background));
+}
+
+/* Use the workspace's local mode, which can differ from the page. */
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"] [data-preview-accent="graphite"])
+    .snapshot {
+    --office-color: #171717;
+    --office-ink: #fff;
+    --remote-base: #909090;
+    --remote-stripe: #535353;
+  }
+  :global(
+      html[data-marketing-style="mono"]
+        [data-preview-accent="graphite"][data-theme-builder-components="dark"]
+    )
+    .snapshot {
+    --office-color: #ededed;
+    --office-ink: #171717;
+    --remote-base: #777;
+    --remote-stripe: #b3b3b3;
+  }
 }
 
 .summaryHeading {
@@ -253,8 +275,8 @@
 }
 
 .column[aria-pressed="true"] .weekday {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--office-color);
+  color: var(--office-ink);
   font-weight: 600;
 }
 

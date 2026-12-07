@@ -36,6 +36,9 @@ import { STARTER_PRO_UPDATES_SUMMARY } from "@/lib/products/commercial-policy";
 import { Container } from "@/components/container";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
 import { PageHero } from "@/components/marketing/page-hero";
+import { ProductFlow } from "@/components/marketing/product-flow";
+import brief from "@/components/starters/starter-media-brief.module.css";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import { ProductPreviewWindow } from "@/components/marketing/product-preview-window";
 import effects from "@/components/marketing/product-light.module.css";
 import {
@@ -65,6 +68,8 @@ import editorial from "@/components/starters/starter-pro-editorial.module.css";
 import { StarterProReference } from "@/components/starters/starter-pro-reference";
 import { SiteText } from "@/components/site-text";
 import heroSurface from "@/components/marketing/hero-surface.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import proFramed from "./pro-framed.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Starter with Auth & Billing",
@@ -478,6 +483,8 @@ function StarterProPreviews() {
 
   return (
     <MarketingSectionShell
+      data-mono-band
+      data-signature-band
       id="product-preview"
       width="full"
       className={`${styles.mediaSection} ${styles.previewSection} scroll-mt-24`}
@@ -602,58 +609,38 @@ function StarterProWaves({ id }: Readonly<{ id: string }>) {
 
 function StarterProHeroPreview() {
   const tSite = useCopy();
-  const dashboard = heroScreenshots[0];
 
   return (
     <figure
-      className={`${styles.heroShowcase} ${effects.glassSurface}`}
+      className={brief.board}
       data-pro-hero-window
-      aria-labelledby="starter-pro-hero-preview-title"
+      aria-label={tSite("Dashboard")}
     >
-      <div
-        className={`${styles.heroChrome} ${effects.glassChrome}`}
-        data-pro-hero-chrome
+      <SaasProductShowcase
+        product="web"
+        priority
+        sizes="(min-width: 1152px) 1056px, 94vw"
+      />
+      <figcaption
+        className={`${styles.heroCaption} ${brief.caption}`}
+        data-pro-hero-caption
       >
-        <span className="flex items-center gap-2 font-medium">
-          {tSite("Starter Pro")}
-        </span>
-        <span className={styles.previewLocation}>
-          <span className={styles.windowDots} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span id="starter-pro-hero-preview-title">{tSite("Dashboard")}</span>
-        </span>
-      </div>
-      <div className={styles.heroImage}>
-        <Image
-          src={dashboard.image}
-          alt={tSite(dashboard.alt)}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          quality={100}
-          sizes="(min-width: 1440px) 1100px, (min-width: 1024px) 84vw, 92vw"
-          className={`${styles.heroLight} object-contain object-top`}
-        />
-        <Image
-          src="/images/starters/pro/dashboard-dark-pycolors-2x.png"
-          alt={tSite(dashboard.alt)}
-          fill
-          loading="eager"
-          fetchPriority="high"
-          quality={100}
-          sizes="(min-width: 1440px) 1100px, (min-width: 1024px) 84vw, 92vw"
-          className={`${styles.heroDark} object-contain object-top`}
-        />
-      </div>
-      <figcaption className={styles.heroCaption} data-pro-hero-caption>
-        <p>{tSite(dashboard.annotation)}</p>
-        <a href="#product-preview" className={`${textLink} text-xs`}>
+        <p>{tSite("Dashboard preview · Sample data")}</p>
+        <p className={brief.annotation}>
+          {tSite(heroScreenshots[0].description)}
+        </p>
+        <a
+          href="#product-preview"
+          className={`${textLink} text-xs`}
+          data-mono-product-link
+        >
           {tSite("Product preview")}
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </a>
+        <Link href={INTERNAL.docsWhatIsIncluded} className={brief.inspect}>
+          {tSite("Review scope")}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
       </figcaption>
     </figure>
   );
@@ -676,8 +663,9 @@ export default function StarterProPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.productPage} ${editorial.page} bg-background text-foreground`}
+      className={`${frame.page} ${frame.medium} ${styles.productPage} ${editorial.page} bg-background text-foreground`}
       data-starter-product="starter-pro"
+      data-mono-accent="web"
       data-pro-editorial
     >
       <JsonLd id="starter-pro-product-jsonld" data={starterProJsonLd} />
@@ -701,926 +689,947 @@ export default function StarterProPage() {
         </Container>
       </div>
       <Container className={styles.pageFrame}>
-        <div
-          className={`${styles.hero} ${heroSurface.surface}`}
-          data-hero-surface="diffuse"
-          data-pro-hero
-          data-marketing-motion="off"
-        >
+        <div className={`${frame.frame} ${proFramed.stack}`}>
           <div
-            className={styles.heroAtmosphere}
-            data-pro-hero-atmosphere
-            aria-hidden="true"
-          >
-            <StarterProWaves id="starter-pro-atmosphere-waves" />
-          </div>
-          <MarketingBreadcrumb route="/starters/pro" />
-          <div className={styles.heroGrid} data-pro-hero-layout>
-            <PageHero
-              data-graphite-intro
-              variant="compact"
-              align="center"
-              maxWidth="4xl"
-              className={`${styles.heroCopy} ${effects.copyEntry}`}
-              contentClassName={styles.heroContent}
-              actionsClassName={styles.heroActions}
-              extraClassName={styles.heroExtra}
-              badges={[{ label: "Starter Pro", variant: "outline" }]}
-              title={tSite("The foundation for your next SaaS.")}
-              titleAccent={tSite("next SaaS")}
-              titleTone="blue"
-              description={tSite(
-                "Accounts, workspaces, billing and a real project workflow in one Next.js codebase. Start with connected foundations, inspect their checks and adapt the product to your market.",
-              )}
-              actions={
-                <>
-                  <div
-                    className="flex flex-wrap items-center gap-3 sm:col-span-2"
-                    data-pro-hero-ctas
-                  >
-                    <BuyStarterProButton
-                      fullWidth={false}
-                      className={effects.primaryAction}
-                    />
-                    <span className={styles.demoAction}>
-                      <ProDemoLink />
-                    </span>
-                  </div>
-                  <div className={styles.heroSecondary}>
-                    <a href="#product-tour" className={textLink}>
-                      {tSite("Watch the product tour")}
-                      <ArrowDown className="size-3.5" aria-hidden="true" />
-                    </a>
-                    <Link href={INTERNAL.docsStarterPro} className={textLink}>
-                      {tSite("Read the docs")}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </>
-              }
-              extra={
-                <ul className="flex flex-wrap gap-x-6 gap-y-3">
-                  <StarterProCheckItem>
-                    {tSite("Full source code")}
-                  </StarterProCheckItem>
-                  <StarterProCheckItem>
-                    {tSite("Commercial usage rights")}
-                  </StarterProCheckItem>
-                </ul>
-              }
-            />
-            <div
-              className={`${styles.heroVisual} ${effects.visual}`}
-              data-pro-hero-visual
-              data-graphite-panel
-            >
-              <div
-                className={styles.heroArtwork}
-                data-pro-hero-artwork
-                aria-hidden="true"
-              >
-                <StarterProWaves id="starter-pro-hero-waves" />
-              </div>
-              <StarterProHeroPreview />
-              <div
-                className={styles.heroCompanion}
-                data-pro-connections
-                aria-hidden="true"
-              >
-                <div className={styles.heroCompanionTitle}>
-                  <Code2 focusable="false" />
-                  <span>{tSite("Full source code")}</span>
-                </div>
-                <div className={styles.heroConnections}>
-                  {[
-                    { label: "Better Auth", icon: Lock },
-                    { label: "Prisma", icon: Database },
-                    { label: "Stripe", icon: CreditCard },
-                  ].map(({ label, icon: Icon }) => (
-                    <span key={label}>
-                      <Icon focusable="false" />
-                      {tSite(label)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          className={`${styles.stackStrip} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}
-        >
-          <MarketingPillList aria-label={tSite("Starter Pro technology stack")}>
-            {stackItems.map((item) => (
-              <MarketingPill
-                key={item}
-                className="border-transparent bg-transparent px-0 pr-3 text-muted-foreground"
-              >
-                {tSite(item)}
-              </MarketingPill>
-            ))}
-          </MarketingPillList>
-          <Link
-            href={INTERNAL.docsWhatIsIncluded}
-            className={`${textLink} shrink-0 text-xs`}
-          >
-            {tSite("Explore the stack")}
-            {tSite(" ")}
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className={styles.waveDivider} aria-hidden="true">
-          <StarterProWaves id="starter-pro-tour-waves" />
-        </div>
-
-        <div className={styles.softBand}>
-          <StarterProTour />
-          <StarterProPreviews />
-        </div>
-        <div className={styles.referenceBand}>
-          <StarterProReference />
-        </div>
-        <div className={styles.workflowBand}>
-          <StarterProReadiness />
-        </div>
-        <div className={styles.servicesBand}>
-          <StarterProImplementation />
-        </div>
-
-        <MarketingSectionShell
-          id="included"
-          width="full"
-          className={`${sectionClass} ${styles.includedSection}`}
-          aria-labelledby="included-heading"
-        >
-          <StarterProFoundations
-            labels={includedGroups.map((group) => tSite(group.title))}
-            introduction={
-              <>
-                <MarketingSectionHeader
-                  titleId="included-heading"
-                  align="center"
-                  className={styles.bodyHeading}
-                  eyebrow={tSite("What’s included")}
-                  title={tSite("The recurring work, already connected.")}
-                  description={tSite(
-                    "Start with the account, billing and application foundations. Inspect what is included, understand the setup, then build your product.",
-                  )}
-                  action={
-                    <Link
-                      href={INTERNAL.docsWhatIsIncluded}
-                      className={textLink}
-                    >
-                      {tSite("See everything included")}
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  }
-                />
-                <nav
-                  aria-label={tSite("Review Starter Pro before buying")}
-                  className={styles.foundationEvidence}
-                >
-                  {[
-                    {
-                      icon: Code2,
-                      title: "Source scope",
-                      detail: "Explore the included package",
-                      href: INTERNAL.docsWhatIsIncluded,
-                    },
-                    {
-                      icon: BookOpen,
-                      title: "Setup guide",
-                      detail: "Review tools and configuration",
-                      href: INTERNAL.docsGettingStarted,
-                    },
-                    {
-                      icon: ShieldCheck,
-                      title: "Production checklist",
-                      detail: "Understand your launch steps",
-                      href: INTERNAL.docsProductionChecklist,
-                    },
-                  ].map(({ icon: Icon, title, detail, href }) => (
-                    <Link
-                      key={title}
-                      href={href}
-                      className="group flex min-w-0 items-center gap-3 rounded-[5px] p-4 transition-colors hover:bg-surface-muted/30 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:p-5"
-                    >
-                      <Icon
-                        className="size-4 shrink-0 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-xs font-medium text-foreground">
-                          {tSite(title)}
-                        </span>
-                        <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                          {tSite(detail)}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  ))}
-                </nav>
-              </>
-            }
-          >
-            {includedGroups.map((group, index) => {
-              const Icon = group.icon;
-              return (
-                <article
-                  key={group.title}
-                  data-foundation-card=""
-                  data-card-art=""
-                  data-card-tone={group.tone}
-                  aria-labelledby={`foundation-${index}-title`}
-                  className={styles.foundationTile}
-                >
-                  <div className={styles.foundationTileHeader}>
-                    <span
-                      aria-hidden="true"
-                      className={styles.foundationTileNumber}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className={styles.foundationTileTechnology}>
-                      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-                      {tSite(group.technology)}
-                    </span>
-                  </div>
-                  {group.artwork && (
-                    <div
-                      className={`${styles.foundationConcept} ${styles.foundationArtConcept}`}
-                      aria-hidden="true"
-                    >
-                      <div className={styles.foundationSculpture}>
-                        <Image
-                          src={group.artwork}
-                          alt=""
-                          fill
-                          loading="lazy"
-                          quality={75}
-                          sizes="(min-width: 1024px) 360px, (min-width: 640px) 420px, 80vw"
-                          className={styles.productIllustration}
-                        />
-                      </div>
-                    </div>
-                  )}
-                  <div className={styles.foundationTileCopy}>
-                    <h3 id={`foundation-${index}-title`}>
-                      {tSite(group.title)}
-                    </h3>
-                    <p>{tSite(group.description)}</p>
-                    <Button
-                      asChild
-                      variant="outline"
-                      className={styles.foundationTileAction}
-                    >
-                      <Link href={group.href}>
-                        {tSite(group.link)}
-                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </Link>
-                    </Button>
-                    <StarterProIncludedDialog
-                      title={tSite(group.title)}
-                      description={tSite(group.description)}
-                      technology={tSite(group.technology)}
-                      artwork={group.artwork}
-                      href={group.href}
-                      guide={tSite(group.link)}
-                    >
-                      <ul className="space-y-3">
-                        {group.items.map((item) => (
-                          <StarterProCheckItem
-                            key={item}
-                            className="text-[13px]"
-                          >
-                            {tSite(item)}
-                          </StarterProCheckItem>
-                        ))}
-                      </ul>
-                      {"flow" in group ? (
-                        <>
-                          <p className={styles.foundationFlowLabel}>
-                            {tSite("Integration overview")}
-                          </p>
-                          <ol
-                            className={styles.foundationTileFlow}
-                            aria-label={tSite("{value0} flow overview", {
-                              value0: group.title,
-                            })}
-                          >
-                            {group.flow.map(
-                              ({ title, detail, icon: StepIcon }) => (
-                                <li key={title}>
-                                  <StepIcon
-                                    className="size-4"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{tSite(title)}</span>
-                                  <span>{tSite(detail)}</span>
-                                </li>
-                              ),
-                            )}
-                          </ol>
-                          <p className={styles.foundationTileSetup}>
-                            <strong>{tSite("Your setup.")}</strong>
-                            {tSite(" ")}
-                            {tSite(group.setupNote)}
-                          </p>
-                        </>
-                      ) : null}
-                    </StarterProIncludedDialog>
-                  </div>
-                </article>
-              );
-            })}
-          </StarterProFoundations>
-          <p className="mt-4 max-w-4xl text-xs leading-6 text-muted-foreground">
-            {tSite(
-              "The PWA layer includes an offline fallback. Auth, billing and admin data stay online-first. Review the",
-            )}
-            {tSite(" ")}
-            <Link
-              href={INTERNAL.docsPwaSetup}
-              className="underline underline-offset-4"
-            >
-              {tSite("PWA setup")}
-            </Link>
-            {tSite(" ")}
-            {tSite("and")}
-            {tSite(" ")}
-            <Link
-              href={INTERNAL.docsPwaChecklist}
-              className="underline underline-offset-4"
-            >
-              {tSite("release checklist")}
-            </Link>
-            {tSite(" ")}
-            {tSite("for your environment.")}
-          </p>
-          <div className={`${styles.productFit} mt-8 grid lg:grid-cols-2`}>
-            <div className="p-6 sm:p-7">
-              <h3 className="text-sm font-semibold">
-                {tSite("A fit for products with accounts and billing.")}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "SaaS products, client applications and internal tools that need authentication, subscriptions and protected account areas.",
-                )}
-              </p>
-              <Link
-                href={INTERNAL.starterFree}
-                className={`${textLink} mt-3 text-xs`}
-              >
-                {tSite("Still exploring? Start with Free")}
-                {tSite(" ")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-            <div
-              className={`${styles.stage} border-t border-border-subtle p-6 sm:p-7 lg:border-l lg:border-t-0`}
-            >
-              <h3 className="text-sm font-semibold">
-                {tSite("You bring the product.")}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "Build your own domain models, onboarding, business workflows and branding. Configure the providers and validate your complete customer journey before launch.",
-                )}
-              </p>
-              <Link
-                href={INTERNAL.docsProductionChecklist}
-                className={`${textLink} mt-3 text-xs`}
-              >
-                {tSite("Review your launch responsibilities")}
-                {tSite(" ")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <p className="mt-5 max-w-3xl text-sm leading-6 text-muted-foreground">
-            {tSite(
-              "Already have a React web app? The Projects workflow has a separate UI Pro licence. Starter Pro Web, Mobile and Fullstack licences do not include it.",
-            )}{" "}
-            <Link
-              href="/ui-pro/projects"
-              data-catalog-action="product"
-              data-catalog-product="projects"
-              className={textLink}
-            >
-              {tSite("Explore the Projects pack")}{" "}
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </p>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="purchase"
-          width="full"
-          className={`${sectionClass} ${styles.purchaseSection}`}
-          aria-labelledby="purchase-heading"
-        >
-          <MarketingSectionHeader
-            titleId="purchase-heading"
-            align="center"
-            className={styles.bodyHeading}
-            eyebrow={tSite("Purchase & delivery")}
-            title={tSite("What you receive after purchase")}
-            description={tSite(
-              "A source package you can inspect and adapt, with a clear path to download it and recover access.",
-            )}
-          />
-          <section
-            aria-labelledby="starter-pro-offer-heading"
-            className={styles.offer}
-            data-pro-offer
+            className={`${styles.hero} ${heroSurface.surface}`}
+            data-hero-surface="diffuse"
+            data-pro-hero
             data-marketing-motion="off"
           >
-            <div className={styles.offerBody} data-pro-offer-body>
-              <div className={styles.offerIntro} data-pro-offer-intro>
-                <div className="flex items-center justify-between gap-3">
-                  <h3
-                    id="starter-pro-offer-heading"
-                    className="text-sm font-semibold"
-                  >
-                    {tSite("Starter Pro")}
-                  </h3>
-                  <span className="text-xs text-muted-foreground">
-                    {tSite("Source code license")}
-                  </span>
+            <div
+              className={styles.heroAtmosphere}
+              data-pro-hero-atmosphere
+              aria-hidden="true"
+            >
+              <StarterProWaves id="starter-pro-atmosphere-waves" />
+            </div>
+            <MarketingBreadcrumb route="/starters/pro" />
+            <div
+              className={`${styles.heroGrid} ${brief.hero}`}
+              data-pro-hero-layout
+            >
+              <PageHero
+                data-product-hero
+                data-graphite-intro
+                variant="compact"
+                align="center"
+                maxWidth="4xl"
+                className={`${styles.heroCopy} ${effects.copyEntry}`}
+                contentClassName={styles.heroContent}
+                actionsClassName={styles.heroActions}
+                extraClassName={styles.heroExtra}
+                badges={[{ label: "Starter Pro", variant: "outline" }]}
+                title={tSite("The foundation for your next SaaS.")}
+                titleAccent={tSite("next SaaS")}
+                titleTone="blue"
+                description={tSite(
+                  "Accounts, workspaces, billing and a real project workflow in one Next.js codebase. Start with connected foundations, inspect their checks and adapt the product to your market.",
+                )}
+                actions={
+                  <>
+                    <div
+                      className="flex flex-wrap items-center gap-3 sm:col-span-2"
+                      data-pro-hero-ctas
+                    >
+                      <BuyStarterProButton
+                        fullWidth={false}
+                        className={effects.primaryAction}
+                      />
+                      <span className={styles.demoAction}>
+                        <ProDemoLink />
+                      </span>
+                    </div>
+                    <div className={styles.heroSecondary}>
+                      <a href="#product-tour" className={textLink}>
+                        {tSite("Watch the product tour")}
+                        <ArrowDown className="size-3.5" aria-hidden="true" />
+                      </a>
+                      <Link href={INTERNAL.docsStarterPro} className={textLink}>
+                        {tSite("Read the docs")}
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </>
+                }
+                extra={
+                  <ul className="flex flex-wrap gap-x-6 gap-y-3">
+                    <StarterProCheckItem>
+                      {tSite("Full source code")}
+                    </StarterProCheckItem>
+                    <StarterProCheckItem>
+                      {tSite("Commercial usage rights")}
+                    </StarterProCheckItem>
+                  </ul>
+                }
+              />
+              <div
+                className={`${styles.heroVisual} ${effects.visual}`}
+                data-pro-hero-visual
+                data-graphite-panel
+              >
+                <div
+                  className={styles.heroArtwork}
+                  data-pro-hero-artwork
+                  aria-hidden="true"
+                >
+                  <StarterProWaves id="starter-pro-hero-waves" />
                 </div>
-                <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span
-                    className="font-brand text-5xl font-semibold tracking-tight"
-                    data-pro-price
+                <StarterProHeroPreview />
+                <div
+                  className={styles.heroCompanion}
+                  data-pro-connections
+                  aria-hidden="true"
+                >
+                  <div className={styles.heroCompanionTitle}>
+                    <Code2 focusable="false" />
+                    <span>{tSite("Full source code")}</span>
+                  </div>
+                  <div className={styles.heroConnections}>
+                    {[
+                      { label: "Better Auth", icon: Lock },
+                      { label: "Prisma", icon: Database },
+                      { label: "Stripe", icon: CreditCard },
+                    ].map(({ label, icon: Icon }) => (
+                      <span key={label}>
+                        <Icon focusable="false" />
+                        {tSite(label)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ProductFlow product="web" />
+
+          <div
+            className={`${styles.stackStrip} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}
+          >
+            <MarketingPillList
+              aria-label={tSite("Starter Pro technology stack")}
+            >
+              {stackItems.map((item) => (
+                <MarketingPill
+                  key={item}
+                  className="border-transparent bg-transparent px-0 pr-3 text-muted-foreground"
+                >
+                  {tSite(item)}
+                </MarketingPill>
+              ))}
+            </MarketingPillList>
+            <Link
+              href={INTERNAL.docsWhatIsIncluded}
+              className={`${textLink} shrink-0 text-xs`}
+            >
+              {tSite("Explore the stack")}
+              {tSite(" ")}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className={styles.waveDivider} aria-hidden="true">
+            <StarterProWaves id="starter-pro-tour-waves" />
+          </div>
+
+          <div className={styles.softBand}>
+            <StarterProTour />
+            <StarterProPreviews />
+          </div>
+          <div className={styles.referenceBand}>
+            <StarterProReference />
+          </div>
+          <div className={styles.workflowBand}>
+            <StarterProReadiness />
+          </div>
+          <div className={styles.servicesBand}>
+            <StarterProImplementation />
+          </div>
+
+          <MarketingSectionShell
+            id="included"
+            width="full"
+            className={`${sectionClass} ${styles.includedSection}`}
+            aria-labelledby="included-heading"
+          >
+            <StarterProFoundations
+              labels={includedGroups.map((group) => tSite(group.title))}
+              introduction={
+                <>
+                  <MarketingSectionHeader
+                    titleId="included-heading"
+                    align="center"
+                    className={styles.bodyHeading}
+                    eyebrow={tSite("What’s included")}
+                    title={tSite("The recurring work, already connected.")}
+                    description={tSite(
+                      "Start with the account, billing and application foundations. Inspect what is included, understand the setup, then build your product.",
+                    )}
+                    action={
+                      <Link
+                        href={INTERNAL.docsWhatIsIncluded}
+                        className={textLink}
+                      >
+                        {tSite("See everything included")}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    }
+                  />
+                  <nav
+                    aria-label={tSite("Review Starter Pro before buying")}
+                    className={styles.foundationEvidence}
                   >
-                    {tSite(sourcePrice)}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {tSite("One-time payment")}
-                  </span>
-                </p>
-                <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                    {[
+                      {
+                        icon: Code2,
+                        title: "Source scope",
+                        detail: "Explore the included package",
+                        href: INTERNAL.docsWhatIsIncluded,
+                      },
+                      {
+                        icon: BookOpen,
+                        title: "Setup guide",
+                        detail: "Review tools and configuration",
+                        href: INTERNAL.docsGettingStarted,
+                      },
+                      {
+                        icon: ShieldCheck,
+                        title: "Production checklist",
+                        detail: "Understand your launch steps",
+                        href: INTERNAL.docsProductionChecklist,
+                      },
+                    ].map(({ icon: Icon, title, detail, href }) => (
+                      <Link
+                        key={title}
+                        href={href}
+                        className="group flex min-w-0 items-center gap-3 rounded-[5px] p-4 transition-colors hover:bg-surface-muted/30 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:p-5"
+                      >
+                        <Icon
+                          className="size-4 shrink-0 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs font-medium text-foreground">
+                            {tSite(title)}
+                          </span>
+                          <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                            {tSite(detail)}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </nav>
+                </>
+              }
+            >
+              {includedGroups.map((group, index) => {
+                const Icon = group.icon;
+                return (
+                  <article
+                    key={group.title}
+                    data-foundation-card=""
+                    data-card-art=""
+                    data-card-tone={group.tone}
+                    aria-labelledby={`foundation-${index}-title`}
+                    className={styles.foundationTile}
+                  >
+                    <div className={styles.foundationTileHeader}>
+                      <span
+                        aria-hidden="true"
+                        className={styles.foundationTileNumber}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className={styles.foundationTileTechnology}>
+                        <Icon
+                          className="size-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        {tSite(group.technology)}
+                      </span>
+                    </div>
+                    {group.artwork && (
+                      <div
+                        className={`${styles.foundationConcept} ${styles.foundationArtConcept}`}
+                        aria-hidden="true"
+                      >
+                        <div className={styles.foundationSculpture}>
+                          <Image
+                            src={group.artwork}
+                            alt=""
+                            fill
+                            loading="lazy"
+                            quality={75}
+                            sizes="(min-width: 1024px) 360px, (min-width: 640px) 420px, 80vw"
+                            className={styles.productIllustration}
+                          />
+                        </div>
+                      </div>
+                    )}
+                    <div className={styles.foundationTileCopy}>
+                      <h3 id={`foundation-${index}-title`}>
+                        {tSite(group.title)}
+                      </h3>
+                      <p>{tSite(group.description)}</p>
+                      <Button
+                        asChild
+                        variant="outline"
+                        className={styles.foundationTileAction}
+                      >
+                        <Link href={group.href}>
+                          {tSite(group.link)}
+                          <ArrowUpRight
+                            className="size-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </Button>
+                      <StarterProIncludedDialog
+                        title={tSite(group.title)}
+                        description={tSite(group.description)}
+                        technology={tSite(group.technology)}
+                        artwork={group.artwork}
+                        href={group.href}
+                        guide={tSite(group.link)}
+                      >
+                        <ul className="space-y-3">
+                          {group.items.map((item) => (
+                            <StarterProCheckItem
+                              key={item}
+                              className="text-[13px]"
+                            >
+                              {tSite(item)}
+                            </StarterProCheckItem>
+                          ))}
+                        </ul>
+                        {"flow" in group ? (
+                          <>
+                            <p className={styles.foundationFlowLabel}>
+                              {tSite("Integration overview")}
+                            </p>
+                            <ol
+                              className={styles.foundationTileFlow}
+                              aria-label={tSite("{value0} flow overview", {
+                                value0: group.title,
+                              })}
+                            >
+                              {group.flow.map(
+                                ({ title, detail, icon: StepIcon }) => (
+                                  <li key={title}>
+                                    <StepIcon
+                                      className="size-4"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{tSite(title)}</span>
+                                    <span>{tSite(detail)}</span>
+                                  </li>
+                                ),
+                              )}
+                            </ol>
+                            <p className={styles.foundationTileSetup}>
+                              <strong>{tSite("Your setup.")}</strong>
+                              {tSite(" ")}
+                              {tSite(group.setupNote)}
+                            </p>
+                          </>
+                        ) : null}
+                      </StarterProIncludedDialog>
+                    </div>
+                  </article>
+                );
+              })}
+            </StarterProFoundations>
+            <p className="mt-4 max-w-4xl text-xs leading-6 text-muted-foreground">
+              {tSite(
+                "The PWA layer includes an offline fallback. Auth, billing and admin data stay online-first. Review the",
+              )}
+              {tSite(" ")}
+              <Link
+                href={INTERNAL.docsPwaSetup}
+                className="underline underline-offset-4"
+              >
+                {tSite("PWA setup")}
+              </Link>
+              {tSite(" ")}
+              {tSite("and")}
+              {tSite(" ")}
+              <Link
+                href={INTERNAL.docsPwaChecklist}
+                className="underline underline-offset-4"
+              >
+                {tSite("release checklist")}
+              </Link>
+              {tSite(" ")}
+              {tSite("for your environment.")}
+            </p>
+            <div className={`${styles.productFit} mt-8 grid lg:grid-cols-2`}>
+              <div className="p-6 sm:p-7">
+                <h3 className="text-sm font-semibold">
+                  {tSite("A fit for products with accounts and billing.")}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
                   {tSite(
-                    "Complete source licence. Provider costs and implementation services are separate.",
+                    "SaaS products, client applications and internal tools that need authentication, subscriptions and protected account areas.",
                   )}
                 </p>
+                <Link
+                  href={INTERNAL.starterFree}
+                  className={`${textLink} mt-3 text-xs`}
+                >
+                  {tSite("Still exploring? Start with Free")}
+                  {tSite(" ")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
               </div>
-              <div className={styles.offerDetails}>
-                <ul className="space-y-3">
-                  <StarterProCheckItem>
-                    {tSite(
-                      "Accounts, workspaces, billing and project workflows",
-                    )}
-                  </StarterProCheckItem>
-                  <StarterProCheckItem>
-                    {tSite(
-                      "Validated ZIP, setup guides and operational checks",
-                    )}
-                  </StarterProCheckItem>
-                  <StarterProCheckItem>
-                    {tSite("ZIP access through your claim email")}
-                  </StarterProCheckItem>
-                </ul>
+              <div
+                className={`${styles.stage} border-t border-border-subtle p-6 sm:p-7 lg:border-l lg:border-t-0`}
+              >
+                <h3 className="text-sm font-semibold">
+                  {tSite("You bring the product.")}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {tSite(
+                    "Build your own domain models, onboarding, business workflows and branding. Configure the providers and validate your complete customer journey before launch.",
+                  )}
+                </p>
+                <Link
+                  href={INTERNAL.docsProductionChecklist}
+                  className={`${textLink} mt-3 text-xs`}
+                >
+                  {tSite("Review your launch responsibilities")}
+                  {tSite(" ")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
               </div>
-              <div className={styles.offerActions} data-pro-offer-actions>
-                <BuyStarterProButton className={effects.primaryAction} />
-                <span className={styles.demoAction}>
-                  <ProDemoLink />
-                </span>
-                {proDemoUrl() ? (
+            </div>
+            <p className="mt-5 max-w-3xl text-sm leading-6 text-muted-foreground">
+              {tSite(
+                "Already have a React web app? The Projects workflow has a separate UI Pro licence. Starter Pro Web, Mobile and Fullstack licences do not include it.",
+              )}{" "}
+              <Link
+                href="/ui-pro/projects"
+                data-catalog-action="product"
+                data-catalog-product="projects"
+                className={textLink}
+              >
+                {tSite("Explore the Projects pack")}{" "}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </p>
+          </MarketingSectionShell>
+
+          <MarketingSectionShell
+            data-mono-band
+            id="purchase"
+            width="full"
+            className={`${sectionClass} ${styles.purchaseSection}`}
+            aria-labelledby="purchase-heading"
+          >
+            <MarketingSectionHeader
+              titleId="purchase-heading"
+              align="center"
+              className={styles.bodyHeading}
+              eyebrow={tSite("Purchase & delivery")}
+              title={tSite("What you receive after purchase")}
+              description={tSite(
+                "A source package you can inspect and adapt, with a clear path to download it and recover access.",
+              )}
+            />
+            <section
+              aria-labelledby="starter-pro-offer-heading"
+              className={styles.offer}
+              data-pro-offer
+              data-marketing-motion="off"
+            >
+              <div className={styles.offerBody} data-pro-offer-body>
+                <div className={styles.offerIntro} data-pro-offer-intro>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3
+                      id="starter-pro-offer-heading"
+                      className="text-sm font-semibold"
+                    >
+                      {tSite("Starter Pro")}
+                    </h3>
+                    <span className="text-xs text-muted-foreground">
+                      {tSite("Source code license")}
+                    </span>
+                  </div>
+                  <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <span
+                      className="font-brand text-5xl font-semibold tracking-tight"
+                      data-pro-price
+                    >
+                      {tSite(sourcePrice)}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {tSite("One-time payment")}
+                    </span>
+                  </p>
                   <p className="mt-3 text-xs leading-6 text-muted-foreground">
                     {tSite(
-                      "Try projects, tasks, discussions, a workspace dashboard and simulated member invitations. Each visitor gets a private, temporary workspace.",
+                      "Complete source licence. Provider costs and implementation services are separate.",
                     )}
                   </p>
-                ) : null}
-                <p className="mt-3 text-xs leading-6 text-muted-foreground">
-                  {tSite(
-                    "Access follows payment confirmation and delivery processing.",
-                  )}
-                </p>
-              </div>
-            </div>
-            <div
-              className={`${styles.offerFooter} flex flex-wrap items-center justify-between gap-x-4 border-t border-border-subtle`}
-              data-pro-offer-footer
-            >
-              <a href="#purchase" className={`${textLink} text-xs`}>
-                {tSite("Purchase & delivery")}
-                {tSite(" ")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <Link
-                href={INTERNAL.license}
-                className={`${textLink} text-xs text-muted-foreground`}
-              >
-                {tSite("License terms")}
-              </Link>
-            </div>
-          </section>
-          <div className={styles.purchasePanel} data-pro-delivery-panel>
-            <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.7fr)]">
-              <div
-                className={`${styles.deliveryPath} flex flex-col border-b border-border-subtle p-6 sm:p-8 lg:border-b-0 lg:border-r`}
-                data-pro-delivery-path
-              >
-                <div className="mb-7 flex items-center justify-between gap-4">
-                  <Download
-                    className="size-5 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    {tSite("SOURCE PACKAGE")}
+                </div>
+                <div className={styles.offerDetails} data-pro-offer-details>
+                  <ul className="space-y-3">
+                    <StarterProCheckItem>
+                      {tSite(
+                        "Accounts, workspaces, billing and project workflows",
+                      )}
+                    </StarterProCheckItem>
+                    <StarterProCheckItem>
+                      {tSite(
+                        "Validated ZIP, setup guides and operational checks",
+                      )}
+                    </StarterProCheckItem>
+                    <StarterProCheckItem>
+                      {tSite("ZIP access through your claim email")}
+                    </StarterProCheckItem>
+                  </ul>
+                </div>
+                <div className={styles.offerActions} data-pro-offer-actions>
+                  <BuyStarterProButton className={effects.primaryAction} />
+                  <span className={styles.demoAction}>
+                    <ProDemoLink />
                   </span>
-                </div>
-                <h3 className="text-xl font-semibold tracking-subheading">
-                  {tSite("From checkout to your code.")}
-                </h3>
-                <ol className={`${styles.deliveryTimeline} mt-7 space-y-6`}>
-                  {[
-                    {
-                      title: "Payment confirmed",
-                      detail:
-                        "Complete checkout with the email you want to use for access.",
-                    },
-                    {
-                      title: "Claim email",
-                      detail:
-                        "Once delivery is processed, open the secure access link sent to your checkout email.",
-                    },
-                    {
-                      title: "Download the ZIP",
-                      detail:
-                        "Unzip the source and follow the included documentation to set up your app.",
-                    },
-                  ].map((step, index) => (
-                    <li key={step.title} className="flex items-start gap-4">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-background/50 font-mono text-[11px] text-muted-foreground">
-                        0{tSite(index + 1)}
-                      </span>
-                      <div>
-                        <p className="text-sm font-medium leading-7">
-                          {tSite(step.title)}
-                        </p>
-                        <p className="mt-1 text-xs leading-6 text-muted-foreground">
-                          {tSite(step.detail)}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-auto pt-8">
-                  <p className="text-xs leading-6 text-muted-foreground">
-                    {tSite("Already purchased?")}
+                  {proDemoUrl() ? (
+                    <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                      {tSite(
+                        "Try projects, tasks, discussions, a workspace dashboard and simulated member invitations. Each visitor gets a private, temporary workspace.",
+                      )}
+                    </p>
+                  ) : null}
+                  <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                    {tSite(
+                      "Access follows payment confirmation and delivery processing.",
+                    )}
                   </p>
-                  <Link
-                    href={INTERNAL.ordersRecover}
-                    className={`${textLink} text-xs`}
-                  >
-                    {tSite("Recover your access")}
-                    {tSite(" ")}
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
               <div
-                className={`${styles.purchaseGrid} grid md:grid-cols-2`}
-                data-pro-delivery-grid
+                className={`${styles.offerFooter} flex flex-wrap items-center justify-between gap-x-4 border-t border-border-subtle`}
+                data-pro-offer-footer
               >
-                {postPurchaseDetails.map(
-                  ({ title, tone, description, icon: Icon, links }) => (
-                    <div
-                      key={title}
-                      data-card-tone={tone}
-                      data-card-art=""
-                      data-pro-delivery-card
-                      data-marketing-reveal
-                      className={`${styles.purchaseCard} flex flex-col bg-background p-6 sm:p-7`}
-                    >
-                      <Icon
-                        className="mb-5 size-5 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                      <h3 className="text-sm font-semibold leading-6">
-                        {tSite(title)}
-                      </h3>
-                      <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                        {tSite(description)}
-                      </p>
-                      <div className="mt-auto flex flex-col items-start gap-1 pt-4">
-                        {links.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            className={`${textLink} text-xs`}
-                          >
-                            {tSite(link.label)}
-                            {tSite(" ")}
-                            <ArrowRight
-                              className="size-3.5 shrink-0"
-                              aria-hidden="true"
-                            />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ),
-                )}
-              </div>
-            </div>
-            <div className="border-t border-border-subtle px-6 py-5 sm:px-8">
-              <p className="text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "These pages describe the current Starter Pro source. Follow the README and release manifest included in your download for its version and setup instructions; earlier archives may differ.",
-                )}
-              </p>
-              <Link href={INTERNAL.productReleases} className={textLink}>
-                {tSite("Compare product versions")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-            <div
-              className={`${styles.purchaseFooter} flex flex-col gap-3 border-t border-border-subtle px-6 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between`}
-              data-pro-delivery-footer
-            >
-              <p className="text-sm">
-                {tSite(sourcePrice)}{" "}
-                {tSite(" · One-time payment · Full source code")}
-              </p>
-              <p className="text-xs leading-6 text-muted-foreground">
-                {tSite("Legal scope and usage terms are governed by")}
-                {tSite(" ")}
+                <a href="#purchase" className={`${textLink} text-xs`}>
+                  {tSite("Purchase & delivery")}
+                  {tSite(" ")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </a>
                 <Link
                   href={INTERNAL.license}
-                  className="underline underline-offset-4"
+                  className={`${textLink} text-xs text-muted-foreground`}
                 >
-                  {tSite("/license")}
+                  {tSite("License terms")}
                 </Link>
-                {tSite(" ")}
-                {tSite("and")}
-                {tSite(" ")}
-                <Link
-                  href={INTERNAL.terms}
-                  className="underline underline-offset-4"
+              </div>
+            </section>
+            <div className={styles.purchasePanel} data-pro-delivery-panel>
+              <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.7fr)]">
+                <div
+                  className={`${styles.deliveryPath} flex flex-col border-b border-border-subtle p-6 sm:p-8 lg:border-b-0 lg:border-r`}
+                  data-pro-delivery-path
                 >
-                  {tSite("/terms")}
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="free-vs-pro"
-          width="full"
-          className={`${sectionClass} ${styles.comparisonSection}`}
-          aria-labelledby="comparison-heading"
-        >
-          <MarketingSectionHeader
-            titleId="comparison-heading"
-            align="center"
-            className={styles.comparisonHeading}
-            eyebrow={tSite("Free vs Pro")}
-            title={tSite("Choose the starting point your product needs.")}
-            description={tSite(
-              "Explore the interface with Free. Move to Pro when authentication, billing and database integration become the next implementation step.",
-            )}
-          />
-          <div className={styles.comparisonSurface}>
-            <StarterComparisonTable />
-          </div>
-          <div className={styles.comparisonResources}>
-            <Link href={INTERNAL.pricing} className={textLink}>
-              {tSite("Compare all products")}
-              {tSite(" ")}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link href={INTERNAL.buildVsBuy} className={textLink}>
-              {tSite("Read the build vs buy comparison")}
-              {tSite(" ")}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="setup"
-          width="full"
-          className={`${sectionClass} ${styles.setupSection}`}
-          aria-labelledby="setup-heading"
-        >
-          <MarketingSectionHeader
-            titleId="setup-heading"
-            align="center"
-            className={styles.bodyHeading}
-            eyebrow={tSite("Getting started")}
-            title={tSite("Your source. Your environment. Your product.")}
-            description={tSite(
-              "Follow the documentation from your first local run to a validated customer flow. Setup depends on your environment and the providers you choose.",
-            )}
-          />
-          <div
-            className={`${styles.setupPanel} grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
-            data-pro-setup
-          >
-            <ol className={styles.setupSteps}>
-              {setupSteps.map((step, index) => (
-                <li
-                  key={step.title}
-                  data-card-tone={step.tone}
-                  data-pro-step
-                  data-marketing-reveal
-                  className={`${styles.setupStep} flex items-start gap-4 p-6 sm:gap-5 sm:p-7`}
-                >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-[5px] border border-border-subtle font-mono text-xs text-muted-foreground">
-                    0{tSite(index + 1)}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold leading-8">
-                      {tSite(step.title)}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {tSite(step.description)}
+                  <div className="mb-7 flex items-center justify-between gap-4">
+                    <Download
+                      className="size-5 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      {tSite("SOURCE PACKAGE")}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-semibold tracking-subheading">
+                    {tSite("From checkout to your code.")}
+                  </h3>
+                  <ol className={`${styles.deliveryTimeline} mt-7 space-y-6`}>
+                    {[
+                      {
+                        title: "Payment confirmed",
+                        detail:
+                          "Complete checkout with the email you want to use for access.",
+                      },
+                      {
+                        title: "Claim email",
+                        detail:
+                          "Once delivery is processed, open the secure access link sent to your checkout email.",
+                      },
+                      {
+                        title: "Download the ZIP",
+                        detail:
+                          "Unzip the source and follow the included documentation to set up your app.",
+                      },
+                    ].map((step, index) => (
+                      <li key={step.title} className="flex items-start gap-4">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-background/50 font-mono text-[11px] text-muted-foreground">
+                          0{tSite(index + 1)}
+                        </span>
+                        <div>
+                          <p className="text-sm font-medium leading-7">
+                            {tSite(step.title)}
+                          </p>
+                          <p className="mt-1 text-xs leading-6 text-muted-foreground">
+                            {tSite(step.detail)}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-auto pt-8">
+                    <p className="text-xs leading-6 text-muted-foreground">
+                      {tSite("Already purchased?")}
                     </p>
                     <Link
-                      href={step.href}
-                      className={`${textLink} mt-2 text-xs`}
+                      href={INTERNAL.ordersRecover}
+                      className={`${textLink} text-xs`}
                     >
-                      {tSite(step.link)}
+                      {tSite("Recover your access")}
                       {tSite(" ")}
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Link>
                   </div>
-                </li>
-              ))}
-            </ol>
-            <div
-              data-card-tone="cobalt"
-              data-card-art=""
-              data-pro-configuration
-              data-marketing-reveal
-              className={`${styles.configurationPanel} flex flex-col p-6 sm:p-8`}
-            >
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                {tSite("Configuration checklist")}
-              </p>
-              <h3 className="mt-4 text-xl font-semibold tracking-subheading">
-                {tSite("Prepare the services your app will use.")}
-              </h3>
-              <dl className="mt-6 divide-y divide-border-subtle">
-                {[
-                  [
-                    "Runtime",
-                    "Node.js and pnpm versions from your downloaded release.",
-                  ],
-                  [
-                    "Database",
-                    "A local PostgreSQL database and Prisma configuration.",
-                  ],
-                  [
-                    "Auth & email",
-                    "Provider credentials, session configuration and an email sender.",
-                  ],
-                  [
-                    "Payments",
-                    "A Stripe test environment and webhook configuration.",
-                  ],
-                ].map(([term, detail]) => (
-                  <div key={term} className="py-4 first:pt-0">
-                    <dt className="text-xs font-semibold">{tSite(term)}</dt>
-                    <dd className="mt-1 text-xs leading-6 text-muted-foreground">
-                      {tSite(detail)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <Link
-                href={INTERNAL.docsGettingStarted}
-                className={`${textLink} mt-auto pt-4 text-xs`}
+                </div>
+                <div
+                  className={`${styles.purchaseGrid} grid md:grid-cols-2`}
+                  data-pro-delivery-grid
+                >
+                  {postPurchaseDetails.map(
+                    ({ title, tone, description, icon: Icon, links }) => (
+                      <div
+                        key={title}
+                        data-card-tone={tone}
+                        data-card-art=""
+                        data-pro-delivery-card
+                        data-marketing-reveal
+                        className={`${styles.purchaseCard} flex flex-col bg-background p-6 sm:p-7`}
+                      >
+                        <Icon
+                          className="mb-5 size-5 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        <h3 className="text-sm font-semibold leading-6">
+                          {tSite(title)}
+                        </h3>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                          {tSite(description)}
+                        </p>
+                        <div className="mt-auto flex flex-col items-start gap-1 pt-4">
+                          {links.map((link) => (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              className={`${textLink} text-xs`}
+                            >
+                              {tSite(link.label)}
+                              {tSite(" ")}
+                              <ArrowRight
+                                className="size-3.5 shrink-0"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+              <div className="border-t border-border-subtle px-6 py-5 sm:px-8">
+                <p className="text-sm leading-7 text-muted-foreground">
+                  {tSite(
+                    "These pages describe the current Starter Pro source. Follow the README and release manifest included in your download for its version and setup instructions; earlier archives may differ.",
+                  )}
+                </p>
+                <Link href={INTERNAL.productReleases} className={textLink}>
+                  {tSite("Compare product versions")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div
+                className={`${styles.purchaseFooter} flex flex-col gap-3 border-t border-border-subtle px-6 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between`}
+                data-pro-delivery-footer
               >
-                {tSite("Review setup")}
+                <p className="text-sm">
+                  {tSite(sourcePrice)}{" "}
+                  {tSite(" · One-time payment · Full source code")}
+                </p>
+                <p className="text-xs leading-6 text-muted-foreground">
+                  {tSite("Legal scope and usage terms are governed by")}
+                  {tSite(" ")}
+                  <Link
+                    href={INTERNAL.license}
+                    className="underline underline-offset-4"
+                  >
+                    {tSite("/license")}
+                  </Link>
+                  {tSite(" ")}
+                  {tSite("and")}
+                  {tSite(" ")}
+                  <Link
+                    href={INTERNAL.terms}
+                    className="underline underline-offset-4"
+                  >
+                    {tSite("/terms")}
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </MarketingSectionShell>
+
+          <MarketingSectionShell
+            id="free-vs-pro"
+            width="full"
+            className={`${sectionClass} ${styles.comparisonSection}`}
+            aria-labelledby="comparison-heading"
+          >
+            <MarketingSectionHeader
+              titleId="comparison-heading"
+              align="center"
+              className={styles.comparisonHeading}
+              eyebrow={tSite("Free vs Pro")}
+              title={tSite("Choose the starting point your product needs.")}
+              description={tSite(
+                "Explore the interface with Free. Move to Pro when authentication, billing and database integration become the next implementation step.",
+              )}
+            />
+            <div className={styles.comparisonSurface}>
+              <StarterComparisonTable />
+            </div>
+            <div className={styles.comparisonResources}>
+              <Link href={INTERNAL.pricing} className={textLink}>
+                {tSite("Compare all products")}
                 {tSite(" ")}
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link href={INTERNAL.buildVsBuy} className={textLink}>
+                {tSite("Read the build vs buy comparison")}
+                {tSite(" ")}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-        </MarketingSectionShell>
+          </MarketingSectionShell>
 
-        <MarketingSectionShell
-          id="starter-pro-docs"
-          width="full"
-          className={`${sectionClass} ${styles.docsSection}`}
-          aria-labelledby="docs-heading"
-        >
-          <MarketingSectionHeader
-            titleId="docs-heading"
-            align="center"
-            className={styles.bodyHeading}
-            eyebrow={tSite("Documentation")}
-            title={tSite("Inspect the details before you decide.")}
-            description={tSite(
-              "Review the scope, understand the integrations and prepare your first deployment.",
-            )}
-          />
-          <div
-            className={`${styles.resourceGrid} grid md:grid-cols-2 lg:grid-cols-3`}
+          <MarketingSectionShell
+            data-mono-band
+            id="setup"
+            width="full"
+            className={`${sectionClass} ${styles.setupSection}`}
+            aria-labelledby="setup-heading"
           >
-            {docResourceCards.map(
-              ({ title, tone, description, href, cta, icon: Icon }, index) => (
-                <Link
-                  key={href}
-                  data-card-tone={tone}
-                  data-pro-resource
-                  data-marketing-reveal
-                  href={href}
-                  className={`${styles.resourceCard} group flex items-start gap-4 p-6 transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7`}
-                >
-                  <Icon
-                    className="mt-1 size-4 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span className={styles.resourceIndex} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold">{tSite(title)}</h3>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {tSite(description)}
-                    </p>
-                  </div>
-                  <span className={styles.resourceCta}>
-                    {tSite(cta)}
-                    <ArrowUpRight aria-hidden="true" />
-                  </span>
-                </Link>
-              ),
-            )}
-          </div>
-          <div className={styles.docsResources}>
-            <Link href={INTERNAL.changelog} className={`${textLink} text-xs`}>
-              {tSite("View changelog")}
-              {tSite(" ")}
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-            <Link href={INTERNAL.roadmap} className={`${textLink} text-xs`}>
-              {tSite("View roadmap")}
-              {tSite(" ")}
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-        </MarketingSectionShell>
-
-        <section
-          id="buyer-faq"
-          aria-labelledby="buyer-faq-heading"
-          className={styles.faqSection}
-        >
-          <MarketingFaq
-            titleId="buyer-faq-heading"
-            className={styles.buyerFaqLayout}
-            title={tSite("Questions buyers ask before paying")}
-            description={tSite(
-              "Check setup, access, usage terms and the steps you still own before buying.",
-            )}
-            items={starterProBuyerFaqs}
-          />
-        </section>
-
-        <section
-          aria-labelledby="starter-pro-next-step"
-          className={`${styles.closingCta} flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}
-          data-pro-closing
-        >
-          <div className={styles.closingArtwork} aria-hidden="true">
-            <StarterProWaves id="starter-pro-closing-waves" />
-          </div>
-          <div className="max-w-2xl">
-            <h2
-              id="starter-pro-next-step"
-              className="text-2xl font-semibold tracking-heading"
-            >
-              {tSite("Start from the foundation. Build your product.")}
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              {tSite(
-                "Review the source, configure your providers and make Starter Pro your own.",
+            <MarketingSectionHeader
+              titleId="setup-heading"
+              align="center"
+              className={styles.bodyHeading}
+              eyebrow={tSite("Getting started")}
+              title={tSite("Your source. Your environment. Your product.")}
+              description={tSite(
+                "Follow the documentation from your first local run to a validated customer flow. Setup depends on your environment and the providers you choose.",
               )}
-            </p>
-          </div>
-          <div className="shrink-0">
-            <BuyStarterProButton
-              fullWidth={false}
-              className={effects.primaryAction}
             />
-          </div>
-        </section>
+            <div
+              className={`${styles.setupPanel} grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
+              data-pro-setup
+            >
+              <ol className={styles.setupSteps}>
+                {setupSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    data-card-tone={step.tone}
+                    data-pro-step
+                    data-marketing-reveal
+                    className={`${styles.setupStep} flex items-start gap-4 p-6 sm:gap-5 sm:p-7`}
+                  >
+                    <span className="grid size-8 shrink-0 place-items-center rounded-[5px] border border-border-subtle font-mono text-xs text-muted-foreground">
+                      0{tSite(index + 1)}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold leading-8">
+                        {tSite(step.title)}
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                        {tSite(step.description)}
+                      </p>
+                      <Link
+                        href={step.href}
+                        className={`${textLink} mt-2 text-xs`}
+                      >
+                        {tSite(step.link)}
+                        {tSite(" ")}
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div
+                data-card-tone="cobalt"
+                data-card-art=""
+                data-pro-configuration
+                data-marketing-reveal
+                className={`${styles.configurationPanel} flex flex-col p-6 sm:p-8`}
+              >
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  {tSite("Configuration checklist")}
+                </p>
+                <h3 className="mt-4 text-xl font-semibold tracking-subheading">
+                  {tSite("Prepare the services your app will use.")}
+                </h3>
+                <dl className="mt-6 divide-y divide-border-subtle">
+                  {[
+                    [
+                      "Runtime",
+                      "Node.js and pnpm versions from your downloaded release.",
+                    ],
+                    [
+                      "Database",
+                      "A local PostgreSQL database and Prisma configuration.",
+                    ],
+                    [
+                      "Auth & email",
+                      "Provider credentials, session configuration and an email sender.",
+                    ],
+                    [
+                      "Payments",
+                      "A Stripe test environment and webhook configuration.",
+                    ],
+                  ].map(([term, detail]) => (
+                    <div key={term} className="py-4 first:pt-0">
+                      <dt className="text-xs font-semibold">{tSite(term)}</dt>
+                      <dd className="mt-1 text-xs leading-6 text-muted-foreground">
+                        {tSite(detail)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link
+                  href={INTERNAL.docsGettingStarted}
+                  className={`${textLink} mt-auto pt-4 text-xs`}
+                >
+                  {tSite("Review setup")}
+                  {tSite(" ")}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </MarketingSectionShell>
+
+          <MarketingSectionShell
+            id="starter-pro-docs"
+            width="full"
+            className={`${sectionClass} ${styles.docsSection}`}
+            aria-labelledby="docs-heading"
+          >
+            <MarketingSectionHeader
+              titleId="docs-heading"
+              align="center"
+              className={styles.bodyHeading}
+              eyebrow={tSite("Documentation")}
+              title={tSite("Inspect the details before you decide.")}
+              description={tSite(
+                "Review the scope, understand the integrations and prepare your first deployment.",
+              )}
+            />
+            <div
+              className={`${styles.resourceGrid} grid md:grid-cols-2 lg:grid-cols-3`}
+            >
+              {docResourceCards.map(
+                (
+                  { title, tone, description, href, cta, icon: Icon },
+                  index,
+                ) => (
+                  <Link
+                    key={href}
+                    data-card-tone={tone}
+                    data-pro-resource
+                    data-marketing-reveal
+                    href={href}
+                    className={`${styles.resourceCard} group flex items-start gap-4 p-6 transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7`}
+                  >
+                    <Icon
+                      className="mt-1 size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className={styles.resourceIndex} aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm font-semibold">{tSite(title)}</h3>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                        {tSite(description)}
+                      </p>
+                    </div>
+                    <span className={styles.resourceCta}>
+                      {tSite(cta)}
+                      <ArrowUpRight aria-hidden="true" />
+                    </span>
+                  </Link>
+                ),
+              )}
+            </div>
+            <div className={styles.docsResources}>
+              <Link href={INTERNAL.changelog} className={`${textLink} text-xs`}>
+                {tSite("View changelog")}
+                {tSite(" ")}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+              <Link href={INTERNAL.roadmap} className={`${textLink} text-xs`}>
+                {tSite("View roadmap")}
+                {tSite(" ")}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </MarketingSectionShell>
+
+          <section
+            id="buyer-faq"
+            aria-labelledby="buyer-faq-heading"
+            className={styles.faqSection}
+          >
+            <MarketingFaq
+              titleId="buyer-faq-heading"
+              className={styles.buyerFaqLayout}
+              title={tSite("Questions buyers ask before paying")}
+              description={tSite(
+                "Check setup, access, usage terms and the steps you still own before buying.",
+              )}
+              items={starterProBuyerFaqs}
+            />
+          </section>
+
+          <section
+            aria-labelledby="starter-pro-next-step"
+            className={`${styles.closingCta} flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}
+            data-pro-closing
+          >
+            <div className={styles.closingArtwork} aria-hidden="true">
+              <StarterProWaves id="starter-pro-closing-waves" />
+            </div>
+            <div className="max-w-2xl">
+              <h2
+                id="starter-pro-next-step"
+                className="text-2xl font-semibold tracking-heading"
+              >
+                {tSite("Start from the foundation. Build your product.")}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                {tSite(
+                  "Review the source, configure your providers and make Starter Pro your own.",
+                )}
+              </p>
+            </div>
+            <div className="shrink-0">
+              <BuyStarterProButton
+                fullWidth={false}
+                className={effects.primaryAction}
+              />
+            </div>
+          </section>
+        </div>
       </Container>
     </main>
   );

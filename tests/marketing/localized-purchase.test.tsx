@@ -137,4 +137,30 @@ describe.each(cases)("$locale purchase copy", (copy) => {
       ).toBeVisible();
     }
   });
+
+  it("links each comparison category to its named table row group", () => {
+    renderLocalized(<PricingComparisonTable />, copy.locale);
+    const navigation = screen.getByRole("navigation", {
+      name:
+        copy.locale === "fr"
+          ? "Comparer les fonctionnalités"
+          : "Compare features",
+    });
+    const links = within(navigation).getAllByRole("link");
+    expect(links).toHaveLength(4);
+    const table = within(screen.getByRole("table"));
+    for (const link of links) {
+      const group = table.getByRole("rowgroup", { name: link.textContent });
+      const heading = group.querySelector('th[scope="rowgroup"]');
+      expect(link).toHaveAttribute(
+        "href",
+        `#${group.getAttribute("aria-labelledby")}`,
+      );
+      expect(heading).toHaveAttribute(
+        "id",
+        group.getAttribute("aria-labelledby"),
+      );
+      expect(heading).toHaveAttribute("tabindex", "-1");
+    }
+  });
 });

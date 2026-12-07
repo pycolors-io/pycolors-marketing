@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { useCopy } from "@/lib/i18n/use-copy";
-import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
+import {
+  getProductPreviewAddress,
+  PRODUCT_PREVIEW_MEDIA,
+} from "@/lib/products/product-preview-media";
+import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
+import { ProductDeviceFrame } from "./product-device-frame";
 import { ProductOfferCapture } from "./product-offer-capture";
 import styles from "./home.module.css";
 
@@ -12,12 +17,23 @@ export type HomeProductId =
   | "fullstack"
   | "theme-builder";
 
+const capturePaths = {
+  "starter-pro": PRODUCT_DISPLAY["starter-pro"].href,
+  "starter-free": "/starters/free",
+  "na-ai-landing": PRODUCT_DISPLAY["na-ai-landing"].href,
+  ui: "/ui/components",
+  blocks: "/blocks",
+  "theme-builder": "/tools/theme-builder",
+} as const;
+
 export function HomeProductCapture({
   product,
   sizes,
+  thumbnail = false,
 }: {
   product: HomeProductId;
   sizes: string;
+  thumbnail?: boolean;
 }) {
   const t = useCopy();
   const { locale } = t;
@@ -31,6 +47,14 @@ export function HomeProductCapture({
               : "starter-pro-fullstack"
           }
           sizes={sizes}
+          browserAddress={
+            product === "fullstack"
+              ? getProductPreviewAddress(
+                  PRODUCT_DISPLAY["starter-pro-fullstack"].href,
+                  locale,
+                )
+              : undefined
+          }
         />
       </div>
     );
@@ -54,8 +78,8 @@ export function HomeProductCapture({
   };
   const media = captures[product];
 
-  return (
-    <span className={styles.productCapture} data-home-capture={product}>
+  const images = (
+    <>
       <Image
         src={media.light}
         alt={t(media.alt)}
@@ -70,6 +94,21 @@ export function HomeProductCapture({
         sizes={sizes}
         className="hidden dark:block"
       />
+    </>
+  );
+  return thumbnail ? (
+    <span className={styles.productCapture} data-home-capture={product}>
+      {images}
     </span>
+  ) : (
+    <div className={styles.productCapture} data-home-capture={product}>
+      <ProductDeviceFrame
+        device="browser"
+        appearance="safari"
+        label={getProductPreviewAddress(capturePaths[product], locale)}
+      >
+        {images}
+      </ProductDeviceFrame>
+    </div>
   );
 }

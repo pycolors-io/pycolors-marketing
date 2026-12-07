@@ -2,7 +2,7 @@ import * as React from "react";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import Link from "next/link";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
@@ -68,6 +68,18 @@ describe("company and trust pages", () => {
       );
       expect(metadata.alternates?.canonical).toBe(`/${route}`);
       expect(metadata.openGraph?.url).toBe(`/${route}`);
+      if (route === "about") {
+        const index = within(main).getByRole("navigation", {
+          name: /page sections/i,
+        });
+        for (const link of within(index).getAllByRole("link")) {
+          const target = document.getElementById(
+            (link as HTMLAnchorElement).hash.slice(1),
+          );
+          expect(target).toHaveAttribute("tabindex", "-1");
+          expect(target).toHaveAccessibleName();
+        }
+      }
       const breadcrumb = JSON.parse(
         document.getElementById("breadcrumb-jsonld")!.textContent!,
       );
@@ -364,13 +376,37 @@ describe("company and trust pages", () => {
         href,
       );
       const notes = article.querySelector("details")!;
-      expect(notes.open).toBe(i === 0);
+      expect(notes.open).toBe(false);
       expect(notes.querySelector("summary")).toHaveTextContent(
         `Release notes for ${version}`,
       );
       notes.open = true;
       expect(within(article).getAllByRole("list").length).toBeGreaterThan(0);
     });
+  });
+
+  it("finds the Starter Pro editions release by product and version", () => {
+    render(<ChangelogPage />);
+    expect(
+      screen.getByRole("link", { name: "Versions by product" }),
+    ).toHaveAttribute("href", "/product-releases");
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Product mentioned" }),
+      {
+        target: { value: "starter-pro" },
+      },
+    );
+    fireEvent.change(
+      screen.getByRole("searchbox", { name: "Search release notes" }),
+      {
+        target: { value: "v1.35.0" },
+      },
+    );
+    const history = screen.getByRole("list", { name: "Release history" });
+    expect(within(history).getByRole("article")).toHaveAttribute(
+      "id",
+      "release-v1-35-0",
+    );
   });
 
   it("links every archive month and release permalink to a unique, focusable entry", () => {

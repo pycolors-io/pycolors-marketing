@@ -1,0 +1,230 @@
+.topology {
+  display: none;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .topology {
+    --trace: var(--mono-control, CanvasText);
+    display: grid;
+    grid-template-columns:
+      minmax(0, 14rem) minmax(1.75rem, 5rem) minmax(0, 15rem)
+      minmax(1.75rem, 5rem) minmax(0, 13rem);
+    grid-template-areas:
+      "source inbound hub outbound first-output"
+      "source inbound hub outbound last-output";
+    grid-auto-rows: 1fr;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 1px solid var(--border);
+    background: radial-gradient(circle, var(--border) 0.75px, transparent 1px)
+      center / 12px 12px var(--background);
+    &[data-map-sources="2"] {
+      grid-template-areas:
+        "first-source inbound hub outbound first-output"
+        "source inbound hub outbound last-output";
+    }
+  }
+
+  .node {
+    position: relative;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.375rem, 1vw, 0.65rem);
+    min-height: 3.25rem;
+    margin-block: 0.5rem;
+    padding: 0.5rem clamp(0.5rem, 1.25vw, 1rem);
+    border: 1px solid var(--border);
+    border-radius: var(--marketing-card-radius);
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+
+    & > svg {
+      flex-shrink: 0;
+      color: var(--mono-accent, LinkText);
+    }
+    & > span {
+      display: grid;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    & span span {
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+    }
+    & strong {
+      font-size: clamp(0.75rem, 1.3vw, 0.875rem);
+      font-weight: 600;
+    }
+  }
+
+  .node[data-map-node="source"] {
+    grid-area: source;
+  }
+  .topology[data-map-sources="2"] .node:first-child {
+    grid-area: first-source;
+  }
+  .node[data-map-node="hub"] {
+    grid-area: hub;
+    border-color: var(--trace);
+  }
+  .node[data-map-node="output"] {
+    grid-area: first-output;
+    &:not([data-mono-accent]) {
+      --mono-accent: var(--trace);
+    }
+    &:last-child {
+      grid-area: last-output;
+    }
+  }
+  .node:where(:not([data-map-node="output"]))::after,
+  .node:where(:not([data-map-node="source"]))::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 3px);
+    inset-inline-end: -4px;
+    inline-size: 6px;
+    block-size: 6px;
+    border: 1px solid var(--mono-accent, CanvasText);
+    border-radius: 50%;
+    background: var(--background);
+  }
+  .node:not([data-map-node="source"])::before {
+    inset-inline: -4px auto;
+  }
+  .node::after {
+    background: var(--mono-accent, CanvasText);
+  }
+  a.node:focus-visible {
+    outline: 2px solid var(--mono-accent, Highlight);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    a.node:hover {
+      border-color: var(--mono-accent, LinkText);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .inbound,
+  .outbound {
+    position: relative;
+    grid-area: inbound;
+    align-self: stretch;
+    color: var(--trace);
+    pointer-events: none;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      border-block-start: 1px solid;
+    }
+  }
+  .outbound {
+    grid-area: outbound;
+  }
+  .topology[data-map-sources="2"] .inbound::before,
+  .outbound::before {
+    content: "";
+    position: absolute;
+    inset: 25% 50% 25% 0;
+    border: 1px solid;
+    border-inline-start: 0;
+  }
+  .outbound::before {
+    inset-inline: 50% 0;
+    border-inline: 1px solid;
+    border-inline-end: 0;
+  }
+  .topology[data-map-sources="2"] .inbound::after {
+    inset-inline-start: 50%;
+  }
+  .outbound::after {
+    inset-inline-end: 50%;
+  }
+
+  /* On narrow screens the clients feed the same hub from above. Each pair
+     occupies equal tracks so the ports stay centered over their branches. */
+  @media (max-width: 47.999rem) {
+    :global(html[data-marketing-style="mono"]) .topology {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1.75rem auto 1.75rem auto;
+      grid-template-areas:
+        "source source"
+        "inbound inbound"
+        "hub hub"
+        "outbound outbound"
+        "first-output last-output";
+      &[data-map-sources="2"] {
+        grid-template-areas:
+          "first-source source"
+          "inbound inbound"
+          "hub hub"
+          "outbound outbound"
+          "first-output last-output";
+      }
+    }
+    .node {
+      margin: 0 0.25rem;
+      align-self: stretch;
+    }
+    .node[data-map-node="hub"],
+    .topology:not([data-map-sources="2"]) .node[data-map-node="source"] {
+      justify-self: center;
+      max-width: 100%;
+    }
+    .node::after,
+    .node:not([data-map-node="source"])::before {
+      inset: auto auto -4px calc(50% - 3px);
+    }
+    .node:not([data-map-node="source"])::before {
+      inset-block: -4px auto;
+    }
+    .inbound::after,
+    .outbound::after {
+      inset: 0 auto 0 50%;
+      border: 0;
+      border-inline-start: 1px solid;
+    }
+    .topology[data-map-sources="2"] .inbound::before {
+      inset: 0 25% 50%;
+      border: 1px solid;
+      border-block-start: 0;
+    }
+    .topology[data-map-sources="2"] .inbound::after {
+      inset-block-start: 50%;
+    }
+    .outbound::after {
+      inset-block-end: 50%;
+    }
+    .outbound::before {
+      inset: 50% 25% 0;
+      border: 1px solid;
+      border-block-end: 0;
+    }
+  }
+
+  .topology + div h3:target {
+    scroll-margin-block-start: calc(var(--site-header-height, 4rem) + 1rem);
+  }
+}
+
+@media screen and (forced-colors: active) {
+  :global(html[data-marketing-style="mono"]) .topology {
+    --trace: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .node {
+    border-color: CanvasText;
+  }
+  a.node:focus-visible {
+    outline-color: Highlight;
+  }
+}

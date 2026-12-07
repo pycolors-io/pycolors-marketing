@@ -96,7 +96,9 @@ export function ComponentSpecimen({ slug }: { slug: UiComponentSlug }) {
         />
       );
     case "dropdown-menu":
-      return <CheckboxMenuPreview />;
+      return (
+        <CheckboxMenuPreview contentClassName="pycolors-product-preview" />
+      );
     case "card":
       return (
         <Card className="w-full max-w-60 shadow-sm">
@@ -162,7 +164,11 @@ export function ComponentSpecimen({ slug }: { slug: UiComponentSlug }) {
         </div>
       );
     case "dialog":
-      return <RenameProjectDialog contentClassName={styles.dialog} />;
+      return (
+        <RenameProjectDialog
+          contentClassName={`${styles.dialog} pycolors-product-preview`}
+        />
+      );
     case "sheet":
       return (
         <Sheet>
@@ -172,7 +178,7 @@ export function ComponentSpecimen({ slug }: { slug: UiComponentSlug }) {
               {t("Open filters")}
             </Button>
           </SheetTrigger>
-          <SheetContent className={styles.sheet}>
+          <SheetContent className={`${styles.sheet} pycolors-product-preview`}>
             <SheetHeader>
               <SheetTitle>{t("Filters")}</SheetTitle>
               <SheetDescription>

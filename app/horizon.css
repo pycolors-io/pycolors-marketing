@@ -1,0 +1,214 @@
+/* The site shell and Docs share these roles. Product screenshots, live
+   specimens and editable Theme Builder palettes keep their own colors. */
+@media screen and (forced-colors: none) {
+  :root[data-marketing-style="horizon"] {
+    --horizon-canvas: #fbfaf8;
+    --horizon-surface: #fff;
+    --horizon-ink: #2b2a35;
+    --horizon-muted: #595863;
+    --horizon-line: #dedde3;
+    --horizon-soft: #f5f5ff;
+    --horizon-lavender: #e6e9fd;
+    --horizon-band: #c9cef7;
+    --horizon-aqua: #c7e9ed;
+    --horizon-primary: var(--site-accent-light);
+    --horizon-on-primary: #fff;
+    --horizon-hover: #493daa;
+    --horizon-focus: #493daa;
+    --horizon-deep: #1b133d;
+    --horizon-display: "Plus Jakarta Sans", var(--font-geist-sans), sans-serif;
+  }
+
+  :root.dark[data-marketing-style="horizon"] {
+    --horizon-canvas: #13111c;
+    --horizon-surface: #1d192b;
+    --horizon-ink: #faf8ff;
+    --horizon-muted: #c2bdcf;
+    --horizon-line: #403951;
+    --horizon-soft: #262137;
+    --horizon-lavender: #302748;
+    --horizon-band: #3a3156;
+    --horizon-aqua: #1f3a40;
+    --horizon-primary: var(--site-accent-dark);
+    --horizon-on-primary: #211a38;
+    --horizon-hover: #d3d0ff;
+    --horizon-focus: #c9cef7;
+  }
+
+  /* Include portalled navigation and menus, which are outside the page frame. */
+  :root[data-marketing-style="horizon"][data-site-palette]:has(
+      [data-marketing-design],
+      [data-site-shell="docs"],
+      [data-site-shell="not-found"],
+      [data-site-shell="preview"]
+    ) {
+    --background: var(--horizon-surface);
+    --foreground: var(--horizon-ink);
+    --card: var(--horizon-surface);
+    --muted: var(--horizon-soft);
+    --muted-foreground: var(--horizon-muted);
+    --primary: var(--horizon-primary);
+    --primary-foreground: var(--horizon-on-primary);
+    --secondary: var(--horizon-soft);
+    --accent: var(--horizon-lavender);
+    --surface: var(--horizon-surface);
+    --surface-muted: var(--horizon-soft);
+    --surface-elevated: var(--horizon-surface);
+    --ring: var(--horizon-focus);
+    --border: var(--horizon-line);
+    --border-subtle: var(--horizon-line);
+    --border-strong: color-mix(
+      in srgb,
+      var(--horizon-ink) 52%,
+      var(--horizon-surface)
+    );
+    --graphite-action-hover: var(--horizon-hover);
+    --graphite-selected-surface: var(--horizon-lavender);
+    --graphite-selected-ink: var(--horizon-ink);
+    --graphite-selected-border: var(--horizon-primary);
+    --site-frame-width: 80rem;
+    --font-brand: var(--horizon-display);
+  }
+
+  html[data-marketing-style="horizon"] header.site-frame {
+    --primary: var(--horizon-primary);
+    --primary-foreground: var(--horizon-on-primary);
+    --ring: var(--horizon-focus);
+    border-bottom-color: var(--horizon-line);
+    background: var(--horizon-canvas);
+    color: var(--horizon-ink);
+    backdrop-filter: none;
+
+    &
+      nav
+      :is(a, button):is(
+        :hover,
+        [aria-expanded="true"],
+        [aria-current="page"],
+        [data-active="true"]
+      ) {
+      color: var(--horizon-primary);
+    }
+  }
+
+  html[data-marketing-style="horizon"][data-site-palette]
+    [data-marketing-design] {
+    --marketing-canvas: var(--horizon-canvas);
+    --marketing-graphite: var(--horizon-soft);
+    --marketing-graphite-ink: var(--horizon-ink);
+    --marketing-cobalt: var(--horizon-band);
+    --marketing-lilac: var(--horizon-lavender);
+    --marketing-peach: var(--horizon-aqua);
+    --marketing-gold: var(--horizon-canvas);
+    --marketing-action-fill: var(--horizon-primary);
+    --marketing-action-ink: var(--horizon-on-primary);
+    --marketing-action-hover: var(--horizon-hover);
+    --marketing-control-border: var(--horizon-line);
+    --site-radius-panel: var(--marketing-panel-radius);
+    --site-radius-control: 0.65rem;
+
+    & [data-marketing-breadcrumb] {
+      color: var(--horizon-muted);
+    }
+
+    /* A single wash belongs to the outermost introduction. Nested layouts
+       retain their existing reading and keyboard order. */
+    &
+      :is(
+        [data-hero-surface],
+        [data-hero-composition],
+        [data-graphite-intro],
+        [data-graphite-split]
+      ):not(
+        :where(
+            [data-hero-surface],
+            [data-hero-composition],
+            [data-graphite-intro],
+            [data-graphite-split],
+            [data-home-hero]
+          )
+          *
+      ) {
+      background: linear-gradient(
+        180deg,
+        var(--horizon-lavender),
+        var(--horizon-surface) min(90%, 24rem)
+      );
+      border-image: linear-gradient(
+          180deg,
+          var(--horizon-lavender),
+          var(--horizon-surface) min(90%, 24rem)
+        )
+        0 fill / 0 / 0 100vw;
+    }
+
+    &
+      :is([data-hero-surface], [data-graphite-split], [data-graphite-intro])
+      :is([data-hero-composition], [data-graphite-ink]) {
+      color: var(--horizon-ink);
+      background: transparent;
+    }
+
+    &
+      :is([data-hero-composition], [data-graphite-intro], [data-graphite-ink])
+      h1 {
+      font: 730 clamp(2.05rem, 3.65vw, 3.2rem) / 1.14 var(--horizon-display);
+      letter-spacing: -0.035em;
+      color: var(--horizon-ink);
+    }
+
+    & [data-graphite-mark] {
+      padding: 0;
+      background: none;
+      color: var(--horizon-primary);
+      font-style: italic;
+    }
+
+    & [data-hero-actions] [data-slot="button"] {
+      min-height: 2.85rem;
+      padding-inline: 1.25rem;
+      border: 1px solid var(--horizon-line);
+      border-radius: 999px;
+      background: var(--horizon-surface);
+      color: var(--horizon-ink);
+    }
+
+    & [data-hero-actions] :first-child[data-slot="button"] {
+      color: var(--horizon-primary);
+      border-color: currentColor;
+    }
+
+    & [data-hero-actions] [data-slot="button"]:hover {
+      border-color: var(--horizon-primary);
+      background: var(--horizon-soft);
+    }
+
+    & [data-graphite-panel="surface"] {
+      border: 1px solid var(--horizon-line);
+      border-radius: var(--marketing-panel-radius);
+      background: var(--horizon-surface);
+      padding: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    & .marketing-section-pattern {
+      background: linear-gradient(
+        var(--horizon-soft),
+        var(--horizon-surface) 15rem
+      );
+    }
+
+    & [data-gradient] {
+      --cta-canvas: var(--horizon-deep);
+      --cta-ink: #fff;
+      --cta-muted: #dedbed;
+      --cta-line: #514968;
+      --cta-gradient: var(--horizon-deep);
+      border-radius: var(--marketing-feature-radius);
+    }
+
+    & [data-saas-showcase] {
+      background: transparent;
+      --shadow: 0 1.2cqw 2.6cqw -1.05cqw rgb(27 19 61 / 32%);
+    }
+  }
+}

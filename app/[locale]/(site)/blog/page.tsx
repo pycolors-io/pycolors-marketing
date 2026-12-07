@@ -1,21 +1,17 @@
-import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Rss } from "lucide-react";
 
 import { SiteButton as Button } from "@/components/site-button";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
-import {
-  BlogArticleRow,
-  BlogFeaturedArticle,
-} from "@/components/blog/blog-index-article";
+import { BlogFeaturedArticle } from "@/components/blog/blog-index-article";
+import { BlogEditorialCover } from "@/components/blog/blog-editorial-cover";
+import { BlogArchive } from "@/components/blog/blog-archive";
 import { BlogSidebar } from "@/components/blog/blog-sidebar";
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingHeroBand } from "@/components/marketing/hero-band";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
 import {
   getAllCategories,
@@ -23,12 +19,11 @@ import {
   getAllTags,
   getFeaturedPosts,
 } from "@/lib/blog/utils";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
 import styles from "@/components/blog/blog-index.module.css";
-
-const textLink =
-  "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+import { cn } from "@pycolors/ui";
+import blog from "./blog-framed.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Engineering Blog",
@@ -62,7 +57,7 @@ export default function BlogPage() {
 
   const posts = getAllPosts(tSite.locale);
   const featuredPosts = getFeaturedPosts(3, tSite.locale);
-  const [leadPost, ...supportingPosts] = featuredPosts;
+  const leadPost = featuredPosts[0];
   const categories = getAllCategories(tSite.locale);
   const tags = getAllTags(tSite.locale);
 
@@ -70,278 +65,164 @@ export default function BlogPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
+      className={cn(frame.page, frame.medium, styles.page)}
       data-resource-page="blog"
     >
-      <MarketingHeroBand tone="cool">
-        <Container className={`marketing-page-intro ${styles.heroContainer}`}>
-          <MarketingBreadcrumb route="/blog" />
-          <div className={styles.intro}>
-            <PageHero
-              data-graphite-intro
-              className={resourceStyles.hero}
-              variant="compact"
-              align="center"
-              contentClassName="mx-auto max-w-5xl"
-              badges={[{ label: "Blog", variant: "outline" }]}
-              title={tSite("Technical articles for developers")}
-              titleAccent={tSite("Technical articles")}
-              titleTone="teal"
-              description={tSite(
-                "Architecture decisions, implementation notes and lessons from building PyColors. Practical reading for your next SaaS product.",
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={frame.breadcrumb}>
+              <MarketingBreadcrumb route="/blog" />
+            </div>
+            <h1 className={frame.heroTitle}>{tSite("The PyColors Blog")}</h1>
+            <p className={frame.heroDescription}>
+              {tSite(
+                "How we build interfaces, debug React and ship SaaS products. Notes and working examples from the PyColors codebase.",
               )}
-              actions={
-                <>
-                  <Button
-                    asChild
-                    variant="default"
-                    size="lg"
-                    className={styles.introAction}
-                  >
-                    <Link
-                      href={
-                        leadPost ? "#featured-articles" : "#latest-articles"
-                      }
-                    >
-                      {tSite("Browse articles")}
-                      {tSite("  ")}
-                      <ArrowDown className="size-4" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                  <Link
-                    href="/guides"
-                    className={`${textLink} ${styles.introSecondary}`}
-                  >
-                    {tSite("Explore guides")}
-                    {tSite("  ")}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </>
-              }
-            />
-            <aside
-              data-graphite-panel
-              aria-label={tSite("About the blog")}
-              className={`${styles.introNote} ${resourceStyles.panel} lg:mb-1`}
-              data-resource-tone="plain"
-            >
-              <div
-                className={styles.introArt}
-                aria-hidden="true"
-                data-editorial-art=""
-              >
-                <BookOpen className={styles.editorialMark} />
-              </div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                {tSite("From the workbench")}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "The decisions behind the code, from interface details to production systems.",
-                )}
-              </p>
-              <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-6 text-muted-foreground">
-                <span>
-                  {tSite(posts.length)}{" "}
-                  {tSite(posts.length === 1 ? "article" : "articles")}
-                </span>
-                <span aria-hidden="true">/</span>
-                <span>
-                  {tSite(categories.length)}
-                  {tSite("  ")}
-                  {tSite(categories.length === 1 ? "topic" : "topics")}
-                </span>
-              </p>
-            </aside>
-          </div>
-        </Container>
-      </MarketingHeroBand>
-      <Container className={styles.pageContainer}>
-        {leadPost ? (
-          <MarketingSectionShell
-            id="featured-articles"
-            width="full"
-            spacing="compact"
-            className={`${styles.featuredChapter} scroll-mt-24`}
-            aria-labelledby="featured-title"
-          >
-            <div
-              className={`${resourceStyles.heading} mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:mb-8`}
-            >
-              <h2
-                id="featured-title"
-                className="font-brand text-[28px] font-semibold leading-[1.2] tracking-heading sm:text-[32px] lg:text-4xl"
-              >
-                {tSite("Featured articles")}
-              </h2>
-              <Link
-                href="#latest-articles"
-                className={`${textLink} text-muted-foreground`}
-              >
-                {tSite("View all articles")}
-                {tSite("  ")}
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div
-              className={`grid gap-5 sm:gap-6 ${supportingPosts.length > 0 ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}
-            >
-              <BlogFeaturedArticle post={leadPost} lead />
-              {supportingPosts.length > 0 ? (
-                <div
-                  className={`${styles.supportingArticles} grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-1`}
-                >
-                  {supportingPosts.map((post) => (
-                    <BlogFeaturedArticle key={post.slug} post={post} />
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </MarketingSectionShell>
-        ) : null}
-
-        <MarketingSectionShell
-          divider={leadPost ? undefined : "pattern"}
-          id="latest-articles"
-          width="full"
-          className="scroll-mt-24"
-          aria-labelledby="latest-title"
-        >
-          <MarketingSectionHeader
-            className={resourceStyles.heading}
-            titleId="latest-title"
-            align="center"
-            title={tSite("Latest articles")}
-            description={tSite(
-              "Explore the complete archive, or follow a topic that matters to your product.",
-            )}
-          />
-          <div className="grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-            <BlogSidebar categories={categories} tags={tags} posts={posts} />
-            <div
-              className={`${styles.articleArchive} ${resourceStyles.panel}`}
-              data-resource-tone="plain"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-border-subtle px-3 py-4 text-xs text-muted-foreground sm:px-5">
-                <span>
-                  {tSite("All articles")}
-                  {tSite("  ")}
-                  <span className="ml-2 font-mono">
-                    {tSite(String(posts.length).padStart(2, "0"))}
-                  </span>
-                </span>
-                <span>{tSite("Newest first")}</span>
-              </div>
-              {posts.length > 0 ? (
-                <div className="divide-y divide-border-subtle">
-                  {posts.map((post) => (
-                    <BlogArticleRow key={post.slug} post={post} />
-                  ))}
-                </div>
-              ) : (
-                <div className="px-5 py-12">
-                  <BookOpen
-                    className="mb-4 size-5 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    {tSite("No articles found yet.")}
-                  </p>
-                  <Link href="/guides" className={`${textLink} mt-3`}>
-                    {tSite("Read the guides")}
-                    {tSite("  ")}
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          width="full"
-          className="border-t border-border-subtle"
-          aria-labelledby="blog-next-title"
-        >
-          <MarketingSectionHeader
-            className={resourceStyles.heading}
-            titleId="blog-next-title"
-            align="center"
-            title={tSite("Build on what you learn.")}
-            description={tSite(
-              "Explore the interface first, or start with connected SaaS foundations.",
-            )}
-            action={
-              <Link href="/pricing" className={textLink}>
-                {tSite("Compare the options")}{" "}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <div
-            className={`${styles.nextSteps} grid rounded-lg border border-border-subtle md:grid-cols-2`}
-          >
-            <div
-              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
-              data-resource-tone="mint"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="font-brand text-lg font-semibold tracking-normal">
-                  {tSite("Starter Free")}
-                </h3>
-                <span className="text-xs text-muted-foreground">
-                  {tSite("Free")}
-                </span>
-              </div>
-              <p className="mb-6 mt-3 max-w-md text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "Explore the dashboard, settings and product UI. Authentication and billing screens use mocked data.",
-                )}
-              </p>
-              <div className="mt-auto">
-                <Button asChild variant="outline" className="rounded-md">
-                  <Link href="/starters/free">
-                    {tSite("Explore Starter Free")}
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div
-              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
-              data-resource-tone="ink"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="font-brand text-lg font-semibold tracking-normal">
-                  {tSite("Starter Pro")}
-                </h3>
-                <span className="text-xs text-muted-foreground">
-                  {tSite("One-time purchase")}
-                </span>
-              </div>
-              <p className="mb-6 mt-3 max-w-md text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "Build on Better Auth, Prisma and Stripe. Follow the setup guides to connect your own services.",
-                )}
-              </p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
-                <BuyStarterProButton
-                  fullWidth={false}
-                  label={tSite("Buy Starter Pro — {value0}", {
-                    value0: PRODUCT_DISPLAY["starter-pro"].priceLabel,
-                  })}
-                />
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
                 <Link
-                  href="/starters/pro"
-                  className={`${textLink} text-muted-foreground`}
+                  href={leadPost ? "#featured-articles" : "#latest-articles"}
                 >
-                  {tSite("See what’s included")}
-                  {tSite("  ")}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  {tSite("Browse articles")}{" "}
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <a
+                  href={tSite.href("/blog/rss.xml")}
+                  type="application/rss+xml"
+                >
+                  <Rss className="size-4" aria-hidden="true" />{" "}
+                  {tSite("RSS feed")}
+                </a>
+              </MarketingLinkButton>
+            </div>
+          </header>
+
+          {leadPost ? (
+            <section
+              id="featured-articles"
+              tabIndex={-1}
+              className={cn(frame.band, blog.featured)}
+              aria-labelledby="featured-title"
+            >
+              <span className={frame.cross} aria-hidden="true" />
+              <div className={blog.bandHeader}>
+                <h2 id="featured-title">{tSite("Featured articles")}</h2>
+                <Link href="#latest-articles" className={frame.textLink}>
+                  {tSite("View all articles")}{" "}
+                  <ArrowDown className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
+              <div className={cn(styles.featuredGrid, blog.featuredGrid)}>
+                {featuredPosts.map((post, index) => (
+                  <BlogFeaturedArticle
+                    key={post.slug}
+                    post={post}
+                    lead={index === 0}
+                    cover={<BlogEditorialCover slug={post.slug} />}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section
+            id="latest-articles"
+            tabIndex={-1}
+            className={cn(frame.band, blog.latest)}
+            aria-labelledby="latest-title"
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={blog.bandHeader}>
+              <h2 id="latest-title">{tSite("Latest articles")}</h2>
+              <span className={blog.meta}>
+                <span>
+                  {posts.length}{" "}
+                  {tSite(posts.length === 1 ? "article" : "articles")}
+                </span>
+                <span aria-hidden="true"> / </span>
+                <span>
+                  {categories.length}{" "}
+                  {tSite(categories.length === 1 ? "topic" : "topics")}
+                </span>
+              </span>
             </div>
-          </div>
-        </MarketingSectionShell>
+            <div className={blog.archive}>
+              <BlogArchive posts={posts} />
+            </div>
+            <div className={blog.topics}>
+              <BlogSidebar categories={categories} tags={tags} posts={posts} />
+            </div>
+          </section>
+
+          <section className={frame.band} aria-labelledby="blog-next-title">
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={blog.nextHeader}>
+              <h2 id="blog-next-title" className={frame.sectionTitle}>
+                {tSite("Build on what you learn.")}
+              </h2>
+              <p className={frame.sectionDescription}>
+                {tSite(
+                  "Explore the interface first, or start with connected SaaS foundations.",
+                )}
+              </p>
+              <Link href="/pricing" className={frame.textLink}>
+                {tSite("Compare the options")}{" "}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className={blog.cells}>
+              <div className={cn(blog.cellGrid, blog.twoUp)}>
+                <div className={blog.nextCell}>
+                  <p className={frame.cellLabel}>{tSite("Free")}</p>
+                  <h3>{tSite("Starter Free")}</h3>
+                  <p>
+                    {tSite(
+                      "Explore the dashboard, settings and product UI. Authentication and billing screens use mocked data.",
+                    )}
+                  </p>
+                  <div>
+                    <Button asChild variant="outline" className="rounded-md">
+                      <Link href="/starters/free">
+                        {tSite("Explore Starter Free")}
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+                <div className={blog.nextCell}>
+                  <p className={frame.cellLabel}>
+                    {tSite("One-time purchase")}
+                  </p>
+                  <h3>{tSite("Starter Pro")}</h3>
+                  <p>
+                    {tSite(
+                      "Build on Better Auth, Prisma and Stripe. Follow the setup guides to connect your own services.",
+                    )}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <BuyStarterProButton
+                      fullWidth={false}
+                      label={tSite("Buy Starter Pro — {value0}", {
+                        value0: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+                      })}
+                    />
+                    <Link
+                      href="/starters/pro"
+                      className={cn(frame.textLink, "text-muted-foreground")}
+                    >
+                      {tSite("See what’s included")}
+                      {tSite("  ")}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </Container>
     </main>
   );

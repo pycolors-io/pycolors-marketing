@@ -13,7 +13,6 @@ import {
   Table2,
 } from "lucide-react";
 import { Badge, cn } from "@pycolors/ui";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
@@ -28,6 +27,8 @@ import {
   PatternPreview,
 } from "@/components/marketing/pattern-preview";
 import styles from "@/components/marketing/ui-patterns.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "../ui-framed.module.css";
 import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 
 const description =
@@ -209,24 +210,30 @@ export default function PatternsPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-6 sm:pb-24 sm:pt-8">
-        <UiSectionNav
-          active="patterns"
-          breadcrumb={<MarketingBreadcrumb route="/ui/patterns" />}
-        />
-        <div className="w-full min-w-0">
-          <div
-            className={`${styles.heroLayout} ${heroSurface.surface}`}
-            data-hero-surface="diffuse"
-            data-graphite-split
-          >
+    <main
+      id="content"
+      tabIndex={-1}
+      className={cn(
+        "focus:outline-none",
+        styles.page,
+        frame.page,
+        frame.medium,
+        framed.page,
+      )}
+    >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={framed.heroNav}>
+              <UiSectionNav
+                active="patterns"
+                breadcrumb={<MarketingBreadcrumb route="/ui/patterns" />}
+              />
+            </div>
             <PageHero
-              data-graphite-ink
               variant="compact"
-              align="left"
-              className={styles.hero}
-              contentClassName="!max-w-none"
+              align="center"
+              className={framed.pageHero}
               title={tSite("SaaS screen patterns")}
               titleAccent={tSite("screen patterns")}
               description={tSite(
@@ -246,61 +253,67 @@ export default function PatternsPage() {
                 </>
               }
             />
+          </header>
+          <div className={cn(frame.band, framed.section, framed.anatomy)}>
+            <span className={frame.cross} aria-hidden="true" />
             <PatternAnatomy />
           </div>
 
-          <nav
-            aria-label={tSite("Pattern categories")}
-            className={styles.patternNav}
-          >
-            <span className={styles.eyebrow}>{tSite("Choose a screen")}</span>
-            <ul>
-              {patterns.map((pattern) => (
-                <li key={pattern.id}>
-                  <a href={`#pattern-${pattern.id}`}>
-                    {tSite(pattern.title)}
-                    <ArrowDown size={12} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className={cn(styles.library, frame.band, framed.library)}>
+            <span className={frame.cross} aria-hidden="true" />
+            <nav
+              aria-label={tSite("Pattern categories")}
+              className={styles.patternNav}
+            >
+              <span className={styles.eyebrow}>{tSite("Choose a screen")}</span>
+              <ul>
+                {patterns.map((pattern) => (
+                  <li key={pattern.id}>
+                    <a href={`#pattern-${pattern.id}`}>
+                      {tSite(pattern.title)}
+                      <ArrowDown size={12} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <section
-            id="pattern-library"
-            tabIndex={-1}
-            aria-labelledby="pattern-library-title"
-            className={styles.section}
-          >
-            <MarketingSectionHeader
-              align="left"
-              titleId="pattern-library-title"
-              title={tSite("Choose a screen pattern")}
-              action={
-                <Link href="/blocks" className={styles.textLink}>
-                  {tSite("Browse all Blocks")}
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              }
-            />
-            <div className={styles.patternGrid}>
-              {patterns.map((pattern) => (
-                <PatternCard key={pattern.id} pattern={pattern} />
-              ))}
-            </div>
-            <p className={styles.scopeNote}>
-              {tSite(
-                "The Blocks provide interface structure. Your application supplies data, authentication, permissions, and payment behavior.",
-              )}
-            </p>
-          </section>
-
+            <section
+              id="pattern-library"
+              tabIndex={-1}
+              aria-labelledby="pattern-library-title"
+              className={styles.section}
+            >
+              <MarketingSectionHeader
+                align="left"
+                titleId="pattern-library-title"
+                title={tSite("Choose a screen pattern")}
+                action={
+                  <Link href="/blocks" className={styles.textLink}>
+                    {tSite("Browse all Blocks")}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                }
+              />
+              <div className={styles.patternGrid}>
+                {patterns.map((pattern) => (
+                  <PatternCard key={pattern.id} pattern={pattern} />
+                ))}
+              </div>
+              <p className={styles.scopeNote}>
+                {tSite(
+                  "The Blocks provide interface structure. Your application supplies data, authentication, permissions, and payment behavior.",
+                )}
+              </p>
+            </section>
+          </div>
           <section
             id="pattern-workflow"
             tabIndex={-1}
             aria-labelledby="pattern-workflow-title"
-            className={cn(styles.section, styles.workflowSection)}
+            className={cn(styles.section, frame.band, framed.section)}
           >
+            <span className={frame.cross} aria-hidden="true" />
             <MarketingSectionHeader
               align="left"
               titleId="pattern-workflow-title"
@@ -340,8 +353,9 @@ export default function PatternsPage() {
 
           <section
             aria-labelledby="patterns-starters-title"
-            className={styles.starters}
+            className={cn(styles.starters, frame.band, framed.starters)}
           >
+            <span className={frame.cross} aria-hidden="true" />
             <div className={styles.startersIntro}>
               <span className={styles.eyebrow}>
                 {tSite("A complete starting point")}
@@ -415,7 +429,7 @@ export default function PatternsPage() {
               </div>
             </div>
           </section>
-          <div className={styles.bottomLink}>
+          <div className={cn(styles.bottomLink, frame.band, framed.closing)}>
             <Blocks size={15} aria-hidden="true" />
             <p>{tSite("Looking for individual components?")}</p>
             <Link href="/ui" className={styles.textLink}>

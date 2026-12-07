@@ -11,6 +11,7 @@ const marketingRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (path: string) =>
   readFileSync(resolve(marketingRoot, path), "utf8");
 const page = read("app/[locale]/(site)/blocks/page.tsx");
+const cards = read("app/[locale]/(site)/blocks/catalog-cards.tsx");
 const catalogPreview = read(
   "components/marketing/blocks/block-catalog-preview.tsx",
 );
@@ -59,19 +60,15 @@ describe("Blocks discovery", () => {
     expect(page).not.toMatch(/\b(?:useEffect|useState|fetch|localStorage)\b/u);
     expect(page).toContain("catalogGroups(access)");
     expect(page).toContain("catalogAccessOptions.map");
-    expect(page).toContain("BlockCatalogPreview");
+    expect(cards).toContain("BlockCatalogPreview");
     expect(page).toContain('aria-label={tSite("Block categories")}');
   });
 
   it("keeps Preview interactive with safe local demo state", () => {
-    expect(page).toContain(
-      "preview={<BlockCatalogPreview blockId={blockId} headingLevel={5} />}",
-    );
-    expect(page).not.toContain('aria-hidden="true" inert');
-    expect(page).toContain("Free Blocks include copyable source");
-    expect(page.replace(/\s+/gu, " ")).toContain(
-      "Projects compositions have public demos and licensed source",
-    );
+    expect(cards).toContain("<BlockCatalogPreview");
+    expect(cards).not.toContain('aria-hidden="true" inert');
+    expect(page).toContain("copy its React code");
+    expect(page).toContain("UI Pro Projects pack");
     expect(catalogPreview).toContain("SignInExample");
     expect(catalogPreview).toContain("SignUpExample");
     expect(catalogPreview).toContain("PasswordRecoveryExample");
@@ -110,7 +107,7 @@ describe("Blocks discovery", () => {
   });
 
   it("maps every catalog identity to the standalone preview route", () => {
-    expect(page).toContain("previewHref={tSite.href(entry.demoHref)}");
+    expect(cards).toContain("previewHref={tSite.href(entry.demoHref)}");
     expect(standalonePage).toContain("generateStaticParams");
     expect(standalonePage).toContain("BLOCKS_CATALOG.map");
     expect(standalonePage).toContain("entry.id === `${category}/${block}`");
@@ -160,15 +157,15 @@ describe("Blocks discovery", () => {
   });
 
   it("loads copyable files on the server and delegates source interaction", () => {
-    expect(page).toContain("readBlockSource");
-    expect(page).toContain('from "@/lib/blocks/source.server"');
+    expect(cards).toContain("readBlockSource");
+    expect(cards).toContain('from "@/lib/blocks/source.server"');
     expect(page).not.toContain('from "node:fs"');
     expect(page).not.toContain('from "node:path"');
     expect(sourceLoader).toContain('from "node:fs"');
     expect(sourceLoader).toContain('from "node:path"');
     expect(sourceLoader).toContain('"content", "blocks", block.id');
-    expect(page).toContain("BlockShowcaseTabs");
-    expect(page).toContain("source={source}");
+    expect(cards).toContain("BlockShowcaseTabs");
+    expect(cards).toContain("source={source}");
     expect(page).not.toContain("sourcePath");
     expect(showcaseTabs).not.toContain("sourcePath");
     expect(showcaseTabs).toContain('role="tablist"');
@@ -180,7 +177,7 @@ describe("Blocks discovery", () => {
   });
 
   it("keeps one bounded demo surface instead of wrapping every Block in a card", () => {
-    expect(page).toContain('className="space-y-4"');
+    expect(cards).toContain("space-y-4");
     expect(page).not.toContain(
       '<article className="overflow-hidden rounded-xl border border-border-subtle bg-card shadow-sm">',
     );

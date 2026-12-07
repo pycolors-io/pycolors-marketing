@@ -101,6 +101,83 @@
 .patternNav svg {
   color: var(--muted-foreground);
 }
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .anatomyHeading svg {
+      color: var(--mono-pink);
+    }
+    & .patternCard {
+      --pattern-tone: var(--mono-blue);
+    }
+    & :is([id="pattern-billing"], [id="pattern-upgrade"]) {
+      --pattern-tone: var(--mono-green);
+    }
+    & [id="pattern-team"] {
+      --pattern-tone: var(--mono-pink);
+    }
+    & [id="pattern-shell"] {
+      --pattern-tone: var(--mono-violet);
+    }
+    & .categoryName {
+      color: color-mix(in srgb, var(--pattern-tone) 80%, var(--mono-ink));
+    }
+  }
+}
+
+:global(html[data-marketing-style="mono"]) .page {
+  & .heroLayout {
+    padding-block: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+  & .library {
+    border-top: 1px solid var(--border);
+  }
+  & .patternNav {
+    min-width: 0;
+    border-block-start: 0;
+  }
+  & .patternNav a {
+    border: 1px solid var(--border);
+    background: var(--card);
+    text-underline-offset: 0.2em;
+  }
+  & .patternNav a:hover {
+    text-decoration: underline;
+  }
+  & .library .section {
+    min-width: 0;
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  & .patternCard {
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  @media (min-width: 64rem) {
+    & .library {
+      display: grid;
+      grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 3vw, 3rem);
+    }
+    & .patternNav {
+      position: sticky;
+      top: calc(var(--site-header-height, 3.5rem) + 1rem);
+      display: grid;
+      padding-block: 1.25rem 0;
+      border-block-end: 0;
+    }
+    & .patternNav ul {
+      display: grid;
+    }
+    & .patternNav a {
+      width: 100%;
+      justify-content: space-between;
+    }
+    & .patternGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
 .section {
   padding-block: clamp(3rem, 6vw, 6rem);
   scroll-margin-top: 6rem;

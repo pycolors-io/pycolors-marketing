@@ -1,4 +1,6 @@
-export const PROJECTS_SLUG = "ui-pro-projects";
+import type { ProductStyle } from "@/lib/product-style";
+
+export { PROJECTS_SLUG } from "./projects-slug";
 export const PROJECTS_NAME = "PyColors UI Pro — Projects";
 
 export function isLoopbackHostname(host: string) {
@@ -36,6 +38,7 @@ export function projectsDemoUrl(
   locale: string,
   component?: string,
   view?: string,
+  style: ProductStyle = "mono",
 ) {
   if (!demoOrigin || window.location.origin === demoOrigin) return null;
   const url = new URL(demoOrigin);
@@ -45,9 +48,12 @@ export function projectsDemoUrl(
   )
     return null;
   url.searchParams.set("lang", locale);
+  url.searchParams.set("style", style);
   url.searchParams.set(
     "theme",
-    document.documentElement.classList.contains("dark") ? "dark" : "light",
+    style === "mono" && document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light",
   );
   if (component) url.searchParams.set("component", component);
   if (view) url.searchParams.set("view", view);

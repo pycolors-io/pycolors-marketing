@@ -3,9 +3,16 @@ import { NextIntlClientProvider } from "next-intl";
 import clientKeys from "@/messages/client-keys.json";
 import fr from "@/messages/fr.json";
 import { docsUI } from "@/lib/i18n/docs";
+import { DEFAULT_SITE_STYLE } from "@/lib/marketing-styles";
+import { standalonePreviewPattern } from "@/lib/blocks/catalog";
+import {
+  PRODUCT_STYLE_NAMES,
+  SITE_STYLE_STORAGE_KEY,
+} from "@/lib/product-style";
 import { Analytics } from "@vercel/analytics/react";
 
 import "@/app/global.css";
+import "@/app/mono.css";
 import { geistSans, geistMono } from "@/app/fonts";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -108,12 +115,17 @@ export function RootDocument({
       className={`${geistSans.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
       data-site-palette="graphite"
+      data-marketing-style={DEFAULT_SITE_STYLE}
+      data-site-style={DEFAULT_SITE_STYLE}
     >
-      {/* eslint-disable-next-line @next/next/no-head-element -- Resolve the color mode before the first paint. */}
+      {/* eslint-disable-next-line @next/next/no-head-element -- Resolve the saved appearance before the first paint. */}
       <head>
         <script
           id="site-appearance-init"
           src="/site-appearance.js"
+          data-styles={Object.keys(PRODUCT_STYLE_NAMES).join(" ")}
+          data-storage-key={SITE_STYLE_STORAGE_KEY}
+          data-standalone-preview-path={standalonePreviewPattern}
           async
           blocking="render"
         />
@@ -126,7 +138,10 @@ export function RootDocument({
           timeZone="UTC"
           messages={locale === "fr" ? clientFrenchMessages : { site: {} }}
         >
-          <SiteAppearanceProvider i18n={docsUI.provider(locale)}>
+          <SiteAppearanceProvider
+            i18n={docsUI.provider(locale)}
+            standalonePreviewPattern={standalonePreviewPattern}
+          >
             {children}
             <ConsentGatedGtm gtmId={GTM_ID} />
             <PrivacyConsentBanner locale={locale} />

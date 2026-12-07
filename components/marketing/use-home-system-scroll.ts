@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSiteStyle } from "@/lib/use-site-style";
 
 export type HomeSystemStage = "components" | "blocks" | "application";
 
@@ -24,6 +25,7 @@ function writeProgress(scene: HTMLDivElement, progress: number) {
 
 /** Optional desktop composition; native controls remain the fallback. */
 export function useHomeSystemScroll() {
+  const siteStyle = useSiteStyle();
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -57,6 +59,7 @@ export function useHomeSystemScroll() {
     const scene = sceneRef.current;
     const controls = controlsRef.current;
     if (
+      siteStyle === "mono" ||
       !track ||
       !pin ||
       !scene ||
@@ -182,9 +185,8 @@ export function useHomeSystemScroll() {
       track.style.removeProperty("height");
       scene.style.removeProperty("--sequence-compose");
       scene.style.removeProperty("--sequence-expand");
-      manualSelection.current = false;
     };
-  }, [updateStage]);
+  }, [siteStyle, updateStage]);
 
   return { stage, trackRef, pinRef, sceneRef, controlsRef, selectStage };
 }

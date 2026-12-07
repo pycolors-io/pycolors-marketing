@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Badge } from "@pycolors/ui";
+import { Badge, cn } from "@pycolors/ui";
 import {
   AppWindow,
   ArrowDown,
@@ -15,16 +15,10 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
-import {
-  MarketingCtaPanel,
-  MarketingLinkButton,
-} from "@/components/marketing/cta-panel";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
 import { PageHero } from "@/components/marketing/page-hero";
-import { SiteButton } from "@/components/site-button";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
-import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { Link } from "@/lib/i18n/navigation";
 import { getCopy } from "@/lib/i18n/server-copy";
@@ -36,6 +30,7 @@ import {
 } from "@/components/ui-pro/projects-events";
 import { projectsDemoOrigin } from "@/lib/products/projects-preview";
 import { ProjectsCatalog } from "./projects-catalog";
+import { WorkspaceFlow } from "./workspace-flow";
 import {
   projectsCatalogProduct,
   projectsCompositions,
@@ -45,6 +40,7 @@ import {
 } from "@/lib/products/projects-catalog";
 import { projectsPreviewBadges } from "./projects-preview-badges";
 import styles from "./ui-pro.module.css";
+import framed from "./ui-pro-framed.module.css";
 import { version } from "../../../../../../packages/ui-pro/delivery/VERSION.json";
 
 const title = "PyColors UI Pro — Private preview";
@@ -204,352 +200,443 @@ export default async function UiProPage() {
   );
   const screenshot = (file: string) => projectsScreenshot(file, t.locale);
   return (
-    <main id="content" tabIndex={-1}>
-      <Container className="marketing-page-intro">
-        <MarketingBreadcrumb route="/ui-pro" />
-        <section
-          className={`${styles.hero} ${heroSurface.surface}`}
-          aria-label={projectsCatalogProduct.range}
-          data-hero-surface="diffuse"
-        >
-          <div className={styles.heroIntro} data-graphite-dark-hero>
-            <PageHero
-              variant="compact"
-              align="left"
-              contentClassName={styles.heroCopy}
-              badgesClassName={styles.heroBadges}
-              badges={[
-                ...projectsPreviewBadges,
-                { label: projectsCatalogProduct.packLabel },
-              ]}
-              title={
-                <>
-                  {t("Build your")}{" "}
-                  <span data-graphite-mark="violet">
-                    {t("project workspace")}
-                  </span>{" "}
-                  <span className={styles.heroSignature}>
-                    {t("with PyColors UI Pro.")}
-                  </span>
-                </>
-              }
-              description={
-                demoOrigin
-                  ? t(
-                      "Move cards on the Kanban, inspect assignments by owner and track milestones on the roadmap.",
-                    )
-                  : t(
-                      "Explore {count} React compositions for managing projects, from a Kanban board to a milestone roadmap and an allocation matrix.",
-                      { count: projectsCompositions.length },
-                    )
-              }
-            />
-            <div className={styles.heroLinks}>
-              <SiteButton asChild size="default">
-                <Link
-                  href={projectsPackHref}
-                  data-catalog-action="product"
-                  data-catalog-product="projects"
-                >
-                  {t("Explore the Projects pack")}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </SiteButton>
-              <SiteButton asChild size="sm" variant="outline">
-                <a href="#components">
-                  {t("{count} compositions", {
-                    count: projectsCompositions.length,
-                  })}
-                  <ArrowDown aria-hidden="true" />
-                </a>
-              </SiteButton>
-            </div>
-          </div>
+    <main
+      id="content"
+      tabIndex={-1}
+      className={cn(
+        "focus:outline-none",
+        frame.page,
+        frame.medium,
+        framed.page,
+      )}
+    >
+      <Container>
+        <div className={frame.frame}>
           <section
-            id="preview"
-            aria-label={t("Interactive demo")}
-            className={styles.heroDemo}
+            className={framed.heroRegion}
+            aria-label={projectsCatalogProduct.range}
           >
-            <ProjectsExperience
-              priority
-              view="board"
-              demoOrigin={demoOrigin}
-              version={version}
-              fallback={
-                <picture className={styles.boardPoster}>
-                  <source
-                    media="(max-width: 39.99rem)"
-                    srcSet={screenshot("project-board-mobile")}
-                    width={390}
-                    height={570}
-                  />
-                  <Image
-                    unoptimized
-                    src={screenshot("project-board")}
-                    width={1440}
-                    height={900}
-                    loading="eager"
-                    fetchPriority="high"
-                    alt={t(
-                      "Projects Kanban board with status columns and controls for moving cards.",
-                    )}
-                  />
-                </picture>
-              }
-            />
-            {demoOrigin && (
-              <details className={styles.walkthrough}>
-                <summary>
-                  <ListChecks aria-hidden="true" />
-                  {t("Try the connected workflow")}
-                  <ChevronDown aria-hidden="true" />
-                </summary>
-                <div className={styles.walkthroughBody}>
-                  <ol>
-                    {walkthrough.map(({ title, instruction }) => (
-                      <li key={title}>
-                        <strong>{t(title)}</strong>
-                        <p>{t(instruction)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className={styles.demoData}>
-                    {t(
-                      "Reloading this workspace restores the sample projects and activity. Named views stay in this browser when local storage is available. Reset demo clears them.",
-                    )}
-                  </p>
-                </div>
-              </details>
-            )}
-          </section>
-        </section>
-        <nav className={styles.productNav} aria-label={t("On this page")}>
-          {productLinks.map(({ href, label, action }) =>
-            action ? (
-              <ProjectsAnchor key={href} href={href} action={action}>
-                {t(label)}
-              </ProjectsAnchor>
-            ) : (
-              <a key={href} href={href}>
-                {t(label)}
-              </a>
-            ),
-          )}
-        </nav>
-        <MarketingSectionShell
-          id="components"
-          aria-labelledby="components-title"
-          className={styles.components}
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="components-title"
-            title={t("Projects pack compositions")}
-            action={
-              <MarketingLinkButton variant="outline">
-                <Link
-                  href="/blocks#block-catalog"
-                  data-catalog-action="product"
-                  data-catalog-product="blocks"
-                >
-                  {t("Browse Free and Pro Blocks")}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </MarketingLinkButton>
-            }
-            description={
-              demoOrigin
-                ? t(
-                    "Browse by task, try a composition with sample data, then open its reference for integration details.",
-                  )
-                : t(
-                    "Browse by task and open each composition’s reference for its preview, behavior and integration details.",
-                  )
-            }
-          />
-          <ProjectsCatalog demoOrigin={demoOrigin} />
-        </MarketingSectionShell>
-        <MarketingSectionShell
-          id="integration"
-          aria-labelledby="integration-title"
-          className={styles.integrationSection}
-        >
-          <div className={styles.integration}>
-            <div className={styles.integrationHeading}>
-              <MarketingSectionHeader
-                align="left"
-                titleId="integration-title"
-                title={t("Connect Projects to your React app")}
-                description={t(
-                  "The Projects archive includes the TypeScript source, a sample app and a standalone demo. Your application supplies the data, permissions and persistence.",
-                )}
-              />
-              <ul className={styles.stack} aria-label={t("Pack environment")}>
-                <li>{t("Preview version {value0}", { value0: version })}</li>
-                <li>React 19</li>
-                <li>TypeScript</li>
-                <li>Tailwind CSS 4</li>
-              </ul>
-            </div>
-            <div className={styles.integrationBody}>
-              <dl className={styles.integrationFacts}>
-                {integrationFacts.map(({ title, detail }) => (
-                  <div key={title}>
-                    <dt>{t(title)}</dt>
-                    <dd>{t(detail)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <figure
-                className={`marketing-code-example ${styles.codeExample}`}
-              >
-                <figcaption>
-                  <Braces aria-hidden="true" />
-                  {t("Workspace with a server-paginated list")}
-                </figcaption>
-                {await highlightTsx(integrationExample)}
-              </figure>
-            </div>
-            <ul className={styles.integrationResources}>
-              <li>
-                <ProjectsLink action="integration" href={projectsGuideHref}>
-                  {t("Read the Projects integration guide")}{" "}
-                  <ArrowUpRight aria-hidden="true" />
-                </ProjectsLink>
-              </li>
-              <li>
-                <ProjectsLink
-                  action="public_block"
-                  href="/docs/blocks/data/data-table"
-                >
-                  {t("Inspect the public Data table Block")}{" "}
-                  <ArrowUpRight aria-hidden="true" />
-                </ProjectsLink>
-              </li>
-              <li>
-                <Link href="/tools/theme-builder">
-                  {t("Try the Theme Builder")}{" "}
-                  <ArrowUpRight aria-hidden="true" />
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </MarketingSectionShell>
-        <MarketingSectionShell
-          id="ecosystem"
-          aria-labelledby="ecosystem-title"
-          className={styles.ecosystemSection}
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="ecosystem-title"
-            title={t("Where UI Pro fits in PyColors.")}
-          />
-          <div className={styles.ecosystem}>
-            <article className={styles.featuredPack}>
-              <div className={styles.featuredCopy}>
-                <div className={styles.featuredMeta}>
-                  <span>{projectsCatalogProduct.range}</span>
-                  <Badge
-                    variant="outline"
-                    size="sm"
-                    className={styles.previewStatus}
+            <div className={frame.hero} data-graphite-dark-hero>
+              <div className={frame.breadcrumb}>
+                <MarketingBreadcrumb route="/ui-pro" />
+              </div>
+              <PageHero
+                variant="compact"
+                align="center"
+                className={framed.pageHero}
+                badges={[
+                  ...projectsPreviewBadges,
+                  { label: projectsCatalogProduct.packLabel },
+                ]}
+                title={
+                  <>
+                    {t("Build your")}{" "}
+                    <span data-graphite-mark="violet">
+                      {t("project workspace")}
+                    </span>{" "}
+                    <span className={styles.heroSignature}>
+                      {t("with PyColors UI Pro.")}
+                    </span>
+                  </>
+                }
+                description={
+                  demoOrigin
+                    ? t(
+                        "Move cards on the Kanban, inspect assignments by owner and track milestones on the roadmap.",
+                      )
+                    : t(
+                        "Explore {count} React compositions for managing projects, from a Kanban board to a milestone roadmap and an allocation matrix.",
+                        { count: projectsCompositions.length },
+                      )
+                }
+                extraClassName={styles.studioGuide}
+                extra={
+                  <ProjectsLink
+                    action="integration"
+                    href={projectsGuideHref}
+                    prefetch={false}
                   >
-                    {t("Private preview")}
-                  </Badge>
-                </div>
-                <h3>{t(projectsCatalogProduct.packLabel)}</h3>
-                <p>
-                  {t(
-                    "Track milestones, review assignments and move projects through Kanban with {count} React compositions. Your app supplies the data and permissions.",
-                    { count: projectsCompositions.length },
-                  )}
-                </p>
-                <MarketingLinkButton variant="outline">
+                    <Braces aria-hidden="true" />
+                    <code>ProjectWorkspace</code>
+                    <span>{t("Integration guide")}</span>
+                    <ArrowRight aria-hidden="true" />
+                  </ProjectsLink>
+                }
+              />
+              <div className={frame.heroActions} data-hero-actions>
+                <MarketingLinkButton>
                   <Link
                     href={projectsPackHref}
                     data-catalog-action="product"
                     data-catalog-product="projects"
                   >
-                    {t("Explore the Projects pack")}{" "}
-                    <ArrowRight aria-hidden="true" />
+                    {t("Explore the Projects pack")}
+                    <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 </MarketingLinkButton>
+                <MarketingLinkButton variant="outline">
+                  <a href="#components">
+                    {t("{count} compositions", {
+                      count: projectsCompositions.length,
+                    })}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                  </a>
+                </MarketingLinkButton>
               </div>
-              <div className={styles.ecosystemStage}>
-                {(["light", "dark"] as const).map((theme) => (
-                  <Image
-                    key={theme}
-                    className={
-                      theme === "light" ? "dark:hidden" : "hidden dark:block"
-                    }
-                    src={screenshot(
-                      theme === "light"
-                        ? "ecosystem-roadmap"
-                        : "ecosystem-roadmap-dark",
-                    )}
-                    alt={t(
-                      "Fourth-quarter roadmap showing the two Atlas design system milestones.",
-                    )}
-                    width={1280}
-                    height={584}
-                    unoptimized
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            </article>
-            <ul className={styles.ecosystemChoices}>
-              {ecosystem.map(
-                ({ name, product, href, icon: Icon, description }) => (
-                  <li key={product}>
-                    <Link
-                      href={href}
-                      data-catalog-action="product"
-                      data-catalog-product={product}
-                      aria-labelledby={`ecosystem-${product}`}
-                      aria-describedby={`ecosystem-${product}-description`}
-                    >
-                      <Icon aria-hidden="true" className={styles.choiceIcon} />
-                      <h3 id={`ecosystem-${product}`}>{t(name)}</h3>
-                      <p id={`ecosystem-${product}-description`}>
-                        {t(description)}
-                      </p>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className={styles.choiceArrow}
-                      />
-                    </Link>
-                  </li>
-                ),
+            </div>
+            <section
+              id="preview"
+              aria-label={t("Interactive demo")}
+              className={cn(frame.band, framed.demo)}
+            >
+              <span className={frame.cross} aria-hidden="true" />
+              <ProjectsExperience
+                priority
+                view="board"
+                demoOrigin={demoOrigin}
+                version={version}
+                fallback={
+                  <picture className={styles.boardPoster}>
+                    <source
+                      media="(max-width: 39.99rem)"
+                      srcSet={screenshot("project-board-mobile")}
+                      width={390}
+                      height={570}
+                    />
+                    <Image
+                      unoptimized
+                      src={screenshot("project-board")}
+                      width={1440}
+                      height={900}
+                      loading="eager"
+                      fetchPriority="high"
+                      alt={t(
+                        "Projects Kanban board with status columns and controls for moving cards.",
+                      )}
+                    />
+                  </picture>
+                }
+              />
+              {demoOrigin && (
+                <details className={styles.walkthrough}>
+                  <summary>
+                    <ListChecks aria-hidden="true" />
+                    {t("Try the connected workflow")}
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <div className={styles.walkthroughBody}>
+                    <ol>
+                      {walkthrough.map(({ title, instruction }) => (
+                        <li key={title}>
+                          <strong>{t(title)}</strong>
+                          <p>{t(instruction)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className={styles.demoData}>
+                      {t(
+                        "Reloading this workspace restores the sample projects and activity. Named views stay in this browser when local storage is available. Reset demo clears them.",
+                      )}
+                    </p>
+                  </div>
+                </details>
               )}
-            </ul>
-          </div>
-        </MarketingSectionShell>
-        <MarketingFaqSection aria-labelledby="faq-title">
-          <MarketingFaq
-            titleId="faq-title"
-            title={t("Questions about UI Pro")}
-            items={questions}
-          />
-        </MarketingFaqSection>
-        <MarketingSectionShell aria-labelledby="contact-title">
-          <MarketingCtaPanel
-            titleId="contact-title"
-            align="center"
-            title={t("Does your project need this kind of interface?")}
-            description={t(
-              "Tell us about your use case and the workflows you want to build.",
+            </section>
+          </section>
+          <nav
+            className={cn(styles.productNav, framed.productNav)}
+            aria-label={t("On this page")}
+          >
+            {productLinks.map(({ href, label, action }) =>
+              action ? (
+                <ProjectsAnchor key={href} href={href} action={action}>
+                  {t(label)}
+                </ProjectsAnchor>
+              ) : (
+                <a key={href} href={href}>
+                  {t(label)}
+                </a>
+              ),
             )}
-            actions={
+          </nav>
+          <section
+            id="components"
+            aria-labelledby="components-title"
+            className={cn(
+              frame.band,
+              frame.padded,
+              styles.components,
+              framed.section,
+            )}
+          >
+            <MarketingSectionHeader
+              align="left"
+              titleId="components-title"
+              className={framed.sectionHeader}
+              title={t("Projects pack compositions")}
+              action={
+                <MarketingLinkButton variant="outline">
+                  <Link
+                    href="/blocks#block-catalog"
+                    data-catalog-action="product"
+                    data-catalog-product="blocks"
+                  >
+                    {t("Browse Free and Pro Blocks")}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </MarketingLinkButton>
+              }
+              description={
+                demoOrigin
+                  ? t(
+                      "Browse by task, try a composition with sample data, then open its reference for integration details.",
+                    )
+                  : t(
+                      "Browse by task and open each composition’s reference for its preview, behavior and integration details.",
+                    )
+              }
+            />
+            <ProjectsCatalog demoOrigin={demoOrigin} />
+          </section>
+          <section
+            id="integration"
+            aria-labelledby="integration-title"
+            className={cn(
+              frame.band,
+              frame.padded,
+              styles.integrationSection,
+              framed.section,
+            )}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={cn(styles.integration, framed.integration)}>
+              <div className={styles.integrationHeading}>
+                <MarketingSectionHeader
+                  align="left"
+                  titleId="integration-title"
+                  className={framed.sectionHeader}
+                  title={t("Connect Projects to your React app")}
+                  description={t(
+                    "The Projects archive includes the TypeScript source, a sample app and a standalone demo. Your application supplies the data, permissions and persistence.",
+                  )}
+                />
+                <ul className={styles.stack} aria-label={t("Pack environment")}>
+                  <li>{t("Preview version {value0}", { value0: version })}</li>
+                  <li>React 19</li>
+                  <li>TypeScript</li>
+                  <li>Tailwind CSS 4</li>
+                </ul>
+              </div>
+              <WorkspaceFlow />
+              <div className={styles.integrationBody}>
+                <dl className={styles.integrationFacts}>
+                  {integrationFacts.map(({ title, detail }) => (
+                    <div key={title}>
+                      <dt>{t(title)}</dt>
+                      <dd>{t(detail)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <figure
+                  className={`marketing-code-example ${styles.codeExample}`}
+                >
+                  <figcaption>
+                    <Braces aria-hidden="true" />
+                    {t("Workspace with a server-paginated list")}
+                  </figcaption>
+                  {await highlightTsx(integrationExample)}
+                </figure>
+              </div>
+              <ul className={styles.integrationResources}>
+                <li>
+                  <ProjectsLink action="integration" href={projectsGuideHref}>
+                    {t("Read the Projects integration guide")}{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </ProjectsLink>
+                </li>
+                <li>
+                  <ProjectsLink
+                    action="public_block"
+                    href="/docs/blocks/data/data-table"
+                  >
+                    {t("Inspect the public Data table Block")}{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </ProjectsLink>
+                </li>
+                <li>
+                  <Link href="/tools/theme-builder">
+                    {t("Try the Theme Builder")}{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section
+            id="ecosystem"
+            aria-labelledby="ecosystem-title"
+            className={cn(
+              frame.band,
+              frame.padded,
+              styles.ecosystemSection,
+              framed.section,
+            )}
+          >
+            <MarketingSectionHeader
+              align="left"
+              titleId="ecosystem-title"
+              className={framed.sectionHeader}
+              title={t("Where UI Pro fits in PyColors.")}
+            />
+            <div className={styles.ecosystem}>
+              <article className={styles.featuredPack}>
+                <div className={styles.featuredCopy}>
+                  <div className={styles.featuredMeta}>
+                    <span>{projectsCatalogProduct.range}</span>
+                    <Badge
+                      variant="outline"
+                      size="sm"
+                      className={styles.previewStatus}
+                    >
+                      {t("Private preview")}
+                    </Badge>
+                  </div>
+                  <h3>{t(projectsCatalogProduct.packLabel)}</h3>
+                  <p>
+                    {t(
+                      "Track milestones, review assignments and move projects through Kanban with {count} React compositions. Your app supplies the data and permissions.",
+                      { count: projectsCompositions.length },
+                    )}
+                  </p>
+                  <MarketingLinkButton variant="outline">
+                    <Link
+                      href={projectsPackHref}
+                      data-catalog-action="product"
+                      data-catalog-product="projects"
+                    >
+                      {t("Explore the Projects pack")}{" "}
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </MarketingLinkButton>
+                </div>
+                <div className={styles.ecosystemStage}>
+                  {(["light", "dark"] as const).map((theme) => (
+                    <Image
+                      key={theme}
+                      className={
+                        theme === "light" ? "dark:hidden" : "hidden dark:block"
+                      }
+                      src={screenshot(
+                        theme === "light"
+                          ? "ecosystem-roadmap"
+                          : "ecosystem-roadmap-dark",
+                      )}
+                      alt={t(
+                        "Fourth-quarter roadmap showing the two Atlas design system milestones.",
+                      )}
+                      width={1280}
+                      height={584}
+                      unoptimized
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              </article>
+              <ul className={styles.ecosystemChoices}>
+                {ecosystem.map(
+                  ({ name, product, href, icon: Icon, description }) => (
+                    <li key={product}>
+                      <Link
+                        href={href}
+                        data-catalog-action="product"
+                        data-catalog-product={product}
+                        aria-labelledby={`ecosystem-${product}`}
+                        aria-describedby={`ecosystem-${product}-description`}
+                      >
+                        <Icon
+                          aria-hidden="true"
+                          className={styles.choiceIcon}
+                        />
+                        <h3 id={`ecosystem-${product}`}>{t(name)}</h3>
+                        <p id={`ecosystem-${product}-description`}>
+                          {t(description)}
+                        </p>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className={styles.choiceArrow}
+                        />
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          </section>
+          <section
+            aria-labelledby="faq-title"
+            className={cn(frame.band, frame.faq)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div>
+              <p className={frame.eyebrow}>{t("FAQ")}</p>
+              <h2 id="faq-title" className={cn(frame.faqTitle, "mt-4")}>
+                {t("Questions about UI Pro")}
+              </h2>
+            </div>
+            <div className={frame.faqList}>
+              {questions.map((item) => (
+                <details key={item.question} className={frame.faqItem}>
+                  <summary>
+                    {t(item.question)}
+                    <ChevronDown
+                      className={cn("size-4 shrink-0", frame.faqIcon)}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p>{t(item.answer)}</p>
+                  {"links" in item ? (
+                    <ul className={framed.faqLinks}>
+                      {item.links.map((link) => (
+                        <li key={link.href}>
+                          <Link href={link.href} className={frame.textLink}>
+                            {t(link.label)}
+                            <ArrowRight
+                              className="size-3.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </details>
+              ))}
+            </div>
+          </section>
+          <section
+            aria-labelledby="contact-title"
+            className={cn(frame.band, frame.ctaBand)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div>
+              <h2 id="contact-title" className={framed.ctaTitle}>
+                {t("Does your project need this kind of interface?")}
+              </h2>
+              <p className={frame.leadText}>
+                {t(
+                  "Tell us about your use case and the workflows you want to build.",
+                )}
+              </p>
+            </div>
+            <div className={frame.ctaActions}>
               <MarketingLinkButton>
                 <ProjectsLink action="contact" href="/contact">
                   {t("Discuss my project")} <ArrowRight aria-hidden="true" />
                 </ProjectsLink>
               </MarketingLinkButton>
-            }
-          />
-        </MarketingSectionShell>
+            </div>
+          </section>
+        </div>
       </Container>
     </main>
   );

@@ -1,7 +1,8 @@
 import { CompositionThumbnail } from "../composition-thumbnail";
 import type { Metadata } from "next";
+import { cn } from "@pycolors/ui";
 import { Container } from "@/components/container";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
+import frame from "@/components/marketing/framed-page.module.css";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import {
   MarketingActionGroup,
@@ -28,6 +29,7 @@ import { projectsDemoOrigin } from "@/lib/products/projects-preview";
 import { version } from "../../../../../../../packages/ui-pro/delivery/VERSION.json";
 import { projectsPreviewBadges } from "../projects-preview-badges";
 import styles from "../ui-pro.module.css";
+import framed from "../ui-pro-framed.module.css";
 
 const metadata: Metadata = {
   title: "Projects pack",
@@ -53,158 +55,189 @@ export default async function ProjectsPackPage() {
     process.env.UI_PRO_PROJECTS_PREVIEW_ORIGIN,
   );
   return (
-    <main id="content" tabIndex={-1}>
-      <Container className="marketing-page-intro">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: t.href("/") },
-            { label: "PyColors UI Pro", href: t.href("/ui-pro") },
-            { label: "Projects", href: t.href(projectsPackHref) },
-          ]}
-        />
-        <PageHero
-          data-graphite-intro
-          variant="compact"
-          align="center"
-          className={styles.packHero}
-          badges={[...projectsPreviewBadges, { label: "Projects pack" }]}
-          title={t("The Projects workspace")}
-          titleAccent="Projects"
-          description={t(
-            "Find and edit records in the directory, move them in Kanban, follow changes in Activity, and jump back into a filtered list from Overview.",
-          )}
-          actions={
-            <MarketingActionGroup align="center">
-              <MarketingLinkButton>
-                <ProjectsAnchor action="demo" href="#preview">
-                  {t("Try Projects")}
-                </ProjectsAnchor>
-              </MarketingLinkButton>
-              <MarketingLinkButton variant="outline">
-                <ProjectsLink action="integration" href={projectsGuideHref}>
+    <main
+      id="content"
+      tabIndex={-1}
+      className={cn(
+        "focus:outline-none",
+        frame.page,
+        frame.medium,
+        framed.page,
+      )}
+    >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={frame.breadcrumb}>
+              <Breadcrumb
+                items={[
+                  { label: "Home", href: t.href("/") },
+                  { label: "PyColors UI Pro", href: t.href("/ui-pro") },
+                  { label: "Projects", href: t.href(projectsPackHref) },
+                ]}
+              />
+            </div>
+            <PageHero
+              data-graphite-intro
+              variant="compact"
+              align="center"
+              className={cn(styles.packHero, framed.pageHero)}
+              badges={[...projectsPreviewBadges, { label: "Projects pack" }]}
+              title={t("The Projects workspace")}
+              titleAccent="Projects"
+              description={t(
+                "Find and edit records in the directory, move them in Kanban, follow changes in Activity, and jump back into a filtered list from Overview.",
+              )}
+              actions={
+                <MarketingActionGroup align="center">
+                  <MarketingLinkButton>
+                    <ProjectsAnchor action="demo" href="#preview">
+                      {t("Try Projects")}
+                    </ProjectsAnchor>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <ProjectsLink action="integration" href={projectsGuideHref}>
+                      {t("Read the Projects integration guide")}
+                    </ProjectsLink>
+                  </MarketingLinkButton>
+                </MarketingActionGroup>
+              }
+              extra={
+                <p className={framed.heroMeta}>
+                  {t("Preview version {value0}", { value0: version })}
+                </p>
+              }
+            />
+          </header>
+          <section
+            data-graphite-panel="surface"
+            id="preview"
+            aria-labelledby="pack-preview"
+            className={cn(frame.band, styles.preview, framed.demo)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              titleId="pack-preview"
+              align="left"
+              className={framed.sectionHeader}
+              title={t("Try the connected workspace")}
+              description={
+                demoOrigin
+                  ? t(
+                      "Change a sample project’s status, then open Activity to see the change.",
+                    )
+                  : undefined
+              }
+            />
+            <ProjectsExperience
+              demoOrigin={demoOrigin}
+              view="board"
+              version={version}
+            />
+          </section>
+          <section
+            aria-labelledby="pack-compositions"
+            className={cn(frame.band, frame.padded)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <MarketingSectionHeader
+              titleId="pack-compositions"
+              align="left"
+              className={framed.sectionHeader}
+              title={t("Included compositions")}
+              description={t(
+                "Use the directory, saved views, details and editor through ProjectWorkspace. Import the roadmap, allocation matrix, Kanban board, activity feed or overview individually.",
+              )}
+            />
+            <ul className={cn(styles.packCards, framed.packCards)}>
+              {projectsPackCompositions.map((entry) => (
+                <li
+                  key={entry.file}
+                  data-catalog-id={entry.file}
+                  data-catalog-pack="projects"
+                >
+                  <Link
+                    href={projectsCompositionHref(entry.file)}
+                    data-catalog-action="entry"
+                    className={styles.packCard}
+                  >
+                    <CompositionThumbnail
+                      entry={entry}
+                      locale={t.locale}
+                      alt=""
+                    />
+                    <div className={styles.packCardCopy}>
+                      <p className={styles.cardMeta}>
+                        {t(projectsCompositionKindLabels[entry.kind])}
+                      </p>
+                      <h3>{t(entry.title)}</h3>
+                      <p>{t(entry.body)}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="pack-delivery" className={frame.band}>
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={framed.bandIntro}>
+              <MarketingSectionHeader
+                titleId="pack-delivery"
+                align="left"
+                className={framed.sectionHeader}
+                title={t("Delivery and integration")}
+              />
+            </div>
+            <div className={cn(styles.contract, framed.contract)}>
+              <div>
+                <h2>{t("What you receive")}</h2>
+                <p>
+                  {t(
+                    "A licensed source archive with typed compositions, the standalone demo, a React example, the guide and the dependency lockfile.",
+                  )}
+                </p>
+              </div>
+              <div>
+                <h2>{t("What your app provides")}</h2>
+                <p>
+                  {t(
+                    "Use React 19, PyColors UI and tokens, Tailwind CSS 4 and Lucide. Your app provides records, permissions, persistence and server totals where needed.",
+                  )}
+                </p>
+              </div>
+              <div>
+                <h2
+                  id="projects-licence"
+                  tabIndex={-1}
+                  className={styles.licenceHeading}
+                >
+                  {t("Prepared licence offer")}
+                </h2>
+                <p>
+                  {t(
+                    "€99 excluding tax, paid once for one developer. Eligible updates are included for 12 months. Licensed versions remain usable across your projects. Public sales are deferred.",
+                  )}
+                </p>
+              </div>
+            </div>
+            <ul className={cn(styles.integrationLinks, framed.linkRow)}>
+              <li>
+                <ProjectsLink
+                  action="integration"
+                  href={projectsGuideHref}
+                  className={frame.textLink}
+                >
                   {t("Read the Projects integration guide")}
                 </ProjectsLink>
-              </MarketingLinkButton>
-            </MarketingActionGroup>
-          }
-          extra={
-            <p className="text-sm text-muted-foreground">
-              {t("Preview version {value0}", { value0: version })}
-            </p>
-          }
-        />
-        <MarketingSectionShell
-          data-graphite-panel="surface"
-          id="preview"
-          spacing="compact"
-          aria-labelledby="pack-preview"
-          className={styles.preview}
-        >
-          <MarketingSectionHeader
-            titleId="pack-preview"
-            align="left"
-            title={t("Try the connected workspace")}
-            description={
-              demoOrigin
-                ? t(
-                    "Change a sample project’s status, then open Activity to see the change.",
-                  )
-                : undefined
-            }
-          />
-          <ProjectsExperience
-            demoOrigin={demoOrigin}
-            view="board"
-            version={version}
-          />
-        </MarketingSectionShell>
-        <MarketingSectionShell aria-labelledby="pack-compositions">
-          <MarketingSectionHeader
-            titleId="pack-compositions"
-            align="left"
-            title={t("Included compositions")}
-            description={t(
-              "Use the directory, saved views, details and editor through ProjectWorkspace. Import the roadmap, allocation matrix, Kanban board, activity feed or overview individually.",
-            )}
-          />
-          <ul className={styles.packCards}>
-            {projectsPackCompositions.map((entry) => (
-              <li
-                key={entry.file}
-                data-catalog-id={entry.file}
-                data-catalog-pack="projects"
-              >
-                <Link
-                  href={projectsCompositionHref(entry.file)}
-                  data-catalog-action="entry"
-                  className={styles.packCard}
-                >
-                  <CompositionThumbnail
-                    entry={entry}
-                    locale={t.locale}
-                    alt=""
-                  />
-                  <div className={styles.packCardCopy}>
-                    <p className={styles.cardMeta}>
-                      {t(projectsCompositionKindLabels[entry.kind])}
-                    </p>
-                    <h3>{t(entry.title)}</h3>
-                    <p>{t(entry.body)}</p>
-                  </div>
+              </li>
+              <li>
+                <Link href="/orders/recover" className={frame.textLink}>
+                  {t("I already purchased")}
                 </Link>
               </li>
-            ))}
-          </ul>
-        </MarketingSectionShell>
-        <MarketingSectionShell aria-labelledby="pack-delivery">
-          <MarketingSectionHeader
-            titleId="pack-delivery"
-            align="left"
-            title={t("Delivery and integration")}
-          />
-          <div className={styles.contract}>
-            <div>
-              <h2>{t("What you receive")}</h2>
-              <p>
-                {t(
-                  "A licensed source archive with typed compositions, the standalone demo, a React example, the guide and the dependency lockfile.",
-                )}
-              </p>
-            </div>
-            <div>
-              <h2>{t("What your app provides")}</h2>
-              <p>
-                {t(
-                  "Use React 19, PyColors UI and tokens, Tailwind CSS 4 and Lucide. Your app provides records, permissions, persistence and server totals where needed.",
-                )}
-              </p>
-            </div>
-            <div>
-              <h2
-                id="projects-licence"
-                tabIndex={-1}
-                className={styles.licenceHeading}
-              >
-                {t("Prepared licence offer")}
-              </h2>
-              <p>
-                {t(
-                  "€99 excluding tax, paid once for one developer. Eligible updates are included for 12 months. Licensed versions remain usable across your projects. Public sales are deferred.",
-                )}
-              </p>
-            </div>
-          </div>
-          <ul className={styles.integrationLinks}>
-            <li>
-              <ProjectsLink action="integration" href={projectsGuideHref}>
-                {t("Read the Projects integration guide")}
-              </ProjectsLink>
-            </li>
-            <li>
-              <Link href="/orders/recover">{t("I already purchased")}</Link>
-            </li>
-          </ul>
-        </MarketingSectionShell>
+            </ul>
+          </section>
+        </div>
       </Container>
     </main>
   );

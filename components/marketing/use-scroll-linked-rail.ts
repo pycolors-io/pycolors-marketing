@@ -58,6 +58,7 @@ export function useScrollLinkedRail({
   >(null);
   const destination = useRef<number | null>(null);
   const [active, setActive] = useState(0);
+  const [canScroll, setCanScroll] = useState(true);
 
   useEffect(() => {
     const journey = journeyRef.current;
@@ -108,6 +109,8 @@ export function useScrollLinkedRail({
         const wasPinned =
           linked && top - journeyTop >= 0 && top - journeyTop <= travel;
         maximum = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        setCanScroll(maximum > 1);
+        if (maximum <= 1) updateActive();
         top = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
         const height = stage.getBoundingClientRect().height;
         linked =
@@ -127,7 +130,7 @@ export function useScrollLinkedRail({
           journey.style.removeProperty("height");
           journey.style.removeProperty(progressProperty);
           // Preserve the current cards when a short viewport releases the pin.
-          if (wasPinned)
+          if (wasPinned && maximum > 1)
             window.scrollTo({
               top: window.scrollY + journeyTop - top,
               behavior: "instant",
@@ -153,7 +156,7 @@ export function useScrollLinkedRail({
         destination.current = null;
         destinationLeft = null;
       }
-      updateActive();
+      if (maximum > 1) updateActive();
     }
     function schedule() {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -327,6 +330,7 @@ export function useScrollLinkedRail({
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (
       event.target !== event.currentTarget ||
+      !canScroll ||
       event.altKey ||
       event.ctrlKey ||
       event.metaKey
@@ -350,6 +354,7 @@ export function useScrollLinkedRail({
 
   return {
     active,
+    canScroll,
     journeyRef,
     stageRef,
     railRef,

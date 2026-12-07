@@ -1,0 +1,336 @@
+/* PyColors UI family (overview, components, examples, patterns): framed shell around live specimens. */
+.page {
+  overflow-x: clip;
+}
+
+/* Several legacy page modules add their own top and bottom padding. */
+.page.page.page {
+  padding-block: 0;
+}
+
+/* Hero */
+.heroNav {
+  align-self: stretch;
+  margin-bottom: clamp(2.5rem, 7vw, 4.5rem);
+  min-width: 0;
+  text-align: left;
+}
+
+.heroNav.heroNav > * {
+  margin: 0;
+  padding: 0;
+}
+
+.packageMeta {
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.pageHero.pageHero {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+.pageHero.pageHero > div {
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+  text-align: center;
+}
+
+.pageHero.pageHero h1 {
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.pageHero.pageHero h1 + p {
+  max-width: 38rem;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.pageHero.pageHero [data-hero-actions] {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+  padding: 0;
+  border: 0;
+}
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Bands */
+.section.section {
+  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad);
+  scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
+}
+
+.flush {
+  scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
+}
+
+.sectionHeader.sectionHeader {
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+}
+
+.sectionHeader.sectionHeader h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sectionHeader.sectionHeader p {
+  max-width: 40rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Bordered cells with internal dividers instead of floating cards. */
+.cells {
+  display: grid;
+}
+
+.cells > * {
+  min-width: 0;
+}
+
+.cells > * + * {
+  border-top: 1px solid var(--frame-line);
+}
+
+.cell {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+}
+
+.cellIcon.cellIcon.cellIcon {
+  box-sizing: content-box;
+  padding: 0.5rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: transparent;
+}
+
+.radius5.radius5.radius5 {
+  border-radius: 5px;
+}
+
+/* Overview workbench: live project playground beside the component index. */
+.workbench {
+  display: grid;
+}
+
+.workbench > * {
+  min-width: 0;
+}
+
+.playgroundCell {
+  padding: clamp(1.25rem, 4vw, 2.5rem) var(--frame-pad);
+}
+
+.indexCell.indexCell.indexCell {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.indexCell.indexCell.indexCell li:last-child a {
+  border-radius: 0;
+}
+
+/* Preview workspace keeps its sticky "On this page" index inside the frame. */
+.previewBand.previewBand.previewBand {
+  max-width: none;
+  margin: 0;
+  border-bottom: 0;
+}
+
+/* Wrapped sections rendered by local components become bands. */
+.wrapped {
+  position: relative;
+}
+
+.wrapped.wrapped > section {
+  margin: 0;
+  padding: clamp(3rem, 8vw, 5.5rem) 0;
+  border-top: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.wrapped.wrapped > section > div {
+  padding-inline: var(--frame-pad);
+}
+
+/* Left title, right list. */
+.split {
+  display: grid;
+  gap: 2rem;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.5rem var(--frame-pad);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.closing svg {
+  flex-shrink: 0;
+}
+
+@media (min-width: 58rem) {
+  .workbench {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  }
+
+  .indexCell.indexCell.indexCell {
+    border-top: 0;
+    border-left: 1px solid var(--frame-line);
+  }
+}
+
+@media (min-width: 64rem) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cells > * + * {
+    border-top: 0;
+    border-left: 1px solid var(--frame-line);
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 3rem;
+  }
+}
+
+.split > .sectionHeader.sectionHeader {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin: 0;
+}
+
+/* Components catalog: facts strip, Projects pack band and guide bands. */
+.facts.facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.facts.facts dt {
+  margin-bottom: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.facts.facts > div {
+  display: block;
+  padding: 1.25rem var(--frame-pad);
+}
+
+.facts.facts > div + div {
+  border-top: 1px solid var(--frame-line);
+}
+
+.projects.projects {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.projects.projects > div:first-of-type {
+  border-radius: 0;
+  padding-inline: var(--frame-pad);
+}
+
+.bands.bands > section {
+  position: relative;
+  margin: 0;
+  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad);
+  border-top: 1px solid var(--frame-line);
+  border-radius: 0;
+}
+
+@media (min-width: 48rem) {
+  .facts.facts {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .facts.facts > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--frame-line);
+  }
+}
+
+/* Patterns: anatomy console, sticky library index and starter cells. */
+.anatomy > * {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.library.library {
+  padding-inline: var(--frame-pad);
+  border-top: 1px solid var(--frame-line);
+}
+
+.starters.starters {
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.starters.starters > div {
+  border-radius: 0;
+}
+
+.starters.starters > div:first-of-type {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+  background: transparent;
+}
+
+.closing.closing {
+  justify-content: center;
+  padding-block: 1.5rem;
+}

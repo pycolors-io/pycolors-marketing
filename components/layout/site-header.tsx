@@ -38,12 +38,17 @@ type SiteHeaderProps = Readonly<{
   logo?: React.ReactNode;
   desktopActions?: React.ReactNode;
   mobileActions?: React.ReactNode;
-  secondaryNavigation?: React.ReactNode;
   onMobileMenuOpen?: () => void;
 }>;
 
 // Keep this media query aligned with the header's lg responsive utilities.
 const DESKTOP_NAV_QUERY = "(min-width: 64rem)";
+const [starterLink, ...desktopNavItems] = PRIMARY_NAV_ITEMS;
+const catalogueLinks = PRODUCT_MENU_GROUPS.flatMap(
+  (group) => group.items,
+).filter((item) =>
+  ["/ui/components", "/blocks", "/templates"].includes(item.href),
+);
 const productHrefs = [
   ...PRODUCT_MENU_GROUPS.flatMap((group) => group.items),
   ...PRODUCT_MENU_SECONDARY_ITEMS,
@@ -292,7 +297,6 @@ export function SiteHeader({
   logo = <Logo showSymbol={false} />,
   desktopActions,
   mobileActions,
-  secondaryNavigation,
   onMobileMenuOpen,
 }: SiteHeaderProps) {
   const tSite = useCopy();
@@ -300,13 +304,14 @@ export function SiteHeader({
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [openMenu, setOpenMenu] = React.useState<PrimaryMenu | null>(null);
-  const [scrolled, setScrolled] = React.useState(false);
   const desktopNavRef = React.useRef<HTMLElement>(null);
   const productsButtonRef = React.useRef<HTMLButtonElement>(null);
   const resourcesButtonRef = React.useRef<HTMLButtonElement>(null);
   const mobileButtonRef = React.useRef<HTMLButtonElement>(null);
   const resources = [...RESOURCE_NAV_ITEMS, ...docsLinks].filter(
     (item, index, all) =>
+      item.href !== starterLink.href &&
+      item.href !== "/demo" &&
       !MOBILE_BROWSE_NAV_ITEMS.some((browse) => browse.href === item.href) &&
       all.findIndex((candidate) => candidate.href === item.href) === index,
   );
@@ -337,20 +342,14 @@ export function SiteHeader({
       setOpenMenu(null);
       if (
         !media.matches &&
-        desktopNavRef.current?.contains(document.activeElement)
+        desktopNavRef.current?.contains(document.activeElement) &&
+        document.activeElement?.getClientRects().length === 0
       ) {
         mobileButtonRef.current?.focus({ preventScroll: true });
       }
     };
     media.addEventListener("change", onResize);
     return () => media.removeEventListener("change", onResize);
-  }, []);
-
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   function onNavigate(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -363,13 +362,9 @@ export function SiteHeader({
   return (
     <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <header
-        data-menu-open={openMenu !== null ? "true" : undefined}
         className={cn(
           styles.header,
           "site-frame fixed inset-x-0 top-0 z-50 border-b border-(--site-frame-line) transition-colors duration-200 motion-reduce:transition-none",
-          scrolled
-            ? "bg-background/88 backdrop-blur-xl"
-            : "bg-background/78 backdrop-blur-md",
         )}
       >
         <div className="relative z-10">
@@ -395,12 +390,54 @@ export function SiteHeader({
               <nav
                 ref={desktopNavRef}
                 aria-label={tSite("Primary")}
-                className={cn(
-                  styles.primaryNavigation,
-                  "hidden flex-1 items-center lg:flex",
-                )}
+                className={cn(styles.primaryNavigation, "flex items-center")}
               >
-                {PRIMARY_NAV_ITEMS.map((item) =>
+                <Link
+                  href={starterLink.href}
+                  onClick={onNavigate}
+                  aria-label={tSite(starterLink.label)}
+                  aria-current={
+                    pathname === starterLink.href && openMenu !== "products"
+                      ? "page"
+                      : undefined
+                  }
+                  data-active={
+                    activePrimaryHref === starterLink.href || undefined
+                  }
+                  className={cn(
+                    styles.primaryLink,
+                    styles.starterLink,
+                    focusRing,
+                  )}
+                >
+                  <span className={styles.fullStarterLabel}>
+                    {tSite(starterLink.label)}
+                  </span>
+                  <span className={styles.shortStarterLabel}>SaaS</span>
+                </Link>
+                <div
+                  role="group"
+                  aria-label={tSite("Products")}
+                  className={styles.catalogueLinks}
+                >
+                  {catalogueLinks.map(({ href, label }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      prefetch={false}
+                      onClick={onNavigate}
+                      aria-current={
+                        pathname === href && openMenu !== "products"
+                          ? "page"
+                          : undefined
+                      }
+                      className={cn(styles.primaryLink, focusRing)}
+                    >
+                      {tSite(label)}
+                    </Link>
+                  ))}
+                </div>
+                {desktopNavItems.map((item) =>
                   "href" in item ? (
                     <Link
                       key={item.href}
@@ -497,7 +534,7 @@ export function SiteHeader({
                     size="default"
                     className="site-primary-action rounded-md font-medium"
                   >
-                    <Link href="/starters">{tSite("Choose a starter")}</Link>
+                    <Link href="/demo">{tSite("Explore the demos")}</Link>
                   </Button>
                 </div>
                 <div className="flex items-center gap-2 lg:hidden">
@@ -526,7 +563,6 @@ export function SiteHeader({
             </div>
           </Container>
         </div>
-        {tSite(secondaryNavigation)}
       </header>
       <div
         className={styles.pageBackdrop}
@@ -558,6 +594,14 @@ export function SiteHeader({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
           <nav aria-label={tSite("Products")}>
+            <Link
+              href={starterLink.href}
+              onClick={onNavigate}
+              aria-current={pathname === starterLink.href ? "page" : undefined}
+              className={cn(styles.secondaryLink, "mb-3", focusRing)}
+            >
+              {tSite(starterLink.label)}
+            </Link>
             <ProductGroups
               activeHref={activeMobileHref}
               onNavigate={onNavigate}
@@ -592,8 +636,12 @@ export function SiteHeader({
             asChild
             className="site-primary-action h-auto w-full whitespace-normal rounded-md text-center"
           >
-            <Link href="/starters" onClick={onNavigate}>
-              {tSite("Choose a starter")}
+            <Link
+              href="/demo"
+              onClick={onNavigate}
+              aria-current={pathname === "/demo" ? "page" : undefined}
+            >
+              {tSite("Explore the demos")}
             </Link>
           </Button>
         </div>

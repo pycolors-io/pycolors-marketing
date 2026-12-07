@@ -1,9 +1,13 @@
-import { ArrowRight, Database, Monitor, Smartphone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import styles from "./starter-mobile.module.css";
+import {
+  getStarterArchitectureLayers,
+  StarterArchitectureMap,
+} from "./starter-architecture-map";
 
 /** Describe the delivered source, including the Mobile backend's smaller scope. */
 export function StarterTechnologyStack({
@@ -11,36 +15,30 @@ export function StarterTechnologyStack({
 }: Readonly<{ productSlug: "starter-pro-mobile" | "starter-pro-fullstack" }>) {
   const tSite = useCopy();
   const fullstack = productSlug === "starter-pro-fullstack";
+  const { web, native, backend } = getStarterArchitectureLayers(fullstack);
   const layers = [
     ...(fullstack
       ? [
           {
-            id: "web" as const,
-            label: "Web application",
-            title: "Next.js + React",
+            ...web,
             description:
               "Build your browser experience with the App Router, shared components and a responsive interface.",
             technologies: ["TypeScript", "Tailwind CSS", "PyColors UI"],
             href: "/docs/starter-pro/architecture",
             action: "Explore the Web architecture",
-            icon: Monitor,
           },
         ]
       : []),
     {
-      id: "native" as const,
-      label: "Native application",
-      title: "React Native + Expo",
+      ...native,
       description:
         "Build iOS and Android screens with native navigation and secure session storage.",
       technologies: ["TypeScript", "Expo Router", "Expo SecureStore"],
       href: "/docs/starter-pro/mobile#native-source",
       action: "Explore the native architecture",
-      icon: Smartphone,
     },
     {
-      id: "backend" as const,
-      label: fullstack ? "Shared backend" : "Included backend",
+      ...backend,
       title: "Next.js + PostgreSQL",
       description: fullstack
         ? "Connect Web and Mobile to one API, with the same accounts and data."
@@ -48,12 +46,13 @@ export function StarterTechnologyStack({
       technologies: ["Better Auth", "oRPC", "Prisma"],
       href: "/docs/starter-pro/backend#architecture",
       action: "Explore the backend architecture",
-      icon: Database,
     },
   ];
 
   return (
     <MarketingSectionShell
+      data-mono-band
+      data-signature-band
       id="technology"
       width="full"
       aria-labelledby="technology-title"
@@ -68,6 +67,11 @@ export function StarterTechnologyStack({
             ? "Next.js for the Web. React Native and Expo for iOS and Android. One backend connects them."
             : "React Native and Expo for your app. A compatible backend for authentication, data and email.",
         )}
+      />
+      <StarterArchitectureMap
+        fullstack={fullstack}
+        labelledBy="technology-title"
+        linkToLayer
       />
       <div className={styles.technologyGrid} data-layers={layers.length}>
         {layers.map((layer, index) => (
@@ -92,7 +96,9 @@ export function StarterTechnologyStack({
               </span>
             </div>
             <div>
-              <h3 id={`technology-${layer.id}-title`}>{layer.title}</h3>
+              <h3 id={`technology-${layer.id}-title`} tabIndex={-1}>
+                {layer.title}
+              </h3>
             </div>
             <p className={styles.technologyDescription}>
               {tSite(layer.description)}

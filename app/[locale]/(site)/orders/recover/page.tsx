@@ -50,7 +50,12 @@ export default function RecoverOrderPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={styles.page}
+    >
       <Container className="marketing-page-intro pb-16 pt-24 sm:pb-24 sm:pt-28">
         <Link href="/orders/support" className={styles.backLink}>
           <ArrowLeft className="size-3.5" aria-hidden="true" />

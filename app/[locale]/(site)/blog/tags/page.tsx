@@ -1,28 +1,18 @@
-import resourceStyles from "@/components/marketing/resource-editorial.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Hash, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Hash } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 
 import { getAllTags, getPostsByTag, normalizeTaxonomy } from "@/lib/blog/utils";
 
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import {
-  MarketingPill,
-  MarketingPillList,
-} from "@/components/marketing/pill-list";
-import {
-  MarketingActionGroup,
-  MarketingLinkButton,
-} from "@/components/marketing/cta-panel";
-import { MarketingFeatureCard } from "@/components/marketing/feature-card";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import blog from "../blog-framed.module.css";
+import { Card, cn } from "@pycolors/ui";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Engineering Topics",
@@ -58,130 +48,108 @@ export default function BlogTagsPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={resourceStyles.page}
+      className={cn(frame.page, frame.medium)}
       data-resource-page="blog-taxonomy"
     >
-      <Container className="pb-16 sm:pb-20">
-        <div className="relative min-w-0">
-          <div
-            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
-            data-graphite-intro
-            data-hero-surface="diffuse"
-          >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
             <Breadcrumb
+              className={frame.breadcrumb}
               items={[
                 { label: "Home", href: "/" },
                 { label: "Blog", href: "/blog" },
                 { label: "Tags", href: "/blog/tags" },
               ]}
             />
-
-            <PageHero
-              variant="compact"
-              maxWidth="5xl"
-              className={resourceStyles.hero}
-              align="center"
-              badges={[
-                {
-                  label: tSite("Tags"),
-                  variant: "secondary",
-                  icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-                { label: tSite("Topic navigation"), variant: "outline" },
-                {
-                  label: tSite("Developer knowledge"),
-                  variant: "outline",
-                  icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-              ]}
-              title={tSite("Explore blog topics")}
-              titleAccent={tSite("blog topics")}
-              titleTone="teal"
-              subtitle={tSite("across SaaS, engineering, and product design.")}
-              description={tSite(
+            <p className={frame.eyebrow}>
+              <Hash className="size-3.5" aria-hidden="true" />
+              {tSite("Tags")}
+            </p>
+            <h1 className={cn(frame.heroTitle, blog.heroTitle)}>
+              {tSite("Explore blog topics")}
+              <span className={blog.heroSubtitle}>
+                {tSite("across SaaS, engineering, and product design.")}
+              </span>
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
                 "Tags help you explore specific technical ideas across multiple articles — from Next.js architecture and SaaS billing to UI systems, developer experience, and product strategy.",
               )}
-              actions={
-                <MarketingActionGroup align="center">
-                  <MarketingLinkButton>
-                    <Link href="/blog">
-                      <ArrowLeft className="size-4" aria-hidden="true" />
-                      {tSite("Back to Blog")}
-                    </Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/guides">{tSite("Browse Guides")}</Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/starters/free">{tSite("Starter Free")}</Link>
-                  </MarketingLinkButton>
-                </MarketingActionGroup>
-              }
-              extra={
-                <MarketingPillList align="center">
-                  <MarketingPill>{tSite("SaaS")}</MarketingPill>
-                  <MarketingPill>{tSite("Next.js")}</MarketingPill>
-                  <MarketingPill>{tSite("Product UX")}</MarketingPill>
-                  <MarketingPill>{tSite("Design Systems")}</MarketingPill>
-                  <MarketingPill>{tSite("Architecture")}</MarketingPill>
-                </MarketingPillList>
-              }
-            />
-          </div>
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
+                <Link href="/blog">
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  {tSite("Back to Blog")}
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/guides">{tSite("Browse Guides")}</Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/starters/free">{tSite("Starter Free")}</Link>
+              </MarketingLinkButton>
+            </div>
+            <ul className={blog.topicList}>
+              <li>{tSite("SaaS")}</li>
+              <li>{tSite("Next.js")}</li>
+              <li>{tSite("Product UX")}</li>
+              <li>{tSite("Design Systems")}</li>
+              <li>{tSite("Architecture")}</li>
+            </ul>
+          </header>
 
-          <MarketingSectionShell
-            data-graphite-panel="surface"
-            spacing="compact"
-            aria-labelledby="tags-heading"
-          >
-            <MarketingSectionHeader
-              className={resourceStyles.heading}
-              align="center"
-              titleId="tags-heading"
-              title={tSite("All tags")}
-              description={tSite(
-                "Each tag groups articles connected to the same implementation topic, product concern, or engineering pattern.",
-              )}
-            />
+          <section className={frame.band} aria-labelledby="tags-heading">
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={blog.bandHeader}>
+              <div>
+                <h2 id="tags-heading">{tSite("All tags")}</h2>
+                <p>
+                  {tSite(
+                    "Each tag groups articles connected to the same implementation topic, product concern, or engineering pattern.",
+                  )}
+                </p>
+              </div>
+            </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tags.map((tag) => {
-                const posts = getPostsByTag(tag, tSite.locale);
+            {tags.length > 0 ? (
+              <div className={blog.cells}>
+                <div className={blog.cellGrid}>
+                  {tags.map((tag) => {
+                    const posts = getPostsByTag(tag, tSite.locale);
 
-                return (
-                  <MarketingFeatureCard
-                    className={resourceStyles.panel}
-                    key={tag}
-                    title={<>#{tSite(tag)}</>}
-                    meta={
-                      <MarketingPillList>
-                        <MarketingPill>
+                    return (
+                      <Card key={tag} className={blog.cell}>
+                        <h3>#{tSite(tag)}</h3>
+                        <p className={frame.cellText}>
+                          {tSite("Articles connected to the ")}
+                          {tSite(tag)}{" "}
+                          {tSite(
+                            " topic and adjacent implementation decisions across SaaS, frontend architecture, and product engineering.",
+                          )}
+                        </p>
+                        <p className={blog.count}>
                           {tSite(posts.length)} {tSite(" article")}
                           {tSite(posts.length > 1 ? "s" : "")}
-                        </MarketingPill>
-                      </MarketingPillList>
-                    }
-                    description={
-                      <>
-                        {tSite("Articles connected to the ")}
-                        {tSite(tag)}{" "}
-                        {tSite(
-                          " topic and adjacent implementation decisions across SaaS, frontend architecture, and product engineering.",
-                        )}
-                      </>
-                    }
-                    action={
-                      <MarketingLinkButton variant="outline">
-                        <Link href={`/blog/tags/${normalizeTaxonomy(tag)}`}>
+                        </p>
+                        <Link
+                          href={`/blog/tags/${normalizeTaxonomy(tag)}`}
+                          className={frame.textLink}
+                        >
                           {tSite("View tag")}
+                          <ArrowRight
+                            className="size-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
                         </Link>
-                      </MarketingLinkButton>
-                    }
-                  />
-                );
-              })}
-            </div>
-          </MarketingSectionShell>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </section>
         </div>
       </Container>
     </main>

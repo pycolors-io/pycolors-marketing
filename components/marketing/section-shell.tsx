@@ -8,12 +8,18 @@ export type MarketingSectionSpacing = "compact" | "default";
 export type MarketingSectionShellProps = Readonly<{
   children: React.ReactNode;
   id?: string;
+  /** Allow an in-page link to move keyboard focus to the start of this section. */
+  tabIndex?: -1;
   width?: MarketingSectionWidth;
   spacing?: MarketingSectionSpacing;
   /** A textured full-width transition for major marketing sections. */
   divider?: "pattern";
   className?: string;
   "data-graphite-panel"?: boolean | "surface" | "inset";
+  /** Paint a full-bleed black chapter in the Signature composition. */
+  "data-signature-band"?: true;
+  /** Paint a full-width gray chapter in light Monochrome. */
+  "data-mono-band"?: true;
   /** Points at the id of the section heading rendered by the caller. */
   "aria-labelledby"?: string;
   "aria-label"?: string;

@@ -3,9 +3,9 @@ import { getCopy } from "@/lib/i18n/server-copy";
 import { Link } from "@/lib/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Hash, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Hash } from "lucide-react";
 
-import { EmptyState } from "@pycolors/ui";
+import { EmptyState, cn } from "@pycolors/ui";
 
 import { Container } from "@/components/container";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
@@ -13,20 +13,9 @@ import { BlogList } from "@/components/blog/blog-list";
 
 import { getAllTags, getPostsByTag, normalizeTaxonomy } from "@/lib/blog/utils";
 
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import {
-  MarketingPill,
-  MarketingPillList,
-} from "@/components/marketing/pill-list";
-import {
-  MarketingActionGroup,
-  MarketingCtaPanel,
-  MarketingLinkButton,
-} from "@/components/marketing/cta-panel";
-import resourceStyles from "@/components/marketing/resource-editorial.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import blog from "../../blog-framed.module.css";
 
 type PageProps = {
   readonly params: Promise<{
@@ -111,126 +100,108 @@ export default async function BlogTagPage({ params }: PageProps) {
     <main
       id="content"
       tabIndex={-1}
-      className={resourceStyles.page}
+      className={cn(frame.page, frame.medium)}
       data-resource-page="blog-taxonomy"
     >
-      <Container className="pb-16 sm:pb-20">
-        <div className="relative min-w-0">
-          <div
-            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
-            data-graphite-intro
-            data-hero-surface="diffuse"
-          >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
             <Breadcrumb
+              className={frame.breadcrumb}
               items={[
                 { label: "Home", href: "/" },
                 { label: "Blog", href: "/blog" },
                 { label: matchedTag, href: `/blog/tags/${tag}` },
               ]}
             />
-
-            <PageHero
-              variant="compact"
-              maxWidth="5xl"
-              className={resourceStyles.hero}
-              align="center"
-              badges={[
-                {
-                  label: tSite("Tag"),
-                  variant: "secondary",
-                  icon: <Hash className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-                { label: `#${tSite(matchedTag)}`, variant: "outline" },
-                {
-                  label: tSite("Technical writing"),
-                  variant: "outline",
-                  icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-              ]}
-              title={tSite(matchedTag)}
-              subtitle={tSite("tag archive.")}
-              description={tSite(
+            <p className={frame.eyebrow}>
+              <Hash className="size-3.5" aria-hidden="true" />
+              {tSite("Tag")}
+            </p>
+            <h1 className={cn(frame.heroTitle, blog.heroTitle)}>
+              {tSite(matchedTag)}
+              <span className={blog.heroSubtitle}>{tSite("tag archive.")}</span>
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
                 "Explore articles that reference the same implementation topic, framework, or product concept across the PyColors engineering and SaaS product system.",
               )}
-              actions={
-                <MarketingActionGroup align="center">
-                  <MarketingLinkButton>
-                    <Link href="/blog">
-                      <ArrowLeft className="size-4" aria-hidden="true" />
-                      {tSite("Back to Blog")}
-                    </Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/guides">{tSite("Browse Guides")}</Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/starters/free">{tSite("Starter Free")}</Link>
-                  </MarketingLinkButton>
-                </MarketingActionGroup>
-              }
-              extra={
-                <MarketingPillList align="center">
-                  <MarketingPill>{tSite(matchedTag)}</MarketingPill>
-                  <MarketingPill>{tSite("Product-first")}</MarketingPill>
-                  <MarketingPill>{tSite("Technical")}</MarketingPill>
-                  <MarketingPill>{tSite("SaaS")}</MarketingPill>
-                  <MarketingPill>{tSite("Implementation")}</MarketingPill>
-                </MarketingPillList>
-              }
-            />
-          </div>
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
+                <Link href="/blog">
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  {tSite("Back to Blog")}
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/guides">{tSite("Browse Guides")}</Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/starters/free">{tSite("Starter Free")}</Link>
+              </MarketingLinkButton>
+            </div>
+            <ul className={blog.topicList}>
+              <li>{tSite(matchedTag)}</li>
+              <li>{tSite("Product-first")}</li>
+              <li>{tSite("Technical")}</li>
+              <li>{tSite("SaaS")}</li>
+              <li>{tSite("Implementation")}</li>
+            </ul>
+          </header>
 
-          <MarketingSectionShell
-            data-graphite-panel="surface"
-            spacing="compact"
+          <section
+            className={cn(frame.band, frame.ctaBand)}
             aria-labelledby="tag-context-heading"
           >
-            <MarketingCtaPanel
-              className={`${resourceStyles.panel} ${resourceStyles.heading}`}
-              align="center"
-              titleId="tag-context-heading"
-              title={tSite("Why this tag exists")}
-              description={tSite(
-                "Tags help connect related technical ideas across categories, so readers can follow a narrower topic through multiple article angles and implementation contexts.",
-              )}
-              actions={
-                <MarketingActionGroup align="center">
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/guides">{tSite("View Guides")}</Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/upgrade">{tSite("Explore PRO")}</Link>
-                  </MarketingLinkButton>
-                </MarketingActionGroup>
-              }
-            />
-          </MarketingSectionShell>
+            <span className={frame.cross} aria-hidden="true" />
+            <div>
+              <h2 id="tag-context-heading" className={blog.ctaTitle}>
+                {tSite("Why this tag exists")}
+              </h2>
+              <p className={frame.cellText}>
+                {tSite(
+                  "Tags help connect related technical ideas across categories, so readers can follow a narrower topic through multiple article angles and implementation contexts.",
+                )}
+              </p>
+            </div>
+            <div className={frame.ctaActions}>
+              <MarketingLinkButton variant="outline">
+                <Link href="/guides">{tSite("View Guides")}</Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/upgrade">{tSite("Explore PRO")}</Link>
+              </MarketingLinkButton>
+            </div>
+          </section>
 
-          <MarketingSectionShell
-            spacing="compact"
+          <section
+            className={frame.band}
             aria-labelledby="tag-articles-heading"
           >
-            <MarketingSectionHeader
-              className={resourceStyles.heading}
-              align="center"
-              titleId="tag-articles-heading"
-              title={tSite("Articles with this tag")}
-              description={tSite(
-                "A narrower set of articles linked by the same technical topic.",
-              )}
-              action={
-                <MarketingLinkButton variant="outline">
-                  <Link href="/blog">{tSite("All articles")}</Link>
-                </MarketingLinkButton>
-              }
-            />
+            <div className={blog.bandHeader}>
+              <div>
+                <h2 id="tag-articles-heading">
+                  {tSite("Articles with this tag")}
+                </h2>
+                <p>
+                  {tSite(
+                    "A narrower set of articles linked by the same technical topic.",
+                  )}
+                </p>
+              </div>
+              <Link href="/blog" className={frame.textLink}>
+                {tSite("All articles")}
+                <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
 
             {posts.length > 0 ? (
-              <BlogList posts={posts} />
+              <div className={blog.cells}>
+                <BlogList posts={posts} />
+              </div>
             ) : (
-              <div
-                className={`${resourceStyles.panel} rounded-[5px] border border-border-subtle p-10`}
-              >
+              <div className={blog.empty}>
                 <EmptyState
                   title={tSite("No posts yet")}
                   description={tSite(
@@ -239,7 +210,7 @@ export default async function BlogTagPage({ params }: PageProps) {
                 />
               </div>
             )}
-          </MarketingSectionShell>
+          </section>
         </div>
       </Container>
     </main>

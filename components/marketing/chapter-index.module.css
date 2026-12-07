@@ -1,0 +1,78 @@
+.layout,
+.chapters {
+  display: contents;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .layout {
+    & .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+      padding: 0.375rem 0;
+      border-block: 1px solid var(--border);
+      border-inline: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    & .navigation a {
+      padding-inline: 0.25rem;
+      min-height: 2.75rem;
+    }
+
+    & .chapters > section[id] {
+      scroll-margin-block-start: calc(var(--site-header-height) + 1.25rem);
+    }
+  }
+}
+
+@media screen and (min-width: 72rem) {
+  :global(html[data-marketing-style="mono"]) .layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.55fr) minmax(0, 2.45fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+    border-block-start: 1px solid var(--border);
+
+    & .navigation {
+      position: sticky;
+      inset-block-start: calc(var(--site-header-height) + 1rem);
+      flex-direction: column;
+      gap: 0;
+      margin-block: 1.25rem;
+      padding: 0;
+      border: 0;
+    }
+
+    & .navigation a {
+      border-block-end: 1px solid var(--border);
+      border-radius: 0;
+      text-align: start;
+    }
+
+    & .chapters {
+      /* Keep chapter backgrounds within the reading column beside the index. */
+      --mono-band-outset: 0.875rem;
+      display: block;
+      min-width: 0;
+      padding-inline-start: clamp(1.25rem, 2vw, 2rem);
+      border-inline-start: 1px solid var(--border);
+    }
+
+    & .chapters > section {
+      --site-pattern-height: 0px;
+      padding-block: clamp(1.5rem, 3vw, 3rem);
+      border-image: none;
+    }
+
+    & .chapters > section + section {
+      border-block-start: 1px solid var(--border);
+    }
+
+    & .chapters > section::before,
+    & .chapters > section::after {
+      content: none;
+    }
+  }
+}

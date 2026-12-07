@@ -377,7 +377,12 @@
   color: #fff;
 }
 @media (forced-colors: none) {
-  :global(html[data-site-palette="graphite"]:not(.dark))
+  :global(
+      html[data-site-palette="graphite"]:is(
+          :not(.dark),
+          [data-marketing-style="mono"]
+        )
+    )
     .page
     :is(
       .brief,

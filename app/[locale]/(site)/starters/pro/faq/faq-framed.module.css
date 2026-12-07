@@ -1,0 +1,72 @@
+/* Starter Pro FAQ specifics; layout primitives live in framed-page.module.css. */
+.heroTitle {
+  margin-top: 1.25rem;
+  max-width: 14ch;
+}
+
+.explorer {
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+}
+
+.explorer fieldset {
+  border-radius: 5px;
+}
+
+.nextSteps {
+  padding-top: clamp(3rem, 8vw, 5.5rem);
+}
+
+.nextTitle {
+  padding-inline: var(--frame-pad);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.stepGrid {
+  display: grid;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--frame-line);
+}
+
+.step {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem var(--frame-pad) 2.5rem;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.step:last-child {
+  border-bottom: 0;
+}
+
+.step h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.step > p {
+  flex: 1;
+}
+
+.step > a {
+  align-self: flex-start;
+}
+
+@media (min-width: 48rem) {
+  .stepGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step {
+    border-bottom: 0;
+  }
+
+  .step:not(:last-child) {
+    border-right: 1px solid var(--frame-line);
+  }
+}

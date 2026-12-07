@@ -23,7 +23,8 @@
 }
 
 .page[data-pro-editorial][data-starter-product] [data-pro-hero] {
-  padding-block: var(--site-breadcrumb-gap) clamp(3.5rem, 6vw, 6rem);
+  /* Same breadcrumb gap as every page, measured below the sticky product bar. */
+  padding-block: var(--site-breadcrumb-top) clamp(3.5rem, 6vw, 6rem);
   background: transparent;
   box-shadow: none;
 }
@@ -112,24 +113,14 @@
 .page[data-pro-editorial][data-starter-product] [data-pro-hero-window] {
   width: 100%;
   margin: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  background: var(--background);
-  box-shadow: 0 24px 64px color-mix(in srgb, var(--foreground) 10%, transparent);
-  backdrop-filter: none;
-}
-.page[data-pro-editorial][data-starter-product] [data-pro-hero-chrome] {
-  min-height: 2.75rem;
-  padding: 0.75rem 1.25rem;
-  background: var(--background);
-  backdrop-filter: none;
+  min-width: 0;
 }
 .page[data-pro-editorial][data-starter-product] [data-pro-hero-caption] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 2rem;
-  padding: 1rem clamp(1.125rem, 2.5vw, 2rem);
+  padding: 1rem 0.125rem;
   font-size: 0.75rem;
   line-height: 1.8;
 }
@@ -150,7 +141,7 @@
   margin: 1rem 0 0;
   padding: 1rem 1.25rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   box-shadow: none;
 }
@@ -225,7 +216,7 @@
   --starter-pro-action-hover: var(--foreground);
   margin-bottom: 1.5rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
+  border-radius: var(--marketing-feature-radius);
   background: var(--pro-offer-background);
   color: var(--foreground);
   box-shadow: none;
@@ -250,7 +241,7 @@
   gap: 0.75rem;
   padding: clamp(1.25rem, 2.5vw, 2rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
+  border-radius: var(--marketing-card-radius);
   background: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 .page[data-pro-editorial][data-starter-product] [data-pro-offer-footer] {
@@ -296,7 +287,7 @@
 .page[data-pro-editorial][data-starter-product] [data-pro-delivery-path] {
   padding: clamp(1.5rem, 3.5vw, 3rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
+  border-radius: var(--marketing-panel-radius);
   background: var(--background);
 }
 .page[data-pro-editorial][data-starter-product] [data-pro-delivery-path] h3 {
@@ -307,8 +298,9 @@
 }
 .page[data-pro-editorial][data-starter-product] [data-pro-delivery-path] > ol {
   display: grid;
-  gap: 1.5rem;
-  margin-block: 1.75rem;
+  gap: 0;
+  margin-block: 1.25rem;
+  border-block-start: 1px solid var(--border-subtle);
 }
 .page[data-pro-editorial][data-starter-product]
   [data-pro-delivery-path]
@@ -320,6 +312,14 @@
   > ol
   > li {
   margin: 0;
+  padding-block: 1rem;
+}
+.page[data-pro-editorial][data-starter-product]
+  [data-pro-delivery-path]
+  > ol
+  > li
+  + li {
+  border-block-start: 1px solid var(--border-subtle);
 }
 .page[data-pro-editorial][data-starter-product]
   [data-pro-delivery-path]
@@ -333,11 +333,20 @@
   padding: 0;
   background: transparent;
 }
+@media screen {
+  :global(html[data-marketing-style="mono"])
+    .page
+    [data-pro-delivery-panel]
+    > :has(> [data-pro-delivery-grid])
+    + div {
+    border-block-start: 0;
+  }
+}
 .page[data-pro-editorial][data-starter-product]
   [data-pro-delivery-card][data-card-tone] {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   box-shadow: none;
 }
@@ -379,7 +388,7 @@
   min-width: 0;
   padding: clamp(1.5rem, 3.5vw, 3rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
+  border-radius: var(--marketing-panel-radius);
   background: var(--background);
   color: var(--foreground);
   box-shadow: none;
@@ -451,7 +460,7 @@
   gap: 1.5rem 1rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border: 1px solid var(--border-subtle);
-  border-radius: 1.75rem;
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
   box-shadow: none;
 }
@@ -493,7 +502,7 @@
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 2rem;
+  border-radius: var(--marketing-feature-radius);
   background: var(--pro-offer-background);
   color: var(--foreground);
   box-shadow: none;
@@ -563,6 +572,26 @@
     [data-pro-delivery-path]
     > ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page[data-pro-editorial][data-starter-product]
+    [data-pro-delivery-path]
+    > ol
+    > li {
+    padding-inline: 1rem;
+  }
+  .page[data-pro-editorial][data-starter-product]
+    [data-pro-delivery-path]
+    > ol
+    > li:first-child {
+    padding-inline-start: 0;
+  }
+  .page[data-pro-editorial][data-starter-product]
+    [data-pro-delivery-path]
+    > ol
+    > li
+    + li {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-subtle);
   }
   .page[data-pro-editorial][data-starter-product] [data-pro-delivery-grid] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -638,7 +667,6 @@
 }
 @keyframes pro-window-enter {
   from {
-    opacity: 0.85;
     transform: translateY(2rem) scale(0.97);
   }
   to {
@@ -684,12 +712,7 @@
     :is([data-pro-hero-atmosphere], [data-pro-hero-artwork]) {
     display: none;
   }
-  .page[data-pro-editorial][data-starter-product]
-    :is(
-      [data-pro-hero-window],
-      [data-pro-hero-chrome],
-      [data-pro-connections]
-    ) {
+  .page[data-pro-editorial][data-starter-product] [data-pro-connections] {
     border-color: CanvasText;
     background: Canvas;
     box-shadow: none;
@@ -712,5 +735,112 @@
     border-color: ButtonText;
     background: ButtonFace;
     color: ButtonText;
+  }
+}
+
+:global(html[data-marketing-style="signature"])
+  .page[data-pro-editorial][data-starter-product]
+  [data-pro-offer-intro] {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+
+  & > :is(div, p) {
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media (min-width: 48rem) {
+  :global(html[data-marketing-style])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    & [data-pro-offer-intro] {
+      grid-area: intro;
+    }
+    & [data-pro-offer-details] {
+      grid-area: details;
+    }
+    & [data-pro-offer-actions] {
+      grid-area: actions;
+    }
+  }
+  :global(html[data-marketing-style="studio"])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "intro details actions";
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+
+    & [data-pro-offer-details] {
+      border-block: 0;
+    }
+    & [data-pro-offer-actions] {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+  }
+  :global(html[data-marketing-style="mono"])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "intro details" "actions details";
+    align-items: start;
+
+    & [data-pro-offer-details] {
+      align-self: stretch;
+      padding: 1rem 0 1rem clamp(1.25rem, 3vw, 2.5rem);
+      border: 0;
+      border-inline-start: 1px solid var(--border-subtle);
+    }
+  }
+  :global(html[data-marketing-style="signature"])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "intro intro" "details actions";
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    max-width: 60rem;
+    margin-inline: auto;
+
+    & [data-pro-offer-details] {
+      padding: 0;
+      border: 0;
+    }
+  }
+  :global(html[data-marketing-style="horizon"])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "intro details" "intro actions";
+    align-items: start;
+
+    & [data-pro-offer-intro] {
+      max-width: 27rem;
+      align-self: center;
+    }
+    & [data-pro-offer-details] {
+      padding: 0;
+      border: 0;
+    }
+  }
+  :global(html[data-marketing-style="azur"])
+    .page[data-pro-editorial][data-starter-product]
+    [data-pro-offer-body] {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: "intro actions" "details actions";
+    align-items: start;
+
+    & [data-pro-offer-details] {
+      padding: 1rem 0 0;
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+    & [data-pro-offer-actions] {
+      align-self: stretch;
+    }
   }
 }

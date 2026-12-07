@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
+  ArrowUp,
   ChevronDown,
   LayoutGrid,
   Search,
@@ -12,6 +13,7 @@ import {
 import { SiteButton } from "@/components/site-button";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
+import familyStyles from "../ui-directory.module.css";
 import styles from "./components.module.css";
 
 type ComponentGroup = {
@@ -92,6 +94,7 @@ export function ComponentBrowser({ groups }: { groups: ComponentGroup[] }) {
   return (
     <section
       data-graphite-panel="surface"
+      data-mono-accent="ui"
       id="component-catalog"
       tabIndex={-1}
       aria-label={t("UI Components")}
@@ -137,17 +140,17 @@ export function ComponentBrowser({ groups }: { groups: ComponentGroup[] }) {
             <button
               key={item.id}
               type="button"
-              aria-label={item.title}
+              className={familyStyles.familyColor}
+              data-family={item.id}
               aria-pressed={category === item.id}
               aria-controls="component-results"
-              aria-describedby={`filter-count-${item.id || "all"}`}
               onClick={() => chooseCategory(item.id)}
             >
               {item.icon} <span>{item.title}</span>{" "}
               <span aria-hidden="true" className={styles.filterCount}>
                 {item.count}
               </span>
-              <span id={`filter-count-${item.id || "all"}`} className="sr-only">
+              <span className="sr-only">
                 {t(
                   item.count === 1 ? "{count} component" : "{count} components",
                   {
@@ -184,22 +187,30 @@ export function ComponentBrowser({ groups }: { groups: ComponentGroup[] }) {
           <section
             key={group.id}
             data-family={group.id}
-            className={styles.group}
+            className={`${styles.group} ${familyStyles.familyColor}`}
             aria-labelledby={group.id}
           >
             <header className={styles.groupHeader}>
               <span className={styles.groupIcon}>{group.icon}</span>
               <div>
-                <h2 id={group.id}>{group.title}</h2>
+                <h2 id={group.id} tabIndex={-1}>
+                  {group.title}
+                </h2>
                 <p>{group.description}</p>
               </div>
+              <a href="#component-catalog" className={styles.filtersReturn}>
+                {t("Search components")}{" "}
+                <ArrowUp size={13} aria-hidden="true" />
+              </a>
             </header>
             <ul className={styles.grid}>
               {group.entries.map(({ slug, title, specimen }) => (
                 <li key={slug} className={styles.card}>
-                  <div className={styles.stage}>{specimen}</div>
+                  <div className={`${styles.stage} pycolors-product-preview`}>
+                    {specimen}
+                  </div>
                   <h3>
-                    <Link href={`/docs/ui/${slug}`}>
+                    <Link href={`/docs/ui/${slug}`} data-mono-product-link>
                       {title}
                       <span className={styles.docLink} aria-hidden="true">
                         {t("Docs")}

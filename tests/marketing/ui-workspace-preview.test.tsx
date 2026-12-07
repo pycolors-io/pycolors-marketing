@@ -13,6 +13,24 @@ import fr from "@/messages/fr.json";
 import { UiWorkspacePreview } from "@/components/marketing/ui-workspace-preview";
 import { createThemeBuilderState } from "@/components/theme-builder/theme-builder-state";
 
+it("keeps the chart palette in sync with the preview controls", () => {
+  const { modes } = createThemeBuilderState().generatedTheme;
+  const preview = (mode: "light" | "dark") => (
+    <UiWorkspacePreview mode={mode} theme={modes[mode]} modeControl={null}>
+      {null}
+    </UiWorkspacePreview>
+  );
+  const { rerender } = render(preview("light"));
+  const workspace = screen.getByRole("region", { name: "Your theme in use" });
+  expect(workspace).toHaveAttribute("data-preview-accent", "graphite");
+  fireEvent.click(screen.getByRole("radio", { name: "Violet" }));
+  rerender(preview("dark"));
+  expect(workspace).toHaveAttribute("data-preview-accent", "violet");
+  expect(workspace).toHaveAttribute("data-theme-builder-components", "dark");
+  fireEvent.click(screen.getByRole("radio", { name: "Graphite" }));
+  expect(workspace).toHaveAttribute("data-preview-accent", "graphite");
+});
+
 it("keeps the release checklist, progress and activity in sync through a workspace reset", () => {
   vi.stubGlobal(
     "ResizeObserver",

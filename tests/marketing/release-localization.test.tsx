@@ -93,6 +93,21 @@ describe("Marketing v1.35.0 localized release contract", () => {
     localeState.value = "fr";
     render(<ChangelogPage />);
     const localizedHistory = releaseHistory();
+    for (const [id, title] of [
+      [
+        "release-v1-27-0",
+        "Une navigation plus claire pour explorer les produits",
+      ],
+      [
+        "release-v1-1-2-pycolors-ui",
+        "Améliorations de l’accessibilité de @pycolors/ui",
+      ],
+      ["release-v1-0-0", "Les fondations de PyColors UI"],
+    ] as const) {
+      expect(
+        screen.getByRole("heading", { name: title }).closest("article"),
+      ).toHaveAttribute("id", id);
+    }
     expect(localizedHistory.map(({ id, date }) => ({ id, date }))).toEqual(
       history.map(({ id, date }) => ({ id, date })),
     );

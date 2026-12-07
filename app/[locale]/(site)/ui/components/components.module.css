@@ -3,6 +3,9 @@
   background: var(--background);
   color: var(--foreground);
 }
+.filtersReturn {
+  display: none;
+}
 
 .intro {
   display: grid;
@@ -25,6 +28,9 @@
 .catalogFacts dt {
   color: var(--muted-foreground);
   font-size: 0.75rem;
+}
+.packageFact {
+  display: none;
 }
 .stack,
 .updated {
@@ -149,7 +155,7 @@
 .codeSample {
   margin-top: 1rem;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
+  border-radius: var(--marketing-card-radius, 0.625rem);
   background: var(--surface);
 }
 .codeSample figcaption,
@@ -186,7 +192,7 @@
   min-width: 0;
   margin-top: clamp(2.5rem, 5vw, 5rem);
   border: 1px solid var(--border);
-  border-radius: 0.875rem;
+  border-radius: var(--marketing-card-radius, 0.625rem);
   background: var(--background);
   scroll-margin-block-start: calc(var(--site-header-height, 3.5rem) + 1rem);
 }
@@ -431,7 +437,7 @@
   flex-direction: column;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 0.85rem;
+  border-radius: var(--marketing-card-radius, 0.625rem);
   background: var(--background);
 }
 .stage {
@@ -448,11 +454,7 @@
   border-radius: inherit;
   border-end-end-radius: 0;
   border-end-start-radius: 0;
-  background: linear-gradient(
-    145deg,
-    var(--surface),
-    color-mix(in srgb, var(--surface-muted) 96%, var(--stage-tone))
-  );
+  background: var(--surface-muted);
 }
 .stage::before {
   position: absolute;
@@ -465,7 +467,6 @@
     transparent 0.85px
   );
   background-size: 0.45rem 0.45rem;
-  mask-image: linear-gradient(145deg, transparent 58%, black);
   content: "";
 }
 .stage > * {
@@ -479,14 +480,17 @@
   max-height: 10rem;
 }
 .card > h3 {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: var(--card);
 }
 .card > h3 a {
   justify-content: space-between;
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0.6rem 0.9rem;
-  border-radius: 0 0 0.8rem 0.8rem;
+  border-radius: inherit;
   font-size: 0.9rem;
   font-weight: 580;
   letter-spacing: -0.012em;
@@ -697,5 +701,358 @@
   }
   .select svg {
     display: none;
+  }
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+      border: 0;
+    }
+
+    & .catalogFacts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 1.5rem;
+      row-gap: 0.3rem;
+      padding: 0.625rem 0;
+      border: 0;
+      border-block: 1px solid var(--mono-line);
+    }
+
+    & .catalogFacts > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    & .stack {
+      margin: 0;
+    }
+
+    & .stack li {
+      padding: 0;
+      border: 0;
+    }
+
+    & .browser {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(1.25rem, 2.5vw, 2.5rem);
+      padding-block-start: 0;
+    }
+
+    & .tools {
+      position: static;
+      padding: 0.875rem 0 0.625rem;
+      border: 0;
+      border-block-end: 1px solid var(--mono-line);
+    }
+
+    & .tools :is(input, select) {
+      border-radius: var(--marketing-card-radius);
+    }
+
+    & :is(.count, .filterCount, .packageFact code) {
+      font-family: var(--font-mono), ui-monospace, monospace;
+    }
+
+    & .grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    }
+
+    & .card {
+      border: 1px solid var(--mono-line);
+      border-radius: 0.75rem;
+    }
+
+    & .card:focus-within {
+      border-color: var(--mono-accent, var(--mono-muted));
+    }
+
+    & .card > h3 a {
+      min-height: 2.75rem;
+      padding-inline: clamp(0.75rem, 1.2vw, 1.125rem);
+    }
+
+    & .card > h3 a:focus-visible {
+      outline-offset: -2px;
+    }
+
+    & .stage {
+      border-radius: 0.75rem 0.75rem 0 0;
+      background: var(--mono-panel);
+    }
+
+    & .stage::before {
+      content: none;
+    }
+
+    & .groupIcon {
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 0;
+      background: transparent;
+      color: var(--family-accent);
+    }
+
+    & .groupHeader {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    & .groupHeader h2 {
+      scroll-margin-block-start: calc(
+        var(--site-header-height, 3.5rem) + 1.5rem
+      );
+    }
+
+    & .groupHeader h2:focus-visible,
+    & .filtersReturn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 3px;
+    }
+
+    & .filtersReturn {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--muted-foreground);
+      font-size: 0.75rem;
+    }
+    & .filtersReturn:hover {
+      color: var(--foreground);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (min-width: 64rem) {
+      & :is([data-family="ai-interfaces"], [data-family="data-display"]) .grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+      }
+
+      &
+        :is([data-family="ai-interfaces"], [data-family="data-display"])
+        .stage
+        > :is(div, form, ol):not([role="tablist"]) {
+        width: min(100%, 28rem);
+      }
+    }
+
+    @media (max-width: 39.999rem) {
+      & .intro {
+        gap: 0.75rem;
+        padding-block-start: 0.875rem;
+      }
+
+      & .links {
+        flex-wrap: nowrap;
+        gap: 0.85rem;
+        overflow-x: auto;
+        padding: 0.2rem;
+        scroll-padding-inline: 0.2rem;
+        scrollbar-width: thin;
+      }
+
+      & .links a {
+        flex-shrink: 0;
+      }
+
+      & .catalogFacts {
+        gap: 0.2rem 1rem;
+      }
+
+      & .groupHeader {
+        margin-block-end: 0.625rem;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      & .browser {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block-start: 1.25rem;
+      }
+
+      & .overview {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      & .links {
+        margin: 0;
+      }
+
+      & .tools {
+        display: grid;
+        grid-template:
+          "search count" auto
+          "families families" auto / minmax(16rem, 26rem) 1fr;
+        align-items: center;
+        gap: 0.625rem 1rem;
+        padding: 0 0 0.75rem;
+        border-block-end: 1px solid var(--mono-line);
+      }
+
+      & .search {
+        grid-area: search;
+      }
+
+      & .count {
+        grid-area: count;
+        justify-self: end;
+      }
+
+      & .categories {
+        grid-area: families;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      & .categories p {
+        display: none;
+      }
+
+      & .categories button {
+        grid-template-columns: auto auto;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding-inline: 0.75rem;
+        border-radius: 0.5rem;
+      }
+
+      & .categories button > svg {
+        display: none;
+      }
+
+      & .categories button[aria-pressed="true"] {
+        border-color: var(--mono-line);
+        background: var(--mono-panel);
+        color: var(--mono-ink);
+        box-shadow: inset 0 -2px var(--family-accent);
+      }
+
+      & .select {
+        display: none;
+      }
+
+      & .groupHeader {
+        margin-block-end: 0.875rem;
+      }
+
+      & .group + .group {
+        padding-top: 2rem;
+        border-top: 1px solid var(--mono-line);
+      }
+    }
+  }
+
+  :global(html[data-marketing-style="studio"]) .page {
+    & .packageFact {
+      display: block;
+    }
+
+    & .packageFact dd {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      color: var(--studio-signal);
+    }
+
+    & .packageFact code {
+      font-weight: 600;
+    }
+
+    & .packageFact dd span {
+      color: var(--studio-muted);
+    }
+
+    & .catalogFacts {
+      gap: 0;
+      padding: 0.125rem 1rem;
+      border: 1px solid var(--studio-line);
+      border-radius: var(--marketing-card-radius);
+      background: var(--studio-surface);
+    }
+
+    & .catalogFacts > div {
+      padding-block: 0.65rem;
+    }
+
+    & .catalogFacts > div + div {
+      border-block-start: 1px solid var(--studio-line);
+    }
+
+    & .intro .overview h1 {
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      line-height: 1.08;
+    }
+
+    & .browser[data-graphite-panel="surface"] {
+      padding: clamp(1rem, 2.5vw, 2rem) 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    & .catalogFacts,
+    & .count,
+    & .filterCount {
+      font-family: var(--font-mono), ui-monospace, monospace;
+    }
+
+    & .tools {
+      gap: 0.75rem;
+      background: var(--studio-surface);
+    }
+
+    & .categories button[aria-pressed="true"] {
+      border-color: var(--studio-line);
+      border-inline-start-color: var(--studio-signal);
+      background: var(--studio-selection);
+      color: var(--studio-signal);
+    }
+
+    & .grid {
+      gap: 0.75rem;
+    }
+
+    & .card {
+      border-color: var(--studio-line);
+      border-radius: var(--marketing-card-radius);
+    }
+
+    & .stage {
+      min-height: 9rem;
+      background: var(--studio-specimen-grid) 0 0 / 1rem 1rem
+        var(--studio-surface);
+    }
+
+    & .stage::before {
+      content: none;
+    }
+
+    & .card > h3 {
+      border-color: var(--studio-line);
+      background: var(--studio-tint);
+    }
+
+    & .card > h3 a {
+      font-family: var(--font-mono), ui-monospace, monospace;
+    }
+
+    & .card:focus-within {
+      border-color: var(--studio-signal);
+    }
   }
 }

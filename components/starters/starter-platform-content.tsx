@@ -292,6 +292,7 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
   const alternatives = [
     {
       ...PRODUCT_DISPLAY["starter-pro"],
+      accent: "web",
       artwork: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
       label: "Web application",
       description: "The complete Web application and its backend.",
@@ -299,12 +300,14 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
     productSlug === "starter-pro-mobile"
       ? {
           ...PRODUCT_DISPLAY["starter-pro-fullstack"],
+          accent: "fullstack",
           artwork: WEB_PROJECT_CAPTURE,
           label: "Web + Mobile + shared API",
           description: "Web and native Mobile with one shared backend.",
         }
       : {
           ...PRODUCT_DISPLAY["starter-pro-mobile"],
+          accent: "mobile",
           artwork: MOBILE_WELCOME_CAPTURE,
           label: "Native application",
           description: "Native iOS and Android source with its backend.",
@@ -347,6 +350,7 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                 priceLabel,
                 description,
                 artwork,
+                accent,
                 label,
               }) => (
                 <li key={slug}>
@@ -354,6 +358,8 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                     href={href}
                     className={styles.alternative}
                     data-source-alternative={slug}
+                    data-mono-accent={accent}
+                    data-mono-product-link
                   >
                     <span
                       className={styles.alternativeArtwork}

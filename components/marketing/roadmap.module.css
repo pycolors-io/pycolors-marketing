@@ -108,6 +108,28 @@
   color: var(--success);
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .now {
+      --status-ink: var(--mono-blue);
+    }
+    & .next {
+      --status-ink: var(--mono-violet);
+    }
+    & .later {
+      --status-ink: var(--mono-yellow);
+    }
+    & .shipped {
+      --status-ink: var(--mono-green);
+    }
+
+    & .statusLink .statusIcon,
+    & .statusBadge > svg {
+      color: var(--status-ink);
+    }
+  }
+}
+
 .statusCopy {
   min-width: 0;
   flex: 1;
@@ -560,5 +582,11 @@ a.item:hover {
 @media (pointer: coarse), (max-width: 47.999rem) {
   .textLink {
     min-height: 2.75rem;
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  :global(html[data-marketing-style="mono"]) .page .statusTotals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

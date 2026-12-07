@@ -3,10 +3,12 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import { localizedAlternates } from "@/lib/i18n/routes";
 import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
+  Columns3,
   Code2,
   ExternalLink,
   Layers3,
@@ -17,8 +19,10 @@ import {
   Server,
   Smartphone,
   Check,
+  ChevronDown,
 } from "lucide-react";
 import { Badge, cn } from "@pycolors/ui";
+import { ProductDeviceFrame } from "@/components/marketing/product-device-frame";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/marketing/page-hero";
@@ -27,9 +31,11 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingDetailCard } from "@/components/marketing/detail-card";
 import { HomeProductCapture } from "@/components/marketing/home-product-capture";
+import { HomeProductMosaic } from "@/components/marketing/home-product-mosaic";
+import { HomeProductCatalog } from "@/components/marketing/home-product-catalog";
+import { HomeCatalogGuide } from "@/components/marketing/home-catalog-guide";
 import {
   MarketingActionGroup,
-  MarketingCtaPanel,
   MarketingLinkButton,
 } from "@/components/marketing/cta-panel";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
@@ -37,17 +43,34 @@ import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { STARTER_PRO_MOBILE_PREVIEW as mobile } from "@/lib/products/starter-pro-mobile-preview";
 import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { UI_VERSION } from "@/lib/version";
+import { MARKETING_BRAND } from "@/lib/brand-identity";
+import {
+  uiComponentCount,
+  uiComponentGroups,
+} from "@/lib/docs/ui-component-groups";
+import { BLOCKS_CATALOG } from "@/lib/blocks/catalog";
+import { projectsCompositions } from "@/lib/products/projects-catalog";
+import {
+  LATEST_MARKETING_RELEASE,
+  MARKETING_RELEASE_HREF,
+} from "@/lib/marketing-release";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import styles from "@/components/marketing/home.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "./home-framed.module.css";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/seo/website";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
-import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
+import {
+  getProductPreviewAddress,
+  PRODUCT_PREVIEW_MEDIA,
+} from "@/lib/products/product-preview-media";
 import { ProductStudioReference } from "@/components/marketing/product-studio-reference";
 import { HomeProductJourney } from "@/components/marketing/home-product-journey";
 import { HomeAnnouncement } from "@/components/marketing/home-announcement";
+import { FibonacciBackground } from "@/components/marketing/fibonacci-background";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import { HomeSystemSequence } from "@/components/marketing/home-system-sequence";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
-import { FibonacciBackground } from "@/components/marketing/fibonacci-background";
 
 const metadata: Metadata = {
   title: {
@@ -206,6 +229,13 @@ const startingPoints = [
   },
 ] as const;
 
+const catalogueLinks = [
+  { label: "Components", href: "/ui/components" },
+  { label: "Blocks", href: "/blocks" },
+  { label: "Examples", href: "/ui/examples" },
+  { label: "Templates", href: "/templates" },
+] as const;
+
 const trustLinks = [
   ["Public roadmap", "/roadmap"],
   ["Changelog", "/changelog"],
@@ -307,46 +337,156 @@ function HomeHeroWaves() {
   );
 }
 
-/** Genuine Web product capture; the caption preserves its synthetic-data scope. */
-function HomeProductPreview() {
-  const tSite = useCopy();
+function HomeBrandMark() {
+  const { path, fillRule, viewBox } = MARKETING_BRAND.symbol;
 
   return (
-    <figure className={`${styles.heroPreview} ${effects.previewEntry}`}>
+    <svg
+      className={styles.homeBrandMark}
+      viewBox={viewBox}
+      width="14"
+      height="14"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={path} fillRule={fillRule} fill="currentColor" />
+    </svg>
+  );
+}
+
+function HomeProductPreview() {
+  const tSite = useCopy();
+  return (
+    <figure
+      id="home-preview-web"
+      className={cn(styles.heroPreview, effects.previewEntry)}
+    >
       <div className={styles.heroPreviewWindow}>
-        <div className={styles.heroPreviewImage}>
-          <Image
-            src="/images/starters/pro/dashboard-pycolors-2x.png"
-            alt={tSite(
-              "Starter Pro dashboard with saved project counts, weekly chart and workspace team",
-            )}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            quality={100}
-            sizes="(min-width: 1440px) 1376px, (min-width: 1024px) calc(100vw - 4rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-            className={styles.heroLight}
-          />
-          <Image
-            src="/images/starters/pro/dashboard-dark-pycolors-2x.png"
-            alt={tSite(
-              "Starter Pro dashboard with saved project counts, weekly chart and workspace team",
-            )}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            quality={100}
-            sizes="(min-width: 1440px) 1376px, (min-width: 1024px) calc(100vw - 4rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
-            className={styles.heroDark}
-          />
+        <div className={styles.studioPreviewBar}>
+          <span>
+            <PanelsTopLeft size={16} aria-hidden="true" />
+            {tSite("Starter Pro Web")}
+          </span>
+          <Link href="/demo#demo-pro" prefetch={false}>
+            {tSite("Explore demo")}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
+        <SaasProductShowcase
+          product="web"
+          browserAddress={getProductPreviewAddress(
+            PRODUCT_DISPLAY["starter-pro"].href,
+            tSite.locale,
+          )}
+          sizes="(min-width: 1440px) 960px, (min-width: 768px) 68vw, 82vw"
+          priority
+        />
       </div>
       <figcaption className={styles.heroPreviewCaption}>
         {tSite(
-          "Project counts, weekly creation history and team roles come from a seeded PostgreSQL workspace. These captures use demonstration data, not customer results.",
+          "Starter Pro Web on desktop and phone. Both dashboards show the same sample workspace.",
         )}
       </figcaption>
     </figure>
+  );
+}
+
+function HomeComponentIndex() {
+  const t = useCopy();
+  return (
+    <nav
+      className={styles.componentIndex}
+      aria-labelledby="home-component-index-label"
+    >
+      <div className={styles.componentIndexIntro}>
+        <p id="home-component-index-label">
+          <BookOpen size={16} aria-hidden="true" />
+          {t("Component guides")}
+        </p>
+        <Link href="/ui/components" prefetch={false}>
+          {t("Component playground")}
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
+      <div className={styles.componentIndexGroups}>
+        {uiComponentGroups.map(({ id, title, components }, index) => (
+          <details key={id} name="home-component-group" open={index === 0}>
+            <summary>
+              {t(title)}
+              <ChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <ul>
+              {components.map(([name, slug]) => (
+                <li key={slug}>
+                  <Link href={`/docs/ui/${slug}`} prefetch={false}>
+                    <code>{name}</code>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function HomeEditorialUpdates() {
+  const t = useCopy();
+  const date = new Intl.DateTimeFormat(t.locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${LATEST_MARKETING_RELEASE.dateISO}T00:00:00Z`));
+  const stories = [
+    {
+      capture: "starter-pro",
+      label: t(LATEST_MARKETING_RELEASE.headline),
+      href: MARKETING_RELEASE_HREF,
+      meta: <time dateTime={LATEST_MARKETING_RELEASE.dateISO}>{date}</time>,
+    },
+    {
+      capture: "mobile",
+      label: t("Compare Starter Pro editions"),
+      href: "/pricing#source-licences",
+      meta: t("Guide"),
+    },
+    {
+      capture: "ui",
+      label: t("Component guides"),
+      href: "/ui/components",
+      meta: t("PyColors UI"),
+    },
+  ] as const;
+  return (
+    <aside
+      className={styles.azurUpdates}
+      aria-labelledby="home-updates-heading"
+    >
+      <h2 id="home-updates-heading">{t("In the spotlight")}</h2>
+      <ul>
+        {stories.map((story) => (
+          <li key={story.href}>
+            <Link href={story.href} prefetch={false}>
+              <div className={styles.azurStoryMedia} aria-hidden="true">
+                <HomeProductCapture
+                  product={story.capture}
+                  sizes={
+                    story.capture === "starter-pro"
+                      ? "(min-width: 1440px) 740px, (min-width: 960px) 55vw, 86vw"
+                      : "(min-width: 960px) 245px, 180px"
+                  }
+                />
+              </div>
+              <div className={styles.azurStoryCopy}>
+                <span className={styles.azurStoryMeta}>{story.meta}</span>
+                <h3>{story.label}</h3>
+              </div>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
@@ -358,9 +498,13 @@ export default function HomePage() {
   return (
     <>
       <JsonLd id="home-breadcrumb" data={breadcrumb} />
-      <Container className={cn(styles.page, "pb-8")}>
-        <main id="content" tabIndex={-1} className="w-full min-w-0">
-          <section className={styles.hero} data-home-hero>
+      <Container className={cn(styles.page, frame.page, frame.wide, "pb-8")}>
+        <main
+          id="content"
+          tabIndex={-1}
+          className={cn(frame.frame, framed.main, "w-full min-w-0")}
+        >
+          <section className={cn(styles.hero, framed.hero)} data-home-hero>
             <div className={styles.heroAtmosphere} aria-hidden="true">
               <div className={styles.heroGlow} />
               <HomeHeroWaves />
@@ -368,7 +512,25 @@ export default function HomePage() {
             <FibonacciBackground />
             <div className={styles.heroGrid}>
               <div className={styles.heroIntroduction}>
-                <HomeAnnouncement />
+                <div className={styles.heroMeta}>
+                  <span className={styles.azurProductName}>
+                    {tSite("Starter Pro Web")}
+                  </span>
+                  <Link
+                    href="/ui"
+                    prefetch={false}
+                    className={styles.studioPackage}
+                  >
+                    <Package
+                      className={styles.packageIcon}
+                      size={16}
+                      aria-hidden="true"
+                    />
+                    <HomeBrandMark />
+                    <code>@pycolors/ui</code> <span>v{UI_VERSION}</span>
+                  </Link>
+                  <HomeAnnouncement />
+                </div>
                 <PageHero
                   variant="compact"
                   composition="original"
@@ -383,8 +545,42 @@ export default function HomePage() {
                     },
                   ]}
                   actionsClassName={styles.heroActions}
-                  title={tSite(SITE_TAGLINE)}
-                  titleAccent={tSite("SaaS")}
+                  badgesClassName={styles.heroBadges}
+                  title={
+                    <>
+                      <span
+                        className={styles.signatureTitle}
+                        data-home-heading="signature"
+                      >
+                        <GraphiteTitle phrase={tSite("SaaS")}>
+                          {tSite(SITE_TAGLINE)}
+                        </GraphiteTitle>
+                      </span>
+                      <span
+                        className={styles.monoTitle}
+                        data-home-heading="mono"
+                      >
+                        {tSite("Build your next SaaS,")}{" "}
+                        <span className={styles.monoSubtitle}>
+                          {tSite("one screen at a time.")}
+                        </span>
+                      </span>
+                      <span
+                        className={styles.horizonTitle}
+                        data-home-heading="horizon"
+                      >
+                        <GraphiteTitle phrase={tSite("working dashboard")}>
+                          {tSite("Start with a working dashboard.")}
+                        </GraphiteTitle>
+                      </span>
+                      <span
+                        className={styles.azurTitle}
+                        data-home-heading="azur"
+                      >
+                        {tSite("One workspace for your team and its projects.")}
+                      </span>
+                    </>
+                  }
                   description={tSite(
                     "Components and starters for your next SaaS. Built with React and Next.js, on one shared design system.",
                   )}
@@ -402,7 +598,7 @@ export default function HomePage() {
                       ))}
                     </div>
                   }
-                  extraClassName="mt-6"
+                  extraClassName={cn("mt-6", styles.heroProofContainer)}
                   actions={
                     <MarketingActionGroup align="center" className="w-full">
                       <MarketingLinkButton className={effects.primaryAction}>
@@ -421,19 +617,102 @@ export default function HomePage() {
                     </MarketingActionGroup>
                   }
                 />
+                <div className={styles.horizonActions}>
+                  <Link href="/pricing">
+                    {tSite("View pricing")}{" "}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link href="/demo">{tSite("Explore demo")}</Link>
+                </div>
+                <div className={styles.monoPitch}>
+                  <p>
+                    {tSite(
+                      "Explore React components, copy a block or start from a working Next.js app. Try the screens before you choose your source code.",
+                    )}
+                  </p>
+                  <div className={styles.monoActions}>
+                    <MarketingLinkButton>
+                      <a href="#home-product-catalog">
+                        {tSite("Explore the products")}
+                        <ChevronDown size={15} aria-hidden="true" />
+                      </a>
+                    </MarketingLinkButton>
+                    <MarketingLinkButton variant="outline">
+                      <Link href="/demo">{tSite("Explore the demo")}</Link>
+                    </MarketingLinkButton>
+                  </div>
+                  <nav
+                    className={styles.monoInventory}
+                    aria-label={tSite("Browse the library")}
+                  >
+                    {[
+                      {
+                        href: "/ui/components",
+                        accent: "ui",
+                        icon: PanelsTopLeft,
+                        count: uiComponentCount,
+                        label: "UI Components",
+                      },
+                      {
+                        href: "/blocks?access=free#block-catalog",
+                        accent: "blocks",
+                        icon: Layers3,
+                        count: BLOCKS_CATALOG.length,
+                        label: "public blocks",
+                      },
+                      {
+                        href: "/ui-pro",
+                        accent: "projects",
+                        icon: Columns3,
+                        count: projectsCompositions.length,
+                        label: "Projects compositions",
+                      },
+                    ].map(({ href, count, label, accent, icon: Icon }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        prefetch={false}
+                        data-mono-accent={accent}
+                        data-mono-product-link
+                      >
+                        <Icon size={16} aria-hidden="true" />
+                        <strong>{count}</strong> <span>{tSite(label)}</span>
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+                <Link className={styles.azurDemo} href="/demo#demo-pro">
+                  <ArrowRight size={18} aria-hidden="true" />
+                  {tSite("Explore demo")}
+                </Link>
               </div>
               <div className={styles.heroVisual}>
+                <div className={styles.studioCatalogueNav}>
+                  <span>{tSite("Catalog")}</span>
+                  <nav aria-label={tSite("Catalog")}>
+                    {catalogueLinks.map(({ label, href }) => (
+                      <Link key={href} href={href} prefetch={false}>
+                        <span>{tSite(label)}</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
                 <HomeProductPreview />
               </div>
             </div>
           </section>
+          <HomeProductMosaic />
+          <HomeEditorialUpdates />
+          <HomeProductCatalog />
+          <HomeCatalogGuide />
 
           <MarketingSectionShell
             id="start-with-pycolors"
             spacing="default"
             width="full"
             aria-labelledby="home-start-heading"
-            className={cn(styles.section, styles.journeySection)}
+            className={cn(styles.section, styles.journeySection, framed.band)}
           >
             <HomeProductJourney
               count={startingPoints.length}
@@ -511,9 +790,10 @@ export default function HomePage() {
 
           <MarketingSectionShell
             id="starter-pro-mobile"
+            data-signature-band
             width="full"
             aria-labelledby="home-mobile-heading"
-            className={cn(styles.section, styles.connectedChapter)}
+            className={cn(styles.section, styles.connectedChapter, framed.band)}
           >
             <MarketingSectionHeader
               titleId="home-mobile-heading"
@@ -628,6 +908,7 @@ export default function HomePage() {
               styles.section,
               styles.colorChapter,
               styles.foundationScroll,
+              framed.band,
             )}
           >
             <MarketingSectionHeader
@@ -676,7 +957,8 @@ export default function HomePage() {
                 preview: tSite("Composition preview"),
               }}
             />
-            <div className={styles.foundations}>
+            <HomeComponentIndex />
+            <div className={cn(styles.foundations, framed.cells)}>
               <MarketingDetailCard
                 className={styles.foundationCard}
                 title={tSite("Components and states")}
@@ -768,6 +1050,7 @@ export default function HomePage() {
               styles.section,
               styles.colorChapter,
               styles.productionScroll,
+              framed.band,
             )}
           >
             <MarketingSectionHeader
@@ -819,10 +1102,20 @@ export default function HomePage() {
                     </MarketingLinkButton>
                   </div>
                   <figure className={styles.starterMedia}>
-                    <ProductPreviewMedia
-                      product="starter-free"
-                      sizes="(min-width: 1024px) 720px, 90vw"
-                    />
+                    <ProductDeviceFrame
+                      device="browser"
+                      appearance="safari"
+                      label={getProductPreviewAddress(
+                        "/starters/free",
+                        tSite.locale,
+                      )}
+                    >
+                      <ProductPreviewMedia
+                        product="starter-free"
+                        sizes="(min-width: 1024px) 720px, 90vw"
+                        className="rounded-none border-0"
+                      />
+                    </ProductDeviceFrame>
                     <figcaption>
                       {tSite(PRODUCT_PREVIEW_MEDIA["starter-free"].caption)}
                     </figcaption>
@@ -874,10 +1167,20 @@ export default function HomePage() {
                     />
                   </div>
                   <figure className={styles.starterMedia}>
-                    <ProductPreviewMedia
-                      product="starter-pro"
-                      sizes="(min-width: 1024px) 720px, 90vw"
-                    />
+                    <ProductDeviceFrame
+                      device="browser"
+                      appearance="safari"
+                      label={getProductPreviewAddress(
+                        starterPro.href,
+                        tSite.locale,
+                      )}
+                    >
+                      <ProductPreviewMedia
+                        product="starter-pro"
+                        sizes="(min-width: 1024px) 720px, 90vw"
+                        className="rounded-none border-0"
+                      />
+                    </ProductDeviceFrame>
                     <figcaption>
                       {tSite(PRODUCT_PREVIEW_MEDIA["starter-pro"].caption)}
                     </figcaption>
@@ -1040,7 +1343,8 @@ export default function HomePage() {
             spacing="default"
             width="full"
             aria-labelledby="home-theme-builder-heading"
-            className={cn(styles.section, styles.themeChapter)}
+            data-signature-band
+            className={cn(styles.section, styles.themeChapter, framed.band)}
           >
             <div className={styles.themeTeaser}>
               <div className={styles.themeContent}>
@@ -1084,7 +1388,12 @@ export default function HomePage() {
             spacing="default"
             width="full"
             aria-labelledby="home-trust-heading"
-            className={cn(styles.section, styles.trust)}
+            className={cn(
+              styles.section,
+              styles.trust,
+              framed.band,
+              framed.trust,
+            )}
           >
             <MarketingSectionHeader
               titleId="home-trust-heading"
@@ -1135,18 +1444,14 @@ export default function HomePage() {
             spacing="compact"
             width="full"
             aria-labelledby="home-next-heading"
-            className="pt-0"
+            className={cn(framed.band, framed.final)}
           >
-            <MarketingCtaPanel
-              titleId="home-next-heading"
-              gradient="coral"
-              align="center"
-              title={tSite("Choose the foundation for your next step.")}
-              description={tSite(
-                "Start with the layer that fits your current project. If infrastructure is the blocker, review Starter Pro’s scope and setup.",
-              )}
-              actions={
-                <MarketingActionGroup align="center">
+            <div className={frame.finalCta}>
+              <div className={frame.finalPrimary}>
+                <h2 id="home-next-heading" className={frame.sectionTitleLeft}>
+                  {tSite("Choose the foundation for your next step.")}
+                </h2>
+                <div className={frame.heroActions}>
                   <MarketingLinkButton>
                     <a href="#start-with-pycolors">
                       {tSite("Choose your starting point")}
@@ -1160,9 +1465,16 @@ export default function HomePage() {
                       {tSite("View Starter Pro")}
                     </Link>
                   </MarketingLinkButton>
-                </MarketingActionGroup>
-              }
-            />
+                </div>
+              </div>
+              <div className={frame.finalSecondary}>
+                <p className={frame.leadText}>
+                  {tSite(
+                    "Start with the layer that fits your current project. If infrastructure is the blocker, review Starter Pro’s scope and setup.",
+                  )}
+                </p>
+              </div>
+            </div>
           </MarketingSectionShell>
         </main>
       </Container>

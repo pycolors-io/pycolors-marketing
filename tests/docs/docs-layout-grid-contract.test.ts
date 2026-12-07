@@ -37,13 +37,20 @@ describe("docs layout grid bridge", () => {
     expect(layoutSource).not.toContain("lg:[&_#nd-page]:!pt-8");
   });
 
-  it("inherits the marketing frame and retains the normal article reading cap", () => {
-    expect(docsStyles).not.toMatch(/--site-frame-width\s*:/);
-    expect(docsStyles).toContain("--fd-layout-width: var(--site-frame-width)");
+  it("spans the viewport like Vercel docs and keeps a capped article column", () => {
+    // Sidebar and table of contents sit on the viewport edges.
+    expect(docsStyles).toMatch(/--site-frame-width:\s*100%/);
+    expect(docsStyles).toContain("--fd-layout-width: 100%");
     expect(globalStyles).toMatch(
       /#nd-docs-layout\s*\{[^}]*max-width:\s*var\(--fd-layout-width\)/,
     );
+    // The article keeps a reading cap: 52rem by default and the docs content
+    // width (64rem) on desktop.
     expect(globalStyles).toMatch(/#nd-page\s*\{[^}]*max-width:\s*52rem/);
+    expect(docsStyles).toMatch(/--docs-content-width:\s*64rem/);
+    expect(docsStyles).toMatch(
+      /:global\(#nd-page\)\s*\{[^}]*max-width:\s*calc\(var\(--docs-content-width\)/,
+    );
     expect(docsStyles).not.toMatch(
       /:global\(#nd-page\)\s*\{[^}]*max-width:\s*none/,
     );

@@ -225,7 +225,12 @@ export default function BuildVsBuyComparisonPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={styles.page}
+    >
       <Container className="pb-16 sm:pb-20">
         <div className="w-full min-w-0">
           <div

@@ -7,6 +7,7 @@ import { ShareArticle } from "./share-article";
 import { formatDate, normalizeTaxonomy } from "@/lib/blog/utils";
 import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import reading from "@/components/marketing/reading-layout.module.css";
 
 type ArticleHeaderProps = {
   readonly title: string;
@@ -59,13 +60,15 @@ export function ArticleHeader({
             </Badge>
           </Link>
         ) : null}
-        <time dateTime={date}>{tSite(formatDate(date, tSite.locale))}</time>
-        {readingTime ? (
-          <>
-            <span aria-hidden="true">/</span>
-            <span>{tSite(readingTime)}</span>
-          </>
-        ) : null}
+        <span className={reading.publication}>
+          <time dateTime={date}>{tSite(formatDate(date, tSite.locale))}</time>
+          {readingTime ? (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>{tSite(readingTime)}</span>
+            </>
+          ) : null}
+        </span>
       </div>
       <h1
         id="article-title"

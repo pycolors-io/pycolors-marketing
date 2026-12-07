@@ -1,5 +1,11 @@
+import type { AppearancePalette } from "@/lib/appearance-contract";
+
 // App-owned URL contract: these apps also ship independently of the monorepo.
-export function proDemoUrl(destination = "/dashboard") {
+// Starter Pro validates `palette` against its own reviewed presets.
+export function proDemoUrl(
+  destination = "/dashboard",
+  palette?: AppearancePalette,
+) {
   const configured =
     process.env.NEXT_PUBLIC_STARTER_PRO_DEMO_URL ||
     "https://pro-demo.pycolors.io/demo";
@@ -20,6 +26,8 @@ export function proDemoUrl(destination = "/dashboard") {
     );
     url.pathname = "/demo";
     url.searchParams.set("destination", match || "/dashboard");
+    if (palette && /^[a-z][a-z0-9-]{1,40}$/u.test(palette))
+      url.searchParams.set("palette", palette);
     return url.toString();
   } catch {
     return null;

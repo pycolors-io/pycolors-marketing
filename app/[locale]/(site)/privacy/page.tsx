@@ -852,6 +852,7 @@ export default function PrivacyPage() {
 
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       className={`${styles.page} ${privacyStyles.page}`}

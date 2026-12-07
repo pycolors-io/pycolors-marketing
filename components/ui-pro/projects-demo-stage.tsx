@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -20,6 +21,14 @@ import {
   Tablet,
 } from "lucide-react";
 import { TabsContent } from "@pycolors/ui";
+import { DemoPaletteControls } from "@/components/marketing/demo-palette-controls";
+import {
+  DEFAULT_DEMO_PALETTE,
+  demoPaletteState,
+  demoPaletteThemeBuilderHref,
+  demoPaletteTokens,
+  type DemoPalette,
+} from "@/lib/demo-palette";
 import { useEffectiveTheme } from "@/lib/use-effective-theme";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { trackProjects } from "./projects-events";
@@ -31,6 +40,23 @@ const widths = [
   { width: "360px", label: "Mobile", icon: Smartphone },
 ] as const;
 
+type StageProps = {
+  url: string;
+  pending?: boolean;
+  priority?: boolean;
+  preview: boolean;
+  inertPreview?: boolean;
+  tabs: ReactNode;
+  action?: ReactNode;
+  frameTitle?: string;
+  fallback?: ReactNode;
+  children?: ReactNode;
+};
+
+/**
+ * The demo is themed with a Theme Builder palette (or the visitor's brand
+ * color). The choice is local to this demo and never restyles the site.
+ */
 export function ProjectsDemoStage({
   url,
   pending = false,
@@ -42,27 +68,24 @@ export function ProjectsDemoStage({
   frameTitle,
   fallback,
   children,
-}: {
-  url: string;
-  pending?: boolean;
-  priority?: boolean;
-  preview: boolean;
-  inertPreview?: boolean;
-  tabs: ReactNode;
-  action?: ReactNode;
-  frameTitle?: string;
-  fallback?: ReactNode;
-  children?: ReactNode;
-}) {
+}: StageProps) {
   const t = useCopy();
   const resolvedTheme = useEffectiveTheme();
+  const [palette, setPalette] = useState<DemoPalette>(DEFAULT_DEMO_PALETTE);
+  const paletteState = useMemo(() => demoPaletteState(palette), [palette]);
+  const paletteTokens = useMemo(
+    () => (paletteState ? demoPaletteTokens(paletteState) : null),
+    [paletteState],
+  );
   const [width, setWidth] = useState<(typeof widths)[number]["width"]>("100%");
   const [appearance, setAppearance] = useState<{
     url: string;
     theme: "light" | "dark";
+    palettes: boolean;
   } | null>(null);
   const theme = appearance?.url === url ? appearance.theme : null;
   const ready = theme !== null;
+  const supportsPalettes = ready && appearance?.palettes === true;
   const [full, setFull] = useState(false);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
   const [failedFullscreen, setFailedFullscreen] = useState(false);
@@ -159,7 +182,11 @@ export function ProjectsDemoStage({
       ) {
         confirmedFrame.current = currentFrame;
         window.clearTimeout(readyTimer.current);
-        setAppearance({ url, theme: event.data.theme });
+        setAppearance({
+          url,
+          theme: event.data.theme,
+          palettes: event.data.palettes === true,
+        });
       }
     }
     window.addEventListener("message", receive);
@@ -180,10 +207,14 @@ export function ProjectsDemoStage({
       (resolvedTheme === "light" || resolvedTheme === "dark")
     )
       confirmedFrame.current?.contentWindow?.postMessage(
-        { type: "pycolors-projects:theme", theme: resolvedTheme },
+        {
+          type: "pycolors-projects:theme",
+          theme: resolvedTheme,
+          ...(supportsPalettes && paletteTokens && { palette: paletteTokens }),
+        },
         origin,
       );
-  }, [ready, origin, resolvedTheme]);
+  }, [ready, origin, resolvedTheme, supportsPalettes, paletteTokens]);
 
   // A native lazy frame can finish loading before it approaches the viewport.
   // Its existing handshake deadline takes precedence over a navigation timeout.
@@ -244,6 +275,15 @@ export function ProjectsDemoStage({
   }
 
   const fullscreenLabel = full ? t("Exit full screen") : t("Full screen");
+  const standalone = url ? new URL(url) : null;
+  if (standalone && supportsPalettes && paletteTokens) {
+    standalone.searchParams.set("palette", JSON.stringify(paletteTokens));
+    standalone.searchParams.set("theme", theme);
+  }
+  const themeBuilderHref =
+    supportsPalettes && paletteState
+      ? demoPaletteThemeBuilderHref(paletteState, theme ?? "light")
+      : null;
   const viewport =
     pending || source ? (
       <>
@@ -416,7 +456,7 @@ export function ProjectsDemoStage({
                   <a
                     aria-label={t("Open demo in a new tab")}
                     title={t("Open demo in a new tab")}
-                    href={url}
+                    href={standalone?.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackProjects("demo")}
@@ -468,6 +508,15 @@ export function ProjectsDemoStage({
         )}
         {action}
       </div>
+      {preview && supportsPalettes && (
+        <div className={styles.styleControls} inert={inertPreview}>
+          <DemoPaletteControls
+            value={palette}
+            onChange={setPalette}
+            themeBuilderHref={themeBuilderHref}
+          />
+        </div>
+      )}
       {action ? (
         <div className={styles.panel} inert={inertPreview}>
           {viewport}

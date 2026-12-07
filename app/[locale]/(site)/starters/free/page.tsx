@@ -5,6 +5,7 @@ import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -22,7 +23,6 @@ import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
 import { Container } from "@/components/container";
 import { NpmBadges } from "@/components/npm-badges";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
-import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
 import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
 import {
@@ -32,11 +32,13 @@ import {
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingDetailCard } from "@/components/marketing/detail-card";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import chapterStyles from "@/components/marketing/presentation.module.css";
 import { StarterFreePreview } from "@/components/starters/starter-free-preview";
-import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import styles from "@/components/starters/starter-free.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
+import { cn } from "@pycolors/ui";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "@/components/marketing/commerce-framed.module.css";
 
 const description =
   "Free Next.js SaaS starter with dashboard, project flows, auth screens and PyColors UI. Explore with demo data, customize the interface and connect your own backend.";
@@ -74,7 +76,6 @@ pnpm dev`;
 
 const textLink =
   "inline-flex min-h-11 items-center gap-2 rounded-[5px] text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
-const sectionClass = "scroll-mt-24 border-t border-border-subtle";
 
 const screens = [
   {
@@ -254,39 +255,38 @@ export default function StarterFreePage() {
   return (
     <main
       id="content"
+      data-mono-accent="free"
       tabIndex={-1}
-      className={`bg-background text-foreground ${styles.page}`}
+      className={cn(
+        "bg-background text-foreground focus:outline-none",
+        frame.page,
+        frame.medium,
+        styles.page,
+        framed.page,
+      )}
     >
-      <Container className="marketing-page-intro pb-16 pt-6 sm:pt-8">
-        <MarketingBreadcrumb route="/starters/free" />
-        <div
-          className={`${styles.heroLayout} ${heroSurface.surface}`}
-          data-hero-surface="diffuse"
-          data-graphite-split
-        >
-          <PageHero
-            data-graphite-ink
-            variant="compact"
-            align="center"
-            className={styles.hero}
-            contentClassName="max-w-4xl"
-            badges={[
-              { label: "Starter Free", variant: "outline" },
-              { label: "Open source · MIT", variant: "outline" },
-            ]}
-            title={tSite("Your next SaaS starts here.")}
-            titleAccent={tSite("next SaaS")}
-            titleTone="blue"
-            description={tSite(
-              "A free Next.js starter with a dashboard, project flows, auth screens and a shared design system. Shape your product with demo data, then connect the backend you choose.",
-            )}
-            actions={
-              <>
-                <Button
-                  asChild
-                  size="lg"
-                  className="site-primary-action rounded-[5px]"
-                >
+      <Container>
+        <div className={cn(frame.frame, framed.stack)}>
+          <header data-marketing-hero="cool" className={frame.hero}>
+            <div className={framed.breadcrumb}>
+              <MarketingBreadcrumb route="/starters/free" />
+            </div>
+            <section className={framed.heroCopy}>
+              <p className={frame.eyebrow}>
+                <span>{tSite("Starter Free")}</span>
+                <span aria-hidden="true">·</span>
+                <span>{tSite("Open source · MIT")}</span>
+              </p>
+              <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
+                {tSite("Your next SaaS starts here.")}
+              </h1>
+              <p className={frame.heroDescription}>
+                {tSite(
+                  "A free Next.js starter with a dashboard, project flows, auth screens and a shared design system. Shape your product with demo data, then connect the backend you choose.",
+                )}
+              </p>
+              <div className={frame.heroActions}>
+                <MarketingLinkButton>
                   <a
                     href={EXTERNAL.repo}
                     target="_blank"
@@ -295,13 +295,8 @@ export default function StarterFreePage() {
                     {tSite("Get Starter Free")}
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="rounded-[5px]"
-                >
+                </MarketingLinkButton>
+                <MarketingLinkButton variant="outline">
                   <a
                     href={EXTERNAL.demo}
                     target="_blank"
@@ -310,524 +305,551 @@ export default function StarterFreePage() {
                     {tSite("Open live demo")}
                     <ExternalLink className="size-4" aria-hidden="true" />
                   </a>
-                </Button>
-              </>
-            }
-            extra={
-              <p className="text-xs leading-6 text-muted-foreground">
+                </MarketingLinkButton>
+              </div>
+              <p className={framed.heroNote}>
                 {tSite(
                   "Full source code · No account required · Mocked auth, billing and product data",
                 )}
               </p>
-            }
-          />
-          <figure data-graphite-panel className={styles.heroPreview}>
-            <ProductPreviewMedia
-              product="starter-free"
-              priority
-              sizes="(min-width: 1152px) 1008px, 92vw"
+              <MarketingPillList
+                aria-label={tSite("Starter Free technology stack")}
+                className={framed.heroPills}
+              >
+                {[
+                  "Next.js",
+                  "React",
+                  "TypeScript",
+                  "Tailwind CSS v4",
+                  "PyColors UI",
+                ].map((item) => (
+                  <MarketingPill key={item} className="bg-background">
+                    {tSite(item)}
+                  </MarketingPill>
+                ))}
+              </MarketingPillList>
+            </section>
+          </header>
+
+          <div className={cn(framed.console, framed.crossed)}>
+            <div className={framed.consoleGrid}>
+              <figure data-graphite-panel className={framed.consoleFigure}>
+                <SaasProductShowcase
+                  product="free"
+                  priority
+                  sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 94vw"
+                />
+                <figcaption>
+                  {tSite(
+                    "Captures follow your light or dark appearance with sample data. Authentication, payments and access control still need real service integrations.",
+                  )}
+                </figcaption>
+              </figure>
+              <div className={framed.consoleMain}>
+                <nav aria-label={tSite("Starter Free sections")}>
+                  <ol className={framed.contents}>
+                    {[
+                      ["#product-preview", "Product preview"],
+                      ["#included", "What’s included"],
+                      ["#get-started", "Get started"],
+                      ["#free-vs-pro", "Free vs Pro"],
+                      ["#faq", "FAQ"],
+                    ].map(([href, label], index) => (
+                      <li key={href}>
+                        <a href={href}>
+                          <span>
+                            <span
+                              className={framed.contentsIndex}
+                              aria-hidden="true"
+                            >
+                              0{index + 1}
+                            </span>
+                            {tSite(label)}
+                          </span>
+                          <ArrowDown className="size-3.5" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+                <div className={framed.consoleFacts}>
+                  <Link href="/docs/starter" className={frame.textLink}>
+                    {tSite("Read the documentation")}
+                    {tSite("  ")}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <MarketingSectionShell
+            data-mono-band
+            data-signature-band
+            id="product-preview"
+            width="full"
+            className={framed.chapter}
+            aria-labelledby="preview-heading"
+          >
+            <MarketingSectionHeader
+              titleId="preview-heading"
+              align="left"
+              eyebrow={tSite("Product preview")}
+              title={tSite("Explore the screens. See the starting point.")}
+              description={tSite(
+                "Seven areas of a SaaS interface, ready to explore with demo data. Select a screen or open the live demo to try the flows.",
+              )}
             />
-            <figcaption>
+            <div className={styles.previewPanel}>
+              <StarterFreePreview
+                screens={screens.map((screen) => ({
+                  id: screen.id,
+                  label: screen.label,
+                  content: (
+                    <figure
+                      className={`grid min-w-0 lg:grid-cols-[minmax(0,1fr)_19rem] ${styles.screenFigure}`}
+                    >
+                      <div
+                        className={`flex min-w-0 items-center p-3 sm:p-6 ${styles.screenStage}`}
+                      >
+                        <div className="relative aspect-16/10 w-full overflow-hidden rounded-[3px] border border-border-subtle bg-background shadow-sm">
+                          <Image
+                            src={screen.images.light}
+                            alt={tSite(
+                              "Starter Free {value0} interface with demonstration data, light theme",
+                              {
+                                value0: tSite(screen.label).toLocaleLowerCase(
+                                  tSite.locale,
+                                ),
+                              },
+                            )}
+                            data-preview-theme="light"
+                            fill
+                            loading="lazy"
+                            sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
+                            className="object-contain dark:hidden"
+                          />
+                          <Image
+                            src={screen.images.dark}
+                            alt={tSite(
+                              "Starter Free {value0} interface with demonstration data, dark theme",
+                              {
+                                value0: tSite(screen.label).toLocaleLowerCase(
+                                  tSite.locale,
+                                ),
+                              },
+                            )}
+                            data-preview-theme="dark"
+                            fill
+                            loading="lazy"
+                            sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
+                            className="hidden object-contain dark:block"
+                          />
+                        </div>
+                      </div>
+                      <figcaption className="flex flex-col p-5 sm:p-7">
+                        <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
+                          <span className="font-mono">
+                            {tSite(screen.route)}
+                          </span>
+                          <span>{tSite("UI preview")}</span>
+                        </div>
+                        <h3 className="mt-5 text-xl font-semibold tracking-subheading">
+                          {tSite(screen.title)}
+                        </h3>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                          {tSite(screen.description)}
+                        </p>
+                        <ul className="mt-5 space-y-3">
+                          {screen.points.map((point) => (
+                            <MarketingCheckItem key={point}>
+                              {tSite(point)}
+                            </MarketingCheckItem>
+                          ))}
+                        </ul>
+                        <div className="mt-auto pt-6">
+                          <a
+                            href={`${EXTERNAL.demo}${screen.route}`}
+                            data-mono-product-link
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className={styles.cardAction}
+                          >
+                            {tSite("Try ")}
+                            {tSite(screen.label).toLocaleLowerCase(
+                              tSite.locale,
+                            )}
+                            <ArrowUpRight
+                              className="size-4"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  ),
+                }))}
+              />
+            </div>
+            <p className="mt-4 text-xs leading-6 text-muted-foreground">
               {tSite(
                 "Captures follow your light or dark appearance with sample data. Authentication, payments and access control still need real service integrations.",
               )}
-            </figcaption>
-          </figure>
-        </div>
+            </p>
+          </MarketingSectionShell>
 
-        <div className="mt-9 flex flex-col gap-3 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <MarketingPillList
-            aria-label={tSite("Starter Free technology stack")}
+          <MarketingSectionShell
+            id="included"
+            width="full"
+            className={framed.chapter}
+            aria-labelledby="included-heading"
           >
-            {[
-              "Next.js",
-              "React",
-              "TypeScript",
-              "Tailwind CSS v4",
-              "PyColors UI",
-            ].map((item) => (
-              <MarketingPill
-                key={item}
-                className="border-transparent bg-transparent px-0 pr-4 text-muted-foreground"
-              >
-                {tSite(item)}
-              </MarketingPill>
-            ))}
-          </MarketingPillList>
-          <Link href="/docs/starter" className={`${textLink} shrink-0 text-xs`}>
-            {tSite("Read the documentation")}
-            {tSite("  ")}
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <nav
-          aria-label={tSite("Starter Free sections")}
-          className={`mt-3 flex flex-wrap gap-x-6 gap-y-1 ${styles.sectionNav}`}
-        >
-          {[
-            ["#product-preview", "Product preview"],
-            ["#included", "What’s included"],
-            ["#get-started", "Get started"],
-            ["#free-vs-pro", "Free vs Pro"],
-            ["#faq", "FAQ"],
-          ].map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              className={`${textLink} text-xs text-muted-foreground`}
-            >
-              {tSite(label)}
-            </a>
-          ))}
-        </nav>
-
-        <MarketingSectionShell
-          id="product-preview"
-          width="full"
-          className={`scroll-mt-24 ${chapterStyles.diagonalChapter} ${chapterStyles.diagonalCool} ${chapterStyles.diagonalPanel}`}
-          aria-labelledby="preview-heading"
-        >
-          <MarketingSectionHeader
-            titleId="preview-heading"
-            align="left"
-            eyebrow={tSite("Product preview")}
-            title={tSite("Explore the screens. See the starting point.")}
-            description={tSite(
-              "Seven areas of a SaaS interface, ready to explore with demo data. Select a screen or open the live demo to try the flows.",
-            )}
-          />
-          <div className={styles.previewPanel}>
-            <StarterFreePreview
-              screens={screens.map((screen) => ({
-                id: screen.id,
-                label: screen.label,
-                content: (
-                  <figure
-                    className={`grid min-w-0 lg:grid-cols-[minmax(0,1fr)_19rem] ${styles.screenFigure}`}
-                  >
-                    <div
-                      className={`flex min-w-0 items-center p-3 sm:p-6 ${styles.screenStage}`}
-                    >
-                      <div className="relative aspect-16/10 w-full overflow-hidden rounded-[3px] border border-border-subtle bg-background shadow-sm">
-                        <Image
-                          src={screen.images.light}
-                          alt={tSite(
-                            "Starter Free {value0} interface with demonstration data, light theme",
-                            {
-                              value0: tSite(screen.label).toLocaleLowerCase(
-                                tSite.locale,
-                              ),
-                            },
-                          )}
-                          data-preview-theme="light"
-                          fill
-                          loading="lazy"
-                          sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
-                          className="object-contain dark:hidden"
-                        />
-                        <Image
-                          src={screen.images.dark}
-                          alt={tSite(
-                            "Starter Free {value0} interface with demonstration data, dark theme",
-                            {
-                              value0: tSite(screen.label).toLocaleLowerCase(
-                                tSite.locale,
-                              ),
-                            },
-                          )}
-                          data-preview-theme="dark"
-                          fill
-                          loading="lazy"
-                          sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
-                          className="hidden object-contain dark:block"
-                        />
-                      </div>
-                    </div>
-                    <figcaption className="flex flex-col p-5 sm:p-7">
-                      <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
-                        <span className="font-mono">{tSite(screen.route)}</span>
-                        <span>{tSite("UI preview")}</span>
-                      </div>
-                      <h3 className="mt-5 text-xl font-semibold tracking-subheading">
-                        {tSite(screen.title)}
-                      </h3>
-                      <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                        {tSite(screen.description)}
-                      </p>
-                      <ul className="mt-5 space-y-3">
-                        {screen.points.map((point) => (
-                          <MarketingCheckItem key={point}>
-                            {tSite(point)}
-                          </MarketingCheckItem>
-                        ))}
-                      </ul>
-                      <div className="mt-auto pt-6">
-                        <a
-                          href={`${EXTERNAL.demo}${screen.route}`}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className={styles.cardAction}
-                        >
-                          {tSite("Try ")}
-                          {tSite(screen.label).toLocaleLowerCase(tSite.locale)}
-                          <ArrowUpRight className="size-4" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </figcaption>
-                  </figure>
-                ),
-              }))}
+            <MarketingSectionHeader
+              titleId="included-heading"
+              align="left"
+              eyebrow={tSite("What’s included")}
+              title={tSite("A connected foundation for your first screens.")}
+              description={tSite(
+                "Keep the structure, adapt the components and build on the same UI system used across PyColors.",
+              )}
             />
-          </div>
-          <p className="mt-4 text-xs leading-6 text-muted-foreground">
-            {tSite(
-              "Captures follow your light or dark appearance with sample data. Authentication, payments and access control still need real service integrations.",
-            )}
-          </p>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="included"
-          width="full"
-          className={sectionClass}
-          aria-labelledby="included-heading"
-        >
-          <MarketingSectionHeader
-            titleId="included-heading"
-            align="left"
-            eyebrow={tSite("What’s included")}
-            title={tSite("A connected foundation for your first screens.")}
-            description={tSite(
-              "Keep the structure, adapt the components and build on the same UI system used across PyColors.",
-            )}
-          />
-          <div className="grid gap-6 lg:grid-cols-3">
-            {foundations.map(({ icon: Icon, ...item }) => (
-              <MarketingDetailCard
-                key={item.title}
-                className={styles.foundationCard}
-                title={tSite(item.title)}
-                description={tSite(item.description)}
-                icon={<Icon />}
-                eyebrow={tSite(item.label)}
-                footer={
-                  <Link href={item.href} className={styles.cardAction}>
-                    {tSite(item.link)}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                }
+            <div className="grid gap-6 lg:grid-cols-3">
+              {foundations.map(({ icon: Icon, ...item }) => (
+                <MarketingDetailCard
+                  key={item.title}
+                  className={styles.foundationCard}
+                  title={tSite(item.title)}
+                  description={tSite(item.description)}
+                  icon={<Icon />}
+                  eyebrow={tSite(item.label)}
+                  footer={
+                    <Link href={item.href} className={styles.cardAction}>
+                      {tSite(item.link)}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  }
+                >
+                  <ul className="space-y-3">
+                    {item.items.map((point) => (
+                      <MarketingCheckItem key={point}>
+                        {tSite(point)}
+                      </MarketingCheckItem>
+                    ))}
+                  </ul>
+                </MarketingDetailCard>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <NpmBadges packageName="@pycolors/ui" size="sm" />
+              <p className="text-xs leading-6 text-muted-foreground">
+                {tSite(
+                  "PyColors UI · Versioned · documented · tested · actively maintained",
+                )}
+              </p>
+              <a
+                href={UI_EXPLORER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-description={tSite("Opens in a new tab")}
+                className={`${textLink} shrink-0 text-xs`}
               >
-                <ul className="space-y-3">
-                  {item.items.map((point) => (
+                {tSite("Open UI Explorer")}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </MarketingSectionShell>
+
+          <MarketingSectionShell
+            data-mono-band
+            id="get-started"
+            width="full"
+            className={cn(framed.chapter, framed.crossed)}
+            aria-labelledby="setup-heading"
+          >
+            <MarketingSectionHeader
+              titleId="setup-heading"
+              align="left"
+              eyebrow={tSite("Get started")}
+              title={tSite("From repository to running app.")}
+              description={tSite(
+                "Start locally, explore the sample flows and make your first screen your own.",
+              )}
+            />
+            <div
+              className={`grid overflow-hidden border border-border-subtle lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] ${styles.setupPanel}`}
+            >
+              <div className="p-6 sm:p-8">
+                <ol className="space-y-6">
+                  {[
+                    {
+                      title: "Clone and run",
+                      detail:
+                        "Use Node.js and the pnpm version declared in the starter’s package.json.",
+                    },
+                    {
+                      title: "Explore the demo data",
+                      detail:
+                        "Open the dashboard, try the project dialogs and inspect the account screens.",
+                    },
+                    {
+                      title: "Make it your product",
+                      detail:
+                        "Update the copy, adjust your theme and connect the services your app needs.",
+                    },
+                  ].map((step, index) => (
+                    <li key={step.title} className="flex items-start gap-4">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-border-subtle font-mono text-[11px] text-muted-foreground">
+                        0{tSite(index + 1)}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-medium leading-7">
+                          {tSite(step.title)}
+                        </h3>
+                        <p className="mt-1 text-xs leading-6 text-muted-foreground">
+                          {tSite(step.detail)}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <Link
+                  href="/docs/starter/installation"
+                  className={`${styles.cardAction} mt-6`}
+                >
+                  {tSite("Installation guide")}
+                  {tSite("  ")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="flex min-w-0 flex-col border-t border-border-subtle bg-surface-muted/20 lg:border-l lg:border-t-0">
+                <DynamicCodeBlock
+                  lang="bash"
+                  code={quickStart}
+                  options={{
+                    themes: { light: "github-light", dark: "github-dark" },
+                  }}
+                  codeblock={{
+                    title: "Terminal",
+                    icon: <Terminal aria-hidden="true" className="size-4" />,
+                    allowCopy: true,
+                    className:
+                      "m-0 flex flex-1 flex-col rounded-none border-0 bg-transparent shadow-none [&>div:first-child]:h-14 [&_button]:size-11",
+                    viewportProps: {
+                      "aria-label": "Starter Free setup commands",
+                      className:
+                        "flex-1 py-7 [&_pre]:text-xs [&_pre]:leading-8 sm:[&_pre]:text-sm",
+                    },
+                  }}
+                />
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border-subtle px-5 py-4 text-xs text-muted-foreground sm:px-7">
+                  <span>{tSite("Local preview")}</span>
+                  <code className="text-foreground">http://localhost:3000</code>
+                </div>
+              </div>
+            </div>
+          </MarketingSectionShell>
+
+          <MarketingSectionShell
+            id="free-vs-pro"
+            width="full"
+            className={framed.chapter}
+            aria-labelledby="comparison-heading"
+          >
+            <MarketingSectionHeader
+              titleId="comparison-heading"
+              align="left"
+              eyebrow={tSite("Free vs Pro")}
+              title={tSite("Choose the foundation for your next step.")}
+              description={tSite(
+                "Keep Free while shaping the interface. Consider Pro when real accounts and subscriptions become the next implementation step.",
+              )}
+              action={
+                <Link href="/starters/pro#free-vs-pro" className={textLink}>
+                  {tSite("Compare all features")}{" "}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              }
+            />
+            <div
+              className={`grid gap-5 md:grid-cols-2 ${styles.comparisonGrid}`}
+            >
+              <div className="flex flex-col bg-background p-6 sm:p-8 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-0">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {tSite("Starter Free")}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold tracking-subheading">
+                  {tSite("Shape the product experience.")}
+                </h3>
+                <p className="mt-5 flex flex-wrap items-baseline gap-3">
+                  <span className="text-3xl font-semibold tracking-tight">
+                    {tSite("Free")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {tSite("Public repository · MIT")}
+                  </span>
+                </p>
+                <ul className="my-6 space-y-3">
+                  {[
+                    "Dashboard, projects and account UI",
+                    "Mocked auth, billing and product data",
+                    "Connect your own backend and services",
+                  ].map((point) => (
                     <MarketingCheckItem key={point}>
                       {tSite(point)}
                     </MarketingCheckItem>
                   ))}
                 </ul>
-              </MarketingDetailCard>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <NpmBadges packageName="@pycolors/ui" size="sm" />
-            <p className="text-xs leading-6 text-muted-foreground">
+                <div className="mt-auto pt-2 md:mt-0 md:self-start">
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className={`${styles.cardAction} w-full sm:w-auto`}
+                  >
+                    <a
+                      href={EXTERNAL.repo}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {tSite("Clone the repository")}
+                      {tSite("  ")}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+              <div
+                className={`flex flex-col p-6 sm:p-8 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-0 ${styles.proCard}`}
+              >
+                <p className="text-xs font-medium text-muted-foreground">
+                  {tSite("Starter Pro")}
+                </p>
+                <h3 className="mt-3 text-xl font-semibold tracking-subheading">
+                  {tSite("Start with auth and billing foundations.")}
+                </h3>
+                <p className="mt-5 flex flex-wrap items-baseline gap-3">
+                  <span className="text-3xl font-semibold tracking-tight">
+                    {tSite(starterProPriceLabel)}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {tSite("One-time source licence")}
+                  </span>
+                </p>
+                <ul className="my-6 space-y-3">
+                  {[
+                    "Better Auth sessions and protected routes",
+                    "Stripe Checkout, portal and webhooks",
+                    "Prisma and PostgreSQL foundations",
+                  ].map((point) => (
+                    <MarketingCheckItem key={point}>
+                      {tSite(point)}
+                    </MarketingCheckItem>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center md:mt-0 md:self-start">
+                  <BuyStarterProButton
+                    fullWidth={false}
+                    className={`${styles.cardAction} w-full sm:w-auto`}
+                  />
+                  <Link
+                    href="/starters/pro"
+                    className={`${styles.cardAction} ${styles.secondaryAction}`}
+                  >
+                    {tSite("Explore Pro")}
+                    {tSite("  ")}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+            <p className="mt-4 max-w-4xl text-xs leading-6 text-muted-foreground">
               {tSite(
-                "PyColors UI · Versioned · documented · tested · actively maintained",
+                "Pro is source code. You still configure the providers, build your product logic and validate the integrations before launch. Moving from Free requires bringing your changes across; it is not an automatic migration.",
               )}
             </p>
-            <a
-              href={UI_EXPLORER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-description={tSite("Opens in a new tab")}
-              className={`${textLink} shrink-0 text-xs`}
-            >
-              {tSite("Open UI Explorer")}
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </MarketingSectionShell>
+          </MarketingSectionShell>
 
-        <MarketingSectionShell
-          id="get-started"
-          width="full"
-          className={sectionClass}
-          aria-labelledby="setup-heading"
-        >
-          <MarketingSectionHeader
-            titleId="setup-heading"
-            align="left"
-            eyebrow={tSite("Get started")}
-            title={tSite("From repository to running app.")}
-            description={tSite(
-              "Start locally, explore the sample flows and make your first screen your own.",
-            )}
-          />
-          <div
-            className={`grid overflow-hidden border border-border-subtle lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] ${styles.setupPanel}`}
+          <MarketingFaqSection
+            id="faq"
+            width="full"
+            className={cn(framed.faqSection, framed.crossed)}
+            aria-labelledby="faq-heading"
           >
-            <div className="p-6 sm:p-8">
-              <ol className="space-y-6">
-                {[
-                  {
-                    title: "Clone and run",
-                    detail:
-                      "Use Node.js and the pnpm version declared in the starter’s package.json.",
-                  },
-                  {
-                    title: "Explore the demo data",
-                    detail:
-                      "Open the dashboard, try the project dialogs and inspect the account screens.",
-                  },
-                  {
-                    title: "Make it your product",
-                    detail:
-                      "Update the copy, adjust your theme and connect the services your app needs.",
-                  },
-                ].map((step, index) => (
-                  <li key={step.title} className="flex items-start gap-4">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-[5px] border border-border-subtle font-mono text-[11px] text-muted-foreground">
-                      0{tSite(index + 1)}
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-medium leading-7">
-                        {tSite(step.title)}
-                      </h3>
-                      <p className="mt-1 text-xs leading-6 text-muted-foreground">
-                        {tSite(step.detail)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <Link
-                href="/docs/starter/installation"
-                className={`${styles.cardAction} mt-6`}
-              >
-                {tSite("Installation guide")}
-                {tSite("  ")}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="flex min-w-0 flex-col border-t border-border-subtle bg-surface-muted/20 lg:border-l lg:border-t-0">
-              <DynamicCodeBlock
-                lang="bash"
-                code={quickStart}
-                options={{
-                  themes: { light: "github-light", dark: "github-dark" },
-                }}
-                codeblock={{
-                  title: "Terminal",
-                  icon: <Terminal aria-hidden="true" className="size-4" />,
-                  allowCopy: true,
-                  className:
-                    "m-0 flex flex-1 flex-col rounded-none border-0 bg-transparent shadow-none [&>div:first-child]:h-14 [&_button]:size-11",
-                  viewportProps: {
-                    "aria-label": "Starter Free setup commands",
-                    className:
-                      "flex-1 py-7 [&_pre]:text-xs [&_pre]:leading-8 sm:[&_pre]:text-sm",
-                  },
-                }}
-              />
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border-subtle px-5 py-4 text-xs text-muted-foreground sm:px-7">
-                <span>{tSite("Local preview")}</span>
-                <code className="text-foreground">http://localhost:3000</code>
-              </div>
-            </div>
-          </div>
-        </MarketingSectionShell>
+            <MarketingFaq
+              titleId="faq-heading"
+              className={framed.faq}
+              title={tSite("Before you start.")}
+              description={tSite(
+                "A few details about the source, the demo data and your next steps.",
+              )}
+              items={faqs}
+            />
+          </MarketingFaqSection>
 
-        <MarketingSectionShell
-          id="free-vs-pro"
-          width="full"
-          className={sectionClass}
-          aria-labelledby="comparison-heading"
-        >
-          <MarketingSectionHeader
-            titleId="comparison-heading"
-            align="left"
-            eyebrow={tSite("Free vs Pro")}
-            title={tSite("Choose the foundation for your next step.")}
-            description={tSite(
-              "Keep Free while shaping the interface. Consider Pro when real accounts and subscriptions become the next implementation step.",
-            )}
-            action={
-              <Link href="/starters/pro#free-vs-pro" className={textLink}>
-                {tSite("Compare all features")}{" "}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <div className={`grid gap-5 md:grid-cols-2 ${styles.comparisonGrid}`}>
-            <div className="flex flex-col bg-background p-6 sm:p-8 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-0">
-              <p className="text-xs font-medium text-muted-foreground">
-                {tSite("Starter Free")}
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-subheading">
-                {tSite("Shape the product experience.")}
-              </h3>
-              <p className="mt-5 flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl font-semibold tracking-tight">
-                  {tSite("Free")}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {tSite("Public repository · MIT")}
-                </span>
-              </p>
-              <ul className="my-6 space-y-3">
-                {[
-                  "Dashboard, projects and account UI",
-                  "Mocked auth, billing and product data",
-                  "Connect your own backend and services",
-                ].map((point) => (
-                  <MarketingCheckItem key={point}>
-                    {tSite(point)}
-                  </MarketingCheckItem>
-                ))}
-              </ul>
-              <div className="mt-auto pt-2 md:mt-0 md:self-start">
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className={`${styles.cardAction} w-full sm:w-auto`}
-                >
-                  <a
-                    href={EXTERNAL.repo}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    {tSite("Clone the repository")}
-                    {tSite("  ")}
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <div
-              className={`flex flex-col p-6 sm:p-8 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-0 ${styles.proCard}`}
-            >
-              <p className="text-xs font-medium text-muted-foreground">
-                {tSite("Starter Pro")}
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-subheading">
-                {tSite("Start with auth and billing foundations.")}
-              </h3>
-              <p className="mt-5 flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl font-semibold tracking-tight">
-                  {tSite(starterProPriceLabel)}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {tSite("One-time source licence")}
-                </span>
-              </p>
-              <ul className="my-6 space-y-3">
-                {[
-                  "Better Auth sessions and protected routes",
-                  "Stripe Checkout, portal and webhooks",
-                  "Prisma and PostgreSQL foundations",
-                ].map((point) => (
-                  <MarketingCheckItem key={point}>
-                    {tSite(point)}
-                  </MarketingCheckItem>
-                ))}
-              </ul>
-              <div className="mt-auto flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center md:mt-0 md:self-start">
-                <BuyStarterProButton
-                  fullWidth={false}
-                  className={`${styles.cardAction} w-full sm:w-auto`}
-                />
+          <MarketingSectionShell
+            width="full"
+            className={framed.chapter}
+            aria-labelledby="next-heading"
+          >
+            <MarketingSectionHeader
+              titleId="next-heading"
+              align="left"
+              title={tSite("Make the starting point your own.")}
+              description={tSite(
+                "Use the same components and colors as you expand your app.",
+              )}
+            />
+            <div className={`grid gap-4 md:grid-cols-3 ${styles.resourceGrid}`}>
+              {[
+                {
+                  title: "Customize your theme",
+                  description:
+                    "Explore colors and type before applying them to your app.",
+                  href: "/tools/theme-builder",
+                  accent: "tool",
+                  icon: Palette,
+                },
+                {
+                  title: "Add your next screen",
+                  description:
+                    "Reuse application blocks built with PyColors UI.",
+                  href: "/blocks",
+                  accent: "blocks",
+                  icon: Layers3,
+                },
+                {
+                  title: "Follow the documentation",
+                  description:
+                    "Find setup steps, project structure and integration concepts.",
+                  href: "/docs/starter",
+                  accent: "free",
+                  icon: BookOpen,
+                },
+              ].map(({ icon: Icon, ...item }) => (
                 <Link
-                  href="/starters/pro"
-                  className={`${styles.cardAction} ${styles.secondaryAction}`}
+                  key={item.href}
+                  href={item.href}
+                  data-mono-accent={item.accent}
+                  data-mono-product-link
+                  className="group bg-background p-6 transition-colors hover:bg-surface-muted/40 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring sm:p-7"
                 >
-                  {tSite("Explore Pro")}
-                  {tSite("  ")}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <div className="flex items-center justify-between text-muted-foreground">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-6 text-sm font-semibold">
+                    {tSite(item.title)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                    {tSite(item.description)}
+                  </p>
+                  <span className={styles.resourceAction} aria-hidden="true">
+                    <ArrowUpRight className="size-4" />
+                  </span>
                 </Link>
-              </div>
+              ))}
             </div>
-          </div>
-          <p className="mt-4 max-w-4xl text-xs leading-6 text-muted-foreground">
-            {tSite(
-              "Pro is source code. You still configure the providers, build your product logic and validate the integrations before launch. Moving from Free requires bringing your changes across; it is not an automatic migration.",
-            )}
-          </p>
-        </MarketingSectionShell>
-
-        <MarketingFaqSection
-          id="faq"
-          width="full"
-          className={sectionClass}
-          aria-labelledby="faq-heading"
-        >
-          <MarketingFaq
-            titleId="faq-heading"
-            title={tSite("Before you start.")}
-            description={tSite(
-              "A few details about the source, the demo data and your next steps.",
-            )}
-            items={faqs}
-          />
-        </MarketingFaqSection>
-
-        <MarketingSectionShell
-          width="full"
-          className={`${sectionClass} pb-0`}
-          aria-labelledby="next-heading"
-        >
-          <MarketingSectionHeader
-            titleId="next-heading"
-            align="left"
-            title={tSite("Make the starting point your own.")}
-            description={tSite(
-              "Use the same components and colors as you expand your app.",
-            )}
-          />
-          <div className={`grid gap-4 md:grid-cols-3 ${styles.resourceGrid}`}>
-            {[
-              {
-                title: "Customize your theme",
-                description:
-                  "Explore colors and type before applying them to your app.",
-                href: "/tools/theme-builder",
-                icon: Palette,
-              },
-              {
-                title: "Add your next screen",
-                description: "Reuse application blocks built with PyColors UI.",
-                href: "/blocks",
-                icon: Layers3,
-              },
-              {
-                title: "Follow the documentation",
-                description:
-                  "Find setup steps, project structure and integration concepts.",
-                href: "/docs/starter",
-                icon: BookOpen,
-              },
-            ].map(({ icon: Icon, ...item }) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group bg-background p-6 transition-colors hover:bg-surface-muted/40 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring sm:p-7"
-              >
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <Icon className="size-5" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 text-sm font-semibold">
-                  {tSite(item.title)}
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                  {tSite(item.description)}
-                </p>
-                <span className={styles.resourceAction} aria-hidden="true">
-                  <ArrowUpRight className="size-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </MarketingSectionShell>
+          </MarketingSectionShell>
+        </div>
       </Container>
     </main>
   );

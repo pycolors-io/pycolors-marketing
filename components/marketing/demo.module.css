@@ -58,21 +58,6 @@
   border-radius: 0;
   background: transparent;
 }
-.heroProduct {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-  border-radius: clamp(0.75rem, 1.6vw, 1.25rem);
-  box-shadow:
-    0 2px 4px rgb(0 0 0 / 4%),
-    0 24px 64px -28px rgb(0 0 0 / 24%);
-}
-.heroProduct .capture {
-  background: transparent;
-}
-.heroProduct img {
-  object-fit: contain;
-}
 .heroPreview figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -107,6 +92,11 @@
 .demoNav a:hover {
   color: var(--foreground);
   text-decoration: underline;
+}
+.choicePreview,
+.choiceKind,
+.choiceArrow {
+  display: none;
 }
 .demoSection {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 6vw, 6rem);
@@ -206,11 +196,6 @@
 .page a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
-}
-.capture {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
 }
 .journeySection {
   padding: 0 clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
@@ -326,10 +311,6 @@
   padding: clamp(1rem, 3vw, 2.5rem);
   background: transparent;
 }
-.mobileStage > div {
-  width: 100%;
-  aspect-ratio: 1;
-}
 .mobileStage figcaption,
 .freeStage figcaption,
 .templateStage figcaption {
@@ -420,10 +401,6 @@
   }
 }
 @media (forced-colors: active) {
-  .heroProduct {
-    border-color: CanvasText;
-    box-shadow: none;
-  }
   .demoCard :global([data-slot="button"]),
   .demoCard :global([data-slot="button"]):hover,
   .page .demoCard [data-slot="button"].secondaryButton,
@@ -438,5 +415,123 @@
   }
   .page a:focus-visible {
     outline-color: Highlight;
+  }
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .page .heroPanel .mobileShortcut {
+    display: none;
+  }
+
+  :global(html[data-marketing-style="mono"]) .page .demoNav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--border);
+  }
+
+  :global(html[data-marketing-style="mono"]) .demoNav a {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.625rem;
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  :global(html[data-marketing-style="mono"])
+    .demoNav
+    a:is(:hover, :focus-visible) {
+    background: var(--surface-muted);
+  }
+
+  :global(html[data-marketing-style="mono"]) .demoNav a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choicePreview {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 3.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--surface-muted);
+  }
+
+  :global(html[data-marketing-style="mono"]) .choicePreview img {
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceLabel {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceKind {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceName {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceArrow {
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--muted-foreground);
+  }
+
+  :global(html[data-marketing-style="mono"]) .demoCard:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 63.99rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      grid-row: 2;
+      margin-block-end: 1rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      margin-block: 0.875rem;
+    }
+    :global(html[data-marketing-style="mono"]) .demoNav a {
+      grid-template-columns: minmax(3.5rem, 0.6fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+    }
+    :global(html[data-marketing-style="mono"]) .choicePreview {
+      height: 4rem;
+    }
   }
 }

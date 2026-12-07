@@ -150,6 +150,7 @@ export function StarterProImplementation() {
   return (
     <MarketingSectionShell
       id="implementation"
+      tabIndex={-1}
       width="full"
       aria-labelledby="starter-pro-implementation-heading"
       className={`${implementationStyles.section} scroll-mt-24`}

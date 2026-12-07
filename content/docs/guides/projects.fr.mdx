@@ -8,7 +8,7 @@ appliesTo: Guides
 
 ## Évaluer le parcours
 
-Utilisez les commandes Bureau, Tablette et Mobile pour redimensionner la démo. Changez de thème ou ouvrez-la dans un nouvel onglet. Les **Commandes de démonstration**, au-dessus du répertoire, donnent accès au chargement, à l’espace vide, à l’erreur de lecture et à l’échec d’une sauvegarde. Recherchez un nom comme Lunar pour voir une liste sans résultat. Lorsqu’une sauvegarde échoue, le formulaire conserve le brouillon pour vous permettre de réessayer.
+Utilisez les commandes Bureau, Tablette et Mobile pour redimensionner la démo. Choisissez le **Style du site** dans le menu ou dans l’aperçu. Ce choix vous accompagne dans les autres aperçus produits. Monochrome propose un mode clair et un mode sombre. Horizon et Azur affichent le produit en clair, y compris sur un site sombre. L’ouverture dans un nouvel onglet reprend le style choisi dans une nouvelle démo. Les **Commandes de démonstration** permettent de simuler le chargement, un espace vide, une erreur de lecture ou un échec d’enregistrement. Recherchez un nom comme Lunar pour voir une liste sans résultat. Lorsqu’une sauvegarde échoue, le formulaire conserve le brouillon pour vous permettre de réessayer.
 
 Au rechargement, la démo restaure les projets d’exemple et réinitialise les filtres. Les vues enregistrées restent dans le navigateur si le stockage est disponible. La réinitialisation de la démo les efface. Le [Block public de tableau de données](/fr/docs/blocks/data/data-table) illustre la gestion des données, des filtres et de la pagination avec du code librement consultable.
 
@@ -19,6 +19,16 @@ Au rechargement, la démo restaure les projets d’exemple et réinitialise les 
 3. Importez `ProjectWorkspace` et ses types depuis le point d’entrée local sous licence, `src/index.ts`. Le fichier `example/application.tsx` montre comment fournir les données et publier la liste après un enregistrement.
 4. Fournissez un identifiant stable, un nom et un statut par projet. Le responsable et la description sont facultatifs. Branchez `onCreate(draft)` et `onUpdate(id, draft)` lorsque ces actions sont autorisées. Utilisez `onRetry` pour relancer une lecture après un échec. Fournissez la prop contrôlée `pagination` si votre application pilote les filtres, le tri et les pages.
 5. Votre application gère l’authentification, les autorisations, l’isolation des espaces et la persistance. Projects fournit le parcours d’interface. Starter Pro propose ses propres fondations applicatives. Le [Theme Builder](/fr/tools/theme-builder) permet d’explorer les tokens publics.
+
+## Reproduire le rendu Azur
+
+Après avoir lancé `pnpm preview` depuis l’archive extraite, ouvrez `http://127.0.0.1:4175/?style=azur&theme=light`. Ajoutez `&lang=fr` à cette adresse pour afficher l’interface en français. L’espace de travail, l’éditeur et la fiche projet utilisent la même feuille de style et les mêmes données d’exemple que la démo marketing. Vous pouvez ajouter cette URL aux favoris ou la recharger pour retrouver les exemples en Azur.
+
+Pour appliquer Azur à votre propre écran Projects :
+
+1. Chargez `@pycolors/tokens/tokens.css`. Dans votre feuille Tailwind, incluez les sources Projects sous licence et la distribution publique de PyColors UI dans les fichiers à analyser. Reprenez les directives `@source` de `demo/demo.css` en adaptant les chemins à votre projet.
+2. Dans ce même fichier, reprenez les règles `:root[data-product-style]` et `:root[data-product-style="azur"]` après les tokens. Conservez leur condition média pour les couleurs forcées. Ensemble, elles définissent le fond (`#f2f7fc`), les cartes blanches, le texte bleu nuit (`#182663`), la couleur des actions (`#006bad`), les contours de focus et les bordures.
+3. Utilisez `<html data-product-style="azur" style="color-scheme: light">` sur le document clair qui affiche Projects. Appliquez `bg-background text-foreground antialiased` au corps du document et gardez la classe `dark` hors de cette racine. Ouvrez l’éditeur pour vérifier que sa fenêtre hérite des mêmes couleurs. Pour conserver une application parente sombre, affichez l’aperçu dans un document séparé, comme le fait le site marketing.
 
 ## Données, dépendances et application hôte
 

@@ -1,0 +1,74 @@
+.editions {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  margin: clamp(2.5rem, 6vw, 5rem) auto 0;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--border);
+  scroll-margin-block-start: calc(var(--site-header-height) + 1rem);
+}
+.editions h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.rows {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 0.6fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--border);
+}
+.rows li:first-child {
+  border-block-start: 1px solid var(--border);
+}
+.rows a {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 0.3125rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.rows a::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  margin-inline-end: 0.125rem;
+  background: var(--product-signal, CanvasText);
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+}
+.rows a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.rows a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.scope {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.scope strong {
+  font-weight: 550;
+}
+.scope p {
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+}
+@media (min-width: 56rem) {
+  .editions {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  }
+}

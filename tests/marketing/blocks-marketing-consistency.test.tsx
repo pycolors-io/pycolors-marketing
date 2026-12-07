@@ -1,13 +1,22 @@
 import * as React from "react";
 import Link from "next/link";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import { MarketingLinkButton } from "../../components/marketing/cta-panel";
-import { BLOCK_CATEGORIES, BLOCKS_CATALOG } from "../../lib/blocks/catalog";
-import { catalogEntries } from "../../lib/blocks/discovery";
+import { catalogEntries, catalogGroups } from "../../lib/blocks/discovery";
+import BlockCategoryPage from "../../app/[locale]/(site)/blocks/[category]/page";
 import type { BlockSource } from "../../lib/blocks/source";
+import { BlockCatalogExample } from "@/components/marketing/blocks/block-catalog-example";
+import { setSiteStyle } from "@/lib/use-site-style";
 
 vi.mock("@/lib/blocks/source.server", () => ({
   readBlockSource: () => ({
@@ -47,14 +56,14 @@ const metadata = await generateMetadata({
 });
 
 const sectionNames = [
-  "Choose the interface you need next",
+  "Browse by category",
   "Need the complete application foundation?",
 ];
 
-function getHero() {
-  const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-  if (!hero) throw new Error("The shared PageHero section is missing");
-  return hero;
+async function openShowcase(article: HTMLElement) {
+  const summary = article.querySelector("summary");
+  if (summary) fireEvent.click(summary);
+  return within(article).findByTestId("block-showcase");
 }
 
 function expectLinkButton(link: HTMLElement, primary: boolean) {
@@ -77,196 +86,152 @@ function expectLinkButton(link: HTMLElement, primary: boolean) {
 }
 
 describe("Blocks Marketing consistency", () => {
-  it("keeps one main, one hero and labelled full-width sections", async () => {
-    render(await catalogPage());
-    const main = screen.getByRole("main");
-    expect(screen.getAllByRole("main")).toHaveLength(1);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(main).toHaveAttribute("id", "content");
-    expect(main).toHaveAttribute("tabindex", "-1");
-    expect(getHero().querySelector(".max-w-5xl")).not.toBeNull();
-
-    const sections = Array.from(main.children).filter(
-      (element) => element.tagName === "SECTION",
+  it("keeps a secondary example mounted and its draft visible across catalogue layouts", async () => {
+    render(
+      <BlockCatalogExample lead={false} title="Form">
+        <input aria-label="Example draft" />
+      </BlockCatalogExample>,
     );
-    expect(sections).toHaveLength(sectionNames.length);
-    sectionNames.forEach((name, index) => {
-      const section = screen.getByRole("region", { name });
-      const heading = within(section).getByRole("heading", { level: 2 });
-      expect(section).toBe(sections[index]);
-      expect(section).toHaveAttribute("aria-labelledby", heading.id);
-      expect(section).toHaveClass("border-t", "border-border-subtle");
-      expect(section).toHaveClass("py-16", "lg:py-20");
-      expect(section).not.toHaveClass("overflow-hidden");
-    });
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(2);
-  });
-
-  it("gives hero actions primary-first native link semantics", async () => {
-    render(await catalogPage());
-    const links = within(getHero()).getAllByRole("link");
-    expect(links).toHaveLength(2);
-    const primary = within(getHero()).getByRole("link", {
-      name: "Explore Blocks",
-    });
-    const secondary = within(getHero()).getByRole("link", {
-      name: "Integration guide",
-    });
-    expect(links).toEqual([primary, secondary]);
-    expect(primary).toHaveAttribute("href", "#block-catalog");
-    expect(secondary).toHaveAttribute("href", "/docs/blocks");
-    expectLinkButton(primary, true);
-    expectLinkButton(secondary, false);
-  });
-
-  it("opens the public checklist from the matching theme and mobile captures", async () => {
-    render(await catalogPage());
-    const preview = screen.getByRole("link", {
-      name: "Onboarding checklist Interactive preview",
-    });
-    const block = catalogEntries.find(
-      (entry) => entry.id === "account/onboarding-checklist",
-    );
-    expect(preview).toHaveAttribute("href", block?.demoHref);
-    for (const [index, theme] of ["light", "dark"].entries()) {
-      const picture = preview.querySelectorAll("picture")[index];
-      const file = `/images/blocks/onboarding-checklist-en-${theme}`;
-      expect(picture?.querySelector("img")).toHaveAttribute(
-        "src",
-        `${file}.webp`,
-      );
-      expect(picture?.querySelector("source")).toHaveAttribute(
-        "srcset",
-        `${file}-mobile.webp`,
-      );
+    try {
+      expect(screen.queryByRole("textbox")).toBeNull();
+      act(() => setSiteStyle("horizon"));
+      const input = screen.getByRole("textbox", { name: "Example draft" });
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value: "Work in progress" } });
+      for (const style of ["mono", "azur", "signature"] as const) {
+        act(() => setSiteStyle(style));
+        expect(screen.getByRole("textbox", { name: "Example draft" })).toBe(
+          input,
+        );
+        expect(input).toHaveValue("Work in progress");
+        expect(input.closest("details")!.open).toBe(true);
+      }
+    } finally {
+      act(() => setSiteStyle("mono"));
     }
   });
 
-  it("renders every canonical Block once with one documentation action and showcase", async () => {
+  it("places the catalogue immediately after an introduction with working paths to the table and integration guide", async () => {
     render(await catalogPage());
-    const catalog = screen.getByRole("region", { name: sectionNames[0] });
-    const articles = within(catalog).getAllByRole("article");
-    expect(articles).toHaveLength(catalogEntries.length);
-    expect(within(catalog).getAllByTestId("block-showcase")).toHaveLength(
-      BLOCKS_CATALOG.length,
-    );
-
-    expect(
-      within(catalog).getAllByText(/Browse by use or access/),
-    ).toHaveLength(1);
-    expect(
-      within(catalog).getByRole("link", { name: "Changelog page" }),
-    ).toHaveAttribute("href", "/blocks/marketing/changelog-page");
-
-    BLOCKS_CATALOG.forEach((block) => {
-      const heading = within(catalog).getByRole("heading", {
-        name: block.title,
-        level: 4,
-      });
-      const article = heading.closest("article");
-      if (!article) throw new Error(`Missing catalog article for ${block.id}`);
-      const scoped = within(article);
-      expect(article.closest("section")).toHaveAccessibleName(block.category);
-      expect(article).toHaveTextContent(block.description);
-      expect(
-        scoped.getByRole("link", {
-          name: `Open ${block.title} documentation`,
-        }),
-      ).toHaveAttribute("href", block.href);
-      expect(scoped.getByTestId("block-showcase")).toHaveTextContent(
-        "Preview Code",
-      );
+    const main = screen.getByRole("main");
+    const title = within(main).getByRole("heading", {
+      name: "React blocks",
+      level: 1,
     });
+    const hero = title.closest("header")!;
+    expect(
+      within(hero).getByRole("link", { name: "Try the data table" }),
+    ).toHaveAttribute("href", "/blocks/data#block-data-table");
+    expect(
+      within(hero).getByRole("link", { name: "Integration guide" }),
+    ).toHaveAttribute("href", "/docs/blocks");
+    const directory = within(main).getByRole("region", {
+      name: sectionNames[0],
+    });
+    expect(directory.previousElementSibling).toBe(hero);
+    expect(directory).toHaveAttribute("id", "block-catalog");
+    expect(main.querySelectorAll("h1")).toHaveLength(1);
+    expect(screen.getAllByTestId("block-showcase")).toHaveLength(1);
+    expect(
+      screen.getByTestId("block-showcase").closest("article"),
+    ).toHaveAttribute("data-catalog-id", "data/data-table");
   });
 
-  it("keeps ordered category navigation", async () => {
-    render(await catalogPage());
-    const catalog = screen.getByRole("region", { name: sectionNames[0] });
-    expect(
-      within(catalog).getByRole("link", { name: "Explore Projects in UI Pro" }),
-    ).toHaveAttribute("href", "/ui-pro#components");
-    const navigation = within(catalog).getByRole("navigation", {
-      name: "Block categories",
-    });
-    const categoryLinks = within(navigation).getAllByRole("link");
-    expect(categoryLinks).toHaveLength(BLOCK_CATEGORIES.length);
-
-    BLOCK_CATEGORIES.forEach((category, index) => {
-      expect(categoryLinks[index]).toHaveTextContent(category.label);
-      expect(categoryLinks[index]).toHaveAttribute(
-        "href",
-        `#category-${category.slug}`,
-      );
-      const section = within(catalog).getByRole("region", {
-        name: category.label,
-      });
-      const expectedCount = catalogEntries.filter(
-        (entry) => entry.category === category.slug,
-      ).length;
-      expect(
-        catalog.querySelectorAll(`a[href="#category-${category.slug}"]`),
-      ).toHaveLength(1);
-      expect(categoryLinks[index]).toHaveTextContent(String(expectedCount));
-      expect(section).toHaveAttribute("id", `category-${category.slug}`);
-      expect(section).toHaveAttribute("tabindex", "-1");
-      expect(within(section).getAllByRole("article")).toHaveLength(
-        expectedCount,
-      );
-    });
-  });
-
-  it.each(["free", "pro"] as const)(
-    "shows only matching %s entries and the rights for that access",
+  it.each(["all", "free", "pro"] as const)(
+    "links only the %s categories with exact counts, useful descriptions and real previews",
     async (access) => {
       render(await catalogPage(access));
-      const catalog = screen.getByRole("region", { name: sectionNames[0] });
-      const visible = catalogEntries.filter((entry) => entry.access === access);
-      const cards = within(catalog).getAllByRole("article");
-      expect(cards.map((card) => card.dataset.catalogId).sort()).toEqual(
-        visible.map((entry) => entry.id).sort(),
-      );
-      const filter = within(catalog).getByRole("navigation", {
+      const directory = screen.getByRole("region", { name: sectionNames[0] });
+      const nav = within(directory).getByRole("navigation", {
+        name: "Block categories",
+      });
+      const groups = catalogGroups(access);
+      expect(within(nav).getAllByRole("link")).toHaveLength(groups.length);
+      for (const group of groups) {
+        const link = within(nav).getByRole("link", { name: group.label });
+        expect(link).toHaveAccessibleDescription(group.description);
+        expect(link).toHaveAttribute(
+          "href",
+          `/blocks/${group.slug}${access === "all" ? "" : `?access=${access}`}`,
+        );
+        expect(link.closest("li")).toHaveTextContent(
+          String(group.entries.length),
+        );
+        expect(link.closest("li")).toHaveAttribute(
+          "id",
+          `category-${group.slug}`,
+        );
+        expect(link.closest("li")?.querySelector("img")).not.toBeNull();
+      }
+      const filters = within(directory).getByRole("navigation", {
         name: "Filter by access",
       });
       expect(
-        within(filter).getByRole("link", { current: true }),
-      ).toHaveAttribute("href", `/blocks?access=${access}#block-catalog`);
-      for (const card of cards) {
-        expect(card).toHaveAttribute("data-catalog-access", access);
-        const entry = visible.find(
-          (entry) => entry.id === card.dataset.catalogId,
+        within(filters).getByRole("link", { current: true }),
+      ).toHaveAttribute(
+        "href",
+        access === "all"
+          ? "/blocks#block-catalog"
+          : `/blocks?access=${access}#block-catalog`,
+      );
+      if (access === "pro") {
+        const board = catalogEntries.find(
+          (entry) => entry.id === "project-board",
         )!;
-        if (entry.access === "pro") {
-          expect(within(card).getByText("Pro")).toBeVisible();
-          expect(
-            within(card).getByRole("link", { name: entry.title }),
-          ).toHaveAttribute("href", entry.href);
-          const preview = within(card).getByRole("link", {
-            name: `Try it: ${entry.title}`,
-          });
-          expect(preview).toHaveAttribute("href", entry.demoHref);
-          expect(preview).toHaveAccessibleDescription("Pro Private preview");
-          expect(within(card).getByRole("img")).toHaveAttribute(
-            "src",
-            `/images/ui-pro/${(entry.composition.cardPreview ?? entry.composition).file}.webp`,
-          );
-          expect(
-            within(card).getByRole("link", { name: "Projects pack" }),
-          ).toHaveAttribute("href", entry.packHref);
-          expect(within(card).queryByTestId("block-showcase")).toBeNull();
-        } else {
-          expect(
-            within(card).queryByText("Pro", {
-              selector: '[data-slot="badge"]',
-            }),
-          ).toBeNull();
-          expect(card).toHaveTextContent("Public source");
-          expect(within(card).getByTestId("block-showcase")).toBeVisible();
-        }
+        expect(
+          screen.getByRole("link", { name: "Try the project board" }),
+        ).toHaveAttribute("href", board.demoHref);
+        expect(screen.queryByTestId("block-showcase")).toBeNull();
       }
     },
   );
 
+  it("makes every free example and its source available inside its category and links Pro to the actual product", async () => {
+    for (const group of catalogGroups("all")) {
+      render(
+        await BlockCategoryPage({
+          params: Promise.resolve({ locale: "en", category: group.slug }),
+          searchParams: Promise.resolve({}),
+        }),
+      );
+      const cards = screen.getAllByRole("article");
+      expect(cards).toHaveLength(group.entries.length);
+      for (const entry of group.entries) {
+        const heading = screen.getByRole("heading", {
+          name: entry.title,
+          level: 3,
+        });
+        const card = heading.closest("article")!;
+        expect(card).toHaveAttribute("data-catalog-id", entry.id);
+        expect(within(heading).getByRole("link")).toHaveAttribute(
+          "href",
+          entry.href,
+        );
+        expect(card).toHaveTextContent(entry.description);
+        if (entry.access === "free") {
+          expect(
+            within(card).getByRole("link", {
+              name: `Open ${entry.title} documentation`,
+            }),
+          ).toHaveAttribute("href", entry.guideHref);
+          expect(
+            card.querySelector('[data-catalog-action="source"]'),
+          ).toHaveAttribute("href", entry.guideHref + "#copy-source");
+          expect(await openShowcase(card)).toHaveTextContent("Preview Code");
+        } else {
+          const preview = within(card).getByRole("link", {
+            name: `Preview — ${entry.title}`,
+          });
+          expect(preview).toHaveAttribute("href", entry.demoHref);
+          expect(preview).toHaveAccessibleDescription("Pro Private preview");
+          expect(
+            card.querySelector('[data-catalog-action="source"]'),
+          ).toBeNull();
+        }
+      }
+      cleanup();
+    }
+  });
   it("can recover from an unknown access filter without empty categories", async () => {
     render(await catalogPage("unknown"));
     const catalog = screen.getByRole("region", { name: sectionNames[0] });
@@ -299,7 +264,7 @@ describe("Blocks Marketing consistency", () => {
   it("keeps icons decorative and passes structural axe checks", async () => {
     const { container } = render(await catalogPage());
     const icons = container.querySelectorAll("svg");
-    expect(icons.length).toBeGreaterThan(BLOCKS_CATALOG.length);
+    expect(icons.length).toBeGreaterThan(0);
     icons.forEach((icon) => {
       expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
       expect(icon).not.toHaveAttribute("tabindex", "0");

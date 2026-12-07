@@ -99,6 +99,16 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         .getByRole("heading", { level: 1 })
         .closest("section")!;
       const actions = within(hero);
+      const flowCaption = copy(
+        locale,
+        fullstack
+          ? "The Web and Mobile clients use one oRPC API to access the same accounts and projects."
+          : "Expo and React Native share the same app code across iOS and Android.",
+      );
+      expect(screen.getByText(flowCaption).closest("figure")).toHaveAttribute(
+        "data-product-flow",
+        fullstack ? "fullstack" : "mobile",
+      );
       expect(actions.getByRole("heading", { level: 1 })).toHaveTextContent(
         copy(
           locale,
@@ -120,6 +130,21 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
       });
       expect(guide).toHaveAttribute("href", `${prefix}${product.docsHref}`);
       expect(guide).toHaveAttribute("data-slot", "button");
+      const capture = screen
+        .getByRole("img", {
+          name: copy(
+            locale,
+            fullstack
+              ? "Starter Pro Fullstack with the Web project workspace and the native iOS welcome screen."
+              : "Starter Pro Mobile welcome screen on the iOS simulator",
+          ),
+        })
+        .closest("figure")!;
+      expect(
+        within(capture).getByRole("link", {
+          name: copy(locale, "View the mobile preview"),
+        }),
+      ).toHaveAttribute("href", `${prefix}/demo#demo-mobile`);
       const included = actions.getByRole("link", {
         name: copy(locale, "Explore the included source"),
       });
@@ -155,6 +180,29 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
       });
       const region = within(stack);
       const prefix = locale === "fr" ? "/fr" : "";
+      const topology = region.getByRole("navigation", {
+        name: copy(locale, "Your stack, from interface to data."),
+      });
+      const layers = fullstack
+        ? ["web", "native", "backend"]
+        : ["native", "backend"];
+      expect(
+        within(topology)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(layers.map((layer) => `#technology-${layer}-title`));
+      expect(topology.hasAttribute("data-shared-backend")).toBe(fullstack);
+      expect(
+        within(topology).getByText(copy(locale, "Authentication")),
+      ).toBeInTheDocument();
+      expect(
+        within(topology).getByText("Prisma · PostgreSQL"),
+      ).toBeInTheDocument();
+      for (const layer of layers) {
+        expect(
+          stack.querySelector(`#technology-${layer}-title`),
+        ).toHaveAttribute("tabindex", "-1");
+      }
       expect(
         region
           .getAllByRole("article")
@@ -288,26 +336,24 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         );
         expect(stack).toHaveTextContent("React Native + Expo");
         expect(stack).toHaveTextContent("Next.js + PostgreSQL");
-        const captured = server.querySelector("[data-hero-capture]");
-        expect(captured).toHaveAttribute(
-          "data-offer-capture",
-          fullstack ? "starter-pro-fullstack" : "starter-pro-mobile",
-        );
-        const screenshots = Array.from(
-          captured!.querySelectorAll("img"),
-          (img) => decodeURIComponent(img.src),
-        );
+        const captured = server.querySelector(
+          `[data-saas-showcase="${fullstack ? "fullstack" : "mobile"}"]`,
+        )!;
         expect(
-          screenshots.some((url) =>
-            url.includes("/images/starters/mobile/native-ios.webp"),
-          ),
-        ).toBe(true);
+          captured.querySelector('[data-device="front-phone"]')!.innerHTML,
+        ).toContain("/images/starters/mobile/native-ios.webp");
         expect(
-          screenshots.some((url) =>
-            url.includes("/images/starters/pro/project-work-coral-2x.png"),
-          ),
-        ).toBe(fullstack);
-        expect(screenshots).toHaveLength(fullstack ? 2 : 1);
+          captured.querySelector('[data-product-device="phone"]'),
+        ).toHaveAttribute("data-system-bar", "true");
+        const web = captured.querySelector('[data-device="desktop"]');
+        if (fullstack) {
+          expect(web!.innerHTML).toContain("project-work-coral-2x.png");
+          expect(
+            web!.querySelector('[data-product-device="laptop"] img'),
+          ).toBeTruthy();
+        } else {
+          expect(web).toBeNull();
+        }
         expect(server.querySelector("[data-source-offer]")).toBeNull();
         expect(
           server.querySelectorAll('button[aria-live="polite"]'),

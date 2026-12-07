@@ -1,0 +1,168 @@
+/* Quote request specifics; the form keeps its own field styles. */
+.heroTitle {
+  margin-top: 1.25rem;
+  max-width: 18ch;
+}
+
+.layout {
+  display: grid;
+}
+
+.context {
+  min-width: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.contextTitle {
+  margin-top: 0.75rem;
+  max-width: 20ch;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 1rem;
+  max-width: 32rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.services {
+  display: grid;
+  margin-top: 2rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+}
+
+.service {
+  padding: 1.25rem;
+}
+
+.service + .service {
+  border-top: 1px solid var(--frame-line);
+}
+
+.service h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.service strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.service p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.steps {
+  display: grid;
+  margin-top: 2rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--frame-line);
+}
+
+.steps li > span {
+  padding-top: 0.125rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.steps h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.steps p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.proposal {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+}
+
+.proposal h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.proposal p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.scope {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.scope a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.scope a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Form: constrained reading width inside the frame. */
+.formCell {
+  min-width: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+}
+
+.formCell > * {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .context {
+    border-bottom: 0;
+    border-right: 1px solid var(--frame-line);
+  }
+}

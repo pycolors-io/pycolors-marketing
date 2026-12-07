@@ -74,5 +74,10 @@ export const uiComponentGroups = [
   },
 ] as const;
 
+export const uiComponentCount = uiComponentGroups.reduce(
+  (count, group) => count + group.components.length,
+  0,
+);
+
 export type UiComponentSlug =
   (typeof uiComponentGroups)[number]["components"][number][1];

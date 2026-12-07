@@ -101,22 +101,6 @@ describe("Starter discovery page", () => {
       ).toHaveAttribute("href", product.href);
       const setup = within(option).getByRole("link", { name: guide });
       expect(setup).toHaveAttribute("href", product.docsHref);
-      const image = option.querySelector("img")!;
-      expect(option.querySelectorAll("img")).toHaveLength(1);
-      expect(image).toHaveAttribute("alt", "");
-      expect(image.closest('[aria-hidden="true"]')).not.toBeNull();
-      const imageUrl = new URL(
-        image.getAttribute("src")!,
-        "https://marketing.example",
-      );
-      const expectedScreen = [
-        "/images/starters/pro/dashboard-pycolors-2x.png",
-        "/images/starters/mobile/native-ios.webp",
-        "/images/starters/pro/project-work-coral-2x.png",
-      ][index];
-      expect(imageUrl.searchParams.get("url") ?? imageUrl.pathname).toBe(
-        expectedScreen,
-      );
       setup.focus();
       expect(setup).toHaveFocus();
     }
@@ -137,16 +121,45 @@ describe("Starter discovery page", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("connects each preview choice to its actual product screens and next step", () => {
+    render(<StartersPage />);
+    const picker = within(
+      screen.getByRole("group", { name: "Product preview" }),
+    );
+    for (const [label, platform, href] of [
+      ["Web", "web", "/demo#demo-pro"],
+      ["Mobile", "mobile", "/demo#demo-mobile"],
+      ["Fullstack", "fullstack", PRODUCT_DISPLAY["starter-pro-fullstack"].href],
+    ]) {
+      const radio = picker.getByRole("radio", { name: label });
+      expect(radio).toHaveProperty("checked", platform === "fullstack");
+      const panel = document.getElementById(
+        radio.getAttribute("aria-controls")!,
+      )!;
+      expect(panel.querySelector("[data-saas-showcase]")).toHaveAttribute(
+        "data-saas-showcase",
+        platform,
+      );
+      expect(within(panel).getByRole("link")).toHaveAttribute("href", href);
+    }
+    fireEvent.click(picker.getByRole("radio", { name: "Mobile" }));
+    expect(picker.getByRole("radio", { name: "Mobile" })).toBeChecked();
+    expect(picker.getByRole("radio", { name: "Fullstack" })).not.toBeChecked();
+  });
+
   it("includes product screen previews in server HTML", () => {
     const server = document.createElement("div");
     server.innerHTML = renderToString(<StartersPage />);
     expect(server.querySelector("h1")).toHaveTextContent(
       "The foundation for your next product.",
     );
+    const hero = server.querySelector('[data-saas-showcase="fullstack"]')!;
+    expect(hero.querySelector('[data-device="desktop"] img')).toBeTruthy();
+    expect(hero.querySelector('[data-device="front-phone"] img')).toBeTruthy();
     const illustrations = server.querySelectorAll<HTMLImageElement>(
-      '[aria-labelledby="starter-source-overview-title"] img, [data-source-offer] figure img',
+      "[data-source-offer] figure img",
     );
-    expect(illustrations).toHaveLength(6);
+    expect(illustrations).toHaveLength(3);
     for (const image of illustrations) {
       expect(image).toHaveAttribute("alt", "");
       expect(image.closest('[aria-hidden="true"]')).not.toBeNull();

@@ -1,10 +1,8 @@
-import resourceStyles from "@/components/marketing/resource-editorial.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Layers3, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Layers3 } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
@@ -14,18 +12,10 @@ import {
   normalizeTaxonomy,
 } from "@/lib/blog/utils";
 
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import {
-  MarketingPill,
-  MarketingPillList,
-} from "@/components/marketing/pill-list";
-import {
-  MarketingActionGroup,
-  MarketingLinkButton,
-} from "@/components/marketing/cta-panel";
-import { MarketingFeatureCard } from "@/components/marketing/feature-card";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import blog from "../blog-framed.module.css";
+import { Card, cn } from "@pycolors/ui";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Engineering Categories",
@@ -61,129 +51,105 @@ export default function BlogCategoriesPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={resourceStyles.page}
+      className={cn(frame.page, frame.medium)}
       data-resource-page="blog-taxonomy"
     >
-      <Container className="pb-16 sm:pb-20">
-        <div className="relative min-w-0">
-          <div
-            className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
-            data-graphite-intro
-            data-hero-surface="diffuse"
-          >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
             <Breadcrumb
+              className={frame.breadcrumb}
               items={[
                 { label: "Home", href: "/" },
                 { label: "Blog", href: "/blog" },
                 { label: "Categories", href: "/blog/categories" },
               ]}
             />
-
-            <PageHero
-              variant="compact"
-              maxWidth="5xl"
-              className={resourceStyles.hero}
-              align="center"
-              badges={[
-                {
-                  label: tSite("Categories"),
-                  variant: "secondary",
-                  icon: <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-                { label: tSite("Blog taxonomy"), variant: "outline" },
-                {
-                  label: tSite("Product-first"),
-                  variant: "outline",
-                  icon: <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />,
-                },
-              ]}
-              title={tSite("Explore blog categories")}
-              titleAccent={tSite("blog categories")}
-              titleTone="teal"
-              subtitle={tSite("by product surface and technical domain.")}
-              description={tSite(
+            <p className={frame.eyebrow}>
+              <Layers3 className="size-3.5" aria-hidden="true" />
+              {tSite("Categories")}
+            </p>
+            <h1 className={cn(frame.heroTitle, blog.heroTitle)}>
+              {tSite("Explore blog categories")}
+              <span className={blog.heroSubtitle}>
+                {tSite("by product surface and technical domain.")}
+              </span>
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
                 "Browse PyColors writing by topic to go deeper into SaaS architecture, product UX, implementation patterns, frontend systems, and production-ready engineering decisions.",
               )}
-              actions={
-                <MarketingActionGroup align="center">
-                  <MarketingLinkButton>
-                    <Link href="/blog">
-                      <ArrowLeft className="size-4" aria-hidden="true" />
-                      {tSite("Back to Blog")}
-                    </Link>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <Link href="/guides">{tSite("Browse Guides")}</Link>
-                  </MarketingLinkButton>
-                </MarketingActionGroup>
-              }
-              extra={
-                <MarketingPillList align="center">
-                  <MarketingPill>{tSite("SaaS Architecture")}</MarketingPill>
-                  <MarketingPill>{tSite("Billing")}</MarketingPill>
-                  <MarketingPill>{tSite("Next.js")}</MarketingPill>
-                  <MarketingPill>{tSite("Design Systems")}</MarketingPill>
-                  <MarketingPill>{tSite("Product Engineering")}</MarketingPill>
-                </MarketingPillList>
-              }
-            />
-          </div>
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
+                <Link href="/blog">
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  {tSite("Back to Blog")}
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/guides">{tSite("Browse Guides")}</Link>
+              </MarketingLinkButton>
+            </div>
+            <ul className={blog.topicList}>
+              <li>{tSite("SaaS Architecture")}</li>
+              <li>{tSite("Billing")}</li>
+              <li>{tSite("Next.js")}</li>
+              <li>{tSite("Design Systems")}</li>
+              <li>{tSite("Product Engineering")}</li>
+            </ul>
+          </header>
 
-          <MarketingSectionShell
-            data-graphite-panel="surface"
-            spacing="compact"
-            aria-labelledby="categories-heading"
-          >
-            <MarketingSectionHeader
-              className={resourceStyles.heading}
-              align="center"
-              titleId="categories-heading"
-              title={tSite("All categories")}
-              description={tSite(
-                "Each category groups articles around the same implementation logic, product surface, or engineering concern.",
-              )}
-            />
+          <section className={frame.band} aria-labelledby="categories-heading">
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={blog.bandHeader}>
+              <div>
+                <h2 id="categories-heading">{tSite("All categories")}</h2>
+                <p>
+                  {tSite(
+                    "Each category groups articles around the same implementation logic, product surface, or engineering concern.",
+                  )}
+                </p>
+              </div>
+            </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {categories.map((category) => {
-                const posts = getPostsByCategory(category, tSite.locale);
+            {categories.length > 0 ? (
+              <div className={blog.cells}>
+                <div className={blog.cellGrid}>
+                  {categories.map((category) => {
+                    const posts = getPostsByCategory(category, tSite.locale);
 
-                return (
-                  <MarketingFeatureCard
-                    className={resourceStyles.panel}
-                    key={category}
-                    title={tSite(category)}
-                    meta={
-                      <MarketingPillList>
-                        <MarketingPill>
+                    return (
+                      <Card key={category} className={blog.cell}>
+                        <h3>{tSite(category)}</h3>
+                        <p className={frame.cellText}>
+                          {tSite("Explore articles related to ")}
+                          {tSite(category).toLocaleLowerCase(tSite.locale)}{" "}
+                          {tSite(
+                            " and adjacent implementation decisions across SaaS product engineering.",
+                          )}
+                        </p>
+                        <p className={blog.count}>
                           {tSite(posts.length)} {tSite(" article")}
                           {tSite(posts.length > 1 ? "s" : "")}
-                        </MarketingPill>
-                      </MarketingPillList>
-                    }
-                    description={
-                      <>
-                        {tSite("Explore articles related to ")}
-                        {tSite(category).toLocaleLowerCase(tSite.locale)}{" "}
-                        {tSite(
-                          " and adjacent implementation decisions across SaaS product engineering.",
-                        )}
-                      </>
-                    }
-                    action={
-                      <MarketingLinkButton variant="outline">
+                        </p>
                         <Link
                           href={`/blog/categories/${normalizeTaxonomy(category)}`}
+                          className={frame.textLink}
                         >
                           {tSite("View category")}
+                          <ArrowRight
+                            className="size-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
                         </Link>
-                      </MarketingLinkButton>
-                    }
-                  />
-                );
-              })}
-            </div>
-          </MarketingSectionShell>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </section>
         </div>
       </Container>
     </main>

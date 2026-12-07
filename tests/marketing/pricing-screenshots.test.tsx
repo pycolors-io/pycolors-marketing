@@ -24,6 +24,56 @@ vi.mock("@/lib/api/client", () => ({
 }));
 
 describe("Starter Pro pricing screenshots", () => {
+  it("alternates the main chapters of the monochrome pricing page", () => {
+    render(<PricingPage />);
+    const main = screen.getByRole("main");
+    const chapters = [...main.querySelectorAll("section[data-mono-band]")];
+    expect(chapters.map((chapter) => chapter.id)).toEqual([
+      "pricing-offers",
+      "other-products",
+      "pricing-preview",
+      "pricing-faq",
+    ]);
+  });
+
+  it("keeps the inclusions before each purchase action and gives each edition its own preview", () => {
+    render(<PricingPage />);
+    const offers = screen.getByRole("region", {
+      name: "Choose a PyColors product",
+    });
+    const toggles = within(offers).getAllByRole("checkbox", {
+      name: "Show product preview",
+    });
+    expect(toggles).toHaveLength(3);
+    for (const toggle of toggles) {
+      const card = toggle.closest("article")!;
+      const preview = document.getElementById(
+        toggle.getAttribute("aria-controls")!,
+      );
+      expect(preview).toContainElement(
+        card.querySelector("[data-offer-capture]"),
+      );
+      expect(toggle).not.toBeChecked();
+      expect(
+        within(card)
+          .getByRole("list")
+          .compareDocumentPosition(within(card).getByRole("button")) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      fireEvent.click(toggle);
+      expect(
+        toggles.filter((control) => (control as HTMLInputElement).checked),
+      ).toEqual([toggle]);
+      fireEvent.click(toggle);
+    }
+    const nav = screen.getByRole("navigation", { name: "Pricing sections" });
+    for (const link of within(nav).getAllByRole("link")) {
+      expect(
+        document.getElementById((link as HTMLAnchorElement).hash.slice(1)),
+      ).toHaveAttribute("tabindex", "-1");
+    }
+  });
+
   it("compares the three source licences together with distinct checkout actions", () => {
     render(<PricingPage />);
     const offers = screen.getByRole("region", {
@@ -260,6 +310,9 @@ describe("Starter Pro pricing screenshots", () => {
     const navigation = screen.getByRole("navigation", {
       name: "Pricing sections",
     });
+    expect(
+      within(navigation).getByRole("link", { name: "Compare features" }),
+    ).toHaveAttribute("href", "#pricing-comparison");
     for (const link of within(navigation).getAllByRole("link")) {
       const id = link.getAttribute("href")!.slice(1);
       expect(document.getElementById(id)).not.toBeNull();

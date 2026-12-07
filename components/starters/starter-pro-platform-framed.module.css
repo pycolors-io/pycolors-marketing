@@ -1,0 +1,68 @@
+/* Starter Pro Mobile and Fullstack in the framed layout. Shell only: offers,
+   buy buttons and platform sections keep their own modules. */
+.heroDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visual {
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+}
+
+.caption.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.5rem 1rem;
+  text-align: start;
+}
+
+.caption p {
+  flex: 1 1 15rem;
+  margin: 0;
+}
+
+.captionTitle {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.flow {
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+}
+
+.flow > figure {
+  margin-block: 0;
+}
+
+/* The purchase band keeps its content; the frame replaces the decorative card. */
+.purchasePanel.purchasePanel {
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.purchasePanel.purchasePanel::after {
+  display: none;
+}
+
+/* The checkout button can carry a status message below it; keep the guide
+   action at its natural height beside it. */
+.heroActions {
+  align-items: flex-start;
+}
+
+/* The phone-only scene keeps its own proportions, centred in the console. */
+.visual :global([data-saas-showcase="mobile"]) > * {
+  margin-inline: auto;
+}
+
+.purchasePanel > div:first-child > div:last-child {
+  justify-content: flex-start;
+}

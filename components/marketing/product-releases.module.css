@@ -147,6 +147,32 @@
   flex: 0 0 auto;
   color: var(--muted-foreground);
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .productCard {
+    --release-accent: var(--mono-violet);
+
+    &[data-product-release="starter-pro"] {
+      --release-accent: var(--mono-green);
+    }
+    &[data-product-release="starter-pro-mobile"] {
+      --release-accent: var(--mono-pink);
+    }
+    &[data-product-release="starter-pro-fullstack"] {
+      --release-accent: var(--mono-yellow);
+    }
+
+    & .productIntro h3::before {
+      content: "";
+      display: inline-block;
+      width: 0.375rem;
+      height: 0.375rem;
+      margin-inline-end: 0.5rem;
+      vertical-align: 0.2em;
+      border-radius: 50%;
+      background: var(--release-accent);
+    }
+  }
+}
 
 .updateSection {
   margin-top: clamp(4rem, 7vw, 6rem);

@@ -1,0 +1,214 @@
+/* Blocks family (catalog, category, showcase): framed shell around the live catalog. */
+.page.page.page {
+  --directory-rule: var(--frame-line);
+  overflow-x: clip;
+  padding-block: 0;
+}
+
+/* Hero: the section switcher keeps the breadcrumb at the shared position. */
+.heroNav {
+  align-self: stretch;
+  min-width: 0;
+  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  text-align: left;
+}
+
+.heroNav.heroNav > * {
+  margin: 0;
+  padding: 0;
+}
+
+.heroTitle {
+  margin-top: 1.25rem;
+  max-width: 18ch;
+}
+
+/* Catalog band */
+.catalog.catalog {
+  padding-block: 0;
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.catalog:focus-visible,
+.results:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.catalogBar.catalogBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad) 1.5rem;
+}
+
+.catalogBar h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Category cells: one bordered grid with internal dividers. */
+.tilesNav {
+  overflow: hidden;
+  border-top: 1px solid var(--frame-line);
+}
+
+.tiles.tiles {
+  gap: 0;
+  margin: 0 -1px -1px 0;
+}
+
+.tiles > li {
+  border: 0;
+  border-right: 1px solid var(--frame-line);
+  border-bottom: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+
+.tiles > li:is(:hover, :focus-within) {
+  border-color: var(--frame-line);
+  background: var(--card);
+}
+
+.tiles > li:has(a:focus-visible) {
+  outline-offset: -3px;
+}
+
+.tiles > li > div:last-child {
+  padding: 1.25rem var(--frame-pad) 1.5rem;
+}
+
+.empty {
+  padding: 0 var(--frame-pad) clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Featured block */
+.featureHeading.featureHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.featureHeading h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.featured > article {
+  max-width: 65rem;
+  margin-inline: auto;
+}
+
+/* Closing band */
+.ctaTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Category page */
+.categoryLayout.categoryLayout {
+  gap: 0;
+  padding: 0;
+}
+
+.categoryLayout > nav {
+  padding: 1.5rem var(--frame-pad);
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.categoryLayout > section {
+  padding: clamp(2rem, 5vw, 3rem) var(--frame-pad) clamp(3rem, 8vw, 5.5rem);
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+@media (min-width: 60rem) {
+  .categoryLayout.categoryLayout {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  }
+
+  .categoryLayout > nav {
+    top: calc(var(--site-header-height, 4rem) + 1.5rem);
+    border-bottom: 0;
+  }
+
+  .categoryLayout > section {
+    align-self: stretch;
+    border-left: 1px solid var(--frame-line);
+  }
+}
+
+/* Single block showcase */
+.detailNav.detailNav.detailNav {
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin-top: 1.5rem;
+  border-block: 0;
+}
+
+.pageHero.pageHero {
+  width: 100%;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+.pageHero.pageHero > div {
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+  text-align: center;
+}
+
+.pageHero.pageHero h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.pageHero.pageHero h1 + p {
+  max-width: 38rem;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.pageHero.pageHero [data-hero-actions] {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.showcase.showcase {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.backRow {
+  padding: 1.5rem var(--frame-pad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiles > li {
+    transition: none;
+  }
+}

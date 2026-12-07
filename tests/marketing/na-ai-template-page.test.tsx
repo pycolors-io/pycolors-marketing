@@ -84,6 +84,13 @@ describe("NA-AI Landing product page", () => {
 
   it("provides a single main heading, skip target and five correctly labelled section anchors", () => {
     render(<NaAiTemplatePage />);
+    expect(
+      screen
+        .getByText(
+          "Set the site identity in config/site.ts and edit the features, pricing and FAQ sections in React.",
+        )
+        .closest("figure"),
+    ).toHaveAttribute("data-product-flow", "template");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");

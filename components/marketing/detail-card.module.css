@@ -1,20 +1,26 @@
 .surface {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
+  border-radius: var(--marketing-card-radius);
   background: var(--background);
 }
 
 .surface h3 {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
 .preview {
-  border-radius: 1rem;
+  overflow: hidden;
+  border-block-start: 1px solid var(--border-subtle);
   background: var(--marketing-canvas, var(--surface-muted));
+}
+
+.preview + div:not(.footer) {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-subtle);
 }
 
 .footer {

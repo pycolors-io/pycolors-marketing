@@ -1,12 +1,11 @@
-import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
-import { ArrowDown, BookOpen } from "lucide-react";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
+import { ArrowDown, ArrowRight, BookOpen } from "lucide-react";
 import { Container } from "@/components/container";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
-import { MarketingHeroBand } from "@/components/marketing/hero-band";
-import { PageHero } from "@/components/marketing/page-hero";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import { ProductFlow } from "@/components/marketing/product-flow";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { SiteButton } from "@/components/site-button";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { UPGRADE_DISPLAY } from "@/lib/products/public-catalog";
@@ -19,6 +18,10 @@ import {
 } from "./starter-platform-content";
 import { StarterTechnologyStack } from "./starter-technology-stack";
 import styles from "@/components/starters/starter-mobile.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "@/components/marketing/commerce-framed.module.css";
+import platform from "./starter-pro-platform-framed.module.css";
+import { cn } from "@pycolors/ui";
 
 const faqs = [
   {
@@ -83,34 +86,40 @@ export function StarterProPlatformPage({
     <main
       id="content"
       tabIndex={-1}
-      className={styles.page}
+      className={cn(
+        "focus:outline-none",
+        frame.page,
+        frame.medium,
+        styles.page,
+        framed.page,
+      )}
       data-starter-product={productSlug}
+      data-mono-accent={isMobile ? "mobile" : "fullstack"}
     >
-      <MarketingHeroBand tone="cool" className={styles.platformHeroBand}>
-        <Container className={`marketing-page-intro ${styles.heroContainer}`}>
-          <MarketingBreadcrumb route={offer.href} />
-          <div data-graphite-split className={styles.heroLayout}>
-            <PageHero
-              data-graphite-ink
-              variant="compact"
-              align="center"
-              contentClassName="mx-auto max-w-4xl"
-              className={styles.hero}
-              actionsClassName={styles.heroActions}
-              badges={[
-                { label: offer.name, variant: "outline" },
-                { label: offer.status, variant: "outline" },
-              ]}
-              title={tSite(
-                productSlug === "starter-pro-mobile"
-                  ? "Your product. Native from the start."
-                  : "One foundation for Web and native apps.",
-              )}
-              titleAccent={tSite(isMobile ? "Native" : "native apps")}
-              titleTone="blue"
-              description={tSite(offer.description)}
-              actions={
-                <>
+      <Container>
+        <div className={cn(frame.frame, framed.stack)}>
+          <div data-marketing-hero="cool">
+            <header className={frame.hero}>
+              <div className={framed.breadcrumb}>
+                <MarketingBreadcrumb route={offer.href} />
+              </div>
+              <section className={framed.heroCopy}>
+                <p className={frame.eyebrow}>
+                  <span>{tSite(offer.name)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{tSite(offer.status)}</span>
+                </p>
+                <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
+                  {tSite(
+                    productSlug === "starter-pro-mobile"
+                      ? "Your product. Native from the start."
+                      : "One foundation for Web and native apps.",
+                  )}
+                </h1>
+                <p className={frame.heroDescription}>
+                  {tSite(offer.description)}
+                </p>
+                <div className={cn(frame.heroActions, platform.heroActions)}>
                   <BuyProductButton
                     productSlug={offer.slug}
                     locale={tSite.locale}
@@ -120,12 +129,7 @@ export function StarterProPlatformPage({
                       value1: offer.priceLabel,
                     })}
                   />
-                  <SiteButton
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className={styles.guideAction}
-                  >
+                  <MarketingLinkButton variant="outline">
                     <Link href={offer.docsHref}>
                       <BookOpen
                         className="size-4 shrink-0"
@@ -133,12 +137,10 @@ export function StarterProPlatformPage({
                       />
                       {tSite(guideLabel)}
                     </Link>
-                  </SiteButton>
-                </>
-              }
-              extra={
-                <div className={styles.heroDetails}>
-                  <p className={styles.availability}>
+                  </MarketingLinkButton>
+                </div>
+                <div className={cn(styles.heroDetails, platform.heroDetails)}>
+                  <p className={framed.heroNote}>
                     {tSite(
                       "One-time source licence · VAT included. Hosting, third-party services and Apple/Google accounts are configured by you.",
                     )}
@@ -157,94 +159,121 @@ export function StarterProPlatformPage({
                     </Link>
                   </div>
                 </div>
-              }
-            />
-            <figure
-              data-graphite-panel
-              className={styles.visual}
-              data-marketing-motion="off"
-            >
-              <ProductOfferCapture
-                product={productSlug}
-                hero
-                sizes="(min-width: 1152px) 920px, 85vw"
-              />
-              <figcaption>
-                <span>{tSite(offer.stack)}</span>
-                <span>
-                  {tSite(
-                    isMobile
-                      ? "iOS simulator"
-                      : "Web project workspace and native iOS welcome screen",
-                  )}
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-        </Container>
-      </MarketingHeroBand>
+              </section>
+            </header>
 
-      <Container>
-        <StarterPlatformOverview productSlug={productSlug} />
-        <StarterTechnologyStack productSlug={productSlug} />
-        <StarterPlatformSetup productSlug={productSlug} />
-        <MarketingSectionShell
-          id="purchase"
-          width="full"
-          aria-labelledby="purchase-title"
-        >
-          <div className={styles.purchasePanel}>
-            <div className={styles.purchaseCopy}>
-              <p className={styles.cardEyebrow}>{tSite(offer.name)}</p>
-              <h2 id="purchase-title">
-                {tSite(
-                  productSlug === "starter-pro-mobile"
-                    ? "Build your next native product."
-                    : "Build across Web and Mobile.",
-                )}
-              </h2>
-              <p className={styles.cardDescription}>
-                {tSite(offer.description)}
-              </p>
-              <div className={styles.contextLinks}>
-                <Link href={offer.docsHref}>{tSite(guideLabel)}</Link>
-                <Link href="/license">{tSite("Review the license")}</Link>
-                <Link href="/orders/support">{tSite("Purchase support")}</Link>
+            <div className={cn(frame.band, framed.console)}>
+              <span className={frame.cross} aria-hidden="true" />
+              <figure
+                data-graphite-panel
+                data-marketing-motion="off"
+                className={cn(framed.consoleFigure, platform.visual)}
+              >
+                <SaasProductShowcase
+                  product={isMobile ? "mobile" : "fullstack"}
+                  priority
+                  sizes="(min-width: 1440px) 1300px, 94vw"
+                />
+                <figcaption className={platform.caption}>
+                  <span className={platform.captionTitle}>
+                    {tSite(offer.stack)}
+                  </span>
+                  <span>
+                    {tSite(
+                      isMobile
+                        ? "iOS simulator"
+                        : "Web project workspace and native iOS welcome screen",
+                    )}
+                  </span>
+                  <p>
+                    {tSite(
+                      isMobile
+                        ? "Workspace selection, project creation and task lists."
+                        : "Shared backend source for the same accounts and data.",
+                    )}
+                  </p>
+                  <Link href="/demo#demo-mobile" className={frame.textLink}>
+                    {tSite("View the mobile preview")}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div className={platform.flow}>
+            <ProductFlow product={isMobile ? "mobile" : "fullstack"} />
+          </div>
+          <StarterPlatformOverview productSlug={productSlug} />
+          <StarterTechnologyStack productSlug={productSlug} />
+          <StarterPlatformSetup productSlug={productSlug} />
+          <MarketingSectionShell
+            data-mono-band
+            id="purchase"
+            width="full"
+            className={cn(framed.chapter, framed.crossed)}
+            aria-labelledby="purchase-title"
+          >
+            <div className={cn(styles.purchasePanel, platform.purchasePanel)}>
+              <div className={styles.purchaseCopy}>
+                <p className={styles.cardEyebrow}>{tSite(offer.name)}</p>
+                <h2 id="purchase-title">
+                  {tSite(
+                    productSlug === "starter-pro-mobile"
+                      ? "Build your next native product."
+                      : "Build across Web and Mobile.",
+                  )}
+                </h2>
+                <p className={styles.cardDescription}>
+                  {tSite(offer.description)}
+                </p>
+                <div className={styles.contextLinks}>
+                  <Link href={offer.docsHref}>{tSite(guideLabel)}</Link>
+                  <Link href="/license">{tSite("Review the license")}</Link>
+                  <Link href="/orders/support">
+                    {tSite("Purchase support")}
+                  </Link>
+                </div>
+              </div>
+              <div className={styles.purchaseActions}>
+                <p className={styles.purchasePrice}>{offer.priceLabel}</p>
+                <p className={styles.purchaseQualifier}>
+                  {tSite("One-time payment · VAT included")}
+                </p>
+                <BuyProductButton
+                  productSlug={offer.slug}
+                  locale={tSite.locale}
+                  label={tSite("Buy {value0} — {value1}", {
+                    value0: tSite(offer.name),
+                    value1: offer.priceLabel,
+                  })}
+                />
+                <p className={styles.purchaseNote}>
+                  {tSite(
+                    "Source code and setup guides. Hosting, provider accounts and native distribution are configured by you.",
+                  )}
+                </p>
               </div>
             </div>
-            <div className={styles.purchaseActions}>
-              <p className={styles.purchasePrice}>{offer.priceLabel}</p>
-              <p className={styles.purchaseQualifier}>
-                {tSite("One-time payment · VAT included")}
-              </p>
-              <BuyProductButton
-                productSlug={offer.slug}
-                locale={tSite.locale}
-                label={tSite("Buy {value0} — {value1}", {
-                  value0: tSite(offer.name),
-                  value1: offer.priceLabel,
-                })}
-              />
-              <p className={styles.purchaseNote}>
-                {tSite(
-                  "Source code and setup guides. Hosting, provider accounts and native distribution are configured by you.",
-                )}
-              </p>
-            </div>
-          </div>
-        </MarketingSectionShell>
+          </MarketingSectionShell>
 
-        <MarketingFaqSection width="full" aria-labelledby="mobile-faq-title">
-          <MarketingFaq
-            titleId="mobile-faq-title"
-            title={tSite("Before you choose your source licence.")}
-            description={tSite(
-              "Included source, purchase access, upgrades and your deployment responsibilities.",
-            )}
-            items={localizedFaqs}
-          />
-        </MarketingFaqSection>
-        <StarterPlatformAlternatives productSlug={productSlug} />
+          <MarketingFaqSection
+            width="full"
+            className={cn(framed.faqSection, framed.crossed)}
+            aria-labelledby="mobile-faq-title"
+          >
+            <MarketingFaq
+              titleId="mobile-faq-title"
+              className={framed.faq}
+              title={tSite("Before you choose your source licence.")}
+              description={tSite(
+                "Included source, purchase access, upgrades and your deployment responsibilities.",
+              )}
+              items={localizedFaqs}
+            />
+          </MarketingFaqSection>
+          <StarterPlatformAlternatives productSlug={productSlug} />
+        </div>
       </Container>
     </main>
   );

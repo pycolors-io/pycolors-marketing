@@ -265,3 +265,94 @@
     color: ButtonText;
   }
 }
+
+@media screen {
+  :global(html[data-marketing-style="mono"] [data-pricing-page]) .section {
+    & .implementationHeading {
+      max-inline-size: none;
+      margin: 0 0 clamp(1.75rem, 3vw, 2.75rem);
+      text-align: start;
+    }
+    & .implementationHeading :is(h2, p) {
+      margin-inline: 0;
+    }
+    & .implementationHeading h2 {
+      max-inline-size: 32ch;
+      font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+      line-height: 1.09;
+    }
+    & .implementationGrid {
+      gap: 0 clamp(2rem, 5vw, 5rem);
+      border-block: 1px solid var(--border);
+    }
+    & .implementationCard[data-card-tone] {
+      --background: inherit;
+      --foreground: inherit;
+      --muted-foreground: inherit;
+      --primary: inherit;
+      --primary-foreground: inherit;
+      --border-subtle: inherit;
+      --ring: inherit;
+      padding: clamp(1.375rem, 3vw, 2.5rem) 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    & .implementationIdentity {
+      margin-block-end: 1rem;
+    }
+    & .implementationIdentity > span:first-child {
+      inline-size: auto;
+      block-size: auto;
+      border-radius: 0;
+      background: transparent;
+    }
+    & .implementationOffer h3 {
+      max-inline-size: none;
+      font-size: clamp(1.375rem, 2.1vw, 2rem);
+    }
+    & .implementationPrice {
+      margin-block-start: 0.875rem;
+    }
+    & .implementationFeatures {
+      gap: 0.4rem;
+      margin-block: 1.25rem;
+    }
+    & .implementationFeatures li {
+      padding: 0;
+      border: 0;
+    }
+    &:global(#implementation) .implementationFeatures li > svg {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    & .implementationDelivery {
+      margin-block-end: 0.875rem;
+      padding: 1rem 0 0;
+      border: 0;
+      border-block-start: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+    }
+    & .implementationAction {
+      min-block-size: 2.75rem;
+      justify-self: start;
+      border-radius: var(--site-radius-control);
+    }
+    @media (min-width: 48rem) {
+      & .implementationCard {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 7;
+      }
+    }
+    @media (max-width: 47.999rem) {
+      & .implementationCard[data-card-tone] + .implementationCard {
+        border-block-start: 1px solid var(--border);
+      }
+    }
+  }
+}

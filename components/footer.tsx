@@ -1,9 +1,19 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  AppWindow,
+  Blocks,
+  GitBranch,
+  LayoutTemplate,
+  PanelsTopLeft,
+  SquareTerminal,
+} from "lucide-react";
 
 import { Container } from "@/components/container";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import { FooterProductPreview } from "@/components/marketing/footer-product-preview";
 import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
 import { SITE_TAGLINE } from "@/lib/seo/website";
@@ -212,21 +222,25 @@ const STARTING_POINTS = [
     title: "PyColors UI",
     href: "/ui",
     label: "For your interface",
+    icon: PanelsTopLeft,
   },
   {
     title: "Blocks",
     href: "/blocks",
     label: "For your screens",
+    icon: Blocks,
   },
   {
     title: "Templates",
     href: "/templates",
     label: "For your website",
+    icon: LayoutTemplate,
   },
   {
     title: "SaaS starters",
     href: "/starters",
     label: "For your SaaS app",
+    icon: AppWindow,
   },
 ] as const;
 
@@ -249,28 +263,35 @@ export function FooterPromotion() {
 
   return (
     <section
-      className={`${styles.publicFooter} ${styles.promotion}`}
+      className={`${styles.publicFooter} ${styles.promotion} ${styles.framedPromotion}`}
       aria-labelledby="footer-invitation-title"
     >
       <Container>
-        <div className={styles.invitation}>
-          <div className={styles.invitationCopy} data-marketing-reveal>
-            <div className={styles.invitationHeading}>
-              <p className={styles.eyebrow}>{tSite("Build with PyColors")}</p>
-              <h2 id="footer-invitation-title">
+        <div className={styles.framedBox}>
+          <span className={styles.framedCross} aria-hidden="true" />
+          <span
+            className={`${styles.framedCross} ${styles.framedCrossEnd}`}
+            aria-hidden="true"
+          />
+          <div className={styles.framedBody}>
+            <div className={styles.framedCopy} data-marketing-reveal>
+              <p className={styles.eyebrow}>
+                <SquareTerminal size={16} aria-hidden="true" />
+                {tSite("Build with PyColors")}
+              </p>
+              <h2 id="footer-invitation-title" className={styles.framedTitle}>
                 {tSite("Your next product starts here.")}
               </h2>
-            </div>
-            <div className={styles.invitationDetails}>
               <p className={styles.description}>
                 {tSite(
-                  "UI components, copyable blocks, templates, or a SaaS starter. Start with what your project needs.",
+                  "Try a dashboard, an onboarding flow or a landing page. Open the demo to see how it works in a PyColors project.",
                 )}
               </p>
               <div className={styles.actions}>
                 <MarketingLinkButton>
                   <Link href="/starters/pro">
                     {tSite("Explore Starter Pro")}
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </MarketingLinkButton>
                 <MarketingLinkButton variant="outline">
@@ -278,21 +299,35 @@ export function FooterPromotion() {
                 </MarketingLinkButton>
               </div>
             </div>
+            <div className={styles.framedPreview}>
+              <FooterProductPreview />
+            </div>
           </div>
           <nav
-            className={styles.startingPoints}
+            className={styles.framedPoints}
             aria-label={tSite("Choose your starting point")}
           >
             <ul>
-              {STARTING_POINTS.map(({ title, href, label }) => (
+              {STARTING_POINTS.map(({ title, href, label, icon: Icon }) => (
                 <li key={href}>
                   <Link href={href} className={styles.startingPoint}>
-                    <span className={styles.startingPointLabel}>
-                      {tSite(label)}
+                    <Icon
+                      className={styles.startingPointIcon}
+                      aria-hidden="true"
+                      size={18}
+                    />
+                    <span className={styles.startingPointCopy}>
+                      <span className={styles.startingPointLabel}>
+                        {tSite(label)}
+                      </span>
+                      <span className={styles.startingPointTitle}>
+                        {tSite(title)}
+                      </span>
                     </span>
-                    <span className={styles.startingPointTitle}>
-                      {tSite(title)}
-                    </span>
+                    <ArrowUpRight
+                      className={styles.pointArrow}
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
               ))}

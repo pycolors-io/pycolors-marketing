@@ -8,7 +8,7 @@ appliesTo: Guides
 
 ## Evaluate the workflow
 
-Use the desktop, tablet and mobile controls to resize the embedded demo. Switch between light and dark or open it in a new tab. Find **Demo controls** above the project directory to try loading, an empty workspace, a read error or a save failure. Search for a name like Lunar to see an empty result. A failed save keeps the draft so you can retry.
+Use the desktop, tablet and mobile controls to resize the embedded demo. Select **Site style** in the header or preview. Your choice follows you to other product previews. Monochrome supports light and dark. Horizon and Azur show the product in light mode, including on a dark site. Opening Projects in a new tab carries the selected style into a fresh demo. Find **Demo controls** in the workspace to try loading, an empty workspace, a read error or a save failure. Search for a name like Lunar to see an empty result. A failed save keeps the draft so you can retry.
 
 Reloading the demo restores sample projects and resets filters. Saved views stay in this browser when storage is available. **Reset demo** clears them. The [public Data table Block](/docs/blocks/data/data-table) demonstrates the PyColors approach to controlled records, filters and pagination and includes code you can inspect freely.
 
@@ -19,6 +19,16 @@ Reloading the demo restores sample projects and resets filters. Saved views stay
 3. Import `ProjectWorkspace` and its types from the local licensed source entry, `src/index.ts`. Use `example/application.tsx` to see how to feed records to the workspace and update them after saving.
 4. Provide a stable ID, name and status for each project. Owner and description are optional. Attach `onCreate(draft)` and `onUpdate(id, draft)` where editing is allowed. Use `onRetry` to reload after a read error. Provide controlled `pagination` when your application handles filtering, sorting and pagination itself.
 5. Your application handles authentication, authorization, tenant scope and persistence. Projects supplies the interface. Starter Pro supplies application foundations under its own product terms. Use the [Theme Builder](/tools/theme-builder) to explore the public design tokens.
+
+## Reproduce the Azur preview
+
+After starting the extracted archive with `pnpm preview`, open `http://127.0.0.1:4175/?style=azur&theme=light`. Append `&lang=fr` for the French interface. The workspace, editor and project details use the same stylesheet and fixtures as the marketing demo. You can bookmark this URL or reload it to reopen the sample workspace in Azur.
+
+To apply Azur in your own Projects screen:
+
+1. Load `@pycolors/tokens/tokens.css`. In your Tailwind stylesheet, include the licensed Projects sources and the public UI distribution in the scan. Use the `@source` lines in `demo/demo.css` as a reference and adjust their paths to your project.
+2. From the same file, copy both the `:root[data-product-style]` rules and the `:root[data-product-style="azur"]` rules into your stylesheet after the tokens. Keep their media condition for forced colors. Together they define the canvas (`#f2f7fc`), white cards, dark blue text (`#182663`), action color (`#006bad`), focus rings and borders.
+3. Use `<html data-product-style="azur" style="color-scheme: light">` on the light document that renders Projects. Use `bg-background text-foreground antialiased` on its body and keep the `dark` class off this root. Open the editor to check that its dialog inherits the same colors. To keep an enclosing application dark, use a separate document for the embedded preview, as the marketing site does.
 
 ## Data, dependencies and the host application
 

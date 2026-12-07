@@ -1,0 +1,9 @@
+/* Starter Pro in the framed layout: one rail per side (frame.frame), sections
+   separated by full-width 1px bands, and the /starters inner padding. */
+.stack > * {
+  padding-inline: var(--frame-pad);
+}
+
+.stack > * + * {
+  border-top: 1px solid var(--frame-line);
+}

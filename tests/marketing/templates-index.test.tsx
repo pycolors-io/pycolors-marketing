@@ -89,25 +89,51 @@ describe("Templates discovery page", () => {
     ).toHaveAttribute("href", "/license");
   });
 
-  it("shows the two distinct template captures together inside the product card", () => {
+  it("connects the preview controls to the two distinct captures in the product card", () => {
     render(<TemplatesPage />);
     const card = within(screen.getByRole("article", { name: "NA-AI Landing" }));
+    const pricingPreview = card.getByRole("link", {
+      name: "NA-AI Landing pricing plans",
+    });
+    expect(pricingPreview).toHaveAttribute(
+      "href",
+      "https://na-ai.pycolors.io#pricing",
+    );
+    const thumbnail = pricingPreview.querySelector("img");
+    expect(thumbnail).toBeInTheDocument();
+    const source = new URL(thumbnail!.src, "http://localhost");
+    expect(source.searchParams.get("url") ?? source.pathname).toBe(
+      "/templates/na-ai/pricing-preview.webp",
+    );
     const captures = card
       .getAllByRole("figure")
       .map((figure) => within(figure).getByRole("img"));
     expect(captures).toHaveLength(2);
     expect(card.queryByRole("tablist")).toBeNull();
+    const picker = within(card.getByRole("group", { name: "Product preview" }));
+    expect(picker.getByRole("radio", { name: "Light" })).toBeChecked();
+    expect(picker.getByRole("radio", { name: "Dark" })).not.toBeChecked();
     for (const mode of ["light", "dark"]) {
       const image = card.getByRole("img", {
         name: `NA-AI Landing homepage in ${mode} mode`,
       });
       expect(image).toBeVisible();
       expect(captures).toContain(image);
+      const control = picker.getByRole("radio", {
+        name: new RegExp(mode, "i"),
+      });
+      expect(image.closest("figure")).toHaveAttribute(
+        "id",
+        control.getAttribute("aria-controls"),
+      );
       const src = new URL(image.getAttribute("src")!, "http://localhost");
       const path = src.searchParams.get("url") ?? src.pathname;
       expect(path).toBe(`/templates/na-ai/landing-${mode}.webp`);
       expect(existsSync(resolve("public", path.slice(1)))).toBe(true);
     }
+    fireEvent.click(picker.getByRole("radio", { name: "Dark" }));
+    expect(picker.getByRole("radio", { name: "Dark" })).toBeChecked();
+    expect(picker.getByRole("radio", { name: "Light" })).not.toBeChecked();
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -124,6 +150,25 @@ describe("Templates discovery page", () => {
     );
     catalog.focus();
     expect(catalog).toHaveFocus();
+  });
+
+  it("pairs each editable file with the matching section of the live template", () => {
+    render(<TemplatesPage />);
+    const map = within(
+      screen.getByRole("figure", { name: "Where to edit each section" }),
+    );
+    for (const [file, name, anchor] of [
+      ["hero.ts", "Hero", "hero"],
+      ["features.ts", "Features", "features"],
+      ["pricing.ts", "Pricing", "pricing"],
+    ] as const) {
+      const link = map.getByRole("link", { name });
+      expect(link.closest("li")).toHaveTextContent(file);
+      expect(link).toHaveAttribute(
+        "href",
+        `https://na-ai.pycolors.io#${anchor}`,
+      );
+    }
   });
 
   it("keeps valid internal destinations and an explicitly labelled external demo", () => {

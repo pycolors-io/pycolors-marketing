@@ -204,6 +204,18 @@ describe("Theme Builder workspace", () => {
     render(<ThemeBuilder />);
     const trigger = screen.getByRole("button", { name: "Theme settings" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+    const palettes = screen.getByRole("group", { name: "Starting palette" });
+    const panel = document.getElementById(
+      trigger.getAttribute("aria-controls")!,
+    );
+    expect(panel).not.toContainElement(palettes);
+    fireEvent.click(
+      within(palettes).getByRole("button", { name: "Amber Foundry" }),
+    );
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.getByRole("heading", { name: "Amber Foundry" }),
+    ).toBeVisible();
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(

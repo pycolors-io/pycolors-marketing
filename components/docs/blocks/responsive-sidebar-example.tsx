@@ -66,7 +66,10 @@ export function ResponsiveSidebarExample() {
             </div>
           </div>
         }
-        className="min-h-[35rem] [&_[data-slot=responsive-sidebar-desktop]]:h-auto [&_[data-slot=responsive-sidebar-desktop]]:self-stretch [&_[data-slot=responsive-sidebar-desktop]]:bg-background"
+        className={[
+          "min-h-[35rem] [&_[data-slot=responsive-sidebar-desktop]]:h-auto [&_[data-slot=responsive-sidebar-desktop]]:self-stretch [&_[data-slot=responsive-sidebar-desktop]]:bg-background",
+          "[&_[data-slot=responsive-sidebar-header]]:flex-wrap [&_[data-slot=responsive-sidebar-title]]:basis-auto [&_[data-slot=responsive-sidebar-actions]]:ms-auto",
+        ].join(" ")}
         contentAs="div"
         contentId={contentId}
         headerTitle={<p className="text-sm font-medium">{tSite(title)}</p>}

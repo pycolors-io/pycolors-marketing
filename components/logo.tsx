@@ -33,10 +33,12 @@ function BrandSignature({ standalone = false }: { standalone?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="shrink-0 text-foreground"
+      className={cn(
+        "shrink-0 text-foreground",
+        standalone ? "text-[22px]" : "text-[20px]",
+      )}
       style={{
         fontFamily: '"Plus Jakarta Sans", ui-sans-serif, sans-serif',
-        fontSize: standalone ? "22px" : "20px",
         fontWeight: 650,
         letterSpacing: "-0.045em",
         lineHeight: 1,

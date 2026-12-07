@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "@/lib/i18n/navigation";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import { cn } from "@pycolors/ui";
-import { SiteButton as Button } from "@/components/site-button";
-import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import styles from "./guide-article.module.css";
 
 export function GuideSection({
@@ -21,11 +20,7 @@ export function GuideSection({
   const tSite = useCopy();
 
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 border-t border-border-subtle py-10 sm:py-12"
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className={styles.section}>
       <div className="mb-6 space-y-3">
         <h2
           id={`${id}-title`}
@@ -53,10 +48,7 @@ export function GuideChecklistCard({
   const tSite = useCopy();
 
   return (
-    <div
-      className={`${resourceStyles.panel} rounded-[5px] border border-border-subtle p-5 sm:p-6`}
-      data-resource-tone="plain"
-    >
+    <div className={styles.checklist}>
       <p className="text-sm font-semibold leading-6 text-foreground">
         {tSite(title)}
       </p>
@@ -82,16 +74,7 @@ export function GuideCallout({
   const tSite = useCopy();
 
   return (
-    <aside
-      role="note"
-      data-resource-tone="lilac"
-      className={cn(
-        styles.callout,
-        resourceStyles.panel,
-        "rounded-[5px] border border-border-subtle p-5 sm:p-6",
-        className,
-      )}
-    >
+    <aside role="note" className={cn(styles.callout, className)}>
       {tSite(children)}
     </aside>
   );
@@ -140,13 +123,10 @@ export function GuideNextSteps({
     <section
       id="next-steps"
       aria-labelledby="next-steps-title"
-      className="scroll-mt-24 border-t border-border-subtle py-10 sm:py-12"
+      className={styles.nextStepsBand}
     >
-      <div
-        className={`${styles.nextSteps} ${resourceStyles.panel} rounded-[5px] border border-border-subtle p-6 sm:p-8`}
-        data-resource-tone="blue"
-      >
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <div className={styles.nextSteps}>
+        <p className="text-xs font-medium text-muted-foreground">
           {tSite("From understanding to implementation")}
         </p>
         <h2
@@ -161,16 +141,13 @@ export function GuideNextSteps({
               "Explore the interface in Starter Free. Starter Pro adds auth, billing and database foundations; configure your providers and build the logic specific to your product.",
           )}
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button asChild variant="outline" size="lg" className="rounded-[5px]">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <MarketingLinkButton variant="outline">
             <Link href={primary?.href ?? "/starters/free"}>
               {tSite(primary?.label ?? "Start with Starter Free")}
             </Link>
-          </Button>
-          <Link
-            href="/starters/pro"
-            className={`${styles.textLink} justify-center sm:px-2`}
-          >
+          </MarketingLinkButton>
+          <Link href="/starters/pro" className={styles.textLink}>
             {tSite("Explore Starter Pro")}
             {tSite(" ")}
             <ArrowRight className="size-4" aria-hidden="true" />

@@ -1,9 +1,10 @@
 // @vitest-environment node
 
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { getHomeProductMosaic } from "@/lib/products/home-product-mosaic";
 import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
 
 const publicDir = resolve(
@@ -12,6 +13,22 @@ const publicDir = resolve(
 );
 
 describe("commercial product capture contracts", () => {
+  it.each(["en", "fr"] as const)(
+    "serves every product mosaic capture from the local public directory in %s",
+    (locale) => {
+      for (const product of getHomeProductMosaic(locale)) {
+        const sources = product.images.map((image) => image.src);
+        expect(new Set(sources).size).toBe(sources.length);
+        for (const src of sources) {
+          expect(src).toMatch(/^\/(images|templates)\//u);
+          const asset = resolve(publicDir, `.${src}`);
+          expect(asset.startsWith(`${publicDir}${sep}`)).toBe(true);
+          expect(statSync(asset).isFile(), src).toBe(true);
+        }
+      }
+    },
+  );
+
   it.each(Object.entries(PRODUCT_PREVIEW_MEDIA))(
     "%s uses optimized real captures for both appearances",
     (_product, media) => {

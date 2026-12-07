@@ -22,6 +22,7 @@ export function HomeProductJourney({
   const id = useId();
   const {
     active,
+    canScroll,
     journeyRef,
     stageRef,
     railRef,
@@ -80,7 +81,7 @@ export function HomeProductJourney({
             className={styles.productRail}
             role="group"
             aria-label={tSite("Explore the products")}
-            tabIndex={0}
+            tabIndex={canScroll ? 0 : undefined}
             onPointerDown={cancelNavigation}
             onWheel={cancelNavigation}
             onKeyDown={onKeyDown}

@@ -9,13 +9,12 @@ import { Container } from "@/components/container";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArticleHeader } from "@/components/blog/article-header";
+import reading from "@/components/marketing/reading-layout.module.css";
 import { ArticleCTA } from "@/components/blog/article-cta";
 import { ArticlePagination } from "@/components/blog/article-pagination";
 import { ArticleToc } from "@/components/blog/article-toc";
 import { BlogFeaturedArticle } from "@/components/blog/blog-index-article";
 import { getBlogMDXComponents } from "@/components/blog/mdx-components";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import {
   getAdjacentPosts,
   getAllSlugs,
@@ -28,7 +27,9 @@ import {
   generateArticleJsonLd,
 } from "@/lib/seo/article";
 import styles from "@/components/blog/blog-article.module.css";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import { cn } from "@pycolors/ui";
+import blog from "../blog-framed.module.css";
 
 type PageProps = {
   readonly params: Promise<{
@@ -36,8 +37,6 @@ type PageProps = {
     readonly locale: "en" | "fr";
   }>;
 };
-const textLink =
-  "inline-flex min-h-11 items-center gap-2 rounded-[5px] text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({
@@ -81,102 +80,99 @@ export default async function BlogPostPage({ params }: PageProps) {
     <main
       id="content"
       tabIndex={-1}
-      className={`${styles.page} ${resourceStyles.page} bg-background text-foreground`}
+      className={cn(frame.page, frame.medium, styles.page, resourceStyles.page)}
       data-resource-page="blog-article"
     >
-      <Container className="pb-16">
+      <Container>
         <JsonLd id="article-jsonld" data={generateArticleJsonLd(post)} />
-        <div
-          className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
-          data-graphite-intro
-          data-hero-surface="diffuse"
-        >
-          <Breadcrumb
-            className={`${styles.breadcrumb} mb-6`}
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Blog", href: "/blog" },
-              { label: post.title, href: post.url },
-            ]}
-          />
-          <ArticleHeader
-            title={tSite(post.title)}
-            description={tSite(post.description)}
-            author={post.author}
-            date={post.date}
-            readingTime={post.readingTime}
-            tags={post.tags}
-            shareUrl={post.url}
-            category={post.category}
-          />
-        </div>
-        <div
-          data-graphite-panel="surface"
-          className={`grid items-start gap-8 pt-8 sm:pt-10 ${toc.length > 0 ? "lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 xl:gap-20" : "max-w-4xl"}`}
-        >
-          {toc.length > 0 ? (
-            <aside
-              aria-label={tSite("Article navigation")}
-              className="min-w-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1"
-            >
-              <ArticleToc items={toc} />
-            </aside>
-          ) : null}
-          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-            <article
-              aria-labelledby="article-title"
-              className={`${styles.body} blog-prose prose dark:prose-invert`}
-            >
-              <MDX components={getBlogMDXComponents()} />
-            </article>
-            {post.cta ? (
-              <div className="mt-12 sm:mt-16">
-                <ArticleCTA cta={post.cta} />
-              </div>
+        <div className={frame.frame}>
+          <div className={cn(blog.articleHero, reading.intro)}>
+            <Breadcrumb
+              className={`${styles.breadcrumb} mb-6`}
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                { label: post.title, href: post.url },
+              ]}
+            />
+            <ArticleHeader
+              title={tSite(post.title)}
+              description={tSite(post.description)}
+              author={post.author}
+              date={post.date}
+              readingTime={post.readingTime}
+              tags={post.tags}
+              shareUrl={post.url}
+              category={post.category}
+            />
+          </div>
+          <div className={cn(frame.band, blog.reading)}>
+            <span className={frame.cross} aria-hidden="true" />
+            {toc.length > 0 ? (
+              <aside
+                aria-label={tSite("Article navigation")}
+                className={blog.toc}
+              >
+                <ArticleToc items={toc} />
+              </aside>
             ) : null}
-            <div className="mt-10 border-t border-border-subtle pt-8">
-              <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                {tSite("Continue reading")}
-              </p>
-              <ArticlePagination
-                previous={adjacentPosts.previous}
-                next={adjacentPosts.next}
-              />
-              <Link href="/blog" className={`${textLink} mt-4`}>
-                <ArrowLeft className="size-3.5" aria-hidden="true" />
-                {tSite("Back to all articles")}
-              </Link>
+            <div className={blog.readingMain}>
+              <article
+                aria-labelledby="article-title"
+                className={`${styles.body} blog-prose prose dark:prose-invert`}
+              >
+                <MDX components={getBlogMDXComponents()} />
+              </article>
+              {post.cta ? (
+                <div className="mt-12 sm:mt-16">
+                  <ArticleCTA cta={post.cta} />
+                </div>
+              ) : null}
+              <div className={blog.continue}>
+                <p>{tSite("Continue reading")}</p>
+                <ArticlePagination
+                  previous={adjacentPosts.previous}
+                  next={adjacentPosts.next}
+                />
+                <Link href="/blog" className={cn(frame.textLink, "mt-4")}>
+                  <ArrowLeft className="size-3.5" aria-hidden="true" />
+                  {tSite("Back to all articles")}
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-        {relatedPosts.length > 0 ? (
-          <MarketingSectionShell
-            width="full"
-            className="mt-14 border-t border-border-subtle sm:mt-16"
-            aria-labelledby="related-articles-title"
-          >
-            <MarketingSectionHeader
-              className={resourceStyles.heading}
-              titleId="related-articles-title"
-              align="center"
-              title={tSite("More on this topic.")}
-              description={tSite(
-                "Continue with related architecture decisions and implementation notes.",
-              )}
-              action={
-                <Link href="/guides" className={textLink}>
+          {relatedPosts.length > 0 ? (
+            <section
+              className={cn(frame.band, blog.related)}
+              aria-labelledby="related-articles-title"
+            >
+              <span className={frame.cross} aria-hidden="true" />
+              <div className={blog.bandHeader}>
+                <div>
+                  <h2 id="related-articles-title">
+                    {tSite("More on this topic.")}
+                  </h2>
+                  <p>
+                    {tSite(
+                      "Continue with related architecture decisions and implementation notes.",
+                    )}
+                  </p>
+                </div>
+                <Link href="/guides" className={frame.textLink}>
                   {tSite("Explore practical guides")}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
-              }
-            />
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {relatedPosts.map((related) => (
-                <BlogFeaturedArticle key={related.slug} post={related} />
-              ))}
-            </div>
-          </MarketingSectionShell>
-        ) : null}
+              </div>
+              <div className={blog.cells}>
+                <div className={blog.cellGrid}>
+                  {relatedPosts.map((related) => (
+                    <BlogFeaturedArticle key={related.slug} post={related} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : null}
+        </div>
       </Container>
     </main>
   );

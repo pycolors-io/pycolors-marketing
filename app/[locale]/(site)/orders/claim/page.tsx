@@ -40,6 +40,7 @@ function StatusShell({
 
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       className={`${containerClassName} mt-10 py-16 sm:py-20`}

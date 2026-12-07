@@ -58,7 +58,12 @@ export default function ProductStudioPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className="bg-background text-foreground">
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className="bg-background text-foreground"
+    >
       <JsonLd
         id="product-studio-breadcrumb"
         data={generateBreadcrumbJsonLd([

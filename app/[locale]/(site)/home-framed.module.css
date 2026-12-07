@@ -1,0 +1,108 @@
+/* Home page framed shell: every direct child of the frame is a full-width band. */
+.main {
+  position: relative;
+  isolation: isolate;
+}
+
+.main > * {
+  position: relative;
+}
+
+.main > * + * {
+  border-top: 1px solid var(--frame-line);
+}
+
+/* Registration marks at both rails of every band edge. */
+.main > * + *::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -0.5rem;
+  inset-inline: calc(-0.5rem - 1px);
+  height: 1rem;
+  background:
+    linear-gradient(var(--frame-cross), var(--frame-cross)) left center / 1rem
+      1px no-repeat,
+    linear-gradient(var(--frame-cross), var(--frame-cross)) 0.5rem 0 / 1px 100%
+      no-repeat,
+    linear-gradient(var(--frame-cross), var(--frame-cross)) right center / 1rem
+      1px no-repeat,
+    linear-gradient(var(--frame-cross), var(--frame-cross)) calc(100% - 0.5rem)
+      0 / 1px 100% no-repeat;
+  pointer-events: none;
+}
+
+.main {
+  --frame-cross: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+}
+
+/* Shared sections draw their borders across the viewport; keep them on the frame. */
+.main > :global(.marketing-section) {
+  border-image: none;
+}
+
+/* Full-bleed showcases stay inside the rails. */
+.main > [id="home-product-mosaic"] {
+  width: auto;
+  margin-inline: 0;
+}
+
+/* Catalogue chapters keep their content off the rails; tinted chapters paint to them. */
+.main {
+  --mono-band-outset: var(--frame-pad);
+}
+
+.band,
+.main > [id="home-product-catalog"],
+.main > [id="home-product-catalog"] + div {
+  padding-inline: var(--frame-pad);
+}
+
+.band.final {
+  padding: 0;
+}
+
+/* The gallery chapter keeps its dark canvas, bounded by the frame. */
+.main > .band:global(.marketing-section) {
+  box-shadow: none;
+  clip-path: none;
+}
+
+.main > .band > div {
+  width: auto;
+  margin-inline: 0;
+}
+
+.hero {
+  padding-inline: var(--frame-pad);
+}
+
+.final h2 {
+  max-width: 18ch;
+}
+
+.final p {
+  max-width: 32rem;
+}
+
+/* Detail cards share one bordered grid with 1px internal dividers. */
+.main .cells {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--frame-line);
+}
+
+.main .cells > * {
+  border: 0;
+  border-radius: 0;
+}
+
+/* The trust chapter is already a band; drop its inner panel. */
+.main > .trust > div {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}

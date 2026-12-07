@@ -1,747 +1,356 @@
-.page {
-  background: var(--background);
+/* Open Source page specifics; layout primitives live in framed-page.module.css. */
+.console {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--card-foreground);
+  text-align: left;
 }
 
-.breadcrumb {
-  margin-bottom: 2rem;
-}
-
-.breadcrumb a,
-.textLink,
-.sourceLink {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.6;
-  text-underline-offset: 4px;
-  transition: color 150ms ease;
-}
-
-.textLink:hover,
-.sourceLink:hover {
-  color: var(--primary);
-}
-
-.sourceLink:hover {
-  text-decoration: underline;
-}
-
-.breadcrumb a:focus-visible,
-.textLink:focus-visible,
-.sourceLink:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
-}
-
-.heroLayout {
-  display: grid;
-  align-items: center;
-  gap: 2.5rem;
-  padding-bottom: 3rem;
-}
-
-.hero h1 {
-  max-width: 12ch;
-}
-
-.hero p {
-  max-width: 35rem;
-}
-
-.foundation {
-  position: relative;
-  min-width: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--background);
-  box-shadow: none;
-  --background: var(--marketing-graphite, #17181d);
-  --foreground: var(--marketing-graphite-ink, #ffffff);
-  --card-foreground: var(--foreground);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 82%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  color: var(--foreground);
-}
-
-@media (forced-colors: none) {
-  .foundation {
-    --marketing-cobalt: #2059bf;
-    --marketing-cobalt-ink: #ffffff;
-    --marketing-gold: #ffd43b;
-    --marketing-gold-ink: #35261b;
-  }
-}
-
-.foundationHeader {
+.consoleBar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  color: var(--muted-foreground);
-  font-size: 0.625rem;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--frame-line);
 }
 
-.foundationHeader > span:first-child {
+.consoleChip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--foreground);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  color: var(--muted-foreground);
   font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
 }
 
-.layers {
+.consoleBody {
+  display: grid;
+}
+
+.consoleSide {
   display: grid;
   gap: 1rem;
-  margin-block: 2.5rem;
-  list-style: none;
+  padding: 1rem;
+  border-bottom: 1px solid var(--frame-line);
 }
 
-.layer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 1.125rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background: var(--background);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 10%);
-}
-
-.layer:nth-child(2) {
-  --background: var(--marketing-cobalt, var(--surface-inverted));
-  --foreground: var(--marketing-cobalt-ink, var(--surface-inverted-foreground));
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 85%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 16%, var(--background));
-  color: var(--foreground);
-}
-
-.layer:last-child {
-  --background: var(--marketing-gold, var(--surface-muted));
-  --foreground: var(--marketing-gold-ink, var(--surface-foreground));
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 85%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 14%, var(--background));
-  color: var(--foreground);
-}
-
-.layer:not(:last-child)::after {
-  position: absolute;
-  left: 2.125rem;
-  bottom: calc(-1rem - 1px);
-  height: 1rem;
-  width: 1px;
-  content: "";
-  background: color-mix(in oklab, var(--primary) 28%, var(--border-subtle));
-}
-
-.layerIcon {
+.consoleBadge {
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
   place-items: center;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  color: var(--primary);
-  background: color-mix(in oklab, var(--primary) 4%, var(--background));
-}
-
-.layer p {
+  gap: 0.75rem;
+  min-height: 9rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
-.layer div > span {
-  display: block;
-  margin-top: 0.25rem;
+.consoleBadgeIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 5px;
+  color: var(--primary);
+}
+
+.consoleFacts {
+  display: grid;
+  font-size: 0.75rem;
+}
+
+.consoleFacts div,
+.consoleTable li,
+.packageList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--frame-line);
+}
+
+.consoleFacts dt,
+.consoleStats dt {
   color: var(--muted-foreground);
+}
+
+.consoleMain {
+  min-width: 0;
+}
+
+.consoleStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.consoleStats div {
+  padding: 0.875rem 1rem;
+  border-right: 1px solid var(--frame-line);
+  border-bottom: 1px solid var(--frame-line);
   font-size: 0.6875rem;
-  line-height: 1.5;
 }
 
-.layerNumber {
-  margin-left: auto;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
+.consoleStats dd {
+  margin-top: 0.375rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-.foundationCaption {
+.terminal {
+  padding: 1rem;
+}
+
+.terminalLine {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-  color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  line-height: 1.7;
+  overflow-x: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--background);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
-.sectionNav {
+.packageList {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.packageList span {
+  color: var(--muted-foreground);
+}
+
+.consoleTable {
+  padding: 0 1rem 0.5rem;
+  border-top: 1px solid var(--frame-line);
+  font-size: 0.75rem;
+}
+
+.consoleTable li {
+  justify-content: flex-start;
+}
+
+.consoleTable li:first-child {
+  border-top: 0;
+}
+
+.consoleCategory {
+  display: none;
+  margin-left: auto;
+  color: var(--muted-foreground);
+}
+
+.consoleTable .statusPill {
+  margin-left: auto;
+}
+
+.statusPill {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid
+    color-mix(in srgb, var(--success, var(--primary)) 45%, transparent);
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 0.6875rem;
+}
+
+.miniStack {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  width: min(100%, 16rem);
+  padding: 1.25rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+}
+
+.miniButton,
+.miniInput {
+  border-radius: 5px;
+  font-size: 0.75rem;
+}
+
+.miniButton {
+  padding: 0.375rem 0.875rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+
+.miniInput {
+  width: 100%;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--frame-line);
+  color: var(--muted-foreground);
+}
+
+.miniSwitch {
+  display: flex;
+  justify-content: flex-end;
+  width: 2.25rem;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.miniSwitch span {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 999px;
+  background: var(--primary-foreground);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(100%, 20rem);
+}
+
+.swatches li {
   display: grid;
   gap: 0.5rem;
-  padding: 0.75rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
-  background: var(--marketing-canvas, var(--surface-muted));
+  font-size: 0.6875rem;
 }
 
-.sectionNav a {
-  gap: 0.875rem;
-  padding-inline: 0.75rem;
-  border-radius: 0.75rem;
+.swatches span {
+  height: 3rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
 }
 
-.sectionNav a:hover {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.navNumber,
-.eyebrow {
+.swatches code {
   color: var(--muted-foreground);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
-  font-weight: 400;
 }
 
-.eyebrow {
-  display: block;
-  margin-bottom: 1.25rem;
-  letter-spacing: 0.075em;
-  line-height: 1.8;
-  text-transform: uppercase;
-}
-
-.section {
-  scroll-margin-top: 6rem;
-}
-
-.dividedSection {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.repositoryGroups {
-  display: grid;
-  gap: 2rem;
-}
-
-.repositoryGroup {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.groupIntro h3 {
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: normal;
-}
-
-.groupIntro > p {
-  max-width: 27rem;
-  margin-top: 0.5rem;
-  color: var(--muted-foreground);
+.snippet {
+  width: min(100%, 24rem);
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
   font-size: 0.75rem;
-  line-height: 1.8;
+  line-height: 1.6;
+}
+
+.miniDashboard {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem;
+  width: min(100%, 18rem);
+  height: 9rem;
+  padding: 0.5rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+}
+
+.miniSidebar,
+.miniPanel span {
+  border-radius: 3px;
+  background: var(--muted);
+}
+
+.miniPanel {
+  display: grid;
+  grid-template-rows: 1.25rem 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.miniPanel span:nth-child(2) {
+  background: color-mix(in srgb, var(--primary) 18%, var(--muted));
 }
 
 .repoGrid {
   display: grid;
-  gap: 1rem;
+  margin: clamp(2rem, 5vw, 3.5rem) calc(var(--frame-pad) * -1) 0;
+  border-top: 1px solid var(--frame-line);
 }
 
-.repoCard {
+.repoCell {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
-  background: var(--marketing-canvas, var(--surface-muted));
+  gap: 0.5rem;
+  padding: 1.75rem var(--frame-pad);
+  border-bottom: 1px solid var(--frame-line);
 }
 
-.featuredRepo {
-  background: var(--background);
-  --background: var(--marketing-cobalt, #2059bf);
-  --foreground: var(--marketing-cobalt-ink, #ffffff);
-  --card-foreground: var(--foreground);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 82%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  color: var(--foreground);
-}
-
-.tokenRepo {
-  --background: var(--marketing-lilac, var(--surface-muted));
-  --foreground: var(--marketing-lilac-ink, var(--surface-foreground));
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 85%,
-    var(--background)
-  );
-}
-
-.repoHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.repoIcon {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  color: var(--muted-foreground);
-}
-
-.featuredRepo .repoIcon {
-  color: var(--primary);
-}
-
-.repoBadge {
-  padding: 0.25rem 0.5rem;
-  border-color: var(--border-subtle);
-  border-radius: 100px;
-  background: var(--background);
-  color: var(--muted-foreground);
-  font-size: 0.625rem;
-  font-weight: 400;
-}
-
-.repoContent h4 {
-  font-size: 1.125rem;
+.repoName {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: normal;
-  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .repoSlug {
-  margin-top: 0.375rem;
-  overflow-wrap: anywhere;
   color: var(--muted-foreground);
   font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
-  line-height: 1.7;
-}
-
-.repoDescription {
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.85;
-}
-
-.repoFooter {
-  margin-top: auto;
+  font-size: 0.6875rem;
 }
 
 .repoDetail {
-  padding-bottom: 0.875rem;
-  color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  line-height: 1.8;
-}
-
-.repoLinks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.125rem 1rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.sourceLink {
-  color: var(--muted-foreground);
-}
-
-.repositoryNote {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin-top: 1.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  line-height: 1.8;
-}
-
-.repositoryNote > svg {
-  margin-top: 0.125rem;
-}
-
-.startingGrid {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.startingPoint {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
-  background: var(--marketing-canvas, var(--surface-muted));
-}
-
-.startingPoint:last-child {
-  --background: var(--marketing-lilac, var(--surface-muted));
-  --foreground: var(--marketing-lilac-ink, var(--surface-foreground));
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 85%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --ring: var(--foreground);
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.startingPoint > svg {
-  width: 2rem;
-  height: 2rem;
-}
-
-.startingPoint h3 {
-  margin-top: 1.25rem;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: normal;
-  line-height: 1.5;
-}
-
-.startingPoint p {
-  max-width: 25rem;
-  margin-block: 0.75rem 1rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.8;
-}
-
-.startingPoint a {
   margin-top: auto;
-}
-
-.modelPanel {
-  display: grid;
-  overflow: clip;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--background);
-}
-
-.modelIntro {
-  padding: 1.5rem;
-  --background: var(--marketing-peach, var(--surface-muted));
-  --foreground: var(--marketing-peach-ink, var(--surface-foreground));
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 85%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --ring: var(--foreground);
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.modelIntro h2 {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: var(--site-heading-tracking);
-}
-
-.modelIntro p {
-  max-width: 29rem;
-  margin-block: 1.25rem;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.85;
-}
-
-.modelOptions {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.modelOptions section {
-  padding: 1.5rem;
-}
-
-.modelOptions section + section {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.modelOptions h3 {
-  margin-top: 1rem;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: normal;
-}
-
-.modelOptions p {
-  margin-block: 0.75rem 0.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.85;
-}
-
-.modelLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.125rem 1.5rem;
-}
-
-.licenseNote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.5rem 0.75rem;
-  margin-top: 1.25rem;
-  color: var(--muted-foreground);
-}
-
-.licenseNote p {
-  min-width: 0;
-  flex: 1 1 13rem;
-  font-size: 0.6875rem;
-  line-height: 1.8;
-}
-
-.licenseNote a {
-  color: var(--foreground);
-}
-
-.followSection {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 3rem;
-}
-
-.followPanel {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--marketing-canvas, var(--surface-muted));
-  box-shadow: none;
-}
-
-.contactNote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
-  margin-top: 1.25rem;
-  color: var(--muted-foreground);
+  padding-top: 0.75rem;
   font-size: 0.75rem;
-  line-height: 1.8;
 }
 
-.contactNote a {
-  color: var(--foreground);
-}
-
-@media (min-width: 640px) {
-  .foundation {
-    padding: 1.75rem;
+@media (min-width: 40rem) {
+  .consoleCategory {
+    display: inline;
   }
 
-  .sectionNav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
+  .consoleTable .statusPill {
+    margin-left: 0;
+  }
+
+  .consoleStats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .repoGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .modelIntro,
-  .modelOptions section {
-    padding: 2rem;
+  .repoCell:nth-child(odd) {
+    border-right: 1px solid var(--frame-line);
   }
 }
 
-@media (min-width: 768px) {
-  .startingGrid {
+@media (min-width: 64rem) {
+  .consoleBody {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .consoleSide {
+    border-bottom: 0;
+    border-right: 1px solid var(--frame-line);
+  }
+
+  .repoGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .heroLayout {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 4.5rem;
-    padding-bottom: 4rem;
   }
 
-  .repositoryGroup {
-    grid-template-columns: minmax(0, 0.5fr) minmax(0, 2fr);
-    gap: 2.5rem;
+  .repoCell:nth-child(odd) {
+    border-right: 0;
   }
 
-  .groupIntro {
-    padding-top: 1.5rem;
+  .repoCell:not(:nth-child(3n)) {
+    border-right: 1px solid var(--frame-line);
   }
 
-  .modelPanel {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  }
-
-  .modelIntro {
-    padding: 2.5rem;
-  }
-
-  .modelOptions {
-    border-top: 0;
-    border-left: 1px solid var(--border-subtle);
-  }
-
-  .followPanel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 3rem;
-  }
-
-  .followPanel > h2,
-  .followPanel > p {
-    grid-column: 1;
-  }
-
-  .followPanel > div {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 639px) {
-  .hero h1 {
-    max-width: 14ch;
-  }
-
-  .repoCard {
-    padding: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .textLink,
-  .sourceLink {
-    transition: none;
-  }
-
-  :global(html):has(.page) {
-    scroll-behavior: auto;
-  }
-}
-
-@media (forced-colors: active) {
-  .foundation,
-  .featuredRepo {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    border-color: CanvasText;
-  }
-}
-
-:global(:where(html.dark)) .page {
-  --marketing-lilac: #17181d;
-  --marketing-lilac-ink: #fff;
-  --marketing-peach: #17181d;
-  --marketing-peach-ink: #fff;
-  --marketing-gold: #24242d;
-  --marketing-gold-ink: #fff;
-}
-.heroLayout {
-  padding-block: clamp(2rem, 5vw, 4rem);
-  background: transparent;
-}
-.hero h1 {
-  max-width: 14ch;
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -0.05em;
-}
-.repoCard h4 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-:global(:where(html.dark)) .page .tokenRepo {
-  background: #17181d;
-  color: #fff;
-}
-:global(:where(html.dark)) .page .modelIntro {
-  background: #000;
-  --background: #000;
-}
-@media (forced-colors: active) {
-  .page {
-    --marketing-lilac: Canvas;
-    --marketing-lilac-ink: CanvasText;
-    --marketing-peach: Canvas;
-    --marketing-peach-ink: CanvasText;
-    --marketing-gold: Canvas;
-    --marketing-gold-ink: CanvasText;
-  }
-  .heroLayout,
-  .page .tokenRepo,
-  .page .modelIntro {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    background: Canvas;
-    color: CanvasText;
+  .repoCell:nth-last-child(-n + 3) {
+    border-bottom: 0;
   }
 }

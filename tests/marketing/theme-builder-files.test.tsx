@@ -57,6 +57,35 @@ function upload(content: string, read = vi.fn().mockResolvedValue(content)) {
 }
 
 describe("Theme Builder files", () => {
+  it("opens and saves from the compact file menu and disables saving an invalid draft", async () => {
+    render(<ThemeBuilder />);
+    const fileButton = screen.getByRole("button", { name: "File" });
+    const filePicker = vi.spyOn(
+      screen.getByLabelText("Open theme configuration file"),
+      "click",
+    );
+    const openMenu = () => fireEvent.keyDown(fileButton, { key: "ArrowDown" });
+    openMenu();
+    fireEvent.click(
+      await screen.findByRole("menuitem", { name: "Save configuration" }),
+    );
+    expect(downloadThemeFile).toHaveBeenCalledWith(
+      expect.objectContaining({ fileName: "monochrome.pycolors-theme.json" }),
+    );
+    await waitFor(() => expect(document.activeElement).toBe(fileButton));
+    fireEvent.change(screen.getByRole("textbox", { name: /^Brand color/ }), {
+      target: { value: "#12" },
+    });
+    openMenu();
+    expect(
+      await screen.findByRole("menuitem", { name: "Save configuration" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(
+      screen.getByRole("menuitem", { name: "Open configuration" }),
+    );
+    expect(filePicker).toHaveBeenCalledOnce();
+  });
+
   it("downloads each exact serializer artifact and a separate typography stylesheet", () => {
     render(<ThemeBuilder />);
     for (const [label, format, fileName, mediaType] of [

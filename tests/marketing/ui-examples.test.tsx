@@ -86,6 +86,14 @@ describe("UI Examples page", () => {
     const demo = within(
       screen.getByRole("region", { name: "Interactive data table" }),
     );
+    const tableLink = screen.getByRole("link", {
+      name: "Interactive data table",
+    });
+    expect(tableLink).toHaveAttribute("href", "#example-data-table");
+    expect(document.getElementById("example-data-table")).toHaveAttribute(
+      "tabindex",
+      "-1",
+    );
     const rows = () => demo.getAllByRole("row").slice(1);
     expect(rows()[0]).toHaveTextContent("Northwind");
     fireEvent.click(demo.getByRole("button", { name: "Next page" }));

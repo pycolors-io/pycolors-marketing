@@ -253,8 +253,8 @@ export function ThemeBuilder() {
         aria-label={tSite("Theme Builder workspace")}
         className="scroll-mt-[calc(var(--site-header-height,3.5rem)+1rem)] overflow-hidden rounded-xl border border-border-subtle bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle px-4 py-5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 max-w-full items-center gap-3">
             <div
               aria-hidden="true"
               className="grid h-11 w-10 shrink-0 grid-cols-[1.4fr_1fr] overflow-hidden rounded-lg border border-border-subtle"
@@ -270,16 +270,16 @@ export function ThemeBuilder() {
                 style={{ backgroundColor: preview.semantic.background.srgbHex }}
               />
             </div>
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                {tSite("Theme workspace")}
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-semibold tracking-tight sm:text-lg">
+                {state.draft.name.trim() || tSite("Untitled theme")}
               </h2>
-              <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                {tSite("Try your brand on a dashboard, then export its theme.")}
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {tSite("Theme workspace")}
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-start gap-2">
+          <div className="flex min-w-0 flex-wrap items-start gap-1.5 sm:gap-2">
             <ThemeConfigurationControls
               state={state}
               font={font}
@@ -292,15 +292,70 @@ export function ThemeBuilder() {
             <Button
               asChild
               size="sm"
-              className="site-primary-action rounded-[5px]"
+              className="site-primary-action rounded-[5px] max-sm:min-h-11 max-sm:px-2.5"
             >
-              <a href="#theme-builder-export">
-                {tSite("Export theme")}
-                <ArrowDown aria-hidden="true" />
+              <a
+                href="#theme-builder-export"
+                aria-label={tSite("Export theme")}
+              >
+                <span className="sm:hidden">{tSite("Export")}</span>
+                <span className="hidden sm:inline">
+                  {tSite("Export theme")}
+                </span>
+                <ArrowDown aria-hidden="true" className="max-sm:hidden" />
               </a>
             </Button>
           </div>
         </div>
+        <fieldset className="min-w-0 border-b border-border-subtle px-4 pb-3 sm:px-6">
+          <legend className="pt-3 text-xs font-medium text-muted-foreground">
+            {tSite("Starting palette")}
+          </legend>
+          <div className="flex snap-x gap-1.5 overflow-x-auto py-1.5 [scrollbar-width:thin] xl:grid xl:grid-cols-10">
+            {THEME_BUILDER_PRESETS.map((preset) => {
+              const selected =
+                !hasFieldErrors &&
+                state.presetId === preset.value &&
+                state.draft.lightBackgroundColor.toLowerCase() ===
+                  preset.draft.lightBackgroundColor;
+              return (
+                <button
+                  key={preset.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() =>
+                    setState((current) =>
+                      selectThemeBuilderPreset(current, preset.value),
+                    )
+                  }
+                  className={cn(
+                    "min-h-12 shrink-0 snap-start rounded-[4px] border px-2.5 py-2 text-start hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    selected
+                      ? "border-foreground bg-surface-muted"
+                      : "border-border-subtle",
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mb-1.5 flex h-2.5 items-center gap-0.5"
+                  >
+                    {preset.swatches.map((color, index) => (
+                      <span
+                        key={index}
+                        className="h-full w-4 rounded-[1px] border border-black/10"
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                    {selected && <Check className="ms-auto size-3" />}
+                  </span>
+                  <span className="block whitespace-nowrap text-xs font-medium">
+                    {tSite(preset.label)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
         <div className="grid min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)]">
           <div className="border-b border-border-subtle px-4 py-3 lg:hidden">
             <Button
@@ -409,67 +464,6 @@ export function ThemeBuilder() {
                 </AlertDescription>
               </Alert>
             ) : null}
-            <section
-              aria-labelledby="theme-builder-presets-heading"
-              className="mt-6 border-t border-border-subtle pt-5"
-            >
-              <h3
-                id="theme-builder-presets-heading"
-                className="text-xs font-medium"
-              >
-                {tSite("Or start with a preset")}
-              </h3>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {THEME_BUILDER_PRESETS.map((preset) => {
-                  const selected =
-                    state.presetId === preset.value &&
-                    state.draft.lightBackgroundColor.toLowerCase() ===
-                      preset.draft.lightBackgroundColor;
-                  return (
-                    <button
-                      key={preset.value}
-                      type="button"
-                      aria-pressed={selected}
-                      title={tSite(preset.label)}
-                      onClick={() =>
-                        setState((current) =>
-                          selectThemeBuilderPreset(current, preset.value),
-                        )
-                      }
-                      className={cn(
-                        "relative rounded-[5px] border p-2.5 text-left transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                        selected
-                          ? "border-foreground bg-surface-muted"
-                          : "border-border-subtle",
-                      )}
-                    >
-                      <span aria-hidden="true" className="mb-2 flex gap-1">
-                        {[
-                          preset.draft.brandColor,
-                          preset.draft.neutralColor,
-                          preset.draft.lightBackgroundColor,
-                        ].map((color, index) => (
-                          <span
-                            key={index}
-                            className="size-3.5 rounded-[2px] border border-black/10"
-                            style={{ backgroundColor: color }}
-                          />
-                        ))}
-                      </span>
-                      <span className="block text-[11px] font-medium leading-4">
-                        {tSite(preset.label)}
-                      </span>
-                      {selected ? (
-                        <Check
-                          className="absolute top-2 right-2 size-3"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
             <p className="mt-5 flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
               <LockKeyhole
                 aria-hidden="true"

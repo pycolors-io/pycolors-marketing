@@ -1,3 +1,12 @@
+import { localizedHref, type SiteLocale } from "@/lib/i18n/routing";
+import { SITE_URL } from "@/lib/seo/website";
+
+const siteHost = new URL(SITE_URL).host;
+
+export function getProductPreviewAddress(href: string, locale: SiteLocale) {
+  return siteHost + localizedHref(href, locale);
+}
+
 /**
  * Verified, repository-owned product captures used in commercial discovery.
  * These are example interfaces, not evidence of customer activity or deployment.

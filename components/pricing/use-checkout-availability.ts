@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { getCheckoutAvailability } from "@/lib/api/client";
-import { PROJECTS_SLUG } from "@/lib/products/projects-preview";
+import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 
 type Availability = "checking" | "available" | "unavailable";

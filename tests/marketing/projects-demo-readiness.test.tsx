@@ -2,6 +2,16 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { ProjectsDemoStage } from "@/components/ui-pro/projects-demo-stage";
+import { getSiteStyle, setSiteStyle } from "@/lib/use-site-style";
+import {
+  demoPaletteState,
+  demoPaletteTokens,
+  type DemoPalette,
+} from "@/lib/demo-palette";
+
+function tokensFor(palette: DemoPalette) {
+  return demoPaletteTokens(demoPaletteState(palette)!);
+}
 
 const origin = "https://demo.example.com";
 const site = vi.hoisted(
@@ -27,13 +37,14 @@ function confirmDemo(
   frame: HTMLIFrameElement,
   from: string,
   theme: "light" | "dark" = "light",
+  palettes = false,
 ) {
   fireEvent(
     window,
     new MessageEvent("message", {
       origin: from,
       source: frame.contentWindow,
-      data: { type: "pycolors-projects:theme", theme },
+      data: { type: "pycolors-projects:theme", theme, palettes },
     }),
   );
 }
@@ -58,6 +69,7 @@ function observeProximity() {
 }
 
 afterEach(() => {
+  act(() => setSiteStyle("mono"));
   site.resolvedTheme = undefined;
   site.forcedTheme = undefined;
   vi.useRealTimers();
@@ -114,6 +126,84 @@ it("applies the latest site theme when ready and preserves local theme choices u
   );
   expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
   expect(frame.src).toBe(src);
+});
+
+it("themes the demo with Theme Builder palettes only, and carries the palette into the standalone demo", () => {
+  site.resolvedTheme = "dark";
+  render(stage(origin + "/?view=board&theme=dark", true));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  const src = frame.src;
+  const send = vi
+    .spyOn(frame.contentWindow!, "postMessage")
+    .mockImplementation(() => {});
+  confirmDemo(frame, origin);
+  expect(screen.queryByRole("combobox", { name: "Color palette" })).toBeNull();
+  confirmDemo(frame, "https://other.example.com", "dark", true);
+  expect(screen.queryByRole("combobox", { name: "Color palette" })).toBeNull();
+  confirmDemo(frame, origin, "dark", true);
+  const select = screen.getByRole("combobox", { name: "Color palette" });
+  for (const id of [
+    "indigo-ledger",
+    "emerald-console",
+    "monochrome",
+  ] as const) {
+    fireEvent.change(select, { target: { value: id } });
+    const palette = tokensFor({ kind: "preset", id });
+    // Every palette follows the current color theme (dark here).
+    expect(send).toHaveBeenLastCalledWith(
+      { type: "pycolors-projects:theme", theme: "dark", palette },
+      origin,
+    );
+    confirmDemo(frame, origin, "dark", true);
+    expect(screen.getByRole("button", { name: "Dark mode" })).toBeVisible();
+    const link = screen.getByRole<HTMLAnchorElement>("link", {
+      name: "Open demo in a new tab",
+    });
+    expect(JSON.parse(new URL(link.href).searchParams.get("palette")!)).toEqual(
+      palette,
+    );
+    expect(new URL(link.href).searchParams.get("theme")).toBe("dark");
+    expect(
+      screen.getByRole<HTMLAnchorElement>("link", {
+        name: "Open in Theme Builder",
+      }).href,
+    ).toContain("/tools/theme-builder#theme=");
+    expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
+    expect(frame.src).toBe(src);
+    // The demo palette never restyles the rest of the site.
+    expect(getSiteStyle()).toBe("mono");
+  }
+});
+
+it("generates a palette from the visitor's brand color", () => {
+  site.resolvedTheme = "light";
+  render(stage(origin + "/?view=board", true));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  const send = vi
+    .spyOn(frame.contentWindow!, "postMessage")
+    .mockImplementation(() => {});
+  confirmDemo(frame, origin, "light", true);
+  fireEvent.change(screen.getByRole("combobox", { name: "Color palette" }), {
+    target: { value: "brand" },
+  });
+  fireEvent.change(screen.getByLabelText("Brand color"), {
+    target: { value: "#e11d48" },
+  });
+  const palette = tokensFor({ kind: "brand", color: "#e11d48" });
+  expect(palette.light["--primary"]).toBe("#e11d48");
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "light", palette },
+    origin,
+  );
+  act(() => setSiteStyle("azur"));
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:theme", theme: "light", palette },
+    origin,
+  );
 });
 
 it("shows a first-paint poster until the eager demo confirms readiness", () => {

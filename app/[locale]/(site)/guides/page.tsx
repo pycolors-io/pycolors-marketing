@@ -174,6 +174,7 @@ export default function GuidesPage() {
 
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       className={`${styles.page} ${resourceStyles.page}`}
@@ -182,7 +183,7 @@ export default function GuidesPage() {
       <MarketingHeroBand tone="warm">
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route="/guides" />
-          <div className={styles.heroLayout}>
+          <div className={`${styles.heroLayout} ${resourceStyles.lead}`}>
             <PageHero
               data-graphite-intro
               className={`${styles.heroCopy} ${resourceStyles.hero}`}
@@ -312,7 +313,7 @@ export default function GuidesPage() {
           divider="pattern"
           id="browse-guides"
           width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
+          className={`scroll-mt-24 border-t border-border-subtle ${resourceStyles.directory}`}
           aria-labelledby="guides-title"
         >
           <MarketingSectionHeader
@@ -325,7 +326,9 @@ export default function GuidesPage() {
               "Start with the foundations, or go straight to the product challenge in front of you.",
             )}
           />
-          <div className="grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+          <div
+            className={`${resourceStyles.directoryBody} grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12`}
+          >
             <aside className="lg:sticky lg:top-24">
               <nav aria-label={tSite("Guide topics")}>
                 <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
@@ -403,24 +406,30 @@ export default function GuidesPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <ul
+                    aria-labelledby={`${topic.id}-title`}
+                    className={`${resourceStyles.guideList} grid gap-4 sm:grid-cols-2`}
+                  >
                     {topic.guides.map(({ category, icon: Icon, ...guide }) => (
-                      <MarketingResourceCard
-                        key={guide.href}
-                        {...guide}
-                        headingLevel={4}
-                        className={`${styles.guideCard} ${resourceStyles.panel} p-6 shadow-none`}
-                        meta={
-                          <div className="mb-5 flex items-center gap-3">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-surface-muted/20 text-foreground">
-                              <Icon className="size-4" aria-hidden="true" />
-                            </span>
-                            <span className="text-xs">{tSite(category)}</span>
-                          </div>
-                        }
-                      />
+                      <li key={guide.href}>
+                        <MarketingResourceCard
+                          {...guide}
+                          headingLevel={4}
+                          className={`${styles.guideCard} ${resourceStyles.panel} p-6 shadow-none`}
+                          meta={
+                            <div
+                              className={`${resourceStyles.guideMeta} mb-5 flex items-center gap-3`}
+                            >
+                              <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-surface-muted/20 text-foreground">
+                                <Icon className="size-4" aria-hidden="true" />
+                              </span>
+                              <span className="text-xs">{tSite(category)}</span>
+                            </div>
+                          }
+                        />
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </section>
               ))}
             </div>
@@ -428,7 +437,9 @@ export default function GuidesPage() {
         </MarketingSectionShell>
 
         <MarketingSectionShell
+          data-mono-band
           id="starter-pro-docs"
+          data-signature-band
           width="full"
           className={styles.nextChapter}
           aria-labelledby="guides-source-docs-title"

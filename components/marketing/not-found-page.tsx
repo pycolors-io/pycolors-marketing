@@ -39,7 +39,7 @@ export default function NotFound() {
   const tSite = useCopy();
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-site-shell="not-found">
       <SiteHeader />
       <main id="content" tabIndex={-1} className={styles.main}>
         <Container className={styles.frame}>

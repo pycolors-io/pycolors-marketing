@@ -71,9 +71,11 @@ same viewport, color mode and motion state before changing shared styles.
 
 Marketing and Docs share a 60px header that grows to 64px at the desktop
 navigation breakpoint (64rem).
-The bar, desktop panel content, Marketing content and Docs shell share the root
-90rem (1440px) maximum frame, with 32px desktop gutters. Panel backgrounds span
-the viewport. Docs keep their article reading width separate from this frame.
+All four marketing styles use a 96rem outer frame. The header, open menus,
+product grids and footer share its edges. Gutters are 1rem on mobile, 1.5rem
+from 40rem and 2rem from 64rem, giving product previews up to 92rem of usable
+width. Blog articles and guides retain their 72ch reading measure. Docs use
+their own outer frame and article width.
 Desktop panels meet the bottom of the bar and use text columns, with Starter Pro
 as the primary product group and quieter supporting links. Keep native links,
 descriptions, prices, keyboard dismissal and the existing hover intent. Mobile
@@ -86,7 +88,8 @@ belong to the documentation sidebar; on small screens, search shares the existin
 Contact and GitHub. The Templates catalogue appears once under Other starting
 points, alongside Starter Free and NA-AI.
 
-The shared Marketing/Docs footer follows the reader’s color mode.
+The shared Marketing/Docs footer follows the reader’s color mode in Monochrome,
+Horizon and Azur. Signature uses its fixed appearance.
 Local roles keep text, controls and the footer language popup readable without
 changing page preferences. The separate gradient invitation retains its colors;
 forced colors uses the system canvas. Native directory groups remain open in
@@ -102,16 +105,16 @@ client-side interactions.
 
 Marketing links to the public Pro demo at
 `https://pro-demo.pycolors.io/demo`. `/demo` leads with an actual Pro workspace
-capture and a tracked action to try it. The capture keeps its full aspect ratio,
-without browser chrome or a colored panel; a diffuse gradient spans the entire
-hero. Three direct journeys cover Dashboard,
+capture and a tracked action to try it. In Signature the hero pairs a laptop
+with a phone showing the responsive Web interface. Both use product screenshots
+at their captured proportions. Three direct journeys cover Dashboard,
 Members and the Free → Pro plan preview; the source action leads to the existing
 Pro licence offer. Page anchors provide access to Pro, Mobile, Free and NA-AI.
 Free and NA-AI retain their separate frontend demos. Captures follow the site's
 light/dark mode and retain their colors.
 
 The Mobile entry describes the canonical source licence and links to its product
-page and setup guide. Its schematic phones are labelled as a concept illustration.
+page and setup guide. Its phone displays the native iOS simulator capture.
 No public native demo or installation link is configured; the responsive Pro Web
 demo must not be presented as a native iOS/Android demo.
 
@@ -156,10 +159,11 @@ track. The original hero keeps its separate gradient and geometric composition.
 Both product pages use centered compositions and editorial product panels. Mobile
 presents the native app and included backend; Fullstack combines a Web browser,
 native application and shared API, with a wide Web panel and paired Mobile/backend
-panels on desktop. Device scenes are decorative concept illustrations, not
-application captures. Their optional scroll-linked entrance uses transforms and
-opacity, with a static reduced-motion fallback. Product scope, checkout, source
-guides and native-validation requirements remain explicit.
+panels on desktop. Signature presents the captured screens in decorative
+device frames. The native capture includes its original status bar and camera
+cutout. Compact Web previews use a Safari-style window, while the large
+Web and Fullstack presentations use a front-facing laptop. The frames use
+CSS and require no additional images or client-side scripting.
 
 The technology cards pair decorative source-layer diagrams with their architecture
 links. The ZIP panel pairs an illustrated archive with the delivered file list;
@@ -201,9 +205,11 @@ disclosures retain their navigation behaviour.
 
 The global header shows the compact `Pycolors` wordmark alone in local Plus
 Jakarta Sans, with a fixed family, weight and spacing independent of application
-font preferences. Its link has the accessible name `PyColors` and a 44px-tall
-target. The footer shows the same wordmark alone. Favicons and mobile icons use a compact geometric P
-in white on violet (`#6A30D4`) in both modes.
+font preferences. In Monochrome the wordmark sits on a contrasting plate whose
+lower-right corner follows the 45-degree cut of the P icon. Its link has the
+accessible name `PyColors` and a 44px-tall target. The footer shows the same
+wordmark alone. Favicons and mobile icons use a compact geometric P in white
+on violet (`#6A30D4`) in both modes.
 Regenerate the marketing
 SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
 
@@ -245,15 +251,18 @@ These code changes do not submit URLs, guarantee indexing or claim ranking gains
 
 ## Navigation and appearance
 
-The header groups navigation into Products, Pricing, Docs and Resources. The
-global header, panel contents, Marketing content, footer and Docs shell align to
-the same root 1440px frame and responsive outer gutters. Normal Docs articles
-retain their separate 52rem page cap; full examples can use the central column.
+Marketing and Docs lead with **SaaS starters** in all four styles. It links
+directly to the Web, Mobile, Fullstack and Free comparison at `/starters`.
+The link stays visible on mobile and reads **SaaS** on the narrowest screens.
+Products, Pricing, Docs and Resources follow on desktop, with **Explore the demos**
+linking to `/demo`. On mobile the sheet opens with the starter comparison and
+ends with the demo action. The header, its menus and the page use the selected style’s
+frame width and responsive gutters. Normal Docs articles retain their separate
+52rem page cap. Full examples can use the central column.
 Products presents Starter Pro, interface tools and other starting points in three
 columns, with Templates appearing once and Compare Starters below. Resources
 separates discovery, product updates and the PyColors company/source links.
 Mobile navigation also retains UI examples and Pricing as direct links.
-Documentation uses the same global logo, destinations and actions as Marketing.
 Article navigation, search and the assistant stay in the Fumadocs sidebar,
 including its dated New badges. On small screens, the separate **Documentation**
 row opens that sidebar and provides search; the global menu stays focused on
@@ -267,29 +276,88 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
-Marketing and Docs share one PyColors identity. A cool grey canvas and white
-cards support the brand violet in light mode. Dark mode pairs charcoal
-surfaces with a lighter violet for primary actions. The home hero keeps its
-multicolor gradient and Fibonacci geometry. Product screenshots retain their
-own colors.
+The Appearance menu sets the composition of the marketing pages and the style
+of compatible product previews together. The same choice follows visitors
+into Docs and localized error pages. On the home page:
 
-A fine grid fades behind marketing introductions. UI Pro and Blocks
-use violet title highlights, Starters use blue, and Templates and Guides use
-teal. In light mode, the first preview, form or content panel overlaps the
-dark introduction. Both the Home dashboard and the UI Pro Kanban use the
-visitor’s selected mode. The Docs home and article introductions share the reading
-canvas and show the grid and title highlight only in dark mode. Print and
-forced colors use the normal reading layout.
+- **Monochrome** (default) opens with a centred introduction and a catalogue of six products. Visitors can browse the whole list or filter by Starters, Templates or UI Pro. On wide screens, every row places the product description and links on the left and product screenshots on the right. Mobile shows the native iOS capture. The other five products each have two selectable screens. On mobile, they stack in a single column. Both the family filter and the screenshot selectors support the arrow keys before hydration. The catalogue links to each product page and its demo or preview. A short directory covers components, Blocks and the Theme Builder. A FAQ explains the Free, Projects and Mobile starting points. Links to chapters from the longer home composition still open the targeted chapter.
+- **Signature** opens with a serif headline, gradient and Fibonacci geometry. Its light reading canvas alternates with full-width black chapters. Mark the section itself with `data-signature-band` to keep its content aligned to the page and its product captures in their original colours.
+- **Horizon** places the product index alongside a wide dashboard preview.
+- **Azur** leads with a full-width product cover, followed by a product index and news.
 
-The header and footer offer Light, Dark and System. The `theme` preference
-follows navigation and reloads. System is the default and follows device changes.
-A running Projects demo follows the effective site appearance and keeps its
-edits. Its toolbar also lets the visitor change the demo’s appearance.
+Monochrome uses a pure white page background in light mode and pure black in
+dark mode. In light mode, white introductions alternate with light gray
+chapters (`data-mono-band`). The home catalogue and pricing comparisons use
+the same gray on alternate rows. The home mosaic follows the page background,
+with product labels below the captures. The mosaic and product catalogue show
+the screenshots in Safari-style windows with a localized address. Native iOS
+previews keep their full portrait proportions.
 
-The server renders the internal CSS identifier `data-site-palette="graphite"`.
-The former site and UI Pro palette keys are ignored. Theme Builder retains its
-ten editable presets, including PyColors, Monochrome and Graphite Atlas.
-The selection applies to its preview and exports.
+The Monochrome product pages place the edition title, description and actions
+above the product preview. The header supplies the top rule of the marketing
+frame. Desktop side rules join a single bottom rule before the footer. Narrow
+screens keep the side margins open. Where
+space allows, the shared FAQ places its heading beside the questions and the
+closing call to action places its links beside the copy. Both stack in reading
+order on narrower screens.
+
+Small green, pink and yellow graphics accompany the product labels, usage groups and licence
+platforms. On screens at least 75rem wide, the header links directly to the
+component, Block and template catalogues. The Products menu contains the same
+destinations on smaller screens and in Docs. On the home page, the component
+and Block counts come from their public inventories. Each resource shows a
+localised capture of the actual interface.
+
+The Blocks index shows examples from the selected access filter. UI Pro groups
+its previews by use, with previous and next links following the catalogue order.
+Templates pair the product details with a live demo. Guides, blog articles and
+Docs keep their own reading layouts and table of contents.
+
+Monochrome pricing places Web, Mobile and Fullstack side by side in one ruled
+grid on desktop. Each licence takes a row on tablets and stacks its price,
+inclusions and actions on phones. The detailed product comparison links directly
+to each feature group. Signature uses wide product rows, Horizon uses staggered
+cards and Azur uses adjoining comparison columns. Horizon’s editorial introductions align the summary
+with the title. In an introduction at least 52rem wide, actions sit alongside
+the copy. In narrower introductions they follow it in reading order.
+The browser restores the composition before the
+first paint from `pycolors:site-style:v1` and keeps it across pages and languages.
+Signature has a fixed composition, including the shared Docs shell. The other
+styles offer Light, Dark and System in the header and footer. Switching to
+Signature preserves this preference and restores it on exit. Standalone Block
+previews and the Theme Builder retain their own appearance controls.
+
+Product screenshots retain their captured colors in both modes. On the Monochrome
+home page each catalogue entry pairs its product page with a demo or preview.
+The catalogue, starter comparison and product pages share the same accents.
+Web uses lime, Mobile pink, Fullstack amber and NA-AI Landing violet.
+Their product diagrams trace the connections once on entry. With reduced
+motion or forced colors, the labelled connections stay visible as a static diagram.
+The Products menu links to the component and block catalogues from every page.
+
+### Product preview styles
+
+The interactive project playground on `/ui`, public Block previews on
+`/blocks` and compatible live Projects demos on `/ui-pro` offer four styles.
+Monochrome follows the site appearance. Signature pairs light content with
+dark panels. Horizon uses indigo and Azur uses blue, both on light surfaces.
+Changing the style in an embedded preview also updates the site and the
+other live previews. Switching styles keeps the mounted example, its edits
+and its selection. Standalone demo links carry the style shown when the
+link was opened, so a shared link can reproduce a specific preview.
+The Theme Builder retains its own editable presets and export controls.
+
+The standalone Projects demo includes its preview palettes in `demo/demo.css`.
+To reproduce the Azur example, open the demo with `?style=azur&theme=light`.
+An application integrating `ProjectWorkspace` supplies its own design tokens.
+The Projects offer is in private preview at €99 excluding tax and public
+checkout is closed.
+
+For Projects engagement, the existing consent-gated `projects_engagement`
+events record explicit demo and code-access actions. Compare these actions
+as indicators of interest. A code-access click or a checkout return page
+does not confirm a purchase. Once sales open, confirmed paid orders are the
+source for purchase conversion.
 
 ---
 

@@ -154,7 +154,17 @@ describe("Shared navigation in documentation", () => {
     render(<Fixture />);
     fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
     const menu = within(screen.getByRole("menu", { name: "Appearance" }));
-    expect(menu.getAllByRole("menuitemradio")).toHaveLength(3);
+    expect(
+      within(menu.getByRole("group", { name: "Color theme" })).getAllByRole(
+        "menuitemradio",
+      ),
+    ).toHaveLength(3);
+    expect(
+      within(menu.getByRole("group", { name: "Site style" })).getByRole(
+        "menuitemradio",
+        { name: "Monochrome", checked: true },
+      ),
+    ).toBeVisible();
     expect(
       menu.getByRole("menuitemradio", { name: "System", checked: true }),
     ).toBeVisible();
@@ -171,18 +181,28 @@ describe("Shared navigation in documentation", () => {
     const logo = screen.getByRole("link", { name: "PyColors" });
     expect(logo).toHaveAttribute("href", "/");
     expect(logo).toHaveTextContent("PyColors");
-    expect(
-      within(logo.parentElement!).queryByRole("link", { name: "Docs" }),
-    ).not.toBeInTheDocument();
+    // Vercel-style brand: "PyColors / Docs", the section link leads to /docs.
+    const brand = logo.closest("span")!.parentElement!;
+    expect(within(brand).getByRole("link", { name: "Docs" })).toHaveAttribute(
+      "href",
+      "/docs",
+    );
     expect(
       screen.queryByRole("link", { name: "PyColors Docs" }),
     ).not.toBeInTheDocument();
     const primary = screen.getByRole("navigation", { name: "Primary" });
+    const starters = within(primary).getByRole("link", {
+      name: "SaaS starters",
+    });
+    expect(starters).toHaveAttribute("href", "/starters");
+    expect(primary.firstElementChild).toBe(starters);
+    const shortcuts = within(primary).getByRole("group", { name: "Products" });
+    expect(starters.nextElementSibling).toBe(shortcuts);
     expect(
-      [...primary.children].map(
-        (item) => item.querySelector("button")?.textContent ?? item.textContent,
-      ),
-    ).toEqual(["Products", "Pricing", "Docs", "Resources"]);
+      within(shortcuts)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/ui/components", "/blocks", "/templates"]);
     expect(
       within(primary).queryByRole("link", { name: "Demos" }),
     ).not.toBeInTheDocument();
@@ -203,15 +223,19 @@ describe("Shared navigation in documentation", () => {
     expect(
       globalRow.queryByRole("button", { name: "Use with my AI" }),
     ).not.toBeInTheDocument();
-    const docsRow = document.querySelector("[data-docs-context]")!;
+    const docsRow = document.querySelector<HTMLElement>("[data-docs-context]")!;
+    expect(screen.getByRole("banner")).not.toContainElement(docsRow);
+    expect(
+      screen.getByRole("link", { name: "Skip to content" }),
+    ).toHaveAttribute("href", "#content");
     expect(
       [...docsRow.querySelectorAll("button")].map(
         (button) => button.textContent,
       ),
     ).toEqual(["Documentation", "Search documentation"]);
     expect(
-      screen.getByRole("link", { name: "Choose a starter" }),
-    ).toHaveAttribute("href", "/starters");
+      screen.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
   });
 
   it("uses the same product and resource destinations as marketing", () => {
@@ -261,6 +285,9 @@ describe("Shared navigation in documentation", () => {
       );
       expect(trigger()).not.toHaveAttribute("data-active");
       expect(trigger("Resources")).not.toHaveAttribute("data-active");
+      expect(
+        primary.getByRole("link", { name: "SaaS starters" }),
+      ).not.toHaveAttribute("data-active", "true");
     },
   );
 
@@ -331,11 +358,10 @@ describe("Shared navigation in documentation", () => {
       "page",
     );
     expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
-    expect(nav.getAllByRole("link", { name: "Demos" })).toHaveLength(1);
-    expect(nav.getByRole("link", { name: "Choose a starter" })).toHaveAttribute(
-      "href",
-      "/starters",
-    );
+    expect(nav.getAllByRole("link")[0]).toHaveAccessibleName("SaaS starters");
+    expect(
+      nav.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
     fireEvent.click(nav.getByRole("button", { name: "Close" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),

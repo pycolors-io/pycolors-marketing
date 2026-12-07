@@ -1,0 +1,213 @@
+:where(.frame) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.body,
+.screen {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  /* A fill image has no intrinsic layout size. Its caller supplies this ratio. */
+  aspect-ratio: var(--device-screen-ratio, auto);
+}
+
+.base,
+.toolbar,
+.lights,
+.share {
+  display: none;
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="signature"]) .frame {
+    container-type: inline-size;
+
+    & .screen {
+      overflow: hidden;
+    }
+
+    &[data-product-device="laptop"] .body {
+      width: 89%;
+      margin-inline: auto;
+      padding: 1.65cqi 0.9cqi 1.35cqi;
+      border: 1px solid #797b80;
+      border-bottom: 0;
+      border-radius: 2cqi 2cqi 0.4cqi 0.4cqi;
+      background: #17181b;
+      box-shadow: inset 0 1px 0 #343539;
+    }
+
+    &[data-product-device="laptop"] .body::before {
+      position: absolute;
+      top: 0.55cqi;
+      left: 50%;
+      width: clamp(2px, 0.52cqi, 5px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #465461;
+      box-shadow: 0 0 0 1px #08080a;
+      content: "";
+    }
+
+    &[data-product-device="laptop"] .screen {
+      border-radius: 0.65cqi 0.65cqi 0 0;
+    }
+
+    & .base {
+      position: relative;
+      display: block;
+      flex: none;
+      height: clamp(3px, 1.5cqi, 13px);
+      border-top: 1px solid #d5d6d8;
+      border-radius: 1px 1px 4% 4% / 1px 1px 80% 80%;
+      background: linear-gradient(#acadb2, #828389 52%, #414247);
+      box-shadow: 0 0.7cqi 0.9cqi -0.5cqi rgb(0 0 0 / 48%);
+    }
+
+    & .base::before {
+      display: block;
+      width: 13%;
+      height: 45%;
+      margin-inline: auto;
+      border-radius: 0 0 0.6cqi 0.6cqi;
+      background: #595a60;
+      content: "";
+    }
+
+    &[data-product-device="phone"] .body {
+      padding: clamp(1px, 2.4cqi, 6px);
+      border: 1px solid #909095;
+      border-radius: 14cqi;
+      background: #151518;
+      box-shadow:
+        inset 0 0 0 1px #444449,
+        0 2cqi 5cqi -3cqi rgb(0 0 0 / 42%);
+    }
+
+    &[data-product-device="phone"] .screen {
+      border-radius: 11.5cqi;
+    }
+
+    /* A responsive web capture gets a speaker in the bezel, above its content. */
+    &[data-product-device="phone"]:not([data-system-bar]) .body {
+      padding-top: 5.2cqi;
+    }
+
+    &[data-product-device="phone"]:not([data-system-bar]) .body::before {
+      position: absolute;
+      top: 1.9cqi;
+      left: 43%;
+      width: 14%;
+      height: max(1px, 1.05cqi);
+      border-radius: 100px;
+      background: #4a4b50;
+      content: "";
+    }
+  }
+
+  :is(
+    :global(html[data-marketing-style="signature"])
+      .frame[data-product-device="browser"],
+    .frame[data-browser-appearance="safari"]
+  ) {
+    container-type: inline-size;
+
+    & .body {
+      overflow: hidden;
+      border: 1px solid var(--safari-border, #92939a);
+      border-radius: clamp(4px, 1.35cqi, 12px);
+      background: var(--safari-screen, #f3f3f5);
+    }
+
+    & .toolbar {
+      position: relative;
+      display: grid;
+      flex: none;
+      height: clamp(10px, 5.25cqi, 30px);
+      place-items: center;
+      gap: 0;
+      padding: 0;
+      border-bottom: 1px solid var(--safari-divider, #c5c6cb);
+      background: var(--safari-toolbar, linear-gradient(#f6f6f8, #e8e8ec));
+    }
+
+    & [data-device-icon] {
+      display: none;
+    }
+
+    & .lights {
+      --dot: clamp(2px, 1.15cqi, 7px);
+      display: block;
+      position: absolute;
+      left: 2.1%;
+      width: var(--dot);
+      height: var(--dot);
+      border-radius: 50%;
+      background: var(--safari-red, #de756f);
+      box-shadow:
+        calc(var(--dot) * 1.7) 0 var(--safari-amber, #d9b05d),
+        calc(var(--dot) * 3.4) 0 var(--safari-green, #73a882);
+    }
+
+    & .address {
+      width: 46%;
+      height: 67%;
+      overflow: hidden;
+      padding-inline: 5%;
+      align-content: center;
+      border-radius: clamp(2px, 0.75cqi, 5px);
+      background: var(--safari-field, #fbfbfc);
+      box-shadow: 0 0 0 1px rgb(34 34 44 / 8%);
+      color: var(--safari-text, #52535c);
+      font:
+        500 clamp(10px, 2.3cqi, 11px)/1.2 var(--font-sans),
+        sans-serif;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & .toolbar:has(.address:not(:empty)) {
+      min-height: 23px;
+    }
+  }
+
+  .frame[data-browser-appearance="safari"] {
+    --safari-border: #bcbcc2;
+    --safari-screen: #f7f7f8;
+    --safari-red: #ff6058;
+    --safari-amber: #ffbd2e;
+    --safari-green: #28c840;
+
+    & .share {
+      display: block;
+      position: absolute;
+      inset-inline-end: 2.4%;
+      width: clamp(10px, 2cqi, 14px);
+      height: auto;
+      color: var(--safari-text, #66666d);
+      stroke-width: 1.5;
+    }
+  }
+
+  :global(html.dark) .frame[data-browser-appearance="safari"] {
+    --safari-border: #4b4b50;
+    --safari-divider: #38383c;
+    --safari-screen: #1c1c1e;
+    --safari-toolbar: linear-gradient(#333336, #29292c);
+    --safari-field: #464649;
+    --safari-text: #e8e8ed;
+  }
+}

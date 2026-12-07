@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BookOpen, FileText, PackageOpen, RefreshCw } from "lucide-react";
 
 import { Container } from "@/components/container";
+import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteButton as Button } from "@/components/site-button";
 import { Link } from "@/lib/i18n/navigation";
@@ -26,6 +27,7 @@ export default async function ProductReleasesPage() {
   return (
     <Container className={styles.page}>
       <main
+        data-page-width="starters"
         id="content"
         tabIndex={-1}
         data-resource-page="product-releases"
@@ -36,6 +38,7 @@ export default async function ProductReleasesPage() {
           data-graphite-intro
           data-hero-surface="diffuse"
         >
+          <MarketingBreadcrumb route="/product-releases" />
           <PageHero
             variant="compact"
             align="center"

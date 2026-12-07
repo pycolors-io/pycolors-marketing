@@ -15,12 +15,12 @@ import styles from "./ui-pro.module.css";
 export function ProjectsCatalog({ demoOrigin }: { demoOrigin: string | null }) {
   const t = useCopy();
   return (
-    <div className={styles.catalog}>
+    <div className={styles.catalog} data-mono-accent="projects">
       <nav className={styles.groupNav} aria-label={t("Browse by use")}>
         <p aria-hidden="true">{t("Browse by use")}</p>
         <ul className={styles.navGroups}>
           {projectsPackGroups.map((group) => (
-            <li key={group.id}>
+            <li key={group.id} data-project-group={group.id}>
               <a className={styles.navCategory} href={`#category-${group.id}`}>
                 {t(group.title)}
                 <span className={styles.navCount}>{group.entries.length}</span>
@@ -40,6 +40,7 @@ export function ProjectsCatalog({ demoOrigin }: { demoOrigin: string | null }) {
         {projectsPackGroups.map((group) => (
           <section
             key={group.id}
+            data-project-group={group.id}
             aria-labelledby={`category-${group.id}`}
             className={styles.catalogGroup}
           >
@@ -74,7 +75,11 @@ export function ProjectsCatalog({ demoOrigin }: { demoOrigin: string | null }) {
                     <figcaption className={styles.componentCaption}>
                       <div className={styles.captionTitle}>
                         <h4 id={`${entry.file}-title`}>
-                          <Link href={href} data-catalog-action="entry">
+                          <Link
+                            href={href}
+                            data-catalog-action="entry"
+                            data-mono-product-link
+                          >
                             {name}
                             <ArrowUpRight aria-hidden="true" />
                           </Link>

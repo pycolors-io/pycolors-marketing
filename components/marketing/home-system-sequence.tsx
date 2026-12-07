@@ -38,10 +38,11 @@ export function HomeSystemSequence({
       data-scroll-story
     >
       <div ref={pinRef} className={styles.pin} data-home-system-pin>
-        <figure className={styles.sequence}>
+        <figure className={`${styles.sequence} pycolors-product-preview`}>
           <div
             ref={controlsRef}
             className={styles.controls}
+            data-product-style-contrast
             role="group"
             aria-label={labels.preview}
           >

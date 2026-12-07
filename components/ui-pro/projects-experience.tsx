@@ -14,6 +14,7 @@ import { SiteButton as Button } from "@/components/site-button";
 import { useProductCheckout } from "@/components/pricing/use-product-checkout";
 import { useCheckoutAvailability } from "@/components/pricing/use-checkout-availability";
 import { useCopy } from "@/lib/i18n/use-copy";
+import { getSiteStyle } from "@/lib/use-site-style";
 import { Link } from "@/lib/i18n/navigation";
 import {
   isLoopbackHostname,
@@ -165,8 +166,11 @@ export function ProjectsExperience({
   }, [inline, sourcePath]);
   useEffect(() => {
     if (!previewStarted) return;
-    // Set the initial theme once. Reloading this iframe would discard demo edits.
-    setDemoUrl(projectsDemoUrl(demoOrigin, t.locale, component, view) ?? "");
+    // Sample the preference on mount. Later changes use the live frame bridge.
+    setDemoUrl(
+      projectsDemoUrl(demoOrigin, t.locale, component, view, getSiteStyle()) ??
+        "",
+    );
   }, [previewStarted, demoOrigin, t.locale, component, view]);
   function showPanel(value: string) {
     if (value === "code") trackProjects("code", catalogId);

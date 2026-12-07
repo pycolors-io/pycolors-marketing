@@ -1262,6 +1262,7 @@ export default function RoadmapPage() {
 
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       data-resource-page="roadmap"
@@ -1279,7 +1280,7 @@ export default function RoadmapPage() {
               { label: "Roadmap", href: "/roadmap" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={`${styles.heroLayout} ${resourceStyles.releaseLead}`}>
             <PageHero
               data-graphite-intro
               variant="compact"

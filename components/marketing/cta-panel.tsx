@@ -12,6 +12,28 @@ import {
 
 export type MarketingActionAlign = "left" | "center";
 
+/** These catalogue names appear verbatim in both French and English invitations. */
+const invitationAccents: Readonly<Record<string, string>> = {
+  "Starter Pro": "web",
+  "Starter Free": "free",
+  templates: "template",
+};
+
+function productMentions(copy: React.ReactNode) {
+  if (typeof copy !== "string") return copy;
+  return copy
+    .split(/\b(Starter Pro|Starter Free|templates)\b/u)
+    .map((part, index) =>
+      index % 2 === 0 ? (
+        part
+      ) : (
+        <span key={index} data-mono-accent={invitationAccents[part]}>
+          {part}
+        </span>
+      ),
+    );
+}
+
 export type MarketingActionGroupProps = Readonly<{
   /** Caller-owned links/buttons in primary-first DOM order. */
   children: React.ReactNode;
@@ -107,11 +129,13 @@ export function MarketingCtaPanel({
             isCentered ? "mx-auto max-w-2xl" : "max-w-2xl",
           )}
         >
-          {tSite(description)}
+          {gradient ? productMentions(tSite(description)) : tSite(description)}
         </p>
       ) : null}
 
-      {actions ? <div className="mt-8">{tSite(actions)}</div> : null}
+      {actions ? (
+        <div className={cn("mt-8", styles.ctaActions)}>{tSite(actions)}</div>
+      ) : null}
     </div>
   );
 }

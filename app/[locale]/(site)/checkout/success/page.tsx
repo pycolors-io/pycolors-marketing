@@ -227,6 +227,7 @@ export default async function CheckoutSuccessPage({
 
     return (
       <main
+        data-page-width="starters"
         id="content"
         tabIndex={-1}
         className={`${containerClassName} ${styles.page}`}

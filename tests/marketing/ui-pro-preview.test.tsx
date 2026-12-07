@@ -135,6 +135,29 @@ it("positions the private Projects pack alongside the four related PyColors prod
 });
 
 it.each([
+  ["projects-list", null, "project-board"],
+  ["project-board", "projects-list", "project-roadmap"],
+  ["project-activity", "project-allocation", null],
+] as const)(
+  "follows the displayed catalogue order from %s",
+  async (slug, previous, next) => {
+    const page = await ProjectsCompositionPage({
+      params: Promise.resolve({ locale: "en", slug }),
+    });
+    render(page);
+    const pager = screen.getByRole("navigation", {
+      name: "Projects pack compositions",
+    });
+    expect(
+      pager.querySelector("[rel=prev]")?.getAttribute("href") ?? null,
+    ).toBe(previous && `/ui-pro/components/${previous}`);
+    expect(
+      pager.querySelector("[rel=next]")?.getAttribute("href") ?? null,
+    ).toBe(next && `/ui-pro/components/${next}`);
+  },
+);
+
+it.each([
   ["pack", ProjectsPackPage],
   [
     "composition",

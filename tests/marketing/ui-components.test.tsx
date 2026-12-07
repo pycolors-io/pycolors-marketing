@@ -81,6 +81,10 @@ it("links each public component to its guide and renders its specimen", async ()
   ).toEqual(expected);
   expect(new Set(expected).size).toBe(expected.length);
   const pin = screen.getByRole("button", { name: "Pin project" });
+  expect(pin.closest(".pycolors-product-preview")).not.toBeNull();
+  expect(
+    screen.getByRole("searchbox").closest(".pycolors-product-preview"),
+  ).toBeNull();
   fireEvent.click(pin);
   expect(pin).toHaveAttribute("aria-pressed", "true");
 });
@@ -219,12 +223,14 @@ it("keeps the active category and match count in sync between both filter layout
   const select = screen.getByRole("combobox", { name: "Category" });
   const status = within(screen.getByRole("search")).getByRole("status");
   const ai = rail.getByRole("button", { name: /^AI interfaces/ });
+  expect(ai).toHaveAccessibleName("AI interfaces 4 components");
   fireEvent.click(ai);
   expect(ai).toHaveAttribute("aria-pressed", "true");
   expect(select).toHaveValue("ai-interfaces");
   expect(status).toHaveTextContent("4 components");
   fireEvent.change(search, { target: { value: "Message" } });
   expect(status).toHaveTextContent("2 components");
+  expect(ai).toHaveAccessibleName("AI interfaces 2 components");
   fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
   expect(search).toHaveFocus();
   expect(status).toHaveTextContent("4 components");

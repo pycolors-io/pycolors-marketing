@@ -3,12 +3,20 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderToString } from "react-dom/server";
+import { MARKETING_BRAND } from "@/lib/brand-identity";
+import { BLOCKS_CATALOG } from "@/lib/blocks/catalog";
+import { uiComponentCount } from "@/lib/docs/ui-component-groups";
 import { localizedAlternates } from "@/lib/i18n/routes";
 import HomePage, {
   generateMetadata as getLocalizedMetadata0,
 } from "../../app/[locale]/(site)/page";
 import { PRODUCT_DISPLAY } from "../../lib/products/public-catalog";
 import { STARTER_PRO_SERVICES } from "../../lib/products/starter-pro-services";
+import { UI_VERSION } from "../../lib/version";
+import {
+  LATEST_MARKETING_RELEASE,
+  MARKETING_RELEASE_HREF,
+} from "../../lib/marketing-release";
 
 const metadata = await getLocalizedMetadata0({
   params: Promise.resolve({ locale: "en" }),
@@ -38,6 +46,184 @@ const destinations = [
 ];
 
 describe("product homepage", () => {
+  it("introduces the product catalogue and links directly to the demo", () => {
+    const { container } = render(<HomePage />);
+    const hero = within(
+      container.querySelector<HTMLElement>("[data-home-hero]")!,
+    );
+    const heading = hero.getByRole("heading", { level: 1 });
+    const marks = container.querySelectorAll(
+      `[data-home-hero] path[d="${MARKETING_BRAND.symbol.path}"]`,
+    );
+    expect(marks).toHaveLength(1);
+    expect(marks[0]!.closest("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(marks[0]!.closest("svg")).toHaveAttribute("focusable", "false");
+    expect(
+      [...heading.querySelectorAll("[data-home-heading]")].map((title) => [
+        title.getAttribute("data-home-heading"),
+        title.textContent,
+      ]),
+    ).toEqual([
+      ["signature", "Build your SaaS. Launch sooner."],
+      ["mono", "Build your next SaaS, one screen at a time."],
+      ["horizon", "Start with a working dashboard."],
+      ["azur", "One workspace for your team and its projects."],
+    ]);
+    expect(
+      hero.getByRole("link", { name: `@pycolors/ui v${UI_VERSION}` }),
+    ).toHaveAttribute("href", "/ui");
+    expect(
+      hero.getByRole("link", { name: "Explore the demo" }),
+    ).toHaveAttribute("href", "/demo");
+    expect(
+      hero.getByRole("link", { name: "Explore the products" }),
+    ).toHaveAttribute("href", "#home-product-catalog");
+    const inventory = hero.getByRole("navigation", {
+      name: "Browse the library",
+    });
+    expect(
+      within(inventory)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      "/ui/components",
+      "/blocks?access=free#block-catalog",
+      "/ui-pro",
+    ]);
+  });
+
+  it("connects the Azur workspace cover to the demo and three editorial destinations", () => {
+    const { container } = render(<HomePage />);
+    const hero = container.querySelector<HTMLElement>("[data-home-hero]")!;
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent(
+      "One workspace for your team and its projects.",
+    );
+    const updates = screen.getByRole("complementary", {
+      name: "In the spotlight",
+    });
+    const links = within(updates).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      MARKETING_RELEASE_HREF,
+      "/pricing#source-licences",
+      "/ui/components",
+    ]);
+    expect(links[0]).toHaveTextContent(LATEST_MARKETING_RELEASE.headline);
+    expect(links[0]?.querySelector("time")).toHaveAttribute(
+      "datetime",
+      LATEST_MARKETING_RELEASE.dateISO,
+    );
+    const intro = hero.querySelector("h1")!.closest("section")!.parentElement!;
+    expect(
+      intro.querySelector('a[href="/demo#demo-pro"]'),
+    ).toHaveAccessibleName("Explore demo");
+  });
+
+  it("makes each product preview reachable once and offers a native motion control", () => {
+    render(<HomePage />);
+    const mosaic = screen.getByRole("navigation", { name: "Product previews" });
+    const links = within(mosaic).getAllByRole("link");
+    const hrefs = links.map((link) => link.getAttribute("href"));
+    expect(hrefs).toHaveLength(5);
+    expect(new Set(hrefs)).toEqual(
+      new Set([
+        "/starters/pro",
+        "/blocks",
+        "/templates/na-ai-landing",
+        "/ui-pro/projects",
+        "/starters/mobile",
+      ]),
+    );
+    for (const link of links) {
+      expect(link).toHaveAccessibleName();
+      const images = Array.from(link.querySelectorAll("img"));
+      const windows = link.querySelectorAll(
+        '[data-browser-appearance="safari"]',
+      );
+      expect(windows).toHaveLength(images.length);
+      for (const image of images) {
+        expect(image).toHaveAttribute("alt", "");
+        expect(image.closest('[aria-hidden="true"]')).not.toBeNull();
+        const frame = image.closest('[data-browser-appearance="safari"]');
+        expect(frame?.querySelector("[data-device-title]")).toHaveTextContent(
+          `pycolors.io${link.getAttribute("href")}`,
+        );
+      }
+      const sources = images.map((image) => image.getAttribute("src"));
+      if (link.getAttribute("href") === "/starters/mobile") {
+        expect(sources).toHaveLength(1);
+      } else {
+        const group = Array.from(new Set(sources));
+        expect(group.length).toBeGreaterThan(1);
+        expect(sources).toEqual([...group, ...group]);
+      }
+    }
+    const pause = screen.getByRole("checkbox", {
+      name: "Pause gallery animation",
+    });
+    expect(pause).toBeInstanceOf(HTMLInputElement);
+    expect(pause).toHaveAttribute("type", "checkbox");
+    expect(pause).not.toBeChecked();
+    fireEvent.click(pause);
+    expect(pause).toBeChecked();
+  });
+
+  it("connects the product catalogue to the featured Web preview and the component directory", () => {
+    const { container } = render(<HomePage />);
+    const hero = container.querySelector<HTMLElement>("[data-home-hero]")!;
+    const families = within(hero).getByRole("navigation", { name: "Catalog" });
+    expect(
+      within(families)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/ui/components", "/blocks", "/ui/examples", "/templates"]);
+    const preview = hero.querySelector("figure")!;
+    expect(
+      families.compareDocumentPosition(preview) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      within(preview).getByRole("link", { name: "Explore demo" }),
+    ).toHaveAttribute("href", "/demo#demo-pro");
+    const directory = screen.getByRole("navigation", {
+      name: "Component guides",
+    });
+    expect(directory.closest("section")).toHaveAttribute("id", "what-you-get");
+    const composition = screen.getByRole("group", {
+      name: "Composition preview",
+    });
+    expect(
+      composition.compareDocumentPosition(directory) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      within(directory).getByRole("link", { name: "Component playground" }),
+    ).toHaveAttribute("href", "/ui/components");
+  });
+
+  it("pairs the Horizon headline with the product demo and pricing", () => {
+    const { container } = render(<HomePage />);
+    const hero = container.querySelector<HTMLElement>("[data-home-hero]")!;
+    const phrase = within(hero).getByText("working dashboard.", {
+      exact: true,
+    });
+
+    expect(phrase.parentElement).toHaveTextContent(
+      "Start with a working dashboard.",
+    );
+    expect(phrase.closest("h1")).toBe(
+      within(hero).getByRole("heading", { level: 1 }),
+    );
+    expect(hero.querySelector('a[href="/pricing"]')).toHaveAccessibleName(
+      "View pricing",
+    );
+    const pricing = within(hero).getByRole("link", { name: "View pricing" });
+    expect(
+      within(pricing.parentElement!).getByRole("link", {
+        name: "Explore demo",
+      }),
+    ).toHaveAttribute("href", "/demo");
+  });
+
   it("connects source evaluation to the three setup guides before implementation services", () => {
     render(<HomePage />);
     const documentation = screen.getByRole("region", {
@@ -82,25 +268,258 @@ describe("product homepage", () => {
 
   it("presents genuine light and dark product captures with their demonstration-data boundary", () => {
     render(<HomePage />);
-    const images = screen.getAllByAltText(
-      "Starter Pro dashboard with saved project counts, weekly chart and workspace team",
-    );
-    expect(images).toHaveLength(2);
-    expect(images[0]!.getAttribute("src")).toContain(
-      "dashboard-pycolors-2x.png",
-    );
-    expect(images[1]!.getAttribute("src")).toContain(
-      "dashboard-dark-pycolors-2x.png",
-    );
-    const preview = images[0]!.closest("figure")!;
-    expect(preview).toContainElement(images[1]!);
+    const showcase = screen.getByRole("img", {
+      name: "Starter Pro Web dashboard on desktop and phone.",
+    });
+    const preview = showcase.closest("figure")!;
     expect(preview.querySelector("figcaption")).toHaveTextContent(
-      "Project counts, weekly creation history and team roles come from a seeded PostgreSQL workspace. These captures use demonstration data, not customer results.",
+      "Starter Pro Web on desktop and phone. Both dashboards show the same sample workspace.",
     );
-    expect(preview.textContent).toBe(
-      preview.querySelector("figcaption")!.textContent,
-    );
+    for (const [device, screenName] of [
+      ["desktop", "web-dashboard-landscape"],
+      ["rear-phone", "web-login-portrait"],
+      ["front-phone", "web-dashboard-portrait"],
+    ]) {
+      const images = showcase.querySelectorAll(`[data-device="${device}"] img`);
+      expect(Array.from(images, (img) => img.getAttribute("src"))).toEqual([
+        `/images/starters/pro/${screenName}-light.webp`,
+        `/images/starters/pro/${screenName}-dark.webp`,
+      ]);
+    }
+    expect(within(preview).getByText("Starter Pro Web")).toBeInTheDocument();
+    expect(
+      within(preview).getByRole("link", { name: "Explore demo" }),
+    ).toHaveAttribute("href", "/demo#demo-pro");
     expect(within(preview).queryByRole("button")).toBeNull();
+  });
+
+  it("groups the six products by family with a native filter for the catalogue", () => {
+    render(<HomePage />);
+    const catalogue = within(
+      screen.getByRole("region", { name: "Product catalogue" }),
+    );
+    const filters = within(
+      catalogue.getByRole("group", { name: "Filter products by family" }),
+    );
+    const list = catalogue.getByRole("list");
+    expect(list).toHaveAttribute("id", "home-product-list");
+
+    const families = [
+      ["All products", "all"],
+      ["Starters", "starters"],
+      ["Templates", "templates"],
+      ["UI Pro", "ui-pro"],
+    ];
+    const radios = families.map(([name, value]) => {
+      const radio = filters.getByRole("radio", { name });
+      expect(radio).toBeInstanceOf(HTMLInputElement);
+      expect(radio).toHaveAttribute("type", "radio");
+      expect(radio).toHaveAttribute("value", value);
+      expect(radio).toHaveAttribute("aria-controls", list.id);
+      return radio;
+    });
+    expect(filters.getAllByRole("radio")).toEqual(radios);
+    expect(filters.getAllByRole("radio", { checked: true })).toEqual([
+      radios[0],
+    ]);
+    const rows = within(list).getAllByRole("listitem");
+    expect(rows).toHaveLength(6);
+    for (const [family, products] of [
+      [
+        "starters",
+        [
+          "Starter Pro Web",
+          "Starter Pro Mobile",
+          "Starter Pro Fullstack",
+          "Starter Free",
+        ],
+      ],
+      ["templates", ["NA-AI Landing"]],
+      ["ui-pro", ["PyColors UI Pro · Projects"]],
+    ] as const) {
+      const familyRows = rows.filter(
+        (row) => row.dataset.productFamily === family,
+      );
+      expect(
+        familyRows.map(
+          (row) => within(row).getByRole("heading", { level: 3 }).textContent,
+        ),
+      ).toEqual(products);
+    }
+
+    for (const radio of radios) {
+      fireEvent.click(radio);
+      expect(filters.getAllByRole("radio", { checked: true })).toEqual([radio]);
+    }
+  });
+
+  it("pairs the six catalogue products with their own captures and demo destinations", () => {
+    render(<HomePage />);
+    const catalog = screen.getByRole("region", { name: "Product catalogue" });
+    expect(catalog).toHaveAttribute("id", "home-product-catalog");
+    expect(catalog).toHaveAttribute("tabindex", "-1");
+    const articles = within(catalog).getAllByRole("article");
+    const destinations = [
+      ["/starters/pro", "/demo#demo-pro"],
+      ["/templates/na-ai-landing", "https://na-ai.pycolors.io"],
+      ["#home-projects-map", "/ui-pro/projects", "/ui-pro#preview"],
+      ["/starters/mobile", "/demo#demo-mobile"],
+      ["#home-fullstack-map", "/starters/fullstack", "/demo#demo-mobile"],
+      ["/starters/free", "https://starter-demo.pycolors.io"],
+    ];
+    const productDetails = [
+      { accent: "web", term: "Authentication", detail: "Better Auth" },
+      { accent: "template", term: "Customization", detail: "config/site.ts" },
+      { accent: "projects", term: "Integration", detail: "ProjectWorkspace" },
+      {
+        accent: "mobile",
+        term: "Navigation",
+        detail: "secure session storage",
+      },
+      { accent: "fullstack", term: "Backend", detail: "oRPC" },
+      { accent: "free", term: "Local development", detail: "local storage" },
+    ];
+    expect(articles).toHaveLength(destinations.length);
+    for (const [index, article] of articles.entries()) {
+      const { accent, term, detail } = productDetails[index];
+      expect(article).toHaveAttribute("data-mono-accent", accent);
+      expect(within(article).getByRole("term")).toHaveTextContent(term);
+      expect(within(article).getByRole("definition")).toHaveTextContent(detail);
+      expect(
+        within(article)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(destinations[index]);
+      const captures = within(article).getAllByRole("img");
+      const windows = article.querySelectorAll(
+        '[data-browser-appearance="safari"]',
+      );
+      expect(windows).toHaveLength(1);
+      for (const capture of captures) {
+        expect(windows[0]).toContainElement(capture);
+      }
+      const screens = within(article).queryAllByRole("radio");
+      if (accent === "mobile") {
+        expect(captures).toHaveLength(1);
+        expect(decodeURIComponent(captures[0].getAttribute("src")!)).toContain(
+          "/starters/mobile/native-ios.webp",
+        );
+        expect(screens).toHaveLength(0);
+        continue;
+      }
+      expect(screens).toHaveLength(2);
+      expect(screens[0]).toBeChecked();
+      expect(screens[1]).not.toBeChecked();
+      for (const [view, control] of screens.entries()) {
+        expect(
+          document.getElementById(control.getAttribute("aria-controls")!),
+        ).toContainElement(captures[view]);
+      }
+      expect(captures).toHaveLength(2);
+      expect(captures[0].getAttribute("src")).not.toBe(
+        captures[1].getAttribute("src"),
+      );
+    }
+    const faq = screen.getByRole("region", {
+      name: "Frequently asked questions",
+    });
+    expect(faq.querySelectorAll("details > summary")).toHaveLength(3);
+  });
+
+  it("links each resource preview to its directory and counts its public inventory", () => {
+    render(<HomePage />);
+    const guide = within(
+      screen.getByRole("region", { name: "Already building your app?" }),
+    );
+    const links = guide.getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/ui/components",
+      "/blocks",
+      "/tools/theme-builder",
+    ]);
+    expect(links[0]).toHaveTextContent(`${uiComponentCount} public components`);
+    expect(links[1]).toHaveTextContent(
+      `${BLOCKS_CATALOG.length} public blocks`,
+    );
+    for (const link of links) expect(link.querySelector("img")).not.toBeNull();
+  });
+
+  it("links catalogue cards to diagrams that explain the integration and its documentation", () => {
+    render(<HomePage />);
+    const catalogue = within(
+      screen.getByRole("region", { name: "Product catalogue" }),
+    );
+    for (const diagram of [
+      {
+        name: "How Projects connects to your app",
+        link: "View the Projects diagram",
+        sources: ["Your React app"],
+        hub: "ProjectWorkspace",
+        outputs: ["Project directory", "Project editor"],
+        guide: "/docs/guides/projects",
+      },
+      {
+        name: "Two clients, one Fullstack backend",
+        link: "View the Fullstack diagram",
+        sources: ["Next.js + React", "React Native + Expo"],
+        hub: "Next.js · oRPC",
+        outputs: ["Better Auth", "Prisma · PostgreSQL"],
+        guide: "/docs/starter-pro/backend#architecture",
+      },
+    ]) {
+      const figure = screen.getByRole("figure", { name: diagram.name });
+      expect(
+        catalogue.getByRole("link", { name: diagram.link }),
+      ).toHaveAttribute("href", `#${figure.id}`);
+      expect(figure).toHaveAttribute("tabindex", "-1");
+      const nodes = (position: string) =>
+        [
+          ...figure.querySelectorAll(`[data-map-node="${position}"] strong`),
+        ].map((node) => node.textContent);
+      expect(nodes("source")).toEqual(diagram.sources);
+      expect(nodes("hub")).toEqual([diagram.hub]);
+      expect(nodes("output")).toEqual(diagram.outputs);
+      expect(within(figure).getByRole("link")).toHaveAttribute(
+        "href",
+        diagram.guide,
+      );
+    }
+  });
+
+  it("takes readers from the catalogue to a working example and the three starter editions", () => {
+    render(<HomePage />);
+    const navigation = within(
+      screen.getByRole("navigation", { name: "Explore the catalogue" }),
+    );
+    const lab = screen.getByRole("region", {
+      name: "From preview to React code",
+    });
+    expect(
+      navigation.getByRole("link", { name: "React playground" }),
+    ).toHaveAttribute("href", `#${lab.id}`);
+    const variant = within(lab).getByRole("combobox", {
+      name: "Button variant",
+    });
+    fireEvent.change(variant, { target: { value: "outline" } });
+    expect(lab.querySelector("pre code[tabindex]")).toHaveTextContent(
+      'variant="outline"',
+    );
+    expect(lab).toHaveTextContent("pnpm add @pycolors/ui @pycolors/tokens");
+    const editions = screen.getByRole("region", {
+      name: "Compare Starter Pro editions",
+    });
+    expect(
+      navigation.getByRole("link", { name: "Starter Pro editions" }),
+    ).toHaveAttribute("href", `#${editions.id}`);
+    const guideChapters = Array.from(lab.parentElement?.children ?? []);
+    expect(
+      guideChapters.map((chapter) => chapter.hasAttribute("data-mono-band")),
+    ).toEqual([false, true, false, true, false, true]);
+    expect(
+      within(editions)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/starters/pro", "/starters/mobile", "/starters/fullstack"]);
   });
 
   it("prioritizes products and starters before the complementary Theme Builder", () => {
@@ -110,19 +529,29 @@ describe("product homepage", () => {
     expect(main).toHaveAttribute("tabindex", "-1");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Build your SaaS. Launch sooner.",
+      "Build your next SaaS, one screen at a time.",
     );
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
-    ).toEqual(headings);
-    const sections = Array.from(main.children).filter(
-      (el) => el.tagName === "SECTION",
+    ).toEqual([
+      "In the spotlight",
+      "Product catalogue",
+      "How Projects connects to your app",
+      "From preview to React code",
+      "Already building your app?",
+      "Compare Starter Pro editions",
+      "Two clients, one Fullstack backend",
+      "Frequently asked questions",
+      ...headings,
+    ]);
+    const sections = Array.from(main.children).filter((el) =>
+      el.matches("section.marketing-section"),
     );
-    expect(sections).toHaveLength(9);
-    expect(sections[1]).toBe(screen.getByRole("region", { name: headings[0] }));
+    expect(sections).toHaveLength(headings.length);
+    expect(sections[0]).toBe(screen.getByRole("region", { name: headings[0] }));
     expect(screen.queryByRole("table", { name: "Projects" })).toBeNull();
-    expect(sections[5]).toBe(screen.getByRole("region", { name: headings[4] }));
-    expect(sections[6]).toBe(screen.getByRole("region", { name: headings[5] }));
+    expect(sections[4]).toBe(screen.getByRole("region", { name: headings[4] }));
+    expect(sections[5]).toBe(screen.getByRole("region", { name: headings[5] }));
     expect(screen.getByRole("region", { name: headings[0] })).toHaveAttribute(
       "id",
       "start-with-pycolors",

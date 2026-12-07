@@ -18,7 +18,7 @@ export function ProductStudioCapture({
     <div
       role="img"
       aria-label={tSite(media.alt)}
-      className="overflow-hidden rounded-sm border border-border-subtle bg-surface"
+      className="relative overflow-hidden rounded-sm border border-border-subtle bg-surface"
     >
       <Image
         src={media.light}

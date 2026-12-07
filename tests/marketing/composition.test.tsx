@@ -28,6 +28,8 @@ describe("MarketingSectionShell", () => {
     const { container } = render(
       <MarketingSectionShell
         id="ladder"
+        data-mono-band
+        data-signature-band
         width="reading"
         spacing="compact"
         aria-labelledby="ladder-title"
@@ -41,6 +43,8 @@ describe("MarketingSectionShell", () => {
 
     expect(section.tagName).toBe("SECTION");
     expect(section).toHaveAttribute("id", "ladder");
+    expect(section).toHaveAttribute("data-mono-band", "true");
+    expect(section).toHaveAttribute("data-signature-band", "true");
     expect(section.className).toContain("py-10");
     expect(section.className).toContain("bg-surface");
     expect(section.className).not.toContain("overflow-hidden");
@@ -56,6 +60,8 @@ describe("MarketingSectionShell", () => {
 
     const section = container.querySelector("section");
 
+    expect(section).not.toHaveAttribute("data-signature-band");
+    expect(section).not.toHaveAttribute("data-mono-band");
     expect(section?.className).toContain("py-14");
     expect(section?.firstElementChild).toHaveClass(
       "max-w-(--site-frame-width)",

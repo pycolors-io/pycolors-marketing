@@ -104,7 +104,10 @@ export default function Layout({ children }: { readonly children: ReactNode }) {
     <>
       <JsonLd id="docs-breadcrumb" data={breadcrumb} />
 
-      <div className={`site-frame relative min-h-screen ${styles.frame}`}>
+      <div
+        className={`site-frame relative min-h-screen ${styles.frame}`}
+        data-site-shell="docs"
+      >
         <DocsFrameworkProvider>
           <DocsSidebarPublications dates={publicationDates}>
             <DocsLayout

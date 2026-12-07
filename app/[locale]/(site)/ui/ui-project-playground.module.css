@@ -11,6 +11,14 @@
     0 16px 40px -28px rgb(0 0 0 / 32%);
 }
 
+.styleControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0.4rem clamp(0.875rem, 4cqi, 1.65rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .chrome,
 .toolbar,
 .guide {
@@ -123,12 +131,12 @@
   color: var(--foreground);
 }
 .mark[data-project="atlas"] {
-  background: var(--marketing-lilac);
-  color: var(--marketing-lilac-ink);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .mark[data-project="orbit"] {
-  background: var(--marketing-peach);
-  color: var(--marketing-peach-ink);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 .status {
   gap: 0.4rem;
@@ -236,6 +244,33 @@
     display: none;
   }
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"])
+    .frame
+    [data-product-style="mono"] {
+    & .workspace svg {
+      color: var(--mono-blue);
+    }
+    & .mark {
+      --project-ink: var(--mono-green);
+      background: var(--mono-panel);
+      color: var(--project-ink);
+    }
+    & .mark[data-project="atlas"] {
+      --project-ink: var(--mono-blue);
+    }
+    & .mark[data-project="orbit"] {
+      --project-ink: var(--mono-violet);
+    }
+    & .status[data-status="Active"]::before {
+      background: var(--mono-green);
+    }
+    & .status[data-status="In review"]::before {
+      color: var(--mono-yellow);
+    }
+  }
+}
+
 @media (forced-colors: active) {
   .tabs [aria-selected="true"] {
     outline: 1px solid Highlight;

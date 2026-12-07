@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { HeadManagerContext } from "next/dist/shared/lib/head-manager-context.shared-runtime";
 import { RootDocument } from "@/components/layout/root-document";
+import { standalonePreviewPattern } from "@/lib/blocks/catalog";
 
 vi.mock("@/app/fonts", () => ({
   geistSans: { variable: "font-geist" },
@@ -32,8 +33,21 @@ describe("locale root document", () => {
       );
       const doc = new DOMParser().parseFromString(html, "text/html");
       expect(doc.documentElement.dataset.sitePalette).toBe("graphite");
+      expect(doc.documentElement.dataset.siteStyle).toBe("mono");
+      expect(doc.documentElement.dataset.marketingStyle).toBe(
+        doc.documentElement.dataset.siteStyle,
+      );
       const init = doc.head.querySelector('script[src="/site-appearance.js"]');
       expect(init?.getAttribute("blocking")).toBe("render");
+      expect(init?.getAttribute("data-standalone-preview-path")).toBe(
+        standalonePreviewPattern,
+      );
+      expect(init?.getAttribute("data-styles")).toBe(
+        "mono signature horizon azur",
+      );
+      expect(init?.getAttribute("data-storage-key")).toBe(
+        "pycolors:site-style:v1",
+      );
     },
   );
 

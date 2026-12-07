@@ -11,6 +11,7 @@ import { source } from "@/lib/source";
 
 import { SITE_URL } from "@/lib/seo/website";
 import { projectsPackCompositions } from "@/lib/blocks/discovery";
+import { BLOCK_CATEGORIES } from "@/lib/blocks/catalog";
 import {
   projectsCompositionHref,
   projectsPackHref,
@@ -58,6 +59,7 @@ const STATIC_ROUTES = [
   "/starters/mobile",
   "/starters/fullstack",
   "/blocks",
+  ...BLOCK_CATEGORIES.map(({ slug }) => `/blocks/${slug}`),
   "/blocks/marketing/changelog-page",
   "/ui-pro",
   projectsPackHref,

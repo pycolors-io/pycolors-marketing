@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { Footer, FooterPromotion } from "@/components/footer";
 import { FooterAppearance } from "@/components/footer-appearance";
+import { proDemoUrl } from "@/lib/pro-demo-url";
 import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 
 const preference = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
@@ -348,6 +349,44 @@ describe("marketing footer", () => {
         name: `Release history: UI ${UI_VERSION}, Tokens ${TOKENS_VERSION}`,
       }),
     ).toHaveAttribute("href", "/changelog");
+  });
+
+  it("pairs each selected product example with its capture and demo", () => {
+    render(<FooterPromotion />);
+    const preview = within(screen.getByRole("figure"));
+    const cases = [
+      [
+        "Dashboard",
+        "Starter Pro Web",
+        "Starter Pro dashboard with sample projects and workspace metrics",
+        proDemoUrl() ?? "/demo#demo-pro",
+      ],
+      [
+        "Onboarding",
+        "PyColors Blocks",
+        "Onboarding checklist",
+        "/blocks/account/onboarding-checklist/preview",
+      ],
+      [
+        "Template",
+        "NA-AI Landing",
+        "NA-AI Landing template homepage",
+        "https://na-ai.pycolors.io",
+      ],
+    ] as const;
+    expect(preview.getByRole("radio", { name: "Dashboard" })).toBeChecked();
+    for (const [label, title, alt, href] of cases) {
+      const radio = preview.getByRole("radio", { name: label });
+      fireEvent.click(radio);
+      expect(radio).toBeChecked();
+      expect(preview.getByText(title)).toBeVisible();
+      expect(preview.getAllByRole("img")).toHaveLength(1);
+      expect(preview.getByRole("img", { name: alt })).toHaveAttribute(
+        "loading",
+        "lazy",
+      );
+      expect(preview.getByRole("link")).toHaveAttribute("href", href);
+    }
   });
 
   it("changes the shared theme preference and exposes the selected option", () => {

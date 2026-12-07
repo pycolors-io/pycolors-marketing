@@ -409,6 +409,35 @@ describe("home product journey", () => {
     expect(journey).not.toHaveAttribute("data-scroll-linked");
   });
 
+  it("only adds a keyboard stop while the product list scrolls horizontally", () => {
+    vi.stubGlobal("innerWidth", 1440);
+    const { rail, journey } = renderJourney();
+    journeyTop = -500;
+    expect(journey).toHaveAttribute("data-scroll-linked");
+    Object.defineProperty(rail, "scrollWidth", {
+      configurable: true,
+      value: rail.clientWidth,
+    });
+    act(() => resizeObserverCallback?.([], {} as ResizeObserver));
+    flush();
+    expect(rail).not.toHaveAttribute("tabindex");
+    expect(journey).not.toHaveAttribute("data-scroll-linked");
+    expect(fireEvent.keyDown(rail, { key: "Home" })).toBe(true);
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+
+    Object.defineProperty(rail, "scrollWidth", {
+      configurable: true,
+      value: 1260,
+    });
+    act(() => resizeObserverCallback?.([], {} as ResizeObserver));
+    flush();
+    expect(rail).toHaveAttribute("tabindex", "0");
+    expect(fireEvent.keyDown(rail, { key: "ArrowRight" })).toBe(false);
+    expect(window.scrollTo).toHaveBeenCalled();
+  });
+
   it("aligns navigation with the rail inset and allows interrupting a pending destination", () => {
     const { rail, next } = renderJourney();
     rail.style.paddingInlineStart = "120px";

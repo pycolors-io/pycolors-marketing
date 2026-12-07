@@ -45,7 +45,7 @@ export function MarketingDetailCard({
     >
       <article>
         <div className="p-5 sm:p-7">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-3">
             <div className="flex min-w-0 items-center gap-3">
               <span
                 aria-hidden="true"
@@ -71,16 +71,7 @@ export function MarketingDetailCard({
           </p>
         </div>
 
-        {visual ? (
-          <div
-            className={cn(
-              "mx-5 mb-6 overflow-hidden rounded-[5px] border border-border-subtle sm:mx-7",
-              styles.preview,
-            )}
-          >
-            {tSite(visual)}
-          </div>
-        ) : null}
+        {visual ? <div className={styles.preview}>{tSite(visual)}</div> : null}
 
         {children ? (
           <div className="px-5 pb-6 sm:px-7 sm:pb-7">{tSite(children)}</div>

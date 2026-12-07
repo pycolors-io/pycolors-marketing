@@ -4,7 +4,7 @@
   /* Keep the viewport canvas open; the inner layout inherits the shared frame.
      Wide examples remain inside the article's central grid region. */
   --docs-content-width: 64rem;
-  --docs-radius: 0.75rem;
+  --docs-radius: var(--marketing-card-radius, 0.75rem);
   --docs-card-padding: 1.25rem;
   --docs-section-gap: 2.75rem;
   --docs-section-title-size: 1.375rem;
@@ -18,12 +18,138 @@
   --docs-card: var(--surface-muted);
 }
 
+/* Restrict Horizon to the reading shell: component examples render the package palette. */
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="horizon"]) .frame[data-site-shell="docs"] {
+    --docs-canvas: var(--horizon-canvas);
+    --docs-card: var(--horizon-surface);
+
+    &
+      :is(
+        :global(#nd-sidebar),
+        :global(#nd-sidebar-mobile),
+        :global(#nd-toc),
+        :global(#nd-tocnav),
+        header[data-graphite-grid],
+        .pageActions,
+        .linkCollection
+      ) {
+      --background: var(--horizon-canvas);
+      --foreground: var(--horizon-ink);
+      --card: var(--horizon-surface);
+      --muted: var(--horizon-soft);
+      --muted-foreground: var(--horizon-muted);
+      --surface-muted: var(--horizon-soft);
+      --primary: var(--horizon-primary);
+      --primary-foreground: var(--horizon-on-primary);
+      --border: var(--horizon-line);
+      --border-subtle: var(--horizon-line);
+      --ring: var(--horizon-focus);
+      --marketing-action-fill: var(--horizon-primary);
+      --marketing-action-ink: var(--horizon-on-primary);
+    }
+
+    & header[data-graphite-grid] {
+      --font-brand: var(--horizon-display);
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      border: 1px solid var(--horizon-line);
+      border-radius: var(--marketing-feature-radius);
+      background: var(--horizon-soft);
+      color: var(--horizon-ink);
+    }
+
+    & header[data-graphite-grid]::after {
+      content: none;
+    }
+
+    & header[data-graphite-grid] [data-graphite-mark] {
+      padding-inline: 0;
+      background: none;
+      color: var(--horizon-primary);
+      font-style: italic;
+    }
+  }
+}
+
+/* Keep the reading and navigation surfaces separate from live product samples. */
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="azur"]) .frame[data-site-shell="docs"] {
+    --docs-canvas: var(--azur-canvas);
+    --docs-card: var(--azur-surface);
+
+    &
+      :is(
+        :global(#nd-sidebar),
+        :global(#nd-sidebar-mobile),
+        :global(#nd-toc),
+        :global(#nd-tocnav),
+        header[data-graphite-grid],
+        .pageActions,
+        .linkCollection
+      ) {
+      --background: var(--azur-canvas);
+      --foreground: var(--azur-ink);
+      --card: var(--azur-surface);
+      --surface-muted: var(--azur-soft);
+      --muted: var(--azur-soft);
+      --muted-foreground: var(--azur-muted);
+      --primary: var(--azur-primary);
+      --primary-foreground: var(--azur-on-primary);
+      --border: var(--azur-line);
+      --border-subtle: var(--azur-line);
+      --ring: var(--azur-focus);
+      --marketing-action-fill: var(--azur-primary);
+      --marketing-action-ink: var(--azur-on-primary);
+      --marketing-action-hover: var(--azur-hover);
+    }
+
+    & header[data-graphite-grid] {
+      --font-brand: var(--azur-display);
+      padding: clamp(1.25rem, 3.5vw, 3rem);
+      border: 1px solid var(--azur-line);
+      border-radius: var(--marketing-feature-radius);
+      background:
+        var(--azur-spectrum) left clamp(1.25rem, 3.5vw, 3rem) bottom / 6rem
+          0.1875rem no-repeat,
+        var(--azur-wash);
+    }
+
+    & header[data-graphite-grid]::after {
+      content: none;
+    }
+
+    & header[data-graphite-grid] h1 {
+      color: var(--azur-title);
+    }
+
+    & header[data-graphite-grid] [data-graphite-mark] {
+      padding-inline: 0;
+      background: none;
+      color: inherit;
+    }
+  }
+}
+
 .frame :global(#nd-sidebar) {
   background: transparent;
 }
 
+/* Vercel-style documentation: the layout spans the viewport (sidebar on the
+   left edge, table of contents on the right edge) and the article column is
+   centered with up to --docs-content-width (1024px) of content. */
+.frame {
+  --site-frame-width: 100%;
+}
+
 .frame :global(#nd-docs-layout) {
-  --fd-layout-width: var(--site-frame-width);
+  --fd-layout-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .frame :global(#nd-page) {
+    width: 100%;
+    max-width: calc(var(--docs-content-width) + 3rem);
+  }
 }
 
 .sidebarStart {
@@ -291,7 +417,7 @@
 
 @media (min-width: 1440px) {
   .frame :global(#nd-docs-layout:has(#nd-toc, #nd-toc-placeholder)) {
-    --fd-toc-width: 16rem;
+    --fd-toc-width: 15rem;
   }
 }
 
@@ -306,6 +432,48 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+}
+
+.headerSection {
+  gap: 0.25rem;
+}
+
+.headerSlash {
+  color: var(--border-strong, var(--muted-foreground));
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Same hover as the header navigation links. */
+.headerSectionLink {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.headerSectionLink:hover {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
+.headerSectionLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerSectionLink {
+    transition: none;
+  }
 }
 
 /* The article navigation already names Documentation on small screens.
@@ -945,4 +1113,87 @@
 }
 .assistantContext textarea {
   margin-bottom: 1rem;
+}
+
+/* Keep document utilities together, above the article and its live examples. */
+@media screen {
+  :global(html[data-marketing-style="mono"]) .frame {
+    & .articleTitle {
+      max-width: 28ch;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.1;
+    }
+
+    & .articleDescription,
+    & :global(.docs-prose) > :where(p, ul, ol) {
+      max-width: 66ch;
+    }
+
+    & .articleMeta {
+      margin-top: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    & .pageActions {
+      margin-block: 0 1.5rem;
+      padding-bottom: 1.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    & .pageActionLinks {
+      display: inline-flex;
+      max-width: 100%;
+      gap: 0.125rem;
+      padding: 0.1875rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--docs-card);
+    }
+
+    & .pageActionLinks :is(button, a) {
+      min-height: 2.125rem;
+      padding: 0.375rem 0.625rem;
+      border: 0;
+      border-radius: 0.3125rem;
+      background: transparent;
+    }
+
+    & .pageActionLinks :is(button, a):hover {
+      background: var(--background);
+      color: var(--foreground);
+    }
+
+    & .pageActionLinks :is(button, a):focus-visible {
+      outline-offset: -2px;
+    }
+
+    & .paginationCard {
+      border-radius: 0.5rem;
+      background: var(--docs-canvas);
+    }
+
+    & .paginationCard:hover {
+      border-color: var(--border-strong);
+    }
+
+    @media (pointer: coarse), (max-width: 48rem) {
+      & .pageActionLinks :is(button, a) {
+        min-height: 2.75rem;
+      }
+    }
+  }
+}
+
+/* Align the sidebar content (search, links, navigation) with the header logo:
+   the layout gutter matches the header, minus the sidebar's own 1rem padding. */
+@media (min-width: 768px) {
+  .frame :global(#nd-docs-layout) {
+    padding-inline-start: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame :global(#nd-docs-layout) {
+    padding-inline-start: 1rem;
+  }
 }

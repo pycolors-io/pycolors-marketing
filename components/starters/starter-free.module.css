@@ -8,6 +8,17 @@
   background: var(--background);
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="signature"])
+    .page
+    [data-signature-band]::before,
+  :global(html[data-marketing-style="signature"])
+    .page
+    [data-signature-band]::after {
+    content: none;
+  }
+}
+
 .heroLayout {
   display: grid;
   align-items: center;
@@ -37,22 +48,6 @@
   border: 0;
   background: transparent;
   color: var(--foreground);
-}
-.heroPreview :global([data-product-preview]) {
-  aspect-ratio: 8 / 5;
-  padding: 0;
-  border: 0;
-  border-radius: 1rem;
-  background: transparent;
-  box-shadow: 0 16px 36px rgb(0 0 0 / 10%);
-}
-.heroPreview :global([data-product-preview]) > div {
-  border: 0;
-  border-radius: inherit;
-  box-shadow: none;
-}
-.heroPreview :global([data-product-preview]) > span[aria-hidden="true"] {
-  display: none;
 }
 
 .heroPreview figcaption {
@@ -91,7 +86,7 @@
   border-radius: var(--marketing-panel-radius, 2rem);
 }
 
-.previewPanel > :global([data-slot="tabs"]) {
+.previewPanel > div {
   border: 0;
   border-radius: 0;
 }
@@ -129,12 +124,37 @@
 .foundationCard:nth-child(3) {
   background: var(--marketing-canvas, var(--surface-muted));
 }
+@media screen and (forced-colors: none) {
+  :global(html.dark[data-marketing-style="mono"]) .foundationCard:nth-child(2) {
+    --background: var(--mono-panel);
+    --foreground: var(--mono-ink);
+    --muted-foreground: var(--mono-muted);
+    --border-subtle: var(--mono-line);
+    --ring: var(--mono-ink);
+  }
+}
 .setupPanel,
-.comparisonGrid > div,
+.comparisonGrid,
 .resourceGrid > a {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
+  border-radius: var(--marketing-card-radius);
+}
+.comparisonGrid {
+  gap: 0;
+}
+.comparisonGrid > div + div {
+  border-block-start: 1px solid var(--border-subtle);
+}
+.comparisonGrid > div > ul {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+@media (min-width: 48rem) {
+  .comparisonGrid > div + div {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-subtle);
+  }
 }
 
 .proCard {

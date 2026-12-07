@@ -235,3 +235,78 @@
     color: CanvasText;
   }
 }
+
+@media screen {
+  :global(html[data-marketing-style="mono"] [data-marketing-body]) .section {
+    clip-path: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :global(html[data-marketing-style="mono"] [data-marketing-body]) .root {
+    container: marketing-faq / inline-size;
+    --faq-inset: clamp(1rem, 3vw, 2.5rem);
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0;
+    border-block: 1px solid var(--border);
+
+    & > .heading,
+    & > .list {
+      grid-column: 1 / -1;
+    }
+    & > .heading {
+      margin: 0;
+      padding: var(--faq-inset);
+      text-align: start;
+    }
+    & .heading :is(h2, p) {
+      margin-inline: 0;
+      text-align: start;
+    }
+    & .heading h2 {
+      font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+      line-height: 1.09;
+    }
+    & .heading p {
+      margin-block-start: 0.875rem;
+    }
+    & > .list {
+      gap: 0;
+      border-block-start: 1px solid var(--border);
+    }
+    & .item {
+      padding-inline: var(--faq-inset);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    & .item + .item {
+      border-block-start: 1px solid var(--border);
+    }
+    & .summary {
+      min-block-size: 3.25rem;
+      padding-block: 0.875rem;
+      border-radius: 0;
+    }
+    & .summary:focus-visible {
+      outline-offset: -2px;
+    }
+    & .indicator {
+      padding: 0.375rem;
+      background: transparent;
+    }
+    @container marketing-faq (min-width: 45rem) {
+      & > .heading {
+        grid-area: 1 / 1;
+      }
+      & > .list {
+        grid-area: 1 / 2;
+        align-content: start;
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--border);
+      }
+    }
+  }
+}

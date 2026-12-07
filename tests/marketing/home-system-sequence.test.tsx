@@ -11,6 +11,8 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { HomeSystemSequence } from "@/components/marketing/home-system-sequence";
+import { setSiteStyle } from "@/lib/use-site-style";
+import { SITE_STYLE_STORAGE_KEY } from "@/lib/product-style";
 
 const captures = {
   components: "UI library capture",
@@ -43,6 +45,7 @@ const removePreferenceListener = vi.fn((_event: string, callback: () => void) =>
 const pinTop = 80;
 
 beforeEach(() => {
+  setSiteStyle("signature");
   reducedMotion = false;
   trackTop = 1000;
   pinHeight = 500;
@@ -105,6 +108,9 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  delete document.documentElement.dataset.marketingStyle;
+  delete document.documentElement.dataset.siteStyle;
+  localStorage.removeItem(SITE_STYLE_STORAGE_KEY);
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -366,6 +372,31 @@ describe("home system composition", () => {
     flush();
     expect(track).toHaveAttribute("data-scroll-linked", "true");
     expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("adapts desktop scrolling to style changes while preserving manual selection", () => {
+    vi.stubGlobal("innerWidth", 1440);
+    setSiteStyle("mono");
+    const { track, scene } = renderSequence();
+    expect(track).not.toHaveAttribute("data-scroll-linked");
+    expect(track.style.height).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: labels.blocks }));
+    fireEvent.scroll(window);
+    flush();
+    expectStage(scene, "blocks");
+    expect(scene).not.toHaveAttribute("data-scroll-driven");
+    act(() => setSiteStyle("horizon"));
+    flush();
+    expect(track).toHaveAttribute("data-scroll-linked", "true");
+    expectStage(scene, "blocks");
+    act(() => setSiteStyle("azur"));
+    flush();
+    expectStage(scene, "blocks");
+    act(() => setSiteStyle("mono"));
+    flush();
+    expect(track).not.toHaveAttribute("data-scroll-linked");
+    expect(track.style.height).toBe("");
+    expectStage(scene, "blocks");
   });
 
   it("cancels pending work, disconnects observers and removes listeners and scroll styles", () => {

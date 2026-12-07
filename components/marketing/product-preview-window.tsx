@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PanelsTopLeft } from "lucide-react";
+import { ProductDeviceFrame } from "./product-device-frame";
 import styles from "./product-preview-window.module.css";
 
 export function ProductPreviewWindow({
@@ -7,12 +8,13 @@ export function ProductPreviewWindow({
   children,
 }: Readonly<{ label: string; children: ReactNode }>) {
   return (
-    <div className={styles.frame}>
-      <div className={styles.chrome} aria-hidden="true">
-        <PanelsTopLeft size={14} strokeWidth={1.5} />
-        <span>{label}</span>
-      </div>
+    <ProductDeviceFrame
+      device="browser"
+      className={styles.frame}
+      toolbarIcon={<PanelsTopLeft size={14} strokeWidth={1.5} />}
+      label={label}
+    >
       {children}
-    </div>
+    </ProductDeviceFrame>
   );
 }

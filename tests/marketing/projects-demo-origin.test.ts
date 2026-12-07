@@ -33,3 +33,24 @@ it("keeps local services and the host origin out of previews on a public page", 
   );
   expect(url && new URL(url).searchParams.get("view")).toBe("board");
 });
+
+it("opens a new demo in the selected product palette while preserving the host's dark mode", () => {
+  const demo = "https://demo.example.com";
+  document.documentElement.classList.add("dark");
+  try {
+    for (const style of ["mono", "signature", "horizon", "azur"] as const) {
+      const url = new URL(
+        projectsDemoUrl(demo, "fr", "project-editor", undefined, style)!,
+      );
+      expect(url.searchParams.get("style")).toBe(style);
+      expect(url.searchParams.get("lang")).toBe("fr");
+      expect(url.searchParams.get("component")).toBe("project-editor");
+      expect(url.searchParams.get("theme")).toBe(
+        style === "mono" ? "dark" : "light",
+      );
+      expect(document.documentElement).toHaveClass("dark");
+    }
+  } finally {
+    document.documentElement.classList.remove("dark");
+  }
+});

@@ -36,6 +36,21 @@
   }
 }
 
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .heroArtwork {
+    --marketing-cobalt: var(--mono-panel);
+    --marketing-cobalt-ink: var(--mono-ink);
+    --marketing-gold: var(--mono-canvas);
+    --marketing-gold-ink: var(--mono-ink);
+
+    & .artworkMessage svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      color: var(--mono-blue);
+    }
+  }
+}
+
 .artworkOrbit {
   position: absolute;
   width: 20rem;

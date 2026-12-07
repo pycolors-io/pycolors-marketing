@@ -202,6 +202,7 @@ export function ThemeOutput({
   return (
     <section
       id="theme-builder-export"
+      tabIndex={-1}
       aria-labelledby="theme-builder-output-heading"
       className="min-w-0 scroll-mt-24 overflow-hidden rounded-[5px] border border-border-subtle bg-background"
     >

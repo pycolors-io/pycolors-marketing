@@ -1,0 +1,292 @@
+/* Site-linked specimens inherit the edition at first paint. Only these marked
+   surfaces translate the specimen palette into the public component tokens.
+   A standalone demo can override the edition, including its portalled sidebar. */
+@media screen and (forced-colors: none) {
+  :where(
+    html,
+    [data-product-style]:not([data-product-style-source="site"]),
+    body:has(
+        [data-product-style]:not([data-product-style-source="site"])
+          [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+      )
+      [data-slot="responsive-sidebar-mobile"]
+  ) {
+    --specimen-mode: light;
+    --specimen-chart-1: var(--specimen-primary);
+    --specimen-success: #147047;
+    --specimen-success-ink: white;
+    --specimen-destructive: #b12c36;
+    --specimen-destructive-ink: white;
+  }
+
+  html:is([data-site-style="mono"], :not([data-site-style])),
+  [data-product-style="mono"]:not([data-product-style-source="site"]),
+  body:has(
+      [data-product-style="mono"]:not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-background: #fff;
+    --specimen-foreground: #171717;
+    --specimen-card: #fafafa;
+    --specimen-muted: #f4f4f4;
+    --specimen-muted-foreground: #595959;
+    --specimen-primary: #171717;
+    --specimen-primary-foreground: #fff;
+    --specimen-chart-1: #2961b8;
+    --specimen-chart-2: #008259;
+    --specimen-chart-3: #c23e7f;
+  }
+
+  html.dark:is([data-site-style="mono"], :not([data-site-style])),
+  .dark [data-product-style="mono"]:not([data-product-style-source="site"]),
+  html.dark
+    body:has(
+      [data-product-style="mono"]:not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-background: #0a0a0a;
+    --specimen-foreground: #fafafa;
+    --specimen-card: #171717;
+    --specimen-muted: #202020;
+    --specimen-muted-foreground: #b4b4b4;
+    --specimen-primary: #fafafa;
+    --specimen-primary-foreground: #171717;
+    --specimen-chart-1: #86b5f6;
+    --specimen-chart-2: #58d5a5;
+    --specimen-chart-3: #f397bf;
+    --specimen-mode: dark;
+    --specimen-success: #74d6a5;
+    --specimen-success-ink: #11291e;
+    --specimen-destructive: #ff9398;
+    --specimen-destructive-ink: #301317;
+  }
+
+  html[data-site-style="signature"],
+  [data-product-style="signature"]:not([data-product-style-source="site"]) {
+    --specimen-background: #f7f6fa;
+    --specimen-foreground: #25232c;
+    --specimen-card: #fff;
+    --specimen-muted: #eeedf3;
+    --specimen-muted-foreground: #595662;
+    --specimen-primary: #6b2fd4;
+    --specimen-primary-foreground: #fff;
+    --specimen-chart-2: #7556b0;
+    --specimen-chart-3: #9e6d32;
+  }
+
+  html[data-site-style="signature"]
+    :is(
+      [data-product-style-source="site"],
+      .pycolors-product-preview,
+      .docs-preview
+    )
+    :is(
+      [data-product-style-contrast],
+      [data-slot="responsive-sidebar-desktop"]
+    ),
+  [data-product-style="signature"]:not([data-product-style-source="site"])
+    :is(
+      [data-product-style-contrast],
+      [data-slot="responsive-sidebar-desktop"]
+    ),
+  html[data-site-style="signature"]
+    body:has(
+      [data-product-style-source="site"]
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"],
+  body:has(
+      [data-product-style="signature"]:not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-background: #191722;
+    --specimen-foreground: #f7f5fc;
+    --specimen-card: #24212e;
+    --specimen-muted: #302c3f;
+    --specimen-muted-foreground: #c6c1d3;
+    --specimen-primary: #c4a7ff;
+    --specimen-chart-1: var(--specimen-primary);
+    --specimen-primary-foreground: #25173c;
+    --specimen-chart-2: #a68bcc;
+    --specimen-chart-3: #e5ba86;
+    --specimen-mode: dark;
+    --specimen-success: #74d6a5;
+    --specimen-success-ink: #11291e;
+    --specimen-destructive: #ff9398;
+    --specimen-destructive-ink: #301317;
+  }
+
+  html[data-site-style="horizon"],
+  [data-product-style="horizon"]:not([data-product-style-source="site"]),
+  body:has(
+      [data-product-style="horizon"]:not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-background: #fbfaf8;
+    --specimen-foreground: #2b2a35;
+    --specimen-card: #fff;
+    --specimen-muted: #efeffb;
+    --specimen-muted-foreground: #595863;
+    --specimen-primary: #5c51ca;
+    --specimen-primary-foreground: #fff;
+    --specimen-chart-2: #347e85;
+    --specimen-chart-3: #9479c1;
+  }
+
+  html[data-site-style="azur"],
+  [data-product-style="azur"]:not([data-product-style-source="site"]),
+  body:has(
+      [data-product-style="azur"]:not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-background: #f2f7fc;
+    --specimen-foreground: #182663;
+    --specimen-card: #fff;
+    --specimen-muted: #e7eefc;
+    --specimen-muted-foreground: #4a5464;
+    --specimen-primary: #006bad;
+    --specimen-primary-foreground: #fff;
+    --specimen-chart-2: #0a827b;
+    --specimen-chart-3: #42609d;
+  }
+
+  /* Signature, Horizon and Azur follow the current color theme too. */
+  html.dark[data-site-style="signature"],
+  .dark
+    [data-product-style="signature"]:not([data-product-style-source="site"]),
+  html.dark[data-site-style="horizon"],
+  .dark [data-product-style="horizon"]:not([data-product-style-source="site"]),
+  html.dark[data-site-style="azur"],
+  .dark [data-product-style="azur"]:not([data-product-style-source="site"]),
+  html.dark
+    body:has(
+      :is(
+          [data-product-style="signature"],
+          [data-product-style="horizon"],
+          [data-product-style="azur"]
+        ):not([data-product-style-source="site"])
+        [data-slot="responsive-sidebar-mobile-trigger"][aria-expanded="true"]
+    )
+    [data-slot="responsive-sidebar-mobile"] {
+    --specimen-mode: dark;
+    --specimen-success: #74d6a5;
+    --specimen-success-ink: #11291e;
+    --specimen-destructive: #ff9398;
+    --specimen-destructive-ink: #301317;
+  }
+
+  html.dark[data-site-style="signature"],
+  .dark
+    [data-product-style="signature"]:not([data-product-style-source="site"]) {
+    --specimen-background: #131119;
+    --specimen-foreground: #f4f2fa;
+    --specimen-card: #1c1924;
+    --specimen-muted: #26222f;
+    --specimen-muted-foreground: #b9b3c6;
+    --specimen-primary: #b79bff;
+    --specimen-primary-foreground: #1d1430;
+    --specimen-chart-2: #a68bcc;
+    --specimen-chart-3: #e5ba86;
+  }
+
+  html.dark[data-site-style="horizon"],
+  .dark [data-product-style="horizon"]:not([data-product-style-source="site"]) {
+    --specimen-background: #15141c;
+    --specimen-foreground: #f3f2f8;
+    --specimen-card: #1d1c26;
+    --specimen-muted: #272633;
+    --specimen-muted-foreground: #b6b4c4;
+    --specimen-primary: #a59cf5;
+    --specimen-primary-foreground: #17142e;
+    --specimen-chart-2: #6cc3cb;
+    --specimen-chart-3: #bba5e3;
+  }
+
+  html.dark[data-site-style="azur"],
+  .dark [data-product-style="azur"]:not([data-product-style-source="site"]) {
+    --specimen-background: #0b1526;
+    --specimen-foreground: #e9f0fb;
+    --specimen-card: #111e33;
+    --specimen-muted: #1a2840;
+    --specimen-muted-foreground: #a9b6cb;
+    --specimen-primary: #6cbcf0;
+    --specimen-primary-foreground: #04233a;
+    --specimen-chart-2: #4fc7bf;
+    --specimen-chart-3: #8fa9dc;
+  }
+
+  :where(
+    [data-product-style],
+    .pycolors-product-preview,
+    .docs-preview,
+    [data-slot="responsive-sidebar-mobile"],
+    body:has(.docs-preview [aria-haspopup][aria-expanded="true"])
+      :is([role="dialog"], [role="menu"])[data-state="open"],
+    html[data-site-style="signature"]
+      :is(
+        [data-product-style-source="site"],
+        .pycolors-product-preview,
+        .docs-preview
+      )
+      :is(
+        [data-product-style-contrast],
+        [data-slot="responsive-sidebar-desktop"]
+      ),
+    [data-product-style="signature"]:not([data-product-style-source="site"])
+      :is(
+        [data-product-style-contrast],
+        [data-slot="responsive-sidebar-desktop"]
+      )
+  ) {
+    --background: var(--specimen-background);
+    --foreground: var(--specimen-foreground);
+    --card: var(--specimen-card);
+    --muted: var(--specimen-muted);
+    --muted-foreground: var(--specimen-muted-foreground);
+    --primary: var(--specimen-primary);
+    --primary-foreground: var(--specimen-primary-foreground);
+    --chart-2: var(--specimen-chart-2);
+    --chart-3: var(--specimen-chart-3);
+    --brand-primary: var(--primary);
+    --brand-primary-hover: color-mix(
+      in srgb,
+      var(--primary) 88%,
+      var(--foreground)
+    );
+    --secondary: var(--muted);
+    --accent: color-mix(in srgb, var(--primary) 12%, var(--card));
+    --card-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --border: color-mix(in srgb, var(--foreground) 18%, var(--card));
+    --border-subtle: color-mix(in srgb, var(--foreground) 12%, var(--card));
+    --border-strong: color-mix(in srgb, var(--foreground) 34%, var(--card));
+    --input: color-mix(in srgb, var(--foreground) 52%, var(--card));
+    --ring: var(--primary);
+    --surface: var(--card);
+    --surface-muted: var(--muted);
+    --surface-foreground: var(--foreground);
+    --surface-elevated: var(--card);
+    --surface-inverted: var(--foreground);
+    --surface-inverted-foreground: var(--background);
+    --chart-1: var(--specimen-chart-1);
+    --chart-4: var(--muted-foreground);
+    --chart-5: color-mix(in srgb, var(--chart-2) 62%, var(--card));
+    --success: var(--specimen-success);
+    --success-foreground: var(--specimen-success-ink);
+    --warning: #f0c66d;
+    --warning-foreground: #322508;
+    --destructive: var(--specimen-destructive);
+    --destructive-foreground: var(--specimen-destructive-ink);
+    color-scheme: var(--specimen-mode);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}

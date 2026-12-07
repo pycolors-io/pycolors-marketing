@@ -14,6 +14,7 @@ import { renderToString } from "react-dom/server";
 
 import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 import { SiteHeader } from "@/components/layout/site-header";
+import { setSiteStyle } from "@/lib/use-site-style";
 import {
   MOBILE_BROWSE_NAV_ITEMS,
   PRODUCT_MENU_GROUPS,
@@ -125,6 +126,43 @@ afterEach(async () => {
   });
   vi.unstubAllGlobals();
   document.body.style.overflow = "";
+});
+
+it("keeps the shared menus and provides direct links for the wide catalogue header", () => {
+  render(<Fixture />);
+  const nav = screen.getByRole("navigation", { name: "Primary" });
+  const products = trigger();
+  try {
+    for (const style of ["mono", "signature", "horizon", "azur"] as const) {
+      act(() => setSiteStyle(style));
+      const shortcuts = within(nav).getByRole("group", { name: "Products" });
+      const starters = within(nav).getByRole("link", { name: "SaaS starters" });
+      expect(starters).toHaveAttribute("href", "/starters");
+      expect(nav.firstElementChild).toBe(starters);
+      expect(starters.nextElementSibling).toBe(shortcuts);
+      expect(
+        [...nav.children]
+          .slice(2)
+          .map(
+            (item) =>
+              item.querySelector("button")?.textContent ?? item.textContent,
+          ),
+      ).toEqual(["Products", "Pricing", "Docs", "Resources"]);
+      expect(
+        within(shortcuts)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(["/ui/components", "/blocks", "/templates"]);
+      expect(trigger()).toBe(products);
+      openProducts();
+      for (const href of ["/blocks", "/ui/components", "/ui-pro"]) {
+        expect(panel().querySelector(`a[href="${href}"]`)).toBeVisible();
+      }
+      fireEvent.click(products);
+    }
+  } finally {
+    act(() => setSiteStyle("mono"));
+  }
 });
 
 describe("Desktop navigation hover", () => {
@@ -431,16 +469,10 @@ describe("Marketing product discovery navigation", () => {
     expect(products.queryByRole("menuitem")).not.toBeInTheDocument();
     expect(trigger()).not.toHaveAttribute("aria-haspopup");
     const primary = within(screen.getByRole("navigation", { name: "Primary" }));
-    expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toEqual([
-      "Products",
-      "Pricing",
-      "Docs",
-      "Resources",
-    ]);
     expect(primary.queryByRole("link", { name: "Services" })).toBeNull();
     expect(
-      screen.getByRole("link", { name: "Choose a starter" }),
-    ).toHaveAttribute("href", "/starters");
+      screen.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
     for (const item of PRIMARY_NAV_ITEMS) {
       if ("href" in item) {
         expect(
@@ -533,9 +565,9 @@ describe("Marketing product discovery navigation", () => {
   });
 
   it.each([
-    ["/starters/pro", "/starters/pro"],
     ["/ui/examples", "/ui"],
     ["/ui/components", "/ui/components"],
+    ["/blocks", "/blocks"],
     ["/ui-pro", "/ui-pro"],
     ["/templates/na-ai-landing", "/templates/na-ai-landing"],
     ["/tools/theme-builder", "/tools/theme-builder"],
@@ -546,10 +578,42 @@ describe("Marketing product discovery navigation", () => {
       route.pathname = `${path}/details`;
       render(<Fixture />);
       expect(trigger()).toHaveAttribute("data-active", "true");
+      expect(
+        screen.getByRole("link", { name: "SaaS starters" }),
+      ).not.toHaveAttribute("data-active", "true");
       openProducts();
       const current = panel().querySelectorAll('[aria-current="page"]');
       expect(current).toHaveLength(1);
       expect(current[0]).toHaveAttribute("href", destination);
+    },
+  );
+
+  it.each([
+    "/starters",
+    "/starters/pro",
+    "/starters/mobile",
+    "/starters/fullstack",
+    "/starters/free",
+  ])(
+    "highlights the SaaS family and identifies the current starter at %s",
+    (pathname) => {
+      route.pathname = pathname;
+      render(<Fixture />);
+      const primary = within(
+        screen.getByRole("navigation", { name: "Primary" }),
+      );
+      const starters = primary.getByRole("link", { name: "SaaS starters" });
+      expect(starters).toHaveAttribute("data-active", "true");
+      expect(trigger()).not.toHaveAttribute("data-active", "true");
+      expect(primary.queryAllByRole("link", { current: "page" })).toEqual(
+        pathname === "/starters" ? [starters] : [],
+      );
+      openProducts();
+      expect(primary.getByRole("link", { current: "page" })).toHaveAttribute(
+        "href",
+        pathname,
+      );
+      expect(starters).not.toHaveAttribute("aria-current");
     },
   );
 
@@ -732,7 +796,11 @@ describe("Marketing product discovery navigation", () => {
     media.matches = false;
     render(
       <Fixture
-        docsLinks={[{ label: "Install UI", href: "/docs/ui/installation" }]}
+        docsLinks={[
+          { label: "Install UI", href: "/docs/ui/installation" },
+          { label: "Compare starters", href: "/starters" },
+          { label: "Demos", href: "/demo" },
+        ]}
       />,
     );
     const open = screen.getByRole("button", { name: "Open navigation menu" });
@@ -753,7 +821,11 @@ describe("Marketing product discovery navigation", () => {
       ...RESOURCE_NAV_ITEMS,
     ])
       expect(destinations.has(item.href)).toBe(true);
-    expect(nav.getAllByRole("link", { name: "Demos" })).toHaveLength(1);
+    const starters = nav.getByRole("link", { name: "SaaS starters" });
+    expect(starters).toHaveAttribute("href", "/starters");
+    expect(nav.getAllByRole("link")[0]).toBe(starters);
+    expect(dialog.querySelectorAll('a[href="/starters"]')).toHaveLength(1);
+    expect(dialog.querySelectorAll('a[href="/demo"]')).toHaveLength(1);
     expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
     const resourceNavigation = within(
       nav.getByRole("navigation", { name: "Resources" }),
@@ -762,12 +834,11 @@ describe("Marketing product discovery navigation", () => {
       resourceNavigation.getByRole("link", { name: "Services" }),
     ).toHaveAttribute("href", "/services");
     expect(
-      resourceNavigation.getByRole("link", { name: "Demos" }),
+      resourceNavigation.queryByRole("link", { name: "Demos" }),
+    ).not.toBeInTheDocument();
+    expect(
+      nav.getByRole("link", { name: "Explore the demos" }),
     ).toHaveAttribute("href", "/demo");
-    expect(nav.getByRole("link", { name: "Choose a starter" })).toHaveAttribute(
-      "href",
-      "/starters",
-    );
     expect(nav.getByRole("link", { name: "Install UI" })).toHaveAttribute(
       "href",
       "/docs/ui/installation",
@@ -792,7 +863,13 @@ describe("Marketing product discovery navigation", () => {
     expect(getComputedStyle(document.body).overflow).not.toBe("hidden");
   });
 
-  it.each(["/ui/examples", "/ui/components"])(
+  it.each([
+    "/ui/examples",
+    "/ui/components",
+    "/starters",
+    "/starters/pro",
+    "/demo",
+  ])(
     "keeps %s directly accessible and current in mobile navigation",
     async (href) => {
       media.matches = false;

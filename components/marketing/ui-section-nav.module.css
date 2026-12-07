@@ -52,6 +52,26 @@
 .trigger[data-state="open"] {
   background: var(--surface-muted);
 }
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="studio"]) .header {
+    & .trigger,
+    & .docs {
+      font-family: var(--font-mono), ui-monospace, monospace;
+    }
+
+    & .trigger {
+      border-color: var(--studio-line);
+      border-radius: 0.375rem;
+      background: var(--studio-surface);
+    }
+
+    & .trigger:is([data-state="open"], :focus-visible),
+    & .docs:is(:hover, :focus-visible) {
+      color: var(--studio-signal);
+    }
+  }
+}
 .trigger[data-state="open"] .chevron {
   transform: rotate(180deg);
 }

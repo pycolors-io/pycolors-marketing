@@ -1,4 +1,4 @@
-import type { PROJECTS_SLUG } from "@/lib/products/projects-preview";
+import type { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 import type { PublicProductSlug } from "@/lib/products/public-catalog";
 
 function apiBaseUrl() {

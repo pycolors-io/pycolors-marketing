@@ -260,7 +260,12 @@
     background: var(--background);
   }
 
-  :global(html[data-site-palette="graphite"]:not(.dark))
+  :global(
+      html[data-site-palette="graphite"]:is(
+          :not(.dark),
+          [data-marketing-style="mono"]
+        )
+    )
     .page
     :is(.heroLayout, .heroLayout .offerPanel, .deliveryPanel) {
     --background: var(--card);
@@ -275,7 +280,14 @@
     background: var(--background);
     color: var(--foreground);
   }
-  :global(html[data-site-palette="graphite"]:not(.dark)) .page .heroLayout {
+  :global(
+      html[data-site-palette="graphite"]:is(
+          :not(.dark),
+          [data-marketing-style="mono"]
+        )
+    )
+    .page
+    .heroLayout {
     background: var(--surface-muted);
   }
 }

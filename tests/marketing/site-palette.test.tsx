@@ -1,9 +1,20 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 import { FooterAppearance } from "@/components/footer-appearance";
 import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
+import type { RootProviderProps } from "fumadocs-ui/provider/next";
+
+vi.mock("fumadocs-ui/provider/next", async (importOriginal) => {
+  const { RootProvider } =
+    await importOriginal<typeof import("fumadocs-ui/provider/next")>();
+  return {
+    RootProvider: (props: RootProviderProps) => (
+      <RootProvider {...props} search={{ enabled: false }} />
+    ),
+  };
+});
 
 function page() {
   return render(
@@ -15,7 +26,10 @@ function page() {
 }
 
 afterEach(() => {
+  vi.restoreAllMocks();
   localStorage.clear();
+  delete document.documentElement.dataset.marketingStyle;
+  delete document.documentElement.dataset.siteStyle;
   document.documentElement.classList.remove("dark", "light");
   document.documentElement.style.colorScheme = "";
 });
@@ -32,7 +46,11 @@ it("shares the saved mode between header and footer even with an older palette p
   const trigger = screen.getByRole("button", { name: "Appearance" });
   fireEvent.keyDown(trigger, { key: "ArrowDown" });
   const menu = within(screen.getByRole("menu", { name: "Appearance" }));
-  expect(menu.getAllByRole("menuitemradio")).toHaveLength(3);
+  expect(
+    within(menu.getByRole("group", { name: "Color theme" })).getAllByRole(
+      "menuitemradio",
+    ),
+  ).toHaveLength(3);
   const dark = menu.getByRole("menuitemradio", { name: "Dark" });
   fireEvent.click(dark);
   expect(
@@ -54,7 +72,84 @@ it("shares the saved mode between header and footer even with an older palette p
   expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
 });
 
+it("selects a site style from the keyboard independently of the reading mode", () => {
+  document.documentElement.dataset.marketingStyle = "mono";
+  localStorage.setItem("pycolors:marketing-style:v1", "azur");
+  localStorage.setItem("theme", "dark");
+  page();
+  const trigger = screen.getByRole("button", { name: "Appearance" });
+  fireEvent.keyDown(trigger, { key: "ArrowDown" });
+  const styles = within(screen.getByRole("group", { name: "Site style" }));
+  expect(
+    styles.getAllByRole("menuitemradio").map((el) => el.textContent),
+  ).toEqual(["Monochrome", "Signature", "Horizon", "Azur"]);
+  expect(
+    styles.getByRole("menuitemradio", { name: "Monochrome", checked: true }),
+  ).toBeVisible();
+  const azur = styles.getByRole("menuitemradio", { name: "Azur" });
+  azur.focus();
+  fireEvent.keyDown(azur, { key: "Enter" });
+  expect(azur).toHaveAttribute("aria-checked", "true");
+  expect(document.documentElement.dataset.siteStyle).toBe("azur");
+  expect(document.documentElement.dataset.marketingStyle).toBe("azur");
+  expect(localStorage.getItem("pycolors:site-style:v1")).toBe("azur");
+  expect(
+    screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
+  ).toBeVisible();
+  fireEvent.keyDown(azur, { key: "Escape" });
+  fireEvent.click(screen.getByRole("button", { name: "Light theme" }));
+  expect(localStorage.getItem("theme")).toBe("light");
+  expect(document.documentElement.dataset.siteStyle).toBe("azur");
+  expect(document.documentElement.dataset.marketingStyle).toBe("azur");
+});
+
 it("exposes accessible header and footer controls", async () => {
   const { container } = page();
   expect(await axe(container)).toHaveNoViolations();
+});
+
+it("opens the Theme Builder workspace from the appearance menu with the keyboard", () => {
+  page();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
+  });
+  const action = screen.getByRole("menuitem", { name: "Open Theme Builder" });
+  expect(action).toHaveAttribute(
+    "href",
+    "/tools/theme-builder#theme-builder-workspace",
+  );
+  // Keep the test document in place after the link's native activation.
+  const navigate = vi.fn((event: Event) => event.preventDefault());
+  document.addEventListener("click", navigate, { once: true });
+  action.focus();
+  fireEvent.keyDown(action, { key: "Enter" });
+  expect(navigate).toHaveBeenCalledOnce();
+  expect(screen.queryByRole("menu", { name: "Appearance" })).toBeNull();
+});
+
+it("keeps the reading preference while Signature is active and restores it on exit", () => {
+  localStorage.setItem("theme", "dark");
+  page();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
+  });
+  fireEvent.click(screen.getByRole("menuitemradio", { name: "Signature" }));
+  expect(
+    screen.getByRole("menuitemradio", { name: "Signature", checked: true }),
+  ).toBeVisible();
+  expect(document.documentElement).toHaveClass("light");
+  expect(screen.queryAllByRole("group", { name: "Color theme" })).toHaveLength(
+    0,
+  );
+  fireEvent.keyDown(window, { key: "d" });
+  expect(localStorage.getItem("theme")).toBe("dark");
+
+  fireEvent.click(screen.getByRole("menuitemradio", { name: "Monochrome" }));
+  expect(document.documentElement).toHaveClass("dark");
+  expect(
+    screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "Dark theme", pressed: true }),
+  ).toBeVisible();
 });

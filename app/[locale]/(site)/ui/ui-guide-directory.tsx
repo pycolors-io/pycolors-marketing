@@ -90,9 +90,13 @@ export function UiGuideDirectory({ groups }: { groups: GuideGroup[] }) {
       </div>
       <div id={resultsId}>
         {count > 0 ? (
-          <ul className={styles.directory}>
+          <ul className={styles.directory} data-mono-accent="ui">
             {results.map((group) => (
-              <li key={group.id} className={styles.family}>
+              <li
+                key={group.id}
+                className={`${styles.family} ${styles.familyColor}`}
+                data-family={group.id}
+              >
                 <div className={styles.familyIntro}>
                   <div className={styles.familyHeading}>
                     {group.icon}
@@ -104,7 +108,7 @@ export function UiGuideDirectory({ groups }: { groups: GuideGroup[] }) {
                 </div>
                 {group.links.some(({ slug }) => slug === group.example) && (
                   <div
-                    className={styles.specimen}
+                    className={`${styles.specimen} pycolors-product-preview`}
                     data-specimen={group.example}
                   >
                     {group.specimen}
@@ -113,7 +117,7 @@ export function UiGuideDirectory({ groups }: { groups: GuideGroup[] }) {
                 <ul className={styles.guideLinks}>
                   {group.links.map(({ label, slug }) => (
                     <li key={slug}>
-                      <Link href={`/docs/ui/${slug}`}>
+                      <Link href={`/docs/ui/${slug}`} data-mono-product-link>
                         {label}
                         <ArrowUpRight aria-hidden="true" size={12} />
                       </Link>
