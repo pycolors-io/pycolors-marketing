@@ -1378,3 +1378,101 @@
     transition: none;
   }
 }
+
+/* Vercel-style directory: brand first, quiet columns, segmented theme switch. */
+.publicFooter .directory {
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.publicFooter .brand {
+  align-items: flex-start;
+  padding-top: 0;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.publicFooter .brandDescription {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.publicFooter .groups h2 {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.publicFooter .directoryMore {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.publicFooter .bottomBar {
+  padding-block: 1.5rem 2rem;
+}
+
+.publicFooter .appearance {
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+}
+
+.publicFooter .appearance button {
+  border: 0;
+  color: var(--muted-foreground);
+}
+
+.publicFooter .appearance button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+@media (min-width: 48rem) {
+  .publicFooter .groups {
+    row-gap: 2.5rem;
+  }
+
+  .publicFooter .groupSummary {
+    min-height: 1.5rem;
+    margin-bottom: 0.75rem;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .publicFooter .groupIndicator {
+    display: none;
+  }
+}
+
+@media (pointer: fine) and (min-width: 40rem) {
+  .publicFooter .groups h2,
+  .publicFooter .directoryLink,
+  .publicFooter .directoryMore {
+    font-size: 0.8125rem;
+  }
+
+  .publicFooter .directoryLink {
+    min-height: 1.875rem;
+  }
+
+  .publicFooter .appearance button {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .publicFooter .directoryLink:hover,
+  .publicFooter .directoryMore:hover {
+    text-decoration: none;
+  }
+
+  .publicFooter .appearance button:not([aria-pressed="true"]):hover {
+    background: transparent;
+    color: var(--foreground);
+  }
+}

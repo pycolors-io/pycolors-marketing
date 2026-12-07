@@ -287,6 +287,43 @@ export function Footer() {
     <FooterNavigation className={`${styles.footer} ${styles.publicFooter}`}>
       <Container>
         <div className={styles.directory}>
+          <div className={styles.brand}>
+            <div className={styles.brandCopy}>
+              <div className={styles.brandLogo}>
+                <Logo showSymbol={false} />
+              </div>
+              <p className={styles.brandDescription}>{tSite(SITE_TAGLINE)}</p>
+            </div>
+            <div className={styles.repositoryArea}>
+              <nav
+                aria-label={tSite("PyColors on GitHub")}
+                className={styles.repositories}
+              >
+                <p className={styles.repositoryHeading}>
+                  <GitBranch className="size-3.5" aria-hidden="true" />
+                  {tSite("On GitHub")}
+                </p>
+                <ul>
+                  {REPOSITORIES.map((repo) => (
+                    <li key={repo.href}>
+                      <a
+                        href={repo.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={tSite(
+                          "{value0} on GitHub (opens in a new tab)",
+                          { value0: repo.name },
+                        )}
+                      >
+                        {tSite(repo.label)}
+                        <ArrowUpRight className="size-3" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </div>
           <div className={styles.groups}>
             {GROUPS.map((group) => (
               <nav
@@ -341,43 +378,6 @@ export function Footer() {
                 </FooterLinkGroup>
               </nav>
             ))}
-          </div>
-          <div className={styles.brand}>
-            <div className={styles.brandCopy}>
-              <div className={styles.brandLogo}>
-                <Logo showSymbol={false} />
-              </div>
-              <p className={styles.brandDescription}>{tSite(SITE_TAGLINE)}</p>
-            </div>
-            <div className={styles.repositoryArea}>
-              <nav
-                aria-label={tSite("PyColors on GitHub")}
-                className={styles.repositories}
-              >
-                <p className={styles.repositoryHeading}>
-                  <GitBranch className="size-3.5" aria-hidden="true" />
-                  {tSite("On GitHub")}
-                </p>
-                <ul>
-                  {REPOSITORIES.map((repo) => (
-                    <li key={repo.href}>
-                      <a
-                        href={repo.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={tSite(
-                          "{value0} on GitHub (opens in a new tab)",
-                          { value0: repo.name },
-                        )}
-                      >
-                        {tSite(repo.label)}
-                        <ArrowUpRight className="size-3" aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
           </div>
         </div>
 

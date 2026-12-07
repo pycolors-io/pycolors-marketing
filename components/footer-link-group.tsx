@@ -21,9 +21,20 @@ export function FooterLinkGroup({
         desktop.matches || details.contains(document.activeElement);
     };
 
+    // The desktop directory is always expanded; the summary is only a heading.
+    const keepOpen = () => {
+      const details = detailsRef.current;
+      if (details && desktop.matches && !details.open) details.open = true;
+    };
+
     update();
     desktop.addEventListener("change", update);
-    return () => desktop.removeEventListener("change", update);
+    detailsRef.current?.addEventListener("toggle", keepOpen);
+    const details = detailsRef.current;
+    return () => {
+      desktop.removeEventListener("change", update);
+      details?.removeEventListener("toggle", keepOpen);
+    };
   }, []);
 
   return (
