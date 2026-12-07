@@ -203,15 +203,13 @@ disclosures retain their navigation behaviour.
 
 ## Brand icons
 
-The global header shows the compact `Pycolors` wordmark alone in local Plus
-Jakarta Sans, with a fixed family, weight and spacing independent of application
-font preferences. In Monochrome the wordmark sits on a contrasting plate whose
-lower-right corner follows the 45-degree cut of the P icon. Its link has the
-accessible name `PyColors` and a 44px-tall target. The footer shows the same
-wordmark alone. Favicons and mobile icons use a compact geometric P in white
-on violet (`#6A30D4`) in both modes.
-Regenerate the marketing
-SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
+The site combines the four-tile mark with the compact `Pycolors` wordmark in
+local Plus Jakarta Sans. The wordmark family, weight and spacing are independent
+of application font preferences; wordmark-only placements retain the same
+accessible name and 44px-tall link target. Favicons and installed-app icons use
+three white tiles and one violet tile on an opaque dark canvas.
+The canonical vector artwork is `public/pycolors-symbol.svg`. Regenerate its
+marketing SVG, PNG, ICO and matching Explorer derivatives with:
 
 ```bash
 node apps/marketing/scripts/generate-brand-icons.mjs

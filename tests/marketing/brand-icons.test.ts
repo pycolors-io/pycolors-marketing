@@ -26,7 +26,10 @@ describe("marketing brand assets", () => {
     }
   });
 
-  it("shares the same canonical monogram with the public Explorer assets", () => {
+  it("shares the site favicon and four-tile artwork with the public Explorer", () => {
+    const symbolRects = asset("pycolors-symbol.svg")
+      .toString("utf8")
+      .match(/<rect [^>]+\/>/gu);
     for (const name of ["pycolors-mark.svg", "pycolors-symbol.svg"]) {
       const svg = readFileSync(
         new URL(
@@ -35,7 +38,12 @@ describe("marketing brand assets", () => {
         ),
         "utf8",
       );
-      expect(svg).toContain(MARKETING_BRAND.symbol.path);
+      if (name === "pycolors-mark.svg") {
+        expect(svg).toBe(asset("favicon.svg").toString("utf8"));
+      } else {
+        expect(svg.match(/<rect [^>]+\/>/gu)).toEqual(symbolRects);
+      }
+      expect(svg).not.toContain(MARKETING_BRAND.symbol.path);
       expect(svg).not.toContain(MARKETING_BRAND.mark.path);
       expect(svg).not.toMatch(/<image|<animate|<foreignObject/u);
     }
