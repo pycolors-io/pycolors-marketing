@@ -16,14 +16,24 @@ cover: /seo/blog/og-blog-saas.png
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
+import { DocsFeatureGrid } from "@/components/docs/docs-feature-grid";
+import { DocsLinks } from "@/components/docs/docs-links";
 
 _Updated on 24 November 2026: added PyColors’ architecture decision and its tradeoffs._
+
+<div className="docs-prose">
+
+<Callout type="info" title="Start with mobile needs" role="note">
 
 **Keep the web application when it already serves the mobile workflow. Consider
 Capacitor when that web interface remains useful and you need native packaging
 or specific integrations. Choose React Native when the product justifies a
 separate interface built around native interactions.** Expo is a framework you
 can use for that React Native application.
+
+</Callout>
+
+</div>
 
 The difficult question is what your users need to do on a phone, and which parts
 of the existing SaaS remain suitable. A dashboard used occasionally to approve
@@ -142,35 +152,72 @@ strategy. Review the [Capacitor configuration contract](https://capacitorjs.com/
 
 ## Why I chose React Native for PyColors [#pycolors-choice]
 
+<div className="docs-prose">
+
+<Callout type="info" title="My choice: React Native with Expo" role="note">
+
 **I chose React Native with Expo for Starter Pro Mobile.** My goal is
 to provide a dedicated iOS and Android interface while retaining the
 foundations of Starter Pro Web. This decision concerns how I build mobile
 workflows and evolve them with the product.
 
-**An interface designed for mobile.** The mobile application has its own
-screens and navigation built with Expo Router. React Native lets me compose
-them with native views, so I can develop navigation, forms and interactions
-in their mobile context. Safe areas, the keyboard, Android back behavior and
-accessibility still need to be designed and verified. Expo provides the
-application framework and tooling for this implementation. The
-[Starter Pro Mobile documentation](/docs/starter-pro/mobile) describes the
-current workflows and scope boundaries.
+</Callout>
 
-**One backend for data and authorization.** The mobile client calls an
-explicit API in the Starter Pro backend. The web application keeps the
-Next.js server mechanisms that serve its workflows. Accounts, workspaces and
-permissions remain under the same server authority: adding a mobile screen
-does not require copying access rules into a second business implementation.
-The [shared Web and Mobile backend documentation](/docs/starter-pro/fullstack)
-describes this arrangement.
+<DocsFeatureGrid
+  columns={2}
+  tone="neutral"
+  className="[&_h3]:mt-0! [&_h3]:mb-0! [&_h3]:text-sm! [&_h3]:leading-normal! [&_h3]:tracking-[-0.02em]!"
+  items={[
+    {
+      title: "A dedicated mobile interface",
+      description: (
+        <>
+          The application has its own screens and navigation built with Expo
+          Router. I compose workflows with React Native views. Safe areas, the
+          keyboard, Android back behavior and accessibility still need to be
+          designed and verified. Expo provides the application framework and
+          tooling for this implementation.
+        </>
+      ),
+    },
+    {
+      title: "One shared backend",
+      description: (
+        <>
+          The mobile client calls an explicit API in the Starter Pro backend.
+          The web application keeps the Next.js server mechanisms that serve its
+          workflows. Accounts, workspaces and permissions remain under the same
+          server authority: adding a mobile screen does not require copying
+          access rules into a second business implementation.
+        </>
+      ),
+    },
+    {
+      title: "Shared contracts and API client",
+      description: (
+        <>
+          I reuse the data contracts and API client that are compatible with
+          both environments. Session adapters remain specific to their
+          platforms. This boundary lets each presentation evolve while keeping
+          its exchanges with the server consistent.
+        </>
+      ),
+    },
+    {
+      title: "Adapted visual foundations",
+      description: (
+        <>
+          Tokens adapted for native rendering extend the PyColors visual
+          identity. Each platform keeps its own screens: the HTML, CSS and Radix
+          components in <code>@pycolors/ui</code> do not become React Native
+          components.
+        </>
+      ),
+    },
+  ]}
+/>
 
-**Targeted code sharing.** I reuse the data contracts and API client that
-are compatible with both environments. Tokens adapted for native rendering
-extend the PyColors visual identity. Screens and session adapters remain
-specific to their platforms; the HTML, CSS and Radix components in
-`@pycolors/ui` do not become React Native components. This boundary lets
-each presentation evolve while keeping its exchanges with the server
-consistent.
+<Callout type="warning" title="The maintenance tradeoff" role="note">
 
 The tradeoff is explicit: I maintain an additional interface, its
 dependencies and its integrations. I need to validate workflows on iOS and
@@ -179,12 +226,33 @@ the applications. A framework choice does not establish a performance gain
 or prove device validation. I report no comparative benchmark or measured
 cost saving here.
 
+</Callout>
+
 Capacitor remains relevant when an existing web interface already meets
 mobile needs and reusing it is the priority. Its plugins also provide access
 to native capabilities. For PyColors, I prioritize a dedicated mobile
 presentation connected to the same application foundation. Another team's
 decision depends on its workflows, existing application and capacity to
 maintain each interface.
+
+<DocsLinks
+  variant="compact"
+  tone="neutral"
+  items={[
+    {
+      title: "Starter Pro Mobile documentation",
+      href: "/docs/starter-pro/mobile",
+      description: "Mobile workflows and current scope boundaries.",
+    },
+    {
+      title: "Web and Mobile with a shared backend",
+      href: "/docs/starter-pro/fullstack",
+      description: "How the clients connect to the Starter Pro backend.",
+    },
+  ]}
+/>
+
+</div>
 
 ## A small shared client with two presentations [#shared-example]
 
