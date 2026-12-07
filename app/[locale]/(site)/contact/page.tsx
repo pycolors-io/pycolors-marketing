@@ -6,16 +6,22 @@ import type { Metadata } from "next";
 import { Link } from "@/lib/i18n/navigation";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
+  BriefcaseBusiness,
+  Clock,
   FileText,
   LifeBuoy,
   Mail,
   MessageSquareText,
-  ReceiptText,
   RefreshCcw,
+  Route,
+  ShieldCheck,
   SlidersHorizontal,
+  UserRound,
 } from "lucide-react";
 
+import { GithubIcon } from "@/components/brand-icons";
 import { Container } from "@/components/container";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { SupportEmail } from "@/components/marketing/support-email";
@@ -46,6 +52,55 @@ const metadata: Metadata = {
   },
 };
 
+const assurances = [
+  {
+    title: "Typical reply time",
+    text: "A few business days, by email.",
+    icon: Clock,
+  },
+  {
+    title: "Read by a person",
+    text: "Every message is read and answered by PyColors, not an automated queue.",
+    icon: UserRound,
+  },
+  {
+    title: "A clear next step",
+    text: "An answer, a pointer to the right docs or a written scope for project work.",
+    icon: Route,
+  },
+  {
+    title: "Private by default",
+    text: "Your details are only used to reply. No newsletter sign-up.",
+    icon: ShieldCheck,
+  },
+] as const;
+
+const projectRoutes = [
+  {
+    title: "Request a quote",
+    description:
+      "Priorities, deliverables, exclusions and milestones in a written proposal.",
+    href: "/request-a-quote",
+    icon: BriefcaseBusiness,
+  },
+] as const;
+
+const purchaseRoutes = [
+  {
+    title: "Visit purchase support",
+    description:
+      "Your checkout email, product name and order reference, if available.",
+    href: "/orders/support",
+    icon: LifeBuoy,
+  },
+  {
+    title: "Recover purchase access",
+    description: "Missing or expired access link?",
+    href: "/orders/recover",
+    icon: RefreshCcw,
+  },
+] as const;
+
 const resources = [
   {
     title: "Compare products",
@@ -67,6 +122,8 @@ const resources = [
   },
 ] as const;
 
+const githubHref = "https://github.com/pycolors";
+
 export default async function ContactPage({
   searchParams,
 }: PageProps<"/[locale]/contact">) {
@@ -77,188 +134,243 @@ export default async function ContactPage({
     : "mailto:contact@pycolors.com?subject=PyColors%20enquiry";
 
   return (
-    <main id="content" tabIndex={-1} className={cn(frame.page, frame.medium)}>
+    <main id="content" tabIndex={-1} className={frame.page}>
       <Container>
         <div className={frame.frame}>
-          <header className={frame.hero}>
-            <div className={frame.breadcrumb}>
-              <MarketingBreadcrumb route="/contact" />
-            </div>
-            <p className={frame.eyebrow}>{tSite("Get in touch")}</p>
-            <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
-              {tSite("Contact PyColors.")}
-            </h1>
-            <p className={frame.heroDescription}>
-              {tSite(
-                "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
-              )}
-            </p>
-          </header>
-
-          <div className={cn(frame.band, framed.contactGrid)}>
-            <span className={frame.cross} aria-hidden="true" />
-            <section
-              aria-labelledby="general-contact-heading"
-              className={framed.cell}
-            >
-              <div className={framed.cellHeader}>
-                <span className={framed.icon}>
-                  <Mail className="size-4" aria-hidden="true" />
-                </span>
-                <span className={frame.cellLabel}>
-                  {tSite(enquiry?.product ?? "Product & general enquiries")}
-                </span>
+          <div className={frame.formLayout}>
+            <header className={frame.formIntro}>
+              <div className={frame.formIntroBreadcrumb}>
+                <MarketingBreadcrumb route="/contact" />
               </div>
-              <h2 id="general-contact-heading" className={framed.cellTitle}>
-                {tSite(enquiry?.heading ?? "Find the right starting point.")}
-              </h2>
-              <p className={framed.description}>
+              <p className={frame.eyebrow}>{tSite("Get in touch")}</p>
+              <h1 className={frame.formIntroTitle}>
+                {tSite("Contact PyColors.")}
+              </h1>
+              <p className={frame.formIntroLead}>
                 {tSite(
-                  enquiry?.description ??
-                    "Choosing a starter, checking a license or exploring PyColors? Tell us what you are building and what you would like to clarify.",
+                  "Choose your next starting point, clarify a product detail or get help with a purchase. Let’s find the right next step.",
                 )}
               </p>
-              <div className={framed.email}>
-                <SupportEmail
-                  email="contact@pycolors.com"
-                  label={tSite("Email PyColors directly")}
-                  copyLabel="Copy contact email"
-                />
-              </div>
-              <div className={framed.action}>
-                <MarketingLinkButton>
-                  <a href={emailHref}>{tSite("Write to PyColors")}</a>
-                </MarketingLinkButton>
-                <p className={framed.caption}>
+              <ul className={cn(frame.assuranceList, frame.assuranceGrid)}>
+                {assurances.map(({ title, text, icon: Icon }) => (
+                  <li key={title}>
+                    <Icon className={frame.assuranceIcon} aria-hidden="true" />
+                    <span>
+                      <strong className={frame.assuranceTitle}>
+                        {tSite(title)}
+                      </strong>
+                      <span className={frame.assuranceText}>{tSite(text)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </header>
+
+            <div className={frame.formColumn}>
+              <section
+                aria-labelledby="general-contact-heading"
+                className={frame.formCard}
+              >
+                <div className={framed.cardHeader}>
+                  <span className={framed.cardIcon} aria-hidden="true">
+                    <Mail className="size-4" />
+                  </span>
+                  <span className={frame.cellLabel}>
+                    {tSite(enquiry?.product ?? "Product & general enquiries")}
+                  </span>
+                </div>
+                <h2 id="general-contact-heading" className={framed.cardTitle}>
+                  {tSite(enquiry?.heading ?? "Find the right starting point.")}
+                </h2>
+                <p className={framed.cardDescription}>
                   {tSite(
-                    "Opens your email app. If nothing opens, copy the address above.",
+                    enquiry?.description ??
+                      "Choosing a starter, checking a license or exploring PyColors? Tell us what you are building and what you would like to clarify.",
                   )}
                 </p>
-              </div>
-              <div className={framed.note}>
-                <MessageSquareText
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                />
-                <p>
-                  <strong>{tSite("A helpful first message")}</strong>
-                  {tSite(
-                    "The product, a little project context and your question. For Starter Pro setup or adaptation,",
-                  )}
-                  {tSite(" ")}
-                  <Link
-                    href="/request-a-quote"
-                    className="underline underline-offset-4"
-                  >
-                    {tSite("share a project brief")}
-                  </Link>
-                  {tSite(" ")}
-                  {tSite(
-                    "with your workflow, target environment, requested changes and budget range so we can define a written scope.",
-                  )}
-                </p>
-              </div>
+                <div className={framed.email}>
+                  <SupportEmail
+                    email="contact@pycolors.com"
+                    label={tSite("Email PyColors directly")}
+                    copyLabel="Copy contact email"
+                  />
+                </div>
+                <div className={framed.action}>
+                  <MarketingLinkButton className="w-full">
+                    <a href={emailHref}>{tSite("Write to PyColors")}</a>
+                  </MarketingLinkButton>
+                  <p className={framed.caption}>
+                    {tSite(
+                      "Opens your email app. If nothing opens, copy the address above.",
+                    )}
+                  </p>
+                </div>
+                <div className={framed.note}>
+                  <MessageSquareText
+                    className="mt-0.5 size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <p>
+                    <strong>{tSite("A helpful first message")}</strong>
+                    {tSite(
+                      "The product, a little project context and your question. For Starter Pro setup or adaptation,",
+                    )}
+                    {tSite(" ")}
+                    <Link href="/request-a-quote">
+                      {tSite("share a project brief")}
+                    </Link>
+                    {tSite(" ")}
+                    {tSite(
+                      "with your workflow, target environment, requested changes and budget range so we can define a written scope.",
+                    )}
+                  </p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div className={cn(frame.band, framed.routes)}>
+            <span className={frame.cross} aria-hidden="true" />
+            <section
+              aria-labelledby="project-contact-heading"
+              className={framed.routeGroup}
+            >
+              <span className={frame.cellLabel}>{tSite("Project work")}</span>
+              <h2 id="project-contact-heading" className={framed.routeTitle}>
+                {tSite("Starting a project?")}
+              </h2>
+              <p className={framed.routeIntro}>
+                {tSite(
+                  "Custom software or a Starter Pro engagement, scoped in writing.",
+                )}
+              </p>
+              <ul className={framed.routeList}>
+                {projectRoutes.map(
+                  ({ title, description, href, icon: Icon }) => (
+                    <li key={href} className={framed.routeRow}>
+                      <Icon
+                        className={cn("size-4 shrink-0", framed.routeIcon)}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0">
+                        <Link href={href} className={framed.routeLink}>
+                          {tSite(title)}
+                        </Link>
+                        <span className={framed.routeText}>
+                          {tSite(description)}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className={cn("size-4 shrink-0", framed.routeArrow)}
+                        aria-hidden="true"
+                      />
+                    </li>
+                  ),
+                )}
+              </ul>
             </section>
 
             <section
               aria-labelledby="purchase-contact-heading"
-              className={framed.cell}
+              className={framed.routeGroup}
             >
-              <div className={framed.cellHeader}>
-                <span className={framed.icon}>
-                  <LifeBuoy className="size-4" aria-hidden="true" />
-                </span>
-                <span className={frame.cellLabel}>
-                  {tSite("Purchase support")}
-                </span>
-              </div>
-              <h2 id="purchase-contact-heading" className={framed.cellTitle}>
+              <span className={frame.cellLabel}>{tSite("Purchase help")}</span>
+              <h2 id="purchase-contact-heading" className={framed.routeTitle}>
                 {tSite("Already have a purchase?")}
               </h2>
-              <p className={framed.description}>
-                {tSite(
-                  "Get help with a payment, an invoice or a download. Purchase support brings the right contact details and next steps together.",
-                )}
+              <p className={framed.routeIntro}>
+                {tSite("You do not need a PyColors account to ask for help.")}
               </p>
-              <div className={framed.details}>
-                <ReceiptText className="size-4 shrink-0" aria-hidden="true" />
-                <div>
-                  <p className={framed.detailTitle}>
-                    {tSite("Have your purchase details handy.")}
-                  </p>
-                  <p>
-                    {tSite(
-                      "Your checkout email, product name and order reference, if available.",
-                    )}
-                  </p>
-                </div>
-              </div>
-              <div className={framed.action}>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/orders/support">
-                    {tSite("Visit purchase support")}
-                  </Link>
-                </MarketingLinkButton>
-                <p className={framed.caption}>
-                  {tSite("You do not need a PyColors account to ask for help.")}
-                </p>
-              </div>
-              <Link href="/orders/recover" className={framed.recovery}>
-                <RefreshCcw className="size-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className={framed.recoveryLabel}>
-                    {tSite("Missing or expired access link?")}
-                  </span>
-                  <span className={framed.recoveryTitle}>
-                    {tSite("Recover purchase access")}
-                  </span>
-                </span>
-                <ArrowRight
-                  className="ml-auto size-4 shrink-0"
-                  aria-hidden="true"
-                />
-              </Link>
+              <ul className={framed.routeList}>
+                {purchaseRoutes.map(
+                  ({ title, description, href, icon: Icon }) => (
+                    <li key={href} className={framed.routeRow}>
+                      <Icon
+                        className={cn("size-4 shrink-0", framed.routeIcon)}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0">
+                        <Link href={href} className={framed.routeLink}>
+                          {tSite(title)}
+                        </Link>
+                        <span className={framed.routeText}>
+                          {tSite(description)}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className={cn("size-4 shrink-0", framed.routeArrow)}
+                        aria-hidden="true"
+                      />
+                    </li>
+                  ),
+                )}
+              </ul>
             </section>
-          </div>
 
-          <nav
-            aria-labelledby="contact-resources-heading"
-            className={cn(frame.band, frame.split)}
-          >
-            <span className={frame.cross} aria-hidden="true" />
-            <div className={frame.splitIntro}>
-              <p className={frame.cellLabel}>{tSite("Keep exploring")}</p>
-              <h2 id="contact-resources-heading" className={framed.splitTitle}>
+            <nav
+              aria-labelledby="contact-resources-heading"
+              className={framed.routeGroup}
+            >
+              <span className={frame.cellLabel}>{tSite("Learn")}</span>
+              <h2 id="contact-resources-heading" className={framed.routeTitle}>
                 {tSite("A few answers, already here.")}
               </h2>
-              <p>
+              <p className={framed.routeIntro}>
                 {tSite(
                   "Compare the options and see how everything fits together.",
                 )}
               </p>
-            </div>
-            <ul className={framed.resourceList}>
-              {resources.map(({ title, description, href, icon: Icon }) => (
-                <li key={href}>
-                  <Link href={href} className={framed.resourceLink}>
-                    <Icon className="size-4 shrink-0" aria-hidden="true" />
+              <ul className={framed.routeList}>
+                {resources.map(({ title, description, href, icon: Icon }) => (
+                  <li key={href} className={framed.routeRow}>
+                    <Icon
+                      className={cn("size-4 shrink-0", framed.routeIcon)}
+                      aria-hidden="true"
+                    />
                     <span className="min-w-0">
-                      <span className={framed.resourceTitle}>
+                      <Link href={href} className={framed.routeLink}>
                         {tSite(title)}
-                      </span>
-                      <span className={frame.cellText}>
+                      </Link>
+                      <span className={framed.routeText}>
                         {tSite(description)}
                       </span>
                     </span>
                     <ArrowRight
-                      className="ml-auto size-3.5 shrink-0"
+                      className={cn("size-4 shrink-0", framed.routeArrow)}
                       aria-hidden="true"
                     />
-                  </Link>
+                  </li>
+                ))}
+                <li className={framed.routeRow}>
+                  <GithubIcon
+                    className={cn("size-4 shrink-0", framed.routeIcon)}
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0">
+                    <a
+                      href={githubHref}
+                      className={framed.routeLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {tSite("PyColors on GitHub")}
+                      <span className="sr-only">
+                        {" "}
+                        {tSite("(opens in a new tab)")}
+                      </span>
+                    </a>
+                    <span className={framed.routeText}>
+                      {tSite("Open-source packages, issues and releases.")}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className={cn("size-4 shrink-0", framed.routeArrow)}
+                    aria-hidden="true"
+                  />
                 </li>
-              ))}
-            </ul>
-          </nav>
+              </ul>
+            </nav>
+          </div>
         </div>
       </Container>
     </main>

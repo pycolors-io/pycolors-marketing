@@ -1,56 +1,36 @@
 /* Contact page specifics; layout primitives live in framed-page.module.css. */
-.heroTitle {
-  margin-top: 1.25rem;
-}
 
-/* Contact cells */
-.contactGrid {
-  display: grid;
-}
-
-.cell {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
-}
-
-.cell + .cell {
-  border-top: 1px solid var(--frame-line);
-  background: var(--card);
-}
-
-.cellHeader {
+/* Enquiry card */
+.cardHeader {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
 }
 
-.icon {
+.cardIcon {
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid var(--frame-line);
-  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
   background: var(--background);
   color: var(--foreground);
 }
 
-.cellTitle,
-.splitTitle {
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+.cardTitle {
+  margin-top: 1.25rem;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.description {
+.cardDescription {
+  margin-top: 0.75rem;
   max-width: 36rem;
-  margin-top: 1rem;
   color: var(--muted-foreground);
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -58,53 +38,31 @@
 
 .email {
   margin-top: 1.5rem;
-  max-width: 40rem;
-}
-
-.details {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border: 1px solid var(--frame-line);
-  border-radius: 5px;
-  background: var(--background);
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-
-.details > svg {
-  margin-top: 0.1875rem;
-}
-
-.detailTitle {
-  color: var(--foreground);
-  font-weight: 500;
 }
 
 .action {
-  margin-top: auto;
-  padding-top: 2rem;
+  margin-top: 1.5rem;
+}
+
+.action > a {
+  min-height: 2.75rem;
 }
 
 .caption {
   margin-top: 0.75rem;
-  max-width: 30rem;
   color: var(--muted-foreground);
   font-size: 0.75rem;
   line-height: 1.6;
+  text-align: center;
 }
 
-.note,
-.recovery {
+.note {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--frame-line);
+  border-top: 1px solid var(--border-subtle);
   color: var(--muted-foreground);
   font-size: 0.8125rem;
   line-height: 1.6;
@@ -117,76 +75,142 @@
   font-weight: 500;
 }
 
-.recoveryLabel,
-.recoveryTitle {
-  display: block;
-}
-
-.recoveryTitle {
-  margin-top: 0.125rem;
+.note a {
   color: var(--foreground);
-  font-weight: 500;
+  text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.recovery:hover .recoveryTitle {
-  text-decoration: underline;
-}
-
-/* Resources */
-.splitTitle {
-  margin-top: 0.75rem;
-}
-
-.resourceList {
-  display: grid;
-  min-width: 0;
-  border-top: 1px solid var(--frame-line);
-}
-
-.resourceList li {
-  border-bottom: 1px solid var(--frame-line);
-}
-
-.resourceLink {
-  display: flex;
-  min-height: 5rem;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem 0.25rem;
-  border-radius: 5px;
-  transition: color 150ms ease;
-}
-
-.resourceTitle {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.resourceLink:hover .resourceTitle {
-  color: var(--primary);
-}
-
-.recovery:focus-visible,
-.resourceLink:focus-visible {
+.note a:focus-visible {
+  border-radius: 3px;
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
+/* Routes: three columns (project, purchase, learn), each a quiet card list
+   whose title links cover their row. */
+.routes {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+}
+
+.routeGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.routeTitle {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.routeIntro {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.routeList {
+  width: 100%;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.routeRow {
+  position: relative;
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  transition: background-color 150ms ease;
+}
+
+.routeRow + .routeRow {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.routeRow:hover {
+  background: var(--surface-muted, var(--muted));
+}
+
+.routeIcon {
+  color: var(--muted-foreground);
+}
+
+.routeLink {
+  display: block;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.routeLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.routeLink:focus-visible {
+  outline: none;
+}
+
+.routeLink:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+  border-radius: 0.75rem;
+}
+
+.routeText {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.routeArrow {
+  margin-left: auto;
+  color: var(--muted-foreground);
+}
+
+.routeRow:hover .routeArrow {
+  color: var(--foreground);
+}
+
 @media (min-width: 64rem) {
-  .contactGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Subgrid aligns the labels, titles, intros and cards across columns. */
+  .routes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0 2rem;
   }
 
-  .cell + .cell {
-    border-top: 0;
-    border-left: 1px solid var(--frame-line);
+  .routeGroup {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+
+  .routeList {
+    align-self: start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .resourceLink {
+  .routeRow {
     transition: none;
   }
 }

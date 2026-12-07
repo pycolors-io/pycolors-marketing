@@ -18,6 +18,7 @@ import { setSiteStyle } from "@/lib/use-site-style";
 import {
   MOBILE_BROWSE_NAV_ITEMS,
   PRODUCT_MENU_GROUPS,
+  PRODUCT_MENU_QUICK_LINKS,
   PRODUCT_MENU_SECONDARY_ITEMS,
   PRIMARY_NAV_ITEMS,
   PYCOLORS_NAV_ITEMS,
@@ -183,7 +184,7 @@ describe("Desktop navigation hover", () => {
       const outside = screen.getByRole("link", { name: "Outside navigation" });
       act(() => outside.focus());
       fireEvent.pointerEnter(button, { pointerType: "mouse" });
-      advance(49);
+      advance(119);
       expect(content).not.toBeVisible();
       advance(1);
       expect(content).toBeVisible();
@@ -205,6 +206,32 @@ describe("Desktop navigation hover", () => {
     },
   );
 
+  it("switches menus on hover at once and keeps a just-hovered menu open on click", () => {
+    render(<Fixture />);
+    fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
+    advance(120);
+    fireEvent.pointerLeave(trigger(), { pointerType: "mouse" });
+    fireEvent.pointerEnter(resourcesTrigger(), { pointerType: "mouse" });
+    expect(resourcesPanel()).toBeVisible();
+    expect(panel()).not.toBeVisible();
+    fireEvent.click(resourcesTrigger(), { detail: 1 });
+    expect(resourcesPanel()).toBeVisible();
+    advance(400);
+    fireEvent.click(resourcesTrigger(), { detail: 1 });
+    expect(resourcesPanel()).not.toBeVisible();
+  });
+
+  it("opens with ArrowDown and moves focus to the first destination", () => {
+    render(<Fixture />);
+    act(() => trigger().focus());
+    fireEvent.keyDown(trigger(), { key: "ArrowDown" });
+    expect(panel()).toBeVisible();
+    expect(within(panel()).getAllByRole("link")[0]).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(panel()).not.toBeVisible();
+    expect(trigger()).toHaveFocus();
+  });
+
   it("ignores a quick pass over a trigger", () => {
     render(<Fixture />);
     fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
@@ -217,7 +244,7 @@ describe("Desktop navigation hover", () => {
   it("keeps the newly hovered menu open after the previous menu's close delay", () => {
     render(<Fixture />);
     fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
-    advance(50);
+    advance(120);
     fireEvent.pointerLeave(trigger(), { pointerType: "mouse" });
     fireEvent.pointerEnter(resourcesTrigger(), { pointerType: "mouse" });
     advance(50);
@@ -381,67 +408,85 @@ describe("Marketing product discovery navigation", () => {
     expect(brand.querySelectorAll("svg")).toHaveLength(1);
   });
 
-  it("separates three source licences from interface foundations and lighter starting points", () => {
+  it("balances three four-item columns with a featured card and a quick-links row", () => {
     render(<Fixture />);
     const products = openProducts();
     expect(PRODUCT_MENU_GROUPS.map((group) => group.title)).toEqual([
       "Starter Pro",
       "Build your interface",
-      "Other starting points",
+      "Free & templates",
     ]);
+    for (const group of PRODUCT_MENU_GROUPS)
+      expect(group.items).toHaveLength(4);
     const items = PRODUCT_MENU_GROUPS.flatMap((group) => group.items);
     expect(items.map((item) => item.href)).toEqual([
       "/starters/pro",
       "/starters/mobile",
       "/starters/fullstack",
+      "/starters",
       "/ui",
-      "/ui/components",
       "/blocks",
       "/ui-pro",
       "/tools/theme-builder",
       "/starters/free",
       "/templates/na-ai-landing",
+      "/templates#kitebase-template-title",
       "/templates",
     ]);
-    for (const item of [...items, ...PRODUCT_MENU_SECONDARY_ITEMS]) {
+    for (const item of [
+      ...items,
+      ...PRODUCT_MENU_SECONDARY_ITEMS,
+      ...PRODUCT_MENU_QUICK_LINKS,
+    ]) {
       expect(
-        products.getByRole("link", {
-          name: new RegExp(item.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-        }),
-      ).toHaveAttribute("href", item.href);
+        products
+          .getAllByRole("link", {
+            name: new RegExp(item.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+          })
+          .some((link) => link.getAttribute("href") === item.href),
+      ).toBe(true);
     }
     for (const group of PRODUCT_MENU_GROUPS) {
       const links = within(
         products.getByRole("list", { name: group.title }),
       ).getAllByRole("link");
-      expect(links.map((link) => link.getAttribute("href"))).toEqual(
-        group.items.map((item) => item.href),
-      );
-      expect(links).toHaveLength(group.items.length);
+      const hrefs = group.items.flatMap((item) => [
+        item.href,
+        ...(item.links ?? []).map((link) => link.href),
+      ]);
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(hrefs);
+      expect(links).toHaveLength(hrefs.length);
     }
     expect(
       within(
         products.getByRole("list", { name: "Build your interface" }),
       ).getByRole("link", { name: /PyColors UI Pro Private preview/ }),
     ).toHaveAttribute("href", "/ui-pro");
-    expect(products.getAllByRole("link")).toHaveLength(12);
+    expect(products.getAllByRole("link")).toHaveLength(16);
     expect(
       new Set(
         products.getAllByRole("link").map((link) => link.getAttribute("href")),
       ).size,
-    ).toBe(12);
-    const guide = products.getByRole("complementary");
+    ).toBe(16);
+    const [guide, quickLinks] = products.getAllByRole("complementary");
     expect(
-      within(guide)
+      within(quickLinks!)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(PRODUCT_MENU_QUICK_LINKS.map((item) => item.href));
+    expect(
+      within(guide!)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
     ).toEqual(PRODUCT_MENU_SECONDARY_ITEMS.map((item) => item.href));
     expect(
       products.queryByRole("link", { name: "Pricing" }),
     ).not.toBeInTheDocument();
-    expect(
-      products.queryByRole("link", { name: "UI examples" }),
-    ).not.toBeInTheDocument();
+    // Components and examples stay one click away in the quick-links row.
+    expect(products.getByRole("link", { name: "Examples" })).toHaveAttribute(
+      "href",
+      "/ui/examples",
+    );
     expect(items.find((item) => item.href === "/starters/pro")).toMatchObject({
       label: "Starter Pro Web",
       badge: {
@@ -478,7 +523,7 @@ describe("Marketing product discovery navigation", () => {
     ).toHaveAttribute("href", "/demo");
     // The starters overview moved from the bar into the open Products menu.
     expect(
-      products.getByRole("link", { name: "Compare Starters" }),
+      products.getByRole("link", { name: /^Compare starters/ }),
     ).toHaveAttribute("href", "/starters");
     for (const item of PRIMARY_NAV_ITEMS) {
       if ("href" in item && item.href === "/starters") continue;
@@ -573,7 +618,7 @@ describe("Marketing product discovery navigation", () => {
   });
 
   it.each([
-    ["/ui/examples", "/ui"],
+    ["/ui/examples", "/ui/examples"],
     ["/ui/components", "/ui/components"],
     ["/blocks", "/blocks"],
     ["/ui-pro", "/ui-pro"],
@@ -654,13 +699,13 @@ describe("Marketing product discovery navigation", () => {
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     expect(resourcesTrigger()).toHaveAttribute("aria-expanded", "true");
     expect(RESOURCE_MENU_ITEMS.map((item) => item.label)).toEqual([
-      "Demos",
-      "UI Explorer",
+      "Docs",
       "Guides",
-      "Services",
+      "UI Explorer",
+      "Demos",
       "Blog",
-      "Product releases",
       "Changelog",
+      "Product releases",
       "Roadmap",
     ]);
     for (const item of RESOURCE_MENU_ITEMS) {
@@ -812,6 +857,13 @@ describe("Marketing product discovery navigation", () => {
     const nav = within(dialog);
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(dialog).toBeVisible();
+    // Products and Resources start collapsed unless they hold the current page.
+    for (const name of ["Products", "Resources"]) {
+      const section = nav.getByRole("button", { name });
+      expect(section).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(section);
+      expect(section).toHaveAttribute("aria-expanded", "true");
+    }
     const destinations = new Set(
       nav.getAllByRole("link").map((link) => link.getAttribute("href")),
     );
@@ -821,9 +873,11 @@ describe("Marketing product discovery navigation", () => {
       ...RESOURCE_NAV_ITEMS,
     ])
       expect(destinations.has(item.href)).toBe(true);
-    const starters = nav.getByRole("link", { name: "SaaS starters" });
-    expect(starters).toHaveAttribute("href", "/starters");
-    expect(nav.getAllByRole("link")[0]).toBe(starters);
+    expect(nav.queryByRole("link", { name: "SaaS starters" })).toBeNull();
+    expect(nav.getByRole("link", { name: "Compare starters" })).toHaveAttribute(
+      "href",
+      "/starters",
+    );
     expect(dialog.querySelectorAll('a[href="/starters"]')).toHaveLength(1);
     expect(dialog.querySelectorAll('a[href="/demo"]')).toHaveLength(1);
     expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
@@ -895,7 +949,8 @@ describe("Marketing product discovery navigation", () => {
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
     const dialog = await screen.findByRole("dialog");
-    const link = within(dialog).getByRole("link", { name: /React primitives/ });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Products" }));
+    const link = within(dialog).getByRole("link", { name: "PyColors UI" });
     fireEvent.click(link, { metaKey: true });
     expect(dialog).toBeVisible();
     fireEvent.click(link);

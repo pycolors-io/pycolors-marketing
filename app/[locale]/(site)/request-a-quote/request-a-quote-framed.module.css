@@ -1,96 +1,67 @@
-/* Quote request specifics; the form keeps its own field styles. */
-.heroTitle {
-  margin-top: 1.25rem;
-  max-width: 18ch;
+/* Quote request specifics; the form card and layout live in framed-page.module.css. */
+
+/* Desktop: the form card follows the reader while the supporting column
+   scrolls, only when the viewport can show the whole card (about 61rem plus
+   the header offset). A taller card would hide its submit button and keep
+   keyboard focus out of view. */
+@media (min-width: 64rem) {
+  .formColumn {
+    align-self: stretch;
+  }
 }
 
-.layout {
-  display: grid;
+@media (min-width: 64rem) and (min-height: 68rem) {
+  .formCard {
+    position: sticky;
+    top: calc(var(--site-header-height, 4rem) + 1.5rem);
+  }
 }
 
-.context {
-  min-width: 0;
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
-  border-bottom: 1px solid var(--frame-line);
+.group + .group {
+  margin-top: 3rem;
 }
 
-.contextTitle {
-  margin-top: 0.75rem;
-  max-width: 20ch;
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+.groupTitle {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-.intro {
-  margin-top: 1rem;
-  max-width: 32rem;
-  color: var(--muted-foreground);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.services {
-  display: grid;
-  margin-top: 2rem;
-  border: 1px solid var(--frame-line);
-  border-radius: 5px;
-  background: var(--card);
-}
-
-.service {
-  padding: 1.25rem;
-}
-
-.service + .service {
-  border-top: 1px solid var(--frame-line);
-}
-
-.service h3 {
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.service strong {
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.service p {
-  margin-top: 0.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-
+/* How it works */
 .steps {
   display: grid;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
 }
 
 .steps li {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: 0.75rem;
   padding-block: 1rem;
-  border-top: 1px solid var(--frame-line);
+  border-bottom: 1px solid var(--frame-line);
 }
 
-.steps li > span {
-  padding-top: 0.125rem;
+.stepIndex {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--frame-line);
+  border-radius: 999px;
   color: var(--muted-foreground);
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 .steps h3 {
-  font-size: 0.875rem;
+  padding-top: 0.125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .steps p {
@@ -100,69 +71,124 @@
   line-height: 1.6;
 }
 
-.proposal {
-  margin-top: 1rem;
-  padding: 1.25rem;
-  border: 1px solid var(--frame-line);
-  border-radius: 5px;
-  background: var(--card);
+/* Services */
+.services {
+  display: grid;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
 }
 
-.proposal h3 {
+.service {
+  padding-top: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.serviceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.service h3 {
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
-.proposal p {
-  margin-top: 0.5rem;
+.service strong {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.service p {
+  margin-top: 0.25rem;
   color: var(--muted-foreground);
   font-size: 0.8125rem;
   line-height: 1.6;
 }
 
-.scope {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--frame-line);
+.inlineLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+.inlineLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Notes: proposal, email and scope stay small and quiet. */
+.notes {
+  margin-top: 3rem;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 
+.noteTitle {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.noteTitle + p {
+  margin-top: 0.25rem;
+}
+
+.noteLink,
 .scope a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+.noteLink:hover,
+.scope a:hover {
+  text-decoration-color: currentColor;
+}
+
+.emailLine {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.emailLine a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--foreground);
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.scope {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--frame-line);
+  font-size: 0.75rem;
+}
+
+.inlineLink:focus-visible,
+.noteLink:focus-visible,
+.emailLine a:focus-visible,
 .scope a:focus-visible {
   border-radius: 3px;
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-
-/* Form: constrained reading width inside the frame. */
-.formCell {
-  min-width: 0;
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
-}
-
-.formCell > * {
-  max-width: 40rem;
-  margin-inline: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-@media (min-width: 64rem) {
-  .layout {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-
-  .context {
-    border-bottom: 0;
-    border-right: 1px solid var(--frame-line);
-  }
 }

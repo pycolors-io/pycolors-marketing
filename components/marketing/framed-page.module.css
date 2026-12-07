@@ -522,3 +522,130 @@
     transition: none;
   }
 }
+
+/* Form pages (contact, quote): an intro column beside a single bordered card. */
+.formLayout {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  padding: calc(var(--site-header-height, 4rem) + var(--site-breadcrumb-top))
+    var(--frame-pad) clamp(3rem, 8vw, 5.5rem);
+}
+
+.formIntro {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.formIntroBreadcrumb {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.formIntroBreadcrumb a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.formIntroTitle {
+  margin-top: 1rem;
+  max-width: 14ch;
+}
+
+.formIntroLead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.assuranceList {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--frame-line);
+}
+
+.assuranceList li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+/* Contact keeps four short points in a 2 × 2 grid from tablet widths. */
+@media (min-width: 40rem) {
+  .assuranceList.assuranceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+}
+
+.assuranceIcon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+}
+
+.assuranceTitle {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.assuranceText {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.formColumn,
+.formAside {
+  min-width: 0;
+}
+
+.formCard {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground, var(--foreground));
+}
+
+/* Phones read intro, form, then supporting detail; desktop keeps the form
+   beside both intro and detail. */
+@media (min-width: 64rem) {
+  .formLayout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    column-gap: clamp(2.5rem, 5vw, 4rem);
+    row-gap: 0;
+  }
+
+  .formIntro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .formColumn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding-top: 2.5rem;
+  }
+
+  .formAside {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 3rem;
+  }
+}

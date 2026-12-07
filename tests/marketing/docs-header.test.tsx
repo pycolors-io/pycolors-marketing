@@ -20,6 +20,7 @@ import {
 import { DocsHeader } from "@/components/docs-header";
 import {
   PRODUCT_MENU_GROUPS,
+  PRODUCT_MENU_QUICK_LINKS,
   PRODUCT_MENU_SECONDARY_ITEMS,
   PYCOLORS_NAV_ITEMS,
   RESOURCE_MENU_ITEMS,
@@ -233,9 +234,13 @@ describe("Shared navigation in documentation", () => {
       products.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toEqual([
       ...PRODUCT_MENU_GROUPS.flatMap((group) =>
-        group.items.map((item) => item.href),
+        group.items.flatMap((item) => [
+          item.href,
+          ...(item.links ?? []).map((link) => link.href),
+        ]),
       ),
       ...PRODUCT_MENU_SECONDARY_ITEMS.map((item) => item.href),
+      ...PRODUCT_MENU_QUICK_LINKS.map((item) => item.href),
     ]);
     expect(
       products.queryByRole("link", { name: "Button article" }),
@@ -284,7 +289,7 @@ describe("Shared navigation in documentation", () => {
       const outside = screen.getByRole("link", { name: "Outside link" });
       act(() => outside.focus());
       fireEvent.pointerEnter(trigger(name), { pointerType: "mouse" });
-      act(() => vi.advanceTimersByTime(49));
+      act(() => vi.advanceTimersByTime(119));
       expect(panel(name)).not.toBeVisible();
       act(() => vi.advanceTimersByTime(1));
       expect(panel(name)).toBeVisible();
@@ -309,7 +314,7 @@ describe("Shared navigation in documentation", () => {
     expect(appearance.setTheme).toHaveBeenLastCalledWith("light");
     fireEvent.keyDown(light, { key: "Escape" });
     const products = openDesktop();
-    const link = products.getByRole("link", { name: /^UI Library/ });
+    const link = products.getByRole("link", { name: /React primitives/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
     fireEvent.click(link);
@@ -342,8 +347,10 @@ describe("Shared navigation in documentation", () => {
       "aria-current",
       "page",
     );
+    // Products and Resources are collapsed sections in the mobile sheet.
+    fireEvent.click(nav.getByRole("button", { name: "Resources" }));
     expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
-    expect(nav.getAllByRole("link")[0]).toHaveAccessibleName("SaaS starters");
+    expect(nav.queryByRole("link", { name: "SaaS starters" })).toBeNull();
     expect(
       nav.getByRole("link", { name: "Explore the demos" }),
     ).toHaveAttribute("href", "/demo");
@@ -394,7 +401,7 @@ describe("Shared navigation in documentation", () => {
 
   it("uses the same desktop breakpoint and restores focus when layouts change", async () => {
     render(<Fixture />);
-    const link = openDesktop().getByRole("link", { name: /^UI Library/ });
+    const link = openDesktop().getByRole("link", { name: /React primitives/ });
     act(() => link.focus());
     resize(1023);
     expect(panel()).not.toBeVisible();

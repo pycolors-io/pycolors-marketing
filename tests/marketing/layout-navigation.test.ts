@@ -8,8 +8,8 @@ import fr from "@/messages/fr.json";
 describe("canonical Resources navigation", () => {
   it("groups every resource once in its existing order with two balanced columns", () => {
     expect(RESOURCE_MENU_GROUPS.map((group) => group.title)).toEqual([
-      "Explore",
-      "Product updates",
+      "Learn",
+      "Follow",
     ]);
     expect(RESOURCE_MENU_GROUPS.map((group) => group.items.length)).toEqual([
       4, 4,
@@ -18,13 +18,13 @@ describe("canonical Resources navigation", () => {
     const items = RESOURCE_MENU_GROUPS.flatMap((group) => group.items);
     expect(items).toEqual(RESOURCE_MENU_ITEMS);
     expect(items.map((item) => item.label)).toEqual([
-      "Demos",
-      "UI Explorer",
+      "Docs",
       "Guides",
-      "Services",
+      "UI Explorer",
+      "Demos",
       "Blog",
-      "Product releases",
       "Changelog",
+      "Product releases",
       "Roadmap",
     ]);
     expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
@@ -37,6 +37,6 @@ describe("canonical Resources navigation", () => {
     ).toEqual(titles);
     expect(
       titles.map((title) => fr.site[messageKey(title) as keyof typeof fr.site]),
-    ).toEqual(["Explorer", "Mises à jour des produits"]);
+    ).toEqual(["Apprendre", "Suivre"]);
   });
 });

@@ -54,6 +54,8 @@ export function QuoteRequestForm({
   const [reference, setReference] = React.useState("");
   const [attemptId, setAttemptId] = React.useState("");
   const [error, setError] = React.useState<QuoteSubmissionError | null>(null);
+  // Fields the browser rejected on the last submit attempt; display only.
+  const [invalid, setInvalid] = React.useState<QuoteField[]>([]);
   const inFlight = React.useRef(false);
   const request = React.useRef<{ fingerprint: string; id: string } | null>(
     null,
@@ -75,7 +77,9 @@ export function QuoteRequestForm({
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || !event.currentTarget.reportValidity()) return;
+    if (inFlight.current) return;
+    setInvalid([]);
+    if (!event.currentTarget.reportValidity()) return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
     const service = quoteService(value("service"));
@@ -140,8 +144,27 @@ export function QuoteRequestForm({
     }
   }
 
+  const fieldName = (target: EventTarget): QuoteField | null => {
+    const name = (target as Partial<HTMLInputElement>).name ?? "";
+    return Object.hasOwn(fieldErrors, name) ? (name as QuoteField) : null;
+  };
+  const markInvalid = (event: React.FormEvent<HTMLFormElement>) => {
+    const field = fieldName(event.target);
+    if (field)
+      setInvalid((current) =>
+        current.includes(field) ? current : [...current, field],
+      );
+  };
+  const clearInvalid = (event: React.FormEvent<HTMLFormElement>) => {
+    const field = fieldName(event.target);
+    const { validity } = event.target as Partial<HTMLInputElement>;
+    if (field && validity?.valid)
+      setInvalid((current) => current.filter((item) => item !== field));
+  };
   const hint = (field: QuoteField) =>
-    error?.fields.includes(field) ? `quote-${field}-error` : undefined;
+    error?.fields.includes(field) || invalid.includes(field)
+      ? `quote-${field}-error`
+      : undefined;
   const message = (field: QuoteField) =>
     hint(field) ? (
       <p id={hint(field)} className={styles.fieldError}>
@@ -156,7 +179,9 @@ export function QuoteRequestForm({
         tabIndex={-1}
         className={styles.confirmation}
       >
-        <Check className="size-6" aria-hidden="true" />
+        <span className={styles.confirmationIcon} aria-hidden="true">
+          <Check className="size-5" />
+        </span>
         <h2>{copy.successTitle}</h2>
         <p>{copy.successBody}</p>
         <div className={styles.reference}>
@@ -181,6 +206,8 @@ export function QuoteRequestForm({
       <form
         method="post"
         onSubmit={handleSubmit}
+        onInvalidCapture={markInvalid}
+        onChange={clearInvalid}
         aria-labelledby="quote-form-heading"
         aria-busy={busy}
       >
@@ -445,6 +472,55 @@ export function QuoteRequestForm({
               defaultValue=""
             />
           </div>
+          {error && (
+            <div role="alert" className={styles.error}>
+              <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+              <div>
+                <p>
+                  {error.tooLarge
+                    ? copy.tooLarge
+                    : error.fields.length
+                      ? copy.validation
+                      : error.rateLimited
+                        ? copy.rateLimited
+                        : copy.failed}
+                </p>
+                <p>
+                  {copy.help}
+                  {tSite(" ")}
+                  <a href="mailto:contact@pycolors.com?subject=Starter%20Pro%20quote%20request">
+                    {copy.emailSupport}
+                  </a>
+                  {attemptId ? (
+                    <>
+                      {tSite(" ")}
+                      {copy.includeReference} <code>{attemptId}</code>
+                    </>
+                  ) : null}
+                  .
+                </p>
+              </div>
+            </div>
+          )}
+          {!error && invalid.length > 0 && (
+            <div role="alert" className={styles.error}>
+              <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+              <p>{copy.validation}</p>
+            </div>
+          )}
+          <SiteButton
+            type="submit"
+            size="lg"
+            className={`site-primary-action w-full ${styles.submit}`}
+          >
+            {busy && (
+              <LoaderCircle
+                className="size-4 animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+            )}
+            {busy ? copy.submitting : copy.submit}
+          </SiteButton>
           <p className={styles.privacy}>
             {copy.privacy}
             {tSite(" ")}
@@ -459,51 +535,8 @@ export function QuoteRequestForm({
             </Link>
             .
           </p>
-          <SiteButton
-            type="submit"
-            size="lg"
-            className="site-primary-action w-full"
-          >
-            {busy && (
-              <LoaderCircle
-                className="size-4 animate-spin motion-reduce:animate-none"
-                aria-hidden="true"
-              />
-            )}
-            {busy ? copy.submitting : copy.submit}
-          </SiteButton>
         </fieldset>
       </form>
-      {error && (
-        <div role="alert" className={styles.error}>
-          <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
-          <div>
-            <p>
-              {error.tooLarge
-                ? copy.tooLarge
-                : error.fields.length
-                  ? copy.validation
-                  : error.rateLimited
-                    ? copy.rateLimited
-                    : copy.failed}
-            </p>
-            <p>
-              {copy.help}
-              {tSite(" ")}
-              <a href="mailto:contact@pycolors.com?subject=Starter%20Pro%20quote%20request">
-                {copy.emailSupport}
-              </a>
-              {attemptId ? (
-                <>
-                  {tSite(" ")}
-                  {copy.includeReference} <code>{attemptId}</code>
-                </>
-              ) : null}
-              .
-            </p>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

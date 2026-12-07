@@ -9,7 +9,7 @@ import { CUSTOM_SOFTWARE_SERVICE } from "@/lib/products/project-services";
 import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { productStudio } from "@/lib/showcase/product-studio";
-import { RESOURCE_MENU_ITEMS, RESOURCE_NAV_ITEMS } from "@/lib/layout.shared";
+import { PYCOLORS_NAV_ITEMS, RESOURCE_NAV_ITEMS } from "@/lib/layout.shared";
 import sitemap from "@/app/sitemap";
 import fr from "@/messages/fr.json";
 
@@ -192,7 +192,7 @@ describe("custom project services", () => {
         "x-default": "https://pycolors.io/services",
       },
     });
-    for (const items of [RESOURCE_MENU_ITEMS, RESOURCE_NAV_ITEMS])
+    for (const items of [PYCOLORS_NAV_ITEMS, RESOURCE_NAV_ITEMS])
       expect(
         items.filter(
           (item) => item.label === "Services" && item.href === "/services",
