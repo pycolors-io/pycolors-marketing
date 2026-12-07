@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
 import { cn } from "@pycolors/ui";
+import { siteMarkTiles } from "@/lib/brand-identity";
 import styles from "./pycolors-mark.module.css";
 
 type PycolorsMarkProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
@@ -26,10 +27,17 @@ export function PycolorsMark({
       data-animated={animated || undefined}
       className={cn(styles.mark, className)}
     >
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <rect x="26" y="2" width="20" height="20" rx="10" data-accent="" />
-      <rect x="2" y="26" width="20" height="20" rx="5" />
-      <rect x="26" y="26" width="20" height="20" rx="5" />
+      {siteMarkTiles.map(({ x, y, radius, accent }) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width="20"
+          height="20"
+          rx={radius}
+          data-accent={accent ? "" : undefined}
+        />
+      ))}
     </svg>
   );
 }

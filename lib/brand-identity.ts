@@ -1,3 +1,11 @@
+/** Four-tile mark shared by the marketing site and its generated icons. */
+export const siteMarkTiles = [
+  { x: 2, y: 2, radius: 5, accent: false },
+  { x: 26, y: 2, radius: 10, accent: true },
+  { x: 2, y: 26, radius: 5, accent: false },
+  { x: 26, y: 26, radius: 5, accent: false },
+] as const;
+
 /** Canonical P icon and retained illustration wordmark geometry.
  * UI wordmarks use locally hosted Plus Jakarta Sans in components/logo.tsx.
  * Legacy illustration lettering retains optically weighted Geist outlines.
