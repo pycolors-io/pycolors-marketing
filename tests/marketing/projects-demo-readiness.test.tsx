@@ -199,11 +199,6 @@ it("generates a palette from the visitor's brand color", () => {
     { type: "pycolors-projects:theme", theme: "light", palette },
     origin,
   );
-  act(() => setSiteStyle("signature"));
-  expect(send).toHaveBeenLastCalledWith(
-    { type: "pycolors-projects:theme", theme: "light", palette },
-    origin,
-  );
 });
 
 it("shows a first-paint poster until the eager demo confirms readiness", () => {

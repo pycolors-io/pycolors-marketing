@@ -558,7 +558,6 @@ export default function UiPage() {
           </section>
 
           <section
-            data-signature-band
             id="ui-install"
             tabIndex={-1}
             aria-labelledby="ui-install-heading"

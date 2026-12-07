@@ -72,34 +72,19 @@ it("shares the saved mode between header and footer even with an older palette p
   expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
 });
 
-it("selects a site style from the keyboard independently of the reading mode", () => {
-  // Removed styles (Horizon, Azur) fall back to Monochrome.
-  document.documentElement.dataset.marketingStyle = "mono";
-  localStorage.setItem("pycolors:site-style:v1", "azur");
+it("falls back to Monochrome for a removed site style and offers no style choice", () => {
+  // Removed styles (Signature, Horizon, Azur) fall back to Monochrome.
+  document.documentElement.dataset.marketingStyle = "signature";
+  localStorage.setItem("pycolors:site-style:v1", "signature");
   localStorage.setItem("theme", "dark");
   page();
-  const trigger = screen.getByRole("button", { name: "Appearance" });
-  fireEvent.keyDown(trigger, { key: "ArrowDown" });
-  const styles = within(screen.getByRole("group", { name: "Site style" }));
-  expect(
-    styles.getAllByRole("menuitemradio").map((el) => el.textContent),
-  ).toEqual(["Monochrome", "Signature"]);
-  expect(
-    styles.getByRole("menuitemradio", { name: "Monochrome", checked: true }),
-  ).toBeVisible();
-  const signature = styles.getByRole("menuitemradio", { name: "Signature" });
-  signature.focus();
-  fireEvent.keyDown(signature, { key: "Enter" });
-  expect(signature).toHaveAttribute("aria-checked", "true");
-  expect(document.documentElement.dataset.siteStyle).toBe("signature");
-  expect(document.documentElement.dataset.marketingStyle).toBe("signature");
-  expect(localStorage.getItem("pycolors:site-style:v1")).toBe("signature");
-  // Signature keeps the saved reading preference while it shows light.
-  expect(localStorage.getItem("theme")).toBe("dark");
-  const mono = screen.getByRole("menuitemradio", { name: "Monochrome" });
-  mono.focus();
-  fireEvent.keyDown(mono, { key: "Enter" });
   expect(document.documentElement.dataset.siteStyle).toBe("mono");
+  expect(document.documentElement.dataset.marketingStyle).toBe("mono");
+  expect(document.documentElement).toHaveClass("dark");
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
+  });
+  expect(screen.queryByRole("group", { name: "Site style" })).toBeNull();
   expect(
     screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
   ).toBeVisible();
@@ -127,31 +112,4 @@ it("opens the Theme Builder workspace from the appearance menu with the keyboard
   fireEvent.keyDown(action, { key: "Enter" });
   expect(navigate).toHaveBeenCalledOnce();
   expect(screen.queryByRole("menu", { name: "Appearance" })).toBeNull();
-});
-
-it("keeps the reading preference while Signature is active and restores it on exit", () => {
-  localStorage.setItem("theme", "dark");
-  page();
-  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
-    key: "ArrowDown",
-  });
-  fireEvent.click(screen.getByRole("menuitemradio", { name: "Signature" }));
-  expect(
-    screen.getByRole("menuitemradio", { name: "Signature", checked: true }),
-  ).toBeVisible();
-  expect(document.documentElement).toHaveClass("light");
-  expect(screen.queryAllByRole("group", { name: "Color theme" })).toHaveLength(
-    0,
-  );
-  fireEvent.keyDown(window, { key: "d" });
-  expect(localStorage.getItem("theme")).toBe("dark");
-
-  fireEvent.click(screen.getByRole("menuitemradio", { name: "Monochrome" }));
-  expect(document.documentElement).toHaveClass("dark");
-  expect(
-    screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
-  ).toBeVisible();
-  expect(
-    screen.getByRole("button", { name: "Dark theme", pressed: true }),
-  ).toBeVisible();
 });

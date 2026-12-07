@@ -15,17 +15,6 @@
   } catch {
     // Keep the server-rendered style and follow the system color mode.
   }
-  if (
-    root.dataset.siteStyle === "signature" &&
-    !(
-      settings?.standalonePreviewPath &&
-      new RegExp(settings.standalonePreviewPath).test(
-        globalThis.location.pathname,
-      )
-    )
-  ) {
-    theme = "light";
-  }
   const resolved =
     theme === "light" || theme === "dark"
       ? theme

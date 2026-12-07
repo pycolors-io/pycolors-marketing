@@ -360,7 +360,6 @@ export default function AboutPage() {
               <MarketingSectionShell
                 data-mono-band
                 id="about-principles"
-                data-signature-band
                 tabIndex={-1}
                 width="full"
                 aria-labelledby="about-core-principles"

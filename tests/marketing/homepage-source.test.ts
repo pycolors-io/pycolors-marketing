@@ -41,7 +41,6 @@ const approved = new Set([
   "components/brand/pycolors-mark.module.css",
   "components/marketing/home-mosaic.tsx",
   "components/marketing/home-mosaic.module.css",
-  "components/marketing/graphite-title.tsx",
   "components/marketing/tones.ts",
   "components/pricing/buy-starter-pro-button.tsx",
   "components/pricing/checkout-failure-notice.tsx",

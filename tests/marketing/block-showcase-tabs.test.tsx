@@ -118,7 +118,7 @@ describe("Block showcase", () => {
   ])(
     "opens a standalone preview with the validated palette $selected",
     async ({ palette, brand, selected }) => {
-      setSiteStyle("signature");
+      setSiteStyle("mono");
       const { container } = render(
         await BlockPreviewPage({
           params: Promise.resolve({
@@ -139,7 +139,7 @@ describe("Block showcase", () => {
         "data-product-palette",
         selected === "brand" ? "#e11d48" : selected,
       );
-      expect(localStorage.getItem(SITE_STYLE_STORAGE_KEY)).toBe("signature");
+      expect(localStorage.getItem(SITE_STYLE_STORAGE_KEY)).toBe("mono");
     },
   );
 

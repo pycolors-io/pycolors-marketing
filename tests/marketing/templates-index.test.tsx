@@ -49,7 +49,7 @@ afterEach(() => {
 afterAll(() => vi.unstubAllEnvs());
 
 describe("Templates discovery page", () => {
-  it("preserves its canonical route, skip target and one available product", () => {
+  it("preserves its canonical route, skip target, the available product and the template in preparation", () => {
     render(<TemplatesPage />);
     expect(metadata.alternates?.canonical).toBe("/templates");
     expect(metadata.openGraph?.url).toBe("/templates");
@@ -59,13 +59,46 @@ describe("Templates discovery page", () => {
     );
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
-    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getAllByRole("article")).toHaveLength(2);
     expect(
       screen.getByRole("article", { name: "NA-AI Landing" }),
     ).toBeVisible();
-    expect(screen.getByText("1 template available")).toBeVisible();
+    expect(
+      screen.getByText("1 template available · 1 in preparation"),
+    ).toBeVisible();
     expect(screen.queryByText(/Coming soon/)).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("presents Kitebase as a free template in preparation without a purchase or download", () => {
+    render(<TemplatesPage />);
+    const card = within(screen.getByRole("article", { name: "Kitebase" }));
+    expect(
+      card.getByText("Free Next.js template · In preparation"),
+    ).toBeVisible();
+    expect(card.queryByRole("button")).toBeNull();
+    expect(
+      card.getByRole("link", { name: "Follow the roadmap" }),
+    ).toHaveAttribute("href", "/roadmap");
+    const picker = within(
+      card.getByRole("group", { name: "Kitebase preview" }),
+    );
+    for (const mode of ["light", "dark"]) {
+      const image = card.getByRole("img", {
+        name: `Kitebase homepage in ${mode} mode`,
+      });
+      const control = picker.getByRole("radio", {
+        name: new RegExp(mode, "i"),
+      });
+      expect(image.closest("figure")).toHaveAttribute(
+        "id",
+        control.getAttribute("aria-controls"),
+      );
+      const src = new URL(image.getAttribute("src")!, "http://localhost");
+      const path = src.searchParams.get("url") ?? src.pathname;
+      expect(path).toBe(`/templates/kitebase/landing-${mode}.webp`);
+      expect(existsSync(resolve("public", path.slice(1)))).toBe(true);
+    }
   });
 
   it("keeps catalog pricing, delivery scope and frontend limitations beside the offer", () => {

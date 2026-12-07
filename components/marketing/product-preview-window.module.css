@@ -22,11 +22,3 @@
   border: 0;
   border-radius: 0;
 }
-
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"]) .frame[data-product-device] {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-}

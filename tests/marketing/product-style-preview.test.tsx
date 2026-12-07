@@ -53,7 +53,7 @@ function SiteStyleProbe() {
         setSiteStyle(event.target.value as Parameters<typeof setSiteStyle>[0])
       }
     >
-      {["mono", "signature"].map((value) => (
+      {["mono"].map((value) => (
         <option key={value} value={value}>
           {value}
         </option>
@@ -163,7 +163,7 @@ describe("product preview palettes", () => {
 });
 
 describe("site style preference", () => {
-  it("restores the saved style and follows same-origin storage changes independently of theme", () => {
+  it("falls back from a removed saved style and follows same-origin storage changes independently of theme", () => {
     localStorage.setItem(SITE_STYLE_STORAGE_KEY, "signature");
     localStorage.setItem("theme", "dark");
     render(
@@ -172,8 +172,9 @@ describe("site style preference", () => {
       </SiteAppearanceProvider>,
     );
     const control = screen.getByRole("combobox");
-    expect(control).toHaveValue("signature");
-    expect(document.documentElement.dataset.marketingStyle).toBe("signature");
+    // Signature was removed; its saved preference falls back to Monochrome.
+    expect(control).toHaveValue("mono");
+    expect(document.documentElement.dataset.marketingStyle).toBe("mono");
     act(() => {
       localStorage.setItem(SITE_STYLE_STORAGE_KEY, "mono");
       window.dispatchEvent(

@@ -184,52 +184,6 @@
   }
 }
 @media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"]) .stage {
-    /* A low horizon grounds the hardware. The tint follows the actual product. */
-    background:
-      radial-gradient(ellipse at 68% 24%, #fff9, transparent 62%),
-      linear-gradient(
-        168deg,
-        color-mix(in srgb, var(--showcase-color) 8%, #eeeeef),
-        color-mix(in srgb, var(--showcase-color) 15%, #d2d3d5)
-      );
-
-    & .browser,
-    & .phone {
-      overflow: visible;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    & .browserBar,
-    & [data-device="rear-phone"] {
-      display: none;
-    }
-
-    & .browser {
-      top: 50%;
-      left: 2%;
-      width: 79%;
-      transform: translateY(-50%);
-    }
-
-    &:not([data-saas-showcase="mobile"]) .phone {
-      right: 3%;
-      bottom: 8%;
-      width: 20%;
-    }
-  }
-
-  @container (max-width: 28rem) {
-    :global(html[data-marketing-style="signature"])
-      .stage:not([data-saas-showcase="mobile"])
-      .scene {
-      aspect-ratio: 1.48;
-    }
-  }
-
   :global(html[data-marketing-style="mono"]) .stage {
     --shadow: 0 1.1cqw 2.4cqw -1cqw rgb(0 0 0 / 30%);
     border: 1px solid var(--mono-line);

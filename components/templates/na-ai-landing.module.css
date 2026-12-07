@@ -399,11 +399,6 @@
   stroke-width: 1.5;
 }
 @media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .section[data-signature-band]
-    .windowAddress {
-    opacity: 1;
-  }
   :global(html[data-marketing-style="mono"]) .page {
     & .previewChrome {
       border-color: var(--mono-line);

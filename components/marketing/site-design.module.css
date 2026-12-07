@@ -86,8 +86,8 @@
   scroll-margin-top: 5rem;
 }
 
-/* Studio shares the product pages and their previews with Signature. Its
-   palette lives on the marketing frame, outside Docs and embedded apps. */
+/* The Studio palette lives on the marketing frame, outside Docs and
+   embedded apps. */
 @media screen and (forced-colors: none) {
   :global(html[data-marketing-style="studio"]) .frame[data-marketing-design] {
     --studio-canvas: #fafafa;

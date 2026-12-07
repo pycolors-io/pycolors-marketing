@@ -5,24 +5,6 @@
   --catalogue-border: var(--border-subtle);
 }
 
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .uiPage
-    [data-signature-band] {
-    --catalogue-paper: var(--background);
-    --catalogue-ink: var(--foreground);
-    --catalogue-muted: var(--muted-foreground);
-    --catalogue-border: var(--border-subtle);
-  }
-  :global(html[data-marketing-style="signature"])
-    .uiPage
-    [data-signature-band]
-    .uiCodeFigure
-    > div:first-child {
-    color: var(--muted-foreground);
-  }
-}
-
 .heroFrame {
   padding: clamp(1.5rem, 4vw, 3.5rem);
   border-radius: var(--marketing-panel-radius, 2rem);
@@ -309,25 +291,6 @@
 }
 
 @media screen {
-  :global(html[data-marketing-style="signature"]) .uiHeroWorkbench {
-    grid-template-columns: minmax(0, 1fr);
-    & > :global([data-graphite-panel]) {
-      width: min(100%, 66rem);
-      margin-inline: auto;
-    }
-    & .uiIntroduction {
-      text-align: center;
-    }
-    & :is(.uiPackageMeta, .uiHeroActions) {
-      justify-content: center;
-    }
-    & .uiHero > div {
-      text-align: center;
-    }
-    & .uiHero p {
-      margin-inline: auto;
-    }
-  }
   :global(html[data-marketing-style="mono"]) .uiHeroWorkbench {
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.25rem, 3vw, 2.5rem);

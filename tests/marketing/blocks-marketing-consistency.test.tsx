@@ -16,7 +16,6 @@ import { catalogEntries, catalogGroups } from "../../lib/blocks/discovery";
 import BlockCategoryPage from "../../app/[locale]/(site)/blocks/[category]/page";
 import type { BlockSource } from "../../lib/blocks/source";
 import { BlockCatalogExample } from "@/components/marketing/blocks/block-catalog-example";
-import { setSiteStyle } from "@/lib/use-site-style";
 
 vi.mock("@/lib/blocks/source.server", () => ({
   readBlockSource: () => ({
@@ -86,29 +85,26 @@ function expectLinkButton(link: HTMLElement, primary: boolean) {
 }
 
 describe("Blocks Marketing consistency", () => {
-  it("keeps a secondary example mounted and its draft visible across catalogue layouts", async () => {
-    render(
+  it("keeps a secondary example mounted and its draft after it is collapsed", async () => {
+    const { container } = render(
       <BlockCatalogExample lead={false} title="Form">
         <input aria-label="Example draft" />
       </BlockCatalogExample>,
     );
-    try {
-      expect(screen.queryByRole("textbox")).toBeNull();
-      act(() => setSiteStyle("signature"));
-      const input = screen.getByRole("textbox", { name: "Example draft" });
-      act(() => input.focus());
-      fireEvent.change(input, { target: { value: "Work in progress" } });
-      for (const style of ["mono", "signature"] as const) {
-        act(() => setSiteStyle(style));
-        expect(screen.getByRole("textbox", { name: "Example draft" })).toBe(
-          input,
-        );
-        expect(input).toHaveValue("Work in progress");
-        expect(input.closest("details")!.open).toBe(true);
-      }
-    } finally {
-      act(() => setSiteStyle("mono"));
-    }
+    const details = container.querySelector("details")!;
+    const toggle = (open: boolean) =>
+      act(() => {
+        details.open = open;
+        fireEvent(details, new Event("toggle"));
+      });
+    expect(screen.queryByRole("textbox")).toBeNull();
+    toggle(true);
+    const input = screen.getByRole("textbox", { name: "Example draft" });
+    fireEvent.change(input, { target: { value: "Work in progress" } });
+    toggle(false);
+    toggle(true);
+    expect(screen.getByRole("textbox", { name: "Example draft" })).toBe(input);
+    expect(input).toHaveValue("Work in progress");
   });
 
   it("places the catalogue immediately after an introduction with working paths to the table and integration guide", async () => {

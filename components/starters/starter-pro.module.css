@@ -5967,12 +5967,6 @@
   }
 }
 @media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .previewSection[data-signature-band] {
-    --starter-pro-ink: var(--foreground);
-    --starter-pro-copy: var(--muted-foreground);
-    --starter-pro-soft: var(--surface-muted);
-  }
   :global(html[data-marketing-style="mono"]) .productPage .previewSection {
     --starter-pro-soft: var(--mono-panel);
     --primary: var(--mono-ink);

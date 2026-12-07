@@ -484,7 +484,6 @@ function StarterProPreviews() {
   return (
     <MarketingSectionShell
       data-mono-band
-      data-signature-band
       id="product-preview"
       width="full"
       className={`${styles.mediaSection} ${styles.previewSection} scroll-mt-24`}

@@ -34,7 +34,7 @@ import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import styles from "@/components/marketing/home.module.css";
 import frame from "@/components/marketing/framed-page.module.css";
 import framed from "./home-framed.module.css";
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/seo/website";
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo/website";
 import {
   getProductPreviewAddress,
   MOBILE_WELCOME_CAPTURE,
@@ -42,7 +42,6 @@ import {
   WEB_PROJECT_CAPTURE,
 } from "@/lib/products/product-preview-media";
 import { HomeAnnouncement } from "@/components/marketing/home-announcement";
-import { GraphiteTitle } from "@/components/marketing/graphite-title";
 
 const metadata: Metadata = {
   title: {
@@ -410,18 +409,8 @@ export default function HomePage() {
             <section aria-labelledby="home-hero-title" className={framed.hero}>
               <div className={framed.heroCopy}>
                 <h1 id="home-hero-title" className={framed.heroTitle}>
-                  <span
-                    className={framed.titleSignature}
-                    data-home-heading="signature"
-                  >
-                    <GraphiteTitle phrase={tSite("SaaS")}>
-                      {tSite(SITE_TAGLINE)}
-                    </GraphiteTitle>
-                  </span>
-                  <span className={framed.titleMono} data-home-heading="mono">
-                    {tSite("Build your next SaaS,")}{" "}
-                    <span>{tSite("one screen at a time.")}</span>
-                  </span>
+                  {tSite("Build your next SaaS,")}{" "}
+                  <span>{tSite("one screen at a time.")}</span>
                 </h1>
                 <div className={framed.pills}>
                   <MarketingLinkButton>

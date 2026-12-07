@@ -2,7 +2,6 @@
 
 import { ChevronDown } from "lucide-react";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { useSiteStyle } from "@/lib/use-site-style";
 import styles from "./discovery.module.css";
 
 const query = "(max-width: 40rem)";
@@ -23,9 +22,7 @@ export function BlockCategoryIndex({
   label: string;
   children: ReactNode;
 }) {
-  const siteStyle = useSiteStyle();
-  const narrow = useSyncExternalStore(subscribe, isNarrow, onServer);
-  const compact = siteStyle === "mono" && narrow;
+  const compact = useSyncExternalStore(subscribe, isNarrow, onServer);
   const [opened, setOpened] = useState(false);
 
   return (

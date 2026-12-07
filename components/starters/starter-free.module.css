@@ -8,17 +8,6 @@
   background: var(--background);
 }
 
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .page
-    [data-signature-band]::before,
-  :global(html[data-marketing-style="signature"])
-    .page
-    [data-signature-band]::after {
-    content: none;
-  }
-}
-
 .heroLayout {
   display: grid;
   align-items: center;

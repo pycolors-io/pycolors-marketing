@@ -52,7 +52,6 @@ export function StarterTechnologyStack({
   return (
     <MarketingSectionShell
       data-mono-band
-      data-signature-band
       id="technology"
       width="full"
       aria-labelledby="technology-title"

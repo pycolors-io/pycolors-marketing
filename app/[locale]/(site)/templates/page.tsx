@@ -76,6 +76,28 @@ const previews = [
   },
 ] as const;
 
+const kitebase = {
+  name: "Kitebase",
+  previews: [
+    {
+      mode: "dark",
+      label: "Dark",
+      src: "/templates/kitebase/landing-dark.webp",
+    },
+    {
+      mode: "light",
+      label: "Light",
+      src: "/templates/kitebase/landing-light.webp",
+    },
+  ],
+  highlights: [
+    "Landing, pricing and changelog pages",
+    "Signature graphite style in light and dark mode",
+    "Code samples, dashboard and pricing toggle built with PyColors UI",
+    "Free source under the MIT license",
+  ],
+} as const;
+
 const highlights = [
   "Hero, features, pricing and FAQ sections",
   "Responsive layouts with dark and light mode",
@@ -180,7 +202,7 @@ export default function TemplatesPage() {
               id="template-count"
               className={cn(frame.cellLabel, framed.count)}
             >
-              {tSite("1 template available")}
+              {tSite("1 template available · 1 in preparation")}
             </p>
             <article
               aria-labelledby="na-ai-template-title"
@@ -300,6 +322,89 @@ export default function TemplatesPage() {
                   )}
                 </p>
               </details>
+            </article>
+            <article
+              aria-labelledby="kitebase-template-title"
+              className={framed.console}
+            >
+              <div className={framed.productCopy}>
+                <p className={frame.cellLabel}>
+                  {tSite("Free Next.js template · In preparation")}
+                </p>
+                <h2 id="kitebase-template-title">{tSite(kitebase.name)}</h2>
+                <p className={frame.cellText}>
+                  {tSite(
+                    "A landing page for developer tools and API platforms, with pricing and changelog pages.",
+                  )}
+                </p>
+                <ul
+                  aria-label={tSite("Kitebase includes")}
+                  className={framed.checklist}
+                >
+                  {kitebase.highlights.map((highlight) => (
+                    <MarketingCheckItem key={highlight}>
+                      {tSite(highlight)}
+                    </MarketingCheckItem>
+                  ))}
+                </ul>
+              </div>
+              <div className={framed.showroom}>
+                <div className={framed.showroomBar}>
+                  <CatalogPreviewPicker
+                    name="kitebase-preview"
+                    label={tSite("Kitebase preview")}
+                    choices={kitebase.previews.map(({ mode, label }) => ({
+                      value: mode,
+                      label: tSite(label),
+                    }))}
+                    defaultValue="light"
+                  />
+                </div>
+                <div className={cn(framed.previews, framed.previewsSingle)}>
+                  {kitebase.previews.map((preview) => (
+                    <figure
+                      key={preview.mode}
+                      id={`kitebase-preview-${preview.mode}`}
+                      data-preview-mode={preview.mode}
+                      className={framed.preview}
+                    >
+                      <Image
+                        src={preview.src}
+                        alt={tSite("Kitebase homepage in {value0} mode", {
+                          value0: tSite(preview.mode),
+                        })}
+                        width={1440}
+                        height={960}
+                        sizes="auto, (min-width: 1280px) 620px, (min-width: 1024px) 46vw, (min-width: 640px) 56vw, 90vw"
+                      />
+                      <figcaption>
+                        {preview.mode === "dark" ? (
+                          <Moon aria-hidden="true" />
+                        ) : (
+                          <Sun aria-hidden="true" />
+                        )}
+                        {tSite(preview.label)}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+              <div className={framed.purchaseRow}>
+                <div className={framed.price}>
+                  <strong>{tSite("Free")}</strong>
+                  <span>{tSite("MIT license")}</span>
+                </div>
+                <p>
+                  {tSite(
+                    "The source and live demo will be published when the template is released.",
+                  )}
+                </p>
+                <div className={framed.purchaseActions}>
+                  <Link href="/roadmap" className={frame.textLink}>
+                    {tSite("Follow the roadmap")}
+                  </Link>
+                </div>
+              </div>
             </article>
           </section>
 

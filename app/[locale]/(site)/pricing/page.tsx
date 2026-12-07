@@ -690,7 +690,6 @@ export default function PricingPage() {
           </MarketingSectionShell>
 
           <MarketingSectionShell
-            data-signature-band
             data-mono-band
             id="pricing-preview"
             tabIndex={-1}

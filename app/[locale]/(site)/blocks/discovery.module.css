@@ -706,32 +706,6 @@
     > section {
     scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
   }
-
-  :global(html[data-marketing-style="signature"]) .catalogLayout {
-    max-width: 70rem;
-    margin-inline: auto;
-
-    & .catalogHeading {
-      display: grid;
-      justify-items: center;
-      text-align: center;
-    }
-    & .catalogHeading :is(h2, p) {
-      margin-inline: auto;
-    }
-    & .access,
-    & .categoryIndex {
-      display: flex;
-      width: fit-content;
-      margin-inline: auto;
-    }
-    & .categoryIndex nav {
-      justify-content: center;
-    }
-    & .proGrid {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    }
-  }
 }
 
 @media screen and (forced-colors: none) {

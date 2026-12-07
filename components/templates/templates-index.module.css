@@ -600,29 +600,6 @@
       }
     }
   }
-
-  :global(html[data-marketing-style="signature"]) .collection {
-    max-width: 68rem;
-    margin-inline: auto;
-
-    & .productRow {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    & .productCopy {
-      padding-block: clamp(2rem, 4vw, 4rem);
-      text-align: center;
-    }
-    & .description {
-      margin-inline: auto;
-    }
-    & .actions {
-      justify-content: center;
-    }
-    & .previews {
-      border-inline: 0;
-      border-block-start: 1px solid var(--border-subtle);
-    }
-  }
 }
 
 @media (forced-colors: active) {

@@ -99,10 +99,7 @@ export function BlockStandalonePreview({
         </header>
         <ProductStylePreview initialPalette={initialPalette}>
           <ProductStyleSurface className="flex flex-1 flex-col">
-            <div
-              className="flex flex-wrap border-b border-border-subtle px-4 py-1.5 sm:px-6"
-              data-product-style-contrast
-            >
+            <div className="flex flex-wrap border-b border-border-subtle px-4 py-1.5 sm:px-6">
               <ProductStyleControls />
             </div>
             <div className="flex flex-1 items-start justify-center overflow-auto bg-surface-muted/20 p-3 sm:p-6 lg:p-8">

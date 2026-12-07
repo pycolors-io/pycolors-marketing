@@ -490,7 +490,7 @@ export function SiteHeader({
                   <Button
                     asChild
                     size="default"
-                    className="site-primary-action rounded-md font-medium"
+                    className="site-primary-action rounded-full font-medium"
                   >
                     <Link href="/demo">{tSite("Explore the demos")}</Link>
                   </Button>
@@ -592,7 +592,7 @@ export function SiteHeader({
         <div className="shrink-0 border-t border-border-subtle px-4 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
           <Button
             asChild
-            className="site-primary-action h-auto w-full whitespace-normal rounded-md text-center"
+            className="site-primary-action h-auto w-full whitespace-normal rounded-full text-center"
           >
             <Link
               href="/demo"

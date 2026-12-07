@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_SITE_STYLE } from "@/lib/marketing-styles";
-import { standalonePreviewPattern } from "@/lib/blocks/catalog";
 import {
   PRODUCT_STYLE_NAMES,
   SITE_STYLE_STORAGE_KEY,
@@ -24,7 +23,6 @@ function bootstrap(
     marketingStyle = "",
     siteStyle = "",
     scriptSettings = true,
-    pathname = "/",
   } = {},
 ) {
   const values = new Map([
@@ -60,13 +58,11 @@ function bootstrap(
             dataset: {
               storageKey: SITE_STYLE_STORAGE_KEY,
               styles: Object.keys(PRODUCT_STYLE_NAMES).join(" "),
-              standalonePreviewPath: standalonePreviewPattern,
             },
           }
         : null,
     },
     matchMedia: () => ({ matches: systemDark }),
-    location: { pathname },
     localStorage: { getItem },
   });
   return { root, classes, getItem };
@@ -106,27 +102,18 @@ describe("appearance before hydration", () => {
       const { root, classes } = bootstrap("dark", false, { siteStyle });
       expect(root.dataset.siteStyle).toBe(siteStyle);
       expect(root.dataset.marketingStyle).toBe(siteStyle);
-      expect(classes).toContain(siteStyle === "signature" ? "light" : "dark");
+      expect(classes).toContain("dark");
     },
   );
-  it.each([
-    ["/fr/docs/ui", "light"],
-    ["/fr/url-inconnue", "light"],
-    ["/blocks", "light"],
-    ["/fr/blocks/account/unknown/preview", "light"],
-    ["/fr/blocks/account/onboarding-checklist/preview", "dark"],
-    ["/blocks/account/onboarding-checklist/preview/", "dark"],
-  ] as const)(
-    "resolves Signature on %s with a dark system",
-    (pathname, expected) => {
-      const { root, classes } = bootstrap("system", true, {
-        siteStyle: "signature",
-        pathname,
-      });
-      expect(root.style.colorScheme).toBe(expected);
-      expect(classes).toEqual(new Set(["font-geist", expected]));
-    },
-  );
+  it("falls back to Monochrome and the saved mode for a removed Signature preference", () => {
+    const { root, classes } = bootstrap("system", true, {
+      siteStyle: "signature",
+    });
+    expect(root.dataset.siteStyle).toBe("mono");
+    expect(root.dataset.marketingStyle).toBe("mono");
+    expect(root.style.colorScheme).toBe("dark");
+    expect(classes).toEqual(new Set(["font-geist", "dark"]));
+  });
   it.each([
     { siteStyle: "unknown" },
     { siteStyle: "azur", storageBlocked: true },

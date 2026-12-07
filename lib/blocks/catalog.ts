@@ -193,9 +193,3 @@ export const BLOCKS_CATALOG = [
 ] as const;
 
 export type BlockCatalogEntry = (typeof BLOCKS_CATALOG)[number];
-
-// Only an actual standalone demo owns its appearance. Unknown slugs render
-// the marketing 404, whose header and footer follow the selected site edition.
-export const standalonePreviewPattern = `^/(?:(?:en|fr)/)?blocks/(?:${BLOCKS_CATALOG.map(
-  ({ id }) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-).join("|")})/preview/?$`;

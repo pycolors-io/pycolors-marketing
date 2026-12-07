@@ -133,7 +133,7 @@ it("keeps four desktop entries and moves catalogue shortcuts into Products", () 
   const nav = screen.getByRole("navigation", { name: "Primary" });
   const products = trigger();
   try {
-    for (const style of ["mono", "signature"] as const) {
+    for (const style of ["mono"] as const) {
       act(() => setSiteStyle(style));
       expect(
         within(nav).queryByRole("group", { name: "Products" }),

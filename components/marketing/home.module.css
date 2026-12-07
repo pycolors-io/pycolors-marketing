@@ -382,8 +382,8 @@
   text-wrap: pretty;
 }
 
-/* Signature keeps its centered introduction. Studio exposes the package tools
-   alongside the same genuine dashboard capture and localized heading. */
+/* Studio exposes the package tools alongside the same genuine dashboard
+   capture and localized heading. */
 .heroMeta {
   display: contents;
 }
@@ -429,7 +429,6 @@
     & .heroAtmosphere::before,
     & .heroAtmosphere::after,
     & .heroVisual::before,
-    & .signatureTitle,
     & .heroProofContainer,
     & .heroBadges,
     & .heroActions,
@@ -1847,20 +1846,6 @@
   background: var(--background);
   box-shadow: none;
 }
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .connectedChapter[data-signature-band] {
-    --home-card-surface: var(--card);
-    --home-card-border: var(--border);
-  }
-
-  :global(html[data-marketing-style="signature"])
-    .themeChapter[data-signature-band]
-    .themeTeaser {
-    border: 0;
-    border-radius: 0;
-  }
-}
 @media (forced-colors: active) {
   .themeChapter .themeTeaser {
     box-shadow: none;
@@ -1960,14 +1945,6 @@
 .connectedVisual > .productCapture {
   height: clamp(13rem, 28vw, 21rem);
   padding-block: clamp(0.75rem, 2vw, 1.5rem);
-}
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .connectedVisual
-    > .productCapture {
-    height: clamp(15rem, 30vw, 23rem);
-    padding-block: 0.5rem;
-  }
 }
 .connectedVisual figcaption {
   padding-block: 0.55rem;
@@ -2361,11 +2338,6 @@
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .productJourneyTrack[data-scroll-linked="true"] .startingPoint {
     transition: opacity 240ms ease;
-  }
-  :global(:where(html[data-marketing-style="signature"]))
-    .productJourneyTrack[data-scroll-linked="true"]
-    .startingPoint[data-home-active="false"] {
-    opacity: 0.88;
   }
   .productJourneyTrack[data-scroll-linked="true"] .productVisual {
     transform: translateY(0.625rem) scale(0.95);
@@ -2798,71 +2770,7 @@
   }
 }
 
-/* Signature gives the original coloured hero the hierarchy of a magazine cover. */
 @media screen {
-  :global(html[data-marketing-style="signature"]) .page {
-    & .heroGrid {
-      gap: clamp(2.5rem, 6vw, 5rem);
-    }
-    & .heroMeta {
-      width: min(100%, 56rem);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(0.5rem, 2vw, 2rem);
-    }
-    & .heroMeta::before,
-    & .heroMeta::after {
-      content: "";
-      flex: 1;
-      min-width: 1rem;
-      border-top: 1px solid currentColor;
-      opacity: 0.32;
-    }
-    & .heroContent h1,
-    & .productJourney .sectionHeader h2,
-    & .productJourney .productHeading h3 {
-      font-family: Georgia, ui-serif, serif;
-      font-weight: 500;
-      letter-spacing: -0.055em;
-    }
-    & .heroContent h1 {
-      max-width: 15ch;
-      font-size: clamp(3.35rem, 7.3vw, 7.75rem);
-      line-height: 0.99;
-      text-wrap: balance;
-    }
-    & .heroIntroduction {
-      gap: clamp(1.75rem, 4vw, 3.75rem);
-    }
-    & .heroPreview {
-      width: min(100%, 64rem);
-      margin: 0 auto;
-    }
-    & .productJourney {
-      --journey-card-width: min(calc(100vw - 3rem), 43rem);
-    }
-    & .productJourney .startingPoint:nth-child(n) {
-      padding: clamp(1.5rem, 2.4vw, 2.25rem);
-      gap: 0.8rem;
-      text-align: center;
-      align-items: center;
-    }
-    & .productJourney .productVisual {
-      align-self: stretch;
-      margin: 0 0 0.5rem;
-      height: clamp(11rem, 23vw, 17rem);
-    }
-    & .productJourney .productHeading h3 {
-      max-width: 20ch;
-      font-size: clamp(2rem, 3vw, 3rem);
-    }
-    & .productJourney .productLink {
-      align-self: center;
-    }
-  }
-
   /* Studio presents the product name first, with a compact sample and spec. */
   :global(html[data-marketing-style="studio"]) .page .productJourney {
     --journey-card-width: min(calc(100vw - 2.5rem), 34rem);
@@ -2935,7 +2843,6 @@
     & > [aria-hidden="true"],
     & .heroVisual,
     & .packageIcon,
-    & .signatureTitle,
     & .heroProofContainer,
     & .heroBadges,
     & .heroActions,

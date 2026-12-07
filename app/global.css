@@ -5,8 +5,6 @@
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
 @import "./appearance-fonts.css";
-@import "./graphite-grid.css";
-@import "./graphite-overlap.css";
 @import "../components/marketing/product-style-tokens.css";
 
 /* ==========================================================================
@@ -102,25 +100,6 @@
   --marketing-card-radius: 0.1875rem;
   --marketing-panel-radius: 0.25rem;
   --marketing-hero-figure-radius: 0.1875rem;
-}
-
-@media screen and (forced-colors: none) {
-  :root[data-site-style="signature"],
-  [data-style-swatch="signature"] {
-    --site-accent-light: #68378c;
-    --site-accent-dark: #d3afe9;
-  }
-
-  :root[data-site-palette][data-site-style="signature"] {
-    --primary: var(--site-accent-light);
-    --primary-foreground: #fff;
-    --ring: var(--primary);
-  }
-
-  :root.dark[data-site-palette][data-site-style="signature"] {
-    --primary: var(--site-accent-dark);
-    --primary-foreground: #15151c;
-  }
 }
 
 @media (min-width: 64rem) {
@@ -304,29 +283,6 @@
 
 :root[data-site-palette="graphite"] {
   @apply graphite-surface-roles;
-}
-
-@media screen and (forced-colors: none) {
-  html[data-marketing-style="signature"]
-    [data-marketing-design]
-    [data-signature-band] {
-    @apply graphite-dark-palette graphite-surface-roles;
-    --primary: var(--site-accent-dark);
-    --primary-foreground: #15151c;
-    --ring: var(--primary);
-    --brand-primary: var(--primary);
-    --graphite-action-hover: #e4c9f3;
-    --marketing-action-fill: var(--primary);
-    --marketing-action-ink: var(--primary-foreground);
-    --marketing-action-hover: var(--graphite-action-hover);
-    --marketing-canvas: var(--card);
-    --marketing-control-border: var(--input);
-    color: var(--foreground);
-    background: var(--background);
-    border-radius: 0;
-    /* Extend only the paint. Content, focus rings and anchors stay in the page grid. */
-    border-image: linear-gradient(var(--background) 0 0) 0 fill / 0 / 0 100vw;
-  }
 }
 
 /* Keep one flat highlight per line when an accented phrase wraps. */

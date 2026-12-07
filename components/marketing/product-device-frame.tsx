@@ -4,7 +4,7 @@ import styles from "./product-device-frame.module.css";
 
 type DeviceFrameProps = Readonly<{
   device: "laptop" | "browser" | "phone";
-  /** Show the Safari window even outside the Signature composition. */
+  /** Show the capture inside a Safari window. */
   appearance?: "safari";
   children: ReactNode;
   className?: string;

@@ -13,7 +13,7 @@
 .capture img {
   object-fit: contain;
 }
-/* The existing grid and fill images own the layout outside the Signature edition. */
+/* The existing grid and fill images own the layout. */
 .capture [data-product-device]:where(:not([data-browser-appearance="safari"])),
 .capture
   :where([data-product-device]:not([data-browser-appearance="safari"]))
@@ -59,49 +59,4 @@
   height: auto;
   border: 0;
   border-radius: 0;
-}
-
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"]) .capture {
-    /* Each offer has a reserved aspect ratio or an explicit height on the home page.
-       Fit the hardware into that space by both width and height. */
-    container-type: size;
-    padding: clamp(0.5rem, 1vw, 1rem);
-
-    & [data-product-device],
-    & [data-device-body] {
-      display: flex;
-    }
-
-    & [data-device-screen] {
-      display: block;
-    }
-
-    & [data-product-device="browser"] {
-      --capture-ratio: 1.44;
-      --device-screen-ratio: var(--capture-ratio);
-      width: min(100%, calc(92cqh * var(--capture-ratio)));
-    }
-
-    &[data-offer-capture="na-ai-landing"] [data-product-device="browser"] {
-      --capture-ratio: 1.5;
-    }
-
-    &[data-offer-capture="starter-free"] [data-product-device="browser"] {
-      --capture-ratio: 1.6;
-    }
-
-    & [data-product-device="phone"] {
-      width: min(100%, 46cqh);
-    }
-
-    & [data-product-device] img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: none;
-      border: 0;
-      border-radius: 0;
-    }
-  }
 }

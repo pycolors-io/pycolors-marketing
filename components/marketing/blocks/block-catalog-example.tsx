@@ -3,7 +3,6 @@
 import { ChevronDown, PanelsTopLeft } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useCopy } from "@/lib/i18n/use-copy";
-import { useSiteStyle } from "@/lib/use-site-style";
 import styles from "./block-showcase.module.css";
 
 type BlockLinks = Readonly<{ preview: string; source: string }>;
@@ -32,28 +31,21 @@ export function BlockCatalogExample({
   children: ReactNode;
 }) {
   const t = useCopy();
-  const compact = useSiteStyle() === "mono";
   const [disclosure, setDisclosure] = useState<"unvisited" | "closed" | "open">(
     "unvisited",
   );
 
   if (lead) return children;
-  // Keep the live instance after its first expanded presentation.
-  if (!compact && disclosure === "unvisited") setDisclosure("closed");
 
   return (
     <details
-      className={compact ? styles.catalogExample : "contents"}
-      open={!compact || disclosure === "open"}
-      onFocusCapture={() => {
-        if (!compact) setDisclosure("open");
-      }}
-      onToggle={(event) => {
-        if (compact)
-          setDisclosure(event.currentTarget.open ? "open" : "closed");
-      }}
+      className={styles.catalogExample}
+      open={disclosure === "open"}
+      onToggle={(event) =>
+        setDisclosure(event.currentTarget.open ? "open" : "closed")
+      }
     >
-      <summary hidden={!compact}>
+      <summary>
         <PanelsTopLeft aria-hidden="true" />
         {t("Preview + source")}
         <span className="sr-only"> — {title}</span>

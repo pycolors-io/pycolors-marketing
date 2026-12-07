@@ -439,7 +439,6 @@ export default function GuidesPage() {
         <MarketingSectionShell
           data-mono-band
           id="starter-pro-docs"
-          data-signature-band
           width="full"
           className={styles.nextChapter}
           aria-labelledby="guides-source-docs-title"

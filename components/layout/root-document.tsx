@@ -4,7 +4,6 @@ import clientKeys from "@/messages/client-keys.json";
 import fr from "@/messages/fr.json";
 import { docsUI } from "@/lib/i18n/docs";
 import { DEFAULT_SITE_STYLE } from "@/lib/marketing-styles";
-import { standalonePreviewPattern } from "@/lib/blocks/catalog";
 import {
   PRODUCT_STYLE_NAMES,
   SITE_STYLE_STORAGE_KEY,
@@ -125,7 +124,6 @@ export function RootDocument({
           src="/site-appearance.js"
           data-styles={Object.keys(PRODUCT_STYLE_NAMES).join(" ")}
           data-storage-key={SITE_STYLE_STORAGE_KEY}
-          data-standalone-preview-path={standalonePreviewPattern}
           async
           blocking="render"
         />
@@ -138,10 +136,7 @@ export function RootDocument({
           timeZone="UTC"
           messages={locale === "fr" ? clientFrenchMessages : { site: {} }}
         >
-          <SiteAppearanceProvider
-            i18n={docsUI.provider(locale)}
-            standalonePreviewPattern={standalonePreviewPattern}
-          >
+          <SiteAppearanceProvider i18n={docsUI.provider(locale)}>
             {children}
             <ConsentGatedGtm gtmId={GTM_ID} />
             <PrivacyConsentBanner locale={locale} />

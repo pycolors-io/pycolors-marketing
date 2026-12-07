@@ -19,7 +19,7 @@ export type HomeSystemSequenceLabels = Readonly<
   Record<HomeSystemStage, string> & { preview: string }
 >;
 
-/** A scroll-led assembly with native controls and a static server preview. */
+/** A layered assembly with native controls and a static server preview. */
 export function HomeSystemSequence({
   labels,
   captures,
@@ -27,22 +27,14 @@ export function HomeSystemSequence({
   captures: Record<HomeSystemStage, ReactNode>;
   labels: HomeSystemSequenceLabels;
 }>) {
-  const { stage, trackRef, pinRef, sceneRef, controlsRef, selectStage } =
-    useHomeSystemScroll();
+  const { stage, sceneRef, selectStage } = useHomeSystemScroll();
 
   return (
-    <div
-      ref={trackRef}
-      className={styles.track}
-      data-home-system-track
-      data-scroll-story
-    >
-      <div ref={pinRef} className={styles.pin} data-home-system-pin>
+    <div className={styles.track} data-home-system-track data-scroll-story>
+      <div className={styles.pin} data-home-system-pin>
         <figure className={`${styles.sequence} pycolors-product-preview`}>
           <div
-            ref={controlsRef}
             className={styles.controls}
-            data-product-style-contrast
             role="group"
             aria-label={labels.preview}
           >

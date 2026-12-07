@@ -754,16 +754,6 @@
   color: var(--foreground);
 }
 
-@media screen and (forced-colors: none) {
-  :global(html[data-marketing-style="signature"])
-    .integrationSection[data-signature-band]
-    .codeExample
-    code
-    span {
-    color: var(--shiki-dark, inherit);
-  }
-}
-
 .codeExample figcaption {
   display: flex;
   align-items: center;
@@ -1103,27 +1093,6 @@
 
     & .navGroups {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    }
-  }
-
-  :global(html[data-marketing-style="signature"]) .catalog {
-    max-width: 68rem;
-    margin-inline: auto;
-
-    & .groupHeader,
-    & .captionTitle {
-      justify-content: center;
-    }
-    & .groupHeader {
-      flex-direction: column;
-      align-items: center;
-    }
-    & .componentCaption {
-      justify-items: center;
-      text-align: center;
-    }
-    & .componentGrid {
-      row-gap: clamp(2.5rem, 6vw, 5rem);
     }
   }
 

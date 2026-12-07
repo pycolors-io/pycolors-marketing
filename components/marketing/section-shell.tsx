@@ -16,8 +16,6 @@ export type MarketingSectionShellProps = Readonly<{
   divider?: "pattern";
   className?: string;
   "data-graphite-panel"?: boolean | "surface" | "inset";
-  /** Paint a full-bleed black chapter in the Signature composition. */
-  "data-signature-band"?: true;
   /** Paint a full-width gray chapter in light Monochrome. */
   "data-mono-band"?: true;
   /** Points at the id of the section heading rendered by the caller. */

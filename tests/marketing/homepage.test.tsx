@@ -68,15 +68,9 @@ describe("product homepage", () => {
     expect(marks).toHaveLength(1);
     expect(marks[0]).toHaveAttribute("aria-hidden", "true");
     expect(marks[0]).toHaveAttribute("focusable", "false");
-    expect(
-      [...heading.querySelectorAll("[data-home-heading]")].map((title) => [
-        title.getAttribute("data-home-heading"),
-        title.textContent,
-      ]),
-    ).toEqual([
-      ["signature", "Build your SaaS. Launch sooner."],
-      ["mono", "Build your next SaaS, one screen at a time."],
-    ]);
+    expect(heading).toHaveTextContent(
+      "Build your next SaaS, one screen at a time.",
+    );
     expect(
       hero.getByRole("link", { name: `@pycolors/ui v${UI_VERSION}` }),
     ).toHaveAttribute("href", "/ui");

@@ -399,7 +399,6 @@ export default function NaAiTemplatePage() {
           <MarketingSectionShell
             data-mono-band
             divider="pattern"
-            data-signature-band
             id="template-preview"
             tabIndex={-1}
             aria-labelledby="template-preview-title"

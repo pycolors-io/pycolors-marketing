@@ -385,7 +385,6 @@ export default function StarterFreePage() {
 
           <MarketingSectionShell
             data-mono-band
-            data-signature-band
             id="product-preview"
             width="full"
             className={framed.chapter}

@@ -2,14 +2,7 @@
 
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import {
-  Monitor,
-  Moon,
-  Palette,
-  SlidersHorizontal,
-  Sun,
-  SunMoon,
-} from "lucide-react";
+import { Monitor, Moon, SlidersHorizontal, Sun, SunMoon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,8 +15,6 @@ import {
 } from "@pycolors/ui";
 import { useTheme } from "fumadocs-ui/provider/base";
 import { useSyncExternalStore } from "react";
-import { isProductStyle, PRODUCT_STYLE_NAMES } from "@/lib/product-style";
-import { setSiteStyle, useSiteStyle } from "@/lib/use-site-style";
 import styles from "./footer.module.css";
 
 const OPTIONS = [
@@ -40,7 +31,6 @@ const OPTIONS = [
 export function HeaderAppearanceMenu() {
   const t = useCopy();
   const { theme, setTheme, forcedTheme } = useTheme();
-  const siteStyle = useSiteStyle();
 
   return (
     <DropdownMenu modal={false}>
@@ -51,14 +41,7 @@ export function HeaderAppearanceMenu() {
           aria-label={t("Appearance")}
           title={t("Appearance")}
         >
-          <SunMoon
-            aria-hidden="true"
-            className="in-[[data-marketing-style=signature]]:hidden"
-          />
-          <Palette
-            aria-hidden="true"
-            className="hidden in-[[data-marketing-style=signature]]:block"
-          />
+          <SunMoon aria-hidden="true" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -95,33 +78,6 @@ export function HeaderAppearanceMenu() {
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuLabel className="text-foreground">
-          {t("Site style")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          aria-label={t("Site style")}
-          value={siteStyle}
-          onValueChange={(value) => {
-            if (isProductStyle(value)) setSiteStyle(value);
-          }}
-        >
-          {Object.entries(PRODUCT_STYLE_NAMES).map(([value, name]) => (
-            <DropdownMenuRadioItem
-              key={value}
-              value={value}
-              onSelect={(event) => event.preventDefault()}
-              className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
-            >
-              {name}
-              <span
-                aria-hidden="true"
-                data-style-swatch={value}
-                className={`ms-auto size-2.5 rounded-full ring-1 ring-foreground/20 ${value === "mono" ? "bg-neutral-900 dark:bg-neutral-100" : "bg-(--site-accent-light) dark:bg-(--site-accent-dark)"}`}
-              />
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
         <DropdownMenuItem
           asChild
           className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"

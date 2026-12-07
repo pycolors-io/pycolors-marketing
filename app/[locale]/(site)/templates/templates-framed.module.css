@@ -387,3 +387,8 @@
     transition: none;
   }
 }
+
+/* A single capture fills the showroom when no pricing preview sits beside it. */
+.previews.previewsSingle {
+  grid-template-columns: minmax(0, 1fr);
+}

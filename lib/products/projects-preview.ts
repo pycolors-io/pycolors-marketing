@@ -51,9 +51,7 @@ export function projectsDemoUrl(
   url.searchParams.set("style", style);
   url.searchParams.set(
     "theme",
-    style === "mono" && document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light",
+    document.documentElement.classList.contains("dark") ? "dark" : "light",
   );
   if (component) url.searchParams.set("component", component);
   if (view) url.searchParams.set("view", view);

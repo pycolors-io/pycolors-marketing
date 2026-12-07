@@ -4,8 +4,6 @@ import { SiteAppearanceProvider } from "@/components/layout/site-appearance-prov
 import { AppearanceControls } from "@/components/appearance-controls";
 import { getSiteStyle, setSiteStyle } from "@/lib/use-site-style";
 import { SITE_STYLE_STORAGE_KEY } from "@/lib/product-style";
-import { standalonePreviewPattern } from "@/lib/blocks/catalog";
-import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 
 afterEach(() => {
   localStorage.clear();
@@ -69,12 +67,9 @@ it("applies the saved mode, hotkey, storage and system changes without remountin
   expectMode("light");
   expect(localStorage.getItem("theme")).toBe("light");
   fireEvent.click(screen.getByRole("button", { name: "System theme" }));
-  act(() => setSiteStyle("signature"));
   act(() => changeSystemMode(true));
-  expectMode("light");
-  expect(localStorage.getItem("theme")).toBe("system");
-  act(() => setSiteStyle("mono"));
   expectMode("dark");
+  expect(localStorage.getItem("theme")).toBe("system");
   act(() => {
     localStorage.setItem("theme", "light");
     window.dispatchEvent(
@@ -96,49 +91,25 @@ it("applies the saved mode, hotkey, storage and system changes without remountin
   expect(draft).toHaveValue("Still editing");
 });
 
-it("keeps the first render in Signature's effective mode and follows style changes from another tab", () => {
+it("falls back to Monochrome with the saved mode for a removed Signature preference", () => {
   localStorage.setItem("theme", "dark");
   localStorage.setItem(SITE_STYLE_STORAGE_KEY, "signature");
   document.documentElement.dataset.siteStyle = "signature";
   document.documentElement.dataset.marketingStyle = "signature";
-  const addClass = vi.spyOn(document.documentElement.classList, "add");
   page();
-  expect(addClass.mock.calls.flat()).not.toContain("dark");
-  expectMode("light");
+  expect(getSiteStyle()).toBe("mono");
+  expect(document.documentElement.dataset.marketingStyle).toBe("mono");
+  expectMode("dark");
   act(() => {
-    localStorage.setItem(SITE_STYLE_STORAGE_KEY, "mono");
     window.dispatchEvent(
       new StorageEvent("storage", {
         key: SITE_STYLE_STORAGE_KEY,
-        newValue: "mono",
+        newValue: "signature",
       }),
     );
   });
   expect(getSiteStyle()).toBe("mono");
   expectMode("dark");
-});
-
-it("restores the document appearance when navigating between a standalone block and the site", () => {
-  localStorage.setItem("theme", "dark");
-  localStorage.setItem(SITE_STYLE_STORAGE_KEY, "signature");
-  function content(pathname: string) {
-    return (
-      <PathnameContext.Provider value={pathname}>
-        <SiteAppearanceProvider
-          standalonePreviewPattern={standalonePreviewPattern}
-        >
-          <main>PyColors</main>
-        </SiteAppearanceProvider>
-      </PathnameContext.Provider>
-    );
-  }
-  const view = render(content("/fr/docs"));
-  expectMode("light");
-  view.rerender(content("/fr/blocks/account/onboarding-checklist/preview"));
-  expectMode("dark");
-  view.rerender(content("/fr/blocks/account/unknown/preview"));
-  expectMode("light");
-  expect(localStorage.getItem("theme")).toBe("dark");
 });
 
 it("supports in-memory theme changes when storage is denied", () => {
@@ -151,8 +122,6 @@ it("supports in-memory theme changes when storage is denied", () => {
   expectMode("light");
   fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expectMode("dark");
-  act(() => setSiteStyle("signature"));
-  expectMode("light");
   act(() => setSiteStyle("mono"));
   expectMode("dark");
   fireEvent.click(screen.getByRole("button", { name: "Light theme" }));

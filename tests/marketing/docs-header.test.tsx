@@ -159,12 +159,7 @@ describe("Shared navigation in documentation", () => {
         "menuitemradio",
       ),
     ).toHaveLength(3);
-    expect(
-      within(menu.getByRole("group", { name: "Site style" })).getByRole(
-        "menuitemradio",
-        { name: "Monochrome", checked: true },
-      ),
-    ).toBeVisible();
+    expect(menu.queryByRole("group", { name: "Site style" })).toBeNull();
     expect(
       menu.getByRole("menuitemradio", { name: "System", checked: true }),
     ).toBeVisible();

@@ -202,9 +202,6 @@
 .appearance button:disabled {
   cursor: default;
 }
-:global(html[data-marketing-style="signature"]) .appearance {
-  display: none;
-}
 @media (hover: hover) {
   .directoryLink:hover,
   .repositories a:hover,

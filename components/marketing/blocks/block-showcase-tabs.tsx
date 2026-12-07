@@ -335,7 +335,7 @@ function BlockShowcaseContent({
                   closeOptions();
               }}
             >
-              <div className={styles.styleControls} data-product-style-contrast>
+              <div className={styles.styleControls}>
                 <ProductStyleControls />
               </div>
               <div

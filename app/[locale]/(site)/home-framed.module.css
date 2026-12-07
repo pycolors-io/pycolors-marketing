@@ -159,8 +159,6 @@
 
 /* ---------- Opening: hero + proof strip ---------- */
 
-/* Signature paints this opening with its own (dark) palette; re-read the tokens
-   here so text, pills and the mark follow it. Monochrome is unchanged. */
 .opening {
   --home-ink: var(--foreground);
   --home-muted: var(--muted-foreground);
@@ -189,11 +187,7 @@
   color: var(--home-ink);
 }
 
-.titleSignature {
-  display: none;
-}
-
-.titleMono > span {
+.heroTitle > span {
   display: block;
 }
 
@@ -879,16 +873,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-/* ---------- Signature keeps its own heading ---------- */
-
-:global(html[data-marketing-style="signature"]) .titleSignature {
-  display: inline;
-}
-
-:global(html[data-marketing-style="signature"]) .titleMono {
-  display: none;
 }
 
 /* ---------- Breakpoints ---------- */

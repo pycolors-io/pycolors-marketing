@@ -187,7 +187,7 @@ function UiProjectPlaygroundContent() {
         <ProductStyleControls />
       </div>
       <ProductStyleSurface>
-        <div className={styles.chrome} data-product-style-contrast>
+        <div className={styles.chrome}>
           <p className={styles.workspace}>
             <PanelsTopLeft size={15} aria-hidden="true" />
             Northstar Studio
