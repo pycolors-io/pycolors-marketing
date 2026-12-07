@@ -11,7 +11,7 @@ export function DocsLogo() {
 
   return (
     <span className={styles.headerLogo}>
-      <Logo showSymbol={false} />
+      <Logo />
       <span className={styles.headerSection}>
         <span aria-hidden="true" className={styles.headerSlash}>
           /

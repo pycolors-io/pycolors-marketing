@@ -3,9 +3,8 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { Logo, Logomark } from "@/components/logo";
-import { MARKETING_BRAND } from "@/lib/brand-identity";
 
-describe("marketing P identity", () => {
+describe("marketing brand identity", () => {
   it("adds a separate symbol while preserving the complete pycolors wordmark", () => {
     render(<Logo />);
     const link = screen.getByRole("link", { name: "PyColors" });
@@ -15,10 +14,9 @@ describe("marketing P identity", () => {
     expect(drawings[0]).toHaveAttribute("data-brand-symbol");
     expect(drawings[0]).toHaveAttribute("width", "24");
     expect(drawings[0]).toHaveAttribute("height", "24");
-    expect(drawings[0]!.querySelector("path")).toHaveAttribute(
-      "d",
-      MARKETING_BRAND.symbol.path,
-    );
+    expect(drawings[0]).toHaveAttribute("data-pycolors-mark");
+    expect(drawings[0]!.querySelectorAll("rect")).toHaveLength(4);
+    expect(drawings[0]!.querySelectorAll("[data-accent]")).toHaveLength(1);
     const wordmark = link.querySelector("[data-brand-wordmark]");
     expect(wordmark?.tagName).toBe("SPAN");
     expect(wordmark).toHaveTextContent("Pycolors");
@@ -56,10 +54,7 @@ describe("marketing P identity", () => {
     for (const symbol of container.querySelectorAll("[data-brand-symbol]")) {
       expect(symbol).toHaveAttribute("aria-hidden", "true");
       expect(symbol).toHaveAttribute("focusable", "false");
-      expect(symbol.querySelector("path")).toHaveAttribute(
-        "fill",
-        "currentColor",
-      );
+      expect(symbol.querySelectorAll("rect")).toHaveLength(4);
     }
     expect(await axe(container)).toHaveNoViolations();
   });

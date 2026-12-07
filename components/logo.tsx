@@ -5,30 +5,19 @@ import { Link } from "@/lib/i18n/navigation";
 
 import { cn } from "@pycolors/ui";
 
-import { MARKETING_BRAND } from "@/lib/brand-identity";
+import { PycolorsMark } from "@/components/brand/pycolors-mark";
 
 export function Logomark() {
   return (
-    <svg
-      viewBox={MARKETING_BRAND.symbol.viewBox}
+    <PycolorsMark
       className="size-6 shrink-0 text-foreground"
       width="24"
       height="24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-      data-brand-symbol
-    >
-      <path
-        d={MARKETING_BRAND.symbol.path}
-        transform={MARKETING_BRAND.symbol.transform}
-        fill="currentColor"
-        fillRule={MARKETING_BRAND.symbol.fillRule}
-      />
-    </svg>
+      data-brand-symbol=""
+    />
   );
 }
+
 function BrandSignature({ standalone = false }: { standalone?: boolean }) {
   return (
     <span
@@ -68,12 +57,12 @@ export function Logo({
       href={href ?? (isDocs ? "/docs" : "/")}
       aria-label={tSite(isDocs ? "PyColors Docs" : "PyColors")}
       className={cn(
-        "group inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-[4px]",
+        "group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[4px]",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       )}
     >
       {showSymbol && (
-        <span className="inline-flex size-6 shrink-0">
+        <span className="inline-flex size-[22px] shrink-0 [&>svg]:size-full">
           <Logomark />
         </span>
       )}

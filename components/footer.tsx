@@ -290,7 +290,7 @@ export function Footer() {
           <div className={styles.brand}>
             <div className={styles.brandCopy}>
               <div className={styles.brandLogo}>
-                <Logo showSymbol={false} />
+                <Logo />
               </div>
               <p className={styles.brandDescription}>{tSite(SITE_TAGLINE)}</p>
             </div>

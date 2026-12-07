@@ -367,15 +367,18 @@ describe("Marketing product discovery navigation", () => {
     expect(fragment.querySelector("[aria-checked]")).toBeNull();
   });
 
-  it("uses the complete wordmark alone for the accessible global home link", () => {
+  it("pairs the decorative mark with the wordmark in the accessible global home link", () => {
     render(<Fixture />);
     const brand = screen.getByRole("link", { name: "PyColors" });
     expect(brand).toHaveAttribute("href", "/");
-    expect(brand.querySelector("[data-brand-symbol]")).toBeNull();
+    expect(brand.querySelector("[data-brand-symbol]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     expect(brand.querySelector("[data-brand-wordmark]")).toHaveTextContent(
       "Pycolors",
     );
-    expect(brand.querySelectorAll("svg")).toHaveLength(0);
+    expect(brand.querySelectorAll("svg")).toHaveLength(1);
   });
 
   it("separates three source licences from interface foundations and lighter starting points", () => {

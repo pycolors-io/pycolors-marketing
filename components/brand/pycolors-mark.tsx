@@ -1,18 +1,25 @@
+import type { SVGProps } from "react";
 import { cn } from "@pycolors/ui";
 import styles from "./pycolors-mark.module.css";
 
+type PycolorsMarkProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
+  animated?: boolean;
+};
+
 /**
- * A candidate PyColors mark: four building blocks, one carrying colour.
+ * The PyColors mark: four building blocks, one carrying colour.
  * Decorative only. Three tiles follow `currentColor`; the accent tile follows
  * `--pycolors-mark-accent`, which defaults to the site palette.
  */
 export function PycolorsMark({
   className,
   animated = false,
-}: Readonly<{ className?: string; animated?: boolean }>) {
+  ...props
+}: Readonly<PycolorsMarkProps>) {
   return (
     <svg
       viewBox="0 0 48 48"
+      {...props}
       aria-hidden="true"
       focusable="false"
       data-pycolors-mark=""

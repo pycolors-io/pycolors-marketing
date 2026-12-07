@@ -15,10 +15,12 @@ function pngSize(buffer: Buffer) {
 }
 
 describe("marketing brand assets", () => {
-  it("uses the new symbol in both independent vector assets", () => {
+  it("uses the four-tile site mark in both independent vector assets", () => {
     for (const name of ["favicon.svg", "pycolors-symbol.svg"]) {
       const svg = asset(name).toString("utf8");
-      expect(svg).toContain(MARKETING_BRAND.symbol.path);
+      expect(svg).toContain('rx="10"');
+      expect(svg.match(/<rect /gu)?.length).toBeGreaterThanOrEqual(4);
+      expect(svg).not.toContain(MARKETING_BRAND.symbol.path);
       expect(svg).not.toContain(MARKETING_BRAND.mark.path);
       expect(svg).not.toMatch(/<image|<animate|<foreignObject/u);
     }
@@ -54,7 +56,7 @@ describe("marketing brand assets", () => {
     };
     for (const icon of manifest.icons) {
       const url = new URL(icon.src, "https://pycolors.io");
-      expect(url.searchParams.get("v")).toBe("16");
+      expect(url.searchParams.get("v")).toBe("17");
       expect(pngSize(asset(url.pathname.slice(1)))).toBe(icon.sizes);
     }
   });
