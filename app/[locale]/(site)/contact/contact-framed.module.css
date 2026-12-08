@@ -87,6 +87,19 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 24rem) {
+  .cardTitle,
+  .email,
+  .action,
+  .note {
+    margin-top: 0.75rem;
+  }
+
+  .note {
+    padding-top: 0.75rem;
+  }
+}
+
 /* Routes: three columns (project, purchase, learn), each a quiet card list
    whose title links cover their row. */
 .routes {
