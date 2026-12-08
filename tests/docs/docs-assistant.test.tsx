@@ -140,7 +140,7 @@ describe("contextual documentation AI help", () => {
     );
     const prompt = screen.getByLabelText("Question and documentation to copy");
     expect(prompt.closest("details")).toHaveAttribute("open");
-    expect(prompt).toHaveFocus();
+    await waitFor(() => expect(prompt).toHaveFocus());
     expect((prompt as HTMLTextAreaElement).value).toContain(
       "Summarize this page.",
     );
