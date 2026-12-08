@@ -203,15 +203,14 @@ disclosures retain their navigation behaviour.
 
 ## Brand icons
 
-The global header shows the compact `Pycolors` wordmark alone in local Plus
-Jakarta Sans, with a fixed family, weight and spacing independent of application
-font preferences. In Monochrome the wordmark sits on a contrasting plate whose
-lower-right corner follows the 45-degree cut of the P icon. Its link has the
-accessible name `PyColors` and a 44px-tall target. The footer shows the same
-wordmark alone. Favicons and mobile icons use a compact geometric P in white
-on violet (`#6A30D4`) in both modes.
-Regenerate the marketing
-SVG, PNG, ICO and matching Explorer assets from `lib/brand-identity.ts` with:
+The site combines the four-tile mark with the compact `Pycolors` wordmark in
+local Plus Jakarta Sans. The wordmark family, weight and spacing are independent
+of application font preferences; wordmark-only placements retain the same
+accessible name and 44px-tall link target. Favicons and installed-app icons use
+three white tiles and one violet tile on an opaque dark canvas.
+The site tiles and the Explorer's P monogram both use the geometry in
+`lib/brand-identity.ts`. Run this command to regenerate the marketing SVG, PNG
+and ICO assets and the Explorer SVG assets.
 
 ```bash
 node apps/marketing/scripts/generate-brand-icons.mjs
@@ -219,10 +218,11 @@ node apps/marketing/scripts/generate-brand-icons.mjs
 
 Run from the monorepo root after installing dependencies. The script uses Next.js's
 installed Sharp renderer. The separate maskable icon keeps the complete symbol
-inside the central safe zone; Apple and mobile icons use an opaque square canvas
-so the operating system can apply its own mask. When replacing assets, update the
-version query in `components/layout/root-document.tsx` and
-`public/manifest.webmanifest` to refresh caches.
+inside the central safe zone. The Apple touch icon and the maskable icon use an
+opaque square canvas so the operating system can apply its own mask. When
+replacing assets, update the version query in
+`components/layout/root-document.tsx` and `public/manifest.webmanifest` to
+refresh caches.
 These assets do not change the published UI package API or require a Changeset.
 
 ---

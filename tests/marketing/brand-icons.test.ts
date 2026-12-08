@@ -26,7 +26,7 @@ describe("marketing brand assets", () => {
     }
   });
 
-  it("shares the same canonical monogram with the public Explorer assets", () => {
+  it("uses the canonical P monogram for the public Explorer assets", () => {
     for (const name of ["pycolors-mark.svg", "pycolors-symbol.svg"]) {
       const svg = readFileSync(
         new URL(
