@@ -47,6 +47,7 @@ describe("starter demo discovery", () => {
   });
 
   it("puts a real product capture and the tracked demo action in the hero", () => {
+    vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", "");
     render(<DemoPage />);
     const capture = document.querySelector("[data-demo-hero]")!;
     const hero = capture.parentElement!;
