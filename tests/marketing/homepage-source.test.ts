@@ -39,6 +39,7 @@ const approved = new Set([
   "components/marketing/home-bento-spotlight.tsx",
   "components/brand/pycolors-mark.tsx",
   "components/brand/pycolors-mark.module.css",
+  "lib/brand-identity.ts",
   "components/marketing/home-mosaic.tsx",
   "components/marketing/home-mosaic.module.css",
   "components/marketing/tones.ts",
