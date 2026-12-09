@@ -60,5 +60,5 @@ export const STARTER_FREE_PRICE_LABEL = "Free" as const;
 export const PRODUCT_COMPONENT_VERSIONS = {
   web: "1.5.1",
   mobile: "0.0.0",
-  naAi: "1.1.23",
+  naAi: "1.2.0",
 } as const;
