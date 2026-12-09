@@ -1,49 +1,558 @@
 ---
 title: NativeSelect
-description: A themed HTML select for dashboard filters and forms.
-lastUpdated: "2026-12-01"
+description: A themed native HTML select for dashboard filters and forms, with the browser picker, form submission and keyboard support built in.
+lastUpdated: "2026-12-09"
 appliesTo: UI
 ---
 
+import { Callout } from "fumadocs-ui/components/callout";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+import { Badge, NativeSelect } from "@pycolors/ui";
+import {
+  Accessibility,
+  CheckSquare,
+  ClipboardCheck,
+  FormInput,
+  ListFilter,
+} from "lucide-react";
+import { PreferAvoid } from "@/components/docs/prefer-avoid";
+import { DocsLinks } from "@/components/docs/docs-links";
+
+<div className="flex flex-wrap items-center gap-2">
+  <Badge variant="outline">UI</Badge>
+  <Badge>NativeSelect</Badge>
+  <Badge variant="outline">Since 1.8.0</Badge>
+</div>
+
+## Choose from a known set of options [#overview]
+
+`NativeSelect` styles the browser's own `select` element with PyColors tokens. People choose an option with the native picker, so keyboard navigation, type-ahead search and the mobile picker work without extra code.
+
+Use it for:
+
+- project status, role or plan fields in forms
+- dashboard filters such as period, owner or region
+- settings with a short, fixed list of values
+- multi-value fields where a visible listbox is acceptable
+
+It is not a searchable combobox and it cannot render custom content inside options. For actions such as "Rename" or "Delete", use a [DropdownMenu](/docs/ui/dropdown-menu).
+
+<Callout title="Core idea">
+  NativeSelect keeps the native element. Every HTML `select` behavior, from form
+  submission to `required` validation and `form.reset()`, works exactly as the
+  browser defines it.
+</Callout>
+
+### Import [#import]
+
+```tsx title="native-select-import.tsx"
+import { NativeSelect, type NativeSelectProps } from "@pycolors/ui";
+```
+
+## Preview [#preview]
+
+<Preview>
+  <label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+    {"Project status"}
+    <NativeSelect name="status" defaultValue="active">
+      <option value="active">Active</option>
+      <option value="paused">Paused</option>
+      <option value="archived">Archived</option>
+    </NativeSelect>
+  </label>
+</Preview>
+
+## Examples [#examples]
+
+### Basic usage [#basic-usage]
+
+Wrap the select in a `label`, or connect a `label` with `htmlFor` and `id`. Supply `option` children.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab value="Preview">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-role" className="text-sm font-medium">
+          {"Role"}
+        </label>
+        <NativeSelect id="docs-native-select-role" name="role" defaultValue="member">
+          <option value="owner">Owner</option>
+          <option value="admin">Admin</option>
+          <option value="member">Member</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="role-field.tsx"
 import { NativeSelect } from "@pycolors/ui";
 
-`NativeSelect` lets someone choose from a known set of options using the browser’s picker. The component is available in the local workspace and is planned for the next public release after 1.7.1.
-
-## Preview
-
-<label className="grid w-full max-w-xs gap-2 text-sm font-medium">
-  Project status
-  <NativeSelect name="status" defaultValue="active">
-    <option value="active">Active</option>
-    <option value="paused">Paused</option>
-    <option value="archived">Archived</option>
-  </NativeSelect>
-</label>
-
-## Usage [#basic-usage]
-
-```tsx
-import { NativeSelect } from "@pycolors/ui";
-
-export function StatusField() {
+export function RoleField() {
   return (
-    <label>
-      Project status
-      <NativeSelect name="status" defaultValue="active">
-        <option value="active">Active</option>
-        <option value="paused">Paused</option>
+    <div className="grid gap-2">
+      <label htmlFor="role" className="text-sm font-medium">
+        Role
+      </label>
+      <NativeSelect id="role" name="role" defaultValue="member">
+        <option value="owner">Owner</option>
+        <option value="admin">Admin</option>
+        <option value="member">Member</option>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Required field with a placeholder option [#required]
+
+An empty first option invites a choice. With `required`, the browser blocks submission until a real value is selected.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab value="Preview">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-plan" className="text-sm font-medium">
+          {"Plan"}
+        </label>
+        <NativeSelect id="docs-native-select-plan" name="plan" required defaultValue="">
+          <option value="" disabled>
+            {"Choose a plan"}
+          </option>
+          <option value="free">Free</option>
+          <option value="team">Team</option>
+          <option value="scale">Scale</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="plan-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function PlanField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="plan" className="text-sm font-medium">
+        Plan
+      </label>
+      <NativeSelect id="plan" name="plan" required defaultValue="">
+        <option value="" disabled>
+          Choose a plan
+        </option>
+        <option value="free">Free</option>
+        <option value="team">Team</option>
+        <option value="scale">Scale</option>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Grouped options [#grouped-options]
+
+Use `optgroup` to organize long lists. Group labels are announced by assistive technology.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab value="Preview">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-region" className="text-sm font-medium">
+          {"Data region"}
+        </label>
+        <NativeSelect id="docs-native-select-region" name="region" defaultValue="eu-west">
+          <optgroup label="Europe">
+            <option value="eu-west">Paris</option>
+            <option value="eu-central">Frankfurt</option>
+          </optgroup>
+          <optgroup label="North America">
+            <option value="us-east">Virginia</option>
+            <option value="us-west">Oregon</option>
+          </optgroup>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="region-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function RegionField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="region" className="text-sm font-medium">
+        Data region
+      </label>
+      <NativeSelect id="region" name="region" defaultValue="eu-west">
+        <optgroup label="Europe">
+          <option value="eu-west">Paris</option>
+          <option value="eu-central">Frankfurt</option>
+        </optgroup>
+        <optgroup label="North America">
+          <option value="us-east">Virginia</option>
+          <option value="us-west">Oregon</option>
+        </optgroup>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Controlled dashboard filter [#controlled]
+
+Pass `value` and `onChange` to drive application state. The handler receives the native change event.
+
+```tsx title="period-filter.tsx"
+"use client";
+
+import * as React from "react";
+import { NativeSelect } from "@pycolors/ui";
+
+export function PeriodFilter() {
+  const [period, setPeriod] = React.useState("30d");
+
+  return (
+    <label className="grid gap-2 text-sm font-medium">
+      Period
+      <NativeSelect
+        value={period}
+        onChange={(event) => setPeriod(event.target.value)}
+      >
+        <option value="7d">Last 7 days</option>
+        <option value="30d">Last 30 days</option>
+        <option value="90d">Last 90 days</option>
       </NativeSelect>
     </label>
   );
 }
 ```
 
-## API
+### Validation error [#validation-error]
 
-The component accepts the HTML `select` props, including `value`, `defaultValue`, `onChange`, `required`, `disabled` and `form`. Supply `option` or `optgroup` children. Use `value` with `onChange` to control a dashboard filter in React. The ref points to the `HTMLSelectElement`. Pass `className` to style the select and set the width on its parent.
+NativeSelect has no `error` prop. Set `aria-invalid` to show the error state, and connect the message with `aria-describedby`.
 
-Set `multiple` for several selections. The numeric `size` sets the number of visible rows. Listboxes omit the dropdown chevron. With multiple selection, read every submitted value with `formData.getAll(name)`.
+<Tabs items={["Preview", "Code"]}>
+  <Tab value="Preview">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-owner" className="text-sm font-medium">
+          {"Owner"}
+        </label>
+        <NativeSelect
+          id="docs-native-select-owner"
+          name="owner"
+          defaultValue=""
+          aria-invalid="true"
+          aria-describedby="docs-native-select-owner-error"
+        >
+          <option value="">Unassigned</option>
+          <option value="alex">Alex Martin</option>
+          <option value="sam">Sam Lee</option>
+        </NativeSelect>
+        <p id="docs-native-select-owner-error" className="text-xs text-destructive">
+          {"Choose an owner before publishing the project."}
+        </p>
+      </div>
+    </Preview>
+  </Tab>
 
-## Accessibility
+  <Tab value="Code">
 
-Give the select a visible label. Native keyboard navigation, option search and the mobile picker follow the user's browser. For an invalid selection, set `aria-invalid` and connect an explanatory message with `aria-describedby`.
+```tsx title="owner-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function OwnerField({ error }: { error?: string }) {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="owner" className="text-sm font-medium">
+        Owner
+      </label>
+      <NativeSelect
+        id="owner"
+        name="owner"
+        defaultValue=""
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? "owner-error" : undefined}
+      >
+        <option value="">Unassigned</option>
+        <option value="alex">Alex Martin</option>
+        <option value="sam">Sam Lee</option>
+      </NativeSelect>
+      {error ? (
+        <p id="owner-error" role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Disabled [#disabled]
+
+`disabled` dims the field and the chevron, and removes the select from form submission.
+
+<Preview>
+  <label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+    {"Billing currency"}
+    <NativeSelect name="currency" defaultValue="eur" disabled>
+      <option value="eur">Euro (EUR)</option>
+      <option value="usd">US dollar (USD)</option>
+    </NativeSelect>
+  </label>
+</Preview>
+
+### Multiple selection [#multiple]
+
+Set `multiple`, or a numeric `size` greater than 1, to render a visible listbox. Listboxes omit the dropdown chevron. Read every submitted value with `formData.getAll(name)`.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab value="Preview">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-labels" className="text-sm font-medium">
+          {"Labels"}
+        </label>
+        <NativeSelect
+          id="docs-native-select-labels"
+          name="labels"
+          multiple
+          size={4}
+          defaultValue={["design", "billing"]}
+        >
+          <option value="design">Design</option>
+          <option value="billing">Billing</option>
+          <option value="onboarding">Onboarding</option>
+          <option value="support">Support</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="labels-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function LabelsField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="labels" className="text-sm font-medium">
+        Labels
+      </label>
+      <NativeSelect
+        id="labels"
+        name="labels"
+        multiple
+        size={4}
+        defaultValue={["design", "billing"]}
+      >
+        <option value="design">Design</option>
+        <option value="billing">Billing</option>
+        <option value="onboarding">Onboarding</option>
+        <option value="support">Support</option>
+      </NativeSelect>
+    </div>
+  );
+}
+
+// On submit: formData.getAll("labels") -> ["design", "billing"]
+```
+
+  </Tab>
+</Tabs>
+
+## Variants and sizing [#variants]
+
+NativeSelect has no `variant` or size scale. Its dropdown height matches the default `md` size of `Input`, and it adapts to light and dark themes through tokens.
+
+| Need                   | Use                                              |
+| ---------------------- | ------------------------------------------------ |
+| Default dropdown       | No extra prop                                    |
+| Visible listbox        | `multiple` or `size` greater than 1              |
+| Error state            | `aria-invalid` with `aria-describedby`           |
+| Disabled state         | `disabled`                                       |
+| Width                  | Set the width on the parent; the select fills it |
+| Custom height or style | `className`, merged last so your classes win     |
+
+<Callout type="warn" title="The size prop is native">
+  `size` is the HTML attribute for the number of visible rows. It is not a
+  visual size scale such as `sm` or `lg`.
+</Callout>
+
+## Composition [#composition]
+
+Place NativeSelect beside `Input` in the same form: with the default `md` input size, both share the border, radius, focus ring and height, so mixed fields line up.
+
+```tsx title="invite-member-form.tsx"
+import { Button, Input, NativeSelect } from "@pycolors/ui";
+
+export function InviteMemberForm() {
+  return (
+    <form className="grid gap-4 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+      <Input label="Email" name="email" type="email" required />
+      <div className="grid gap-2">
+        <label htmlFor="invite-role" className="text-sm font-medium">
+          Role
+        </label>
+        <NativeSelect id="invite-role" name="role" defaultValue="member">
+          <option value="admin">Admin</option>
+          <option value="member">Member</option>
+        </NativeSelect>
+      </div>
+      <Button type="submit">Send invite</Button>
+    </form>
+  );
+}
+```
+
+In a table toolbar, give the filter an accessible name with `aria-label` when there is no room for a visible label.
+
+## API [#api]
+
+NativeSelect accepts every HTML `select` prop and forwards its ref.
+
+| Prop                     | Type                                          | Default | Description                                        |
+| ------------------------ | --------------------------------------------- | ------- | -------------------------------------------------- |
+| `value` / `defaultValue` | `string \| string[]`                          | —       | Controlled or initial selection                    |
+| `onChange`               | `React.ChangeEventHandler<HTMLSelectElement>` | —       | Native change handler                              |
+| `name`                   | `string`                                      | —       | Field name used on form submission                 |
+| `required`               | `boolean`                                     | `false` | Native required validation                         |
+| `disabled`               | `boolean`                                     | `false` | Disables the field and excludes it from submission |
+| `multiple`               | `boolean`                                     | `false` | Allows several selections and renders a listbox    |
+| `size`                   | `number`                                      | —       | Visible rows; above 1 renders a listbox            |
+| `className`              | `string`                                      | —       | Classes for the `select`, merged last              |
+| `ref`                    | `React.Ref<HTMLSelectElement>`                | —       | Points to the native `select`                      |
+
+```ts title="native-select-types.ts"
+export type NativeSelectProps = React.ComponentPropsWithoutRef<"select">;
+```
+
+The select carries `data-slot="native-select"` and its wrapper `data-slot="native-select-wrapper"`, for styling and test hooks.
+
+## Accessibility [#accessibility]
+
+NativeSelect handles:
+
+- the browser's keyboard support, including arrow keys and type-ahead search; the key that opens the picker depends on the platform
+- the platform picker on mobile devices
+- a visible focus ring
+- the error style when `aria-invalid` is set
+- the decorative chevron, hidden from assistive technology
+- the native control appearance in forced-colors (high contrast) mode
+
+You remain responsible for:
+
+- a visible label, or an `aria-label` when no visible label fits
+- connecting help or error text with `aria-describedby`
+- announcing errors that appear after submission, for example with `role="alert"`
+- not encoding meaning in option text color, which browsers may ignore
+
+## Prefer / avoid [#prefer-avoid]
+
+<PreferAvoid
+  prefer={[
+    "a visible label for every select",
+    "short, mutually exclusive option labels",
+    "an empty first option with required for mandatory choices",
+    "optgroup for long lists",
+    "native form submission and validation",
+  ]}
+  avoid={[
+    "a placeholder option as the only label",
+    "very long lists where people need to search",
+    "options that trigger actions immediately",
+    "styling individual options, which browsers render inconsistently",
+    "using size as a visual size scale",
+  ]}
+/>
+
+## Common mistakes [#common-mistakes]
+
+- **Treating `size` as a visual size.** `size="2"` turns the dropdown into a two-row listbox.
+- **Reading one value from a multiple select.** `formData.get(name)` returns only the first value; use `formData.getAll(name)`.
+- **Setting the width on the select alone.** The select fills its wrapper; set the width on the parent.
+- **Using a select for navigation or actions.** Use links or a DropdownMenu instead.
+
+## Common questions [#faq]
+
+<Accordions type="single">
+  <Accordion title="Why a native select instead of a custom dropdown?">
+    The native element brings reliable keyboard support, form submission,
+    validation and the mobile picker with no JavaScript. Choose it whenever
+    options are plain text.
+  </Accordion>
+
+<Accordion title="Can I add icons or descriptions inside options?">
+  No. Browsers render options as plain text. When each choice needs rich
+  content, use radio buttons or a custom listbox built for that purpose.
+</Accordion>
+
+<Accordion title="Does it work with React Hook Form?">
+  Yes. Spread the register result on NativeSelect: the ref, `name`, `onChange`
+  and `onBlur` reach the native `select`.
+</Accordion>
+
+  <Accordion title="Which version includes NativeSelect?">
+    NativeSelect is available from `@pycolors/ui` 1.8.0.
+  </Accordion>
+</Accordions>
+
+## Related [#related]
+
+<DocsLinks
+  variant="list"
+  tone="platform"
+  items={[
+    {
+      title: "Input",
+      href: "/docs/ui/input",
+      description:
+        "Text fields that share the NativeSelect height and focus ring.",
+      icon: FormInput,
+    },
+    {
+      title: "Checkbox",
+      href: "/docs/ui/checkbox",
+      description: "Independent on/off choices instead of a multiple select.",
+      icon: CheckSquare,
+    },
+    {
+      title: "DropdownMenu",
+      href: "/docs/ui/dropdown-menu",
+      description: "Menus of actions rather than form values.",
+      icon: ListFilter,
+    },
+    {
+      title: "Forms with validation",
+      href: "/docs/guides/forms-with-validation",
+      description: "Labels, errors and schema validation across form fields.",
+      icon: ClipboardCheck,
+    },
+    {
+      title: "Accessibility",
+      href: "/docs/ui/accessibility",
+      description:
+        "Accessible names, descriptions and errors for form controls.",
+      icon: Accessibility,
+    },
+  ]}
+/>
