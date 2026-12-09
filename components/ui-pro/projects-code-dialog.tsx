@@ -2,11 +2,14 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Check, Code2, Layers3, X } from "lucide-react";
+import { cn } from "@pycolors/ui";
 import { SiteButton } from "@/components/site-button";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { projectsPackHref } from "@/lib/products/projects-catalog";
 import { ProjectsComponentSource } from "./projects-buyer";
+import { ProjectsCheckout } from "./projects-checkout";
+import { ProjectsPrice } from "./projects-price";
 import styles from "./projects-code-dialog.module.css";
 
 export function ProjectsCodeDialog({
@@ -16,11 +19,13 @@ export function ProjectsCodeDialog({
   sourcePath,
   catalogId,
   dismissLabel,
+  triggerVariant = "default",
 }: {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   catalogId?: string;
   dismissLabel?: string;
+  triggerVariant?: "default" | "outline";
 } & (
   { token: string; sourcePath: string } | { token?: never; sourcePath?: never }
 )) {
@@ -31,7 +36,14 @@ export function ProjectsCodeDialog({
         <SiteButton
           type="button"
           size="sm"
-          className={`${styles.trigger} min-h-8 whitespace-nowrap rounded-md bg-foreground text-background hover:bg-foreground/85`}
+          variant={triggerVariant}
+          className={cn(
+            "min-h-8 whitespace-nowrap rounded-md",
+            triggerVariant === "default" && [
+              styles.trigger,
+              "bg-foreground text-background hover:bg-foreground/85",
+            ],
+          )}
         >
           <Code2 aria-hidden="true" />
           {t("Get the code")}
@@ -82,11 +94,9 @@ export function ProjectsCodeDialog({
                   <Layers3 aria-hidden="true" />
                   PyColors UI Pro
                 </span>
-                <div>
-                  <p className={styles.pack}>Projects</p>
-                  <p className={styles.price}>{t("€99 excluding tax")}</p>
-                  <p className={styles.payment}>{t("One-time payment")}</p>
-                </div>
+                <p className={styles.pack} aria-hidden="true">
+                  Projects
+                </p>
               </div>
               <div className={styles.details}>
                 <Dialog.Title className={styles.title}>
@@ -94,9 +104,13 @@ export function ProjectsCodeDialog({
                 </Dialog.Title>
                 <Dialog.Description className={styles.description}>
                   {t(
-                    "Visit the Projects pack page to check purchase availability.",
+                    "Get the source ZIP, React example and integration guide.",
                   )}
                 </Dialog.Description>
+                <div className={styles.purchase}>
+                  <ProjectsPrice />
+                  <ProjectsCheckout />
+                </div>
                 <ul className={styles.features}>
                   <li>
                     <Check aria-hidden="true" />
@@ -112,26 +126,27 @@ export function ProjectsCodeDialog({
                   </li>
                 </ul>
                 <div className={styles.actions}>
-                  <SiteButton asChild>
-                    <Link
-                      href={projectsPackHref}
-                      data-catalog-action="product"
-                      data-catalog-product="projects"
-                    >
-                      {t("Explore the Projects pack")}
-                      <ArrowUpRight aria-hidden="true" />
-                    </Link>
-                  </SiteButton>
+                  <Link
+                    className={styles.offerLink}
+                    href={projectsPackHref}
+                    data-catalog-action="product"
+                    data-catalog-product="projects"
+                  >
+                    {t("Explore the Projects pack")}
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                  <Link className={styles.offerLink} href="/orders/recover">
+                    {t("I already purchased")}
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </div>
+                <div className={styles.dismiss}>
                   <Dialog.Close asChild>
-                    <SiteButton type="button" variant="outline">
+                    <SiteButton type="button" variant="ghost" size="sm">
                       {dismissLabel ?? t("Back to preview")}
                     </SiteButton>
                   </Dialog.Close>
                 </div>
-                <Link className={styles.recovery} href="/orders/recover">
-                  {t("I already purchased")}
-                  <ArrowUpRight aria-hidden="true" />
-                </Link>
               </div>
             </div>
           )}

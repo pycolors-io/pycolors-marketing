@@ -121,17 +121,18 @@ it("opens the pack preview on Kanban in the connected workspace", async () => {
 });
 
 const checkoutSurfaces = [
-  { route: "/pricing", page: PricingPage, offerId: "ui-pro-projects" },
+  { surface: "pricing", route: "/pricing", page: PricingPage },
   {
+    surface: "pack",
     route: "/ui-pro/projects",
     page: ProjectsPackPage,
-    offerId: "projects-licence",
   },
+  { surface: "dialog", route: "/pricing", page: PricingPage },
 ] as const;
 
 describe.each(checkoutSurfaces)(
-  "Projects checkout on $route",
-  ({ route, page, offerId }) => {
+  "Projects checkout in the $surface offer",
+  ({ surface, route, page }) => {
     const api = "https://api.example.com";
     const availabilityUrl = `${api}/api/v1/checkout/availability`;
     const checkoutUrl = `${api}/api/v1/checkout`;
@@ -147,16 +148,10 @@ describe.each(checkoutSurfaces)(
 
     async function renderOffer() {
       render(await page());
-      const anchor = document.getElementById(offerId)!;
-      const offer = within(
-        route === "/pricing" ? anchor : anchor.parentElement!,
-      );
-      expect(offer.getByText("€99 excluding tax")).toBeVisible();
-      if (route === "/pricing") {
-        expect(
-          offer.getByRole("link", { name: "View the Projects pack" }),
-        ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
-      } else {
+      if (surface === "pack") {
+        const anchor = document.getElementById("projects-licence")!;
+        const offer = within(anchor.parentElement!);
+        expect(offer.getByText("€99 excluding tax")).toBeVisible();
         expect(
           offer.getByRole("link", { name: "I already purchased" }),
         ).toHaveAttribute("href", "/orders/recover");
@@ -165,7 +160,32 @@ describe.each(checkoutSurfaces)(
             "One-time payment for one developer. Eligible updates are included for 12 months. You keep access to covered versions.",
           ),
         ).toBeVisible();
+        return offer;
       }
+
+      const card = within(document.getElementById("ui-pro-projects")!);
+      if (surface === "pricing") {
+        expect(card.getByText("€99").closest("p")).toHaveTextContent(
+          "€99 excluding tax",
+        );
+        expect(
+          card.getByRole("link", { name: "View the Projects pack" }),
+        ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
+        return card;
+      }
+
+      fireEvent.click(card.getByRole("button", { name: "Get the code" }));
+      const dialog = await screen.findByRole("dialog", {
+        name: "Get the Projects source",
+      });
+      const offer = within(dialog);
+      expect(dialog).toHaveTextContent("€99 excluding tax");
+      expect(
+        offer.getByRole("link", { name: "Explore the Projects pack" }),
+      ).toHaveAttribute("href", "/ui-pro/projects");
+      expect(
+        offer.getByRole("link", { name: "I already purchased" }),
+      ).toHaveAttribute("href", "/orders/recover");
       return offer;
     }
 
@@ -201,10 +221,15 @@ describe.each(checkoutSurfaces)(
           ),
         );
         expect(
-          fetch.mock.calls
-            .filter(([, init]) => init?.method === "POST")
-            .map(([, init]) => JSON.parse(String(init?.body))),
-        ).toEqual([{ productSlug: PROJECTS_SLUG, locale: "en" }]);
+          fetch.mock.calls.map(([url, init]) => [url, init?.method ?? "GET"]),
+        ).toEqual([
+          [availabilityUrl, "GET"],
+          [checkoutUrl, "POST"],
+        ]);
+        expect(JSON.parse(String(fetch.mock.calls[1]?.[1]?.body))).toEqual({
+          productSlug: PROJECTS_SLUG,
+          locale: "en",
+        });
       },
     );
 
@@ -232,8 +257,13 @@ describe.each(checkoutSurfaces)(
         vi.stubGlobal("fetch", fetch);
         const offer = await renderOffer();
         expect(
-          await offer.findByText(/Checkout is currently unavailable/),
+          await offer.findByText(
+            "Projects purchases are currently unavailable.",
+          ),
         ).toBeVisible();
+        expect(
+          offer.getByRole("button", { name: "Check checkout availability" }),
+        ).toBeEnabled();
         const purchase = offer.getByRole("button", { name: "Buy Projects" });
         expect(purchase).toBeDisabled();
         fireEvent.click(purchase);
@@ -462,22 +492,35 @@ it("links each fallback image to its composition when there is no demo origin", 
 });
 
 it("offers recovery in the catalogue code dialog without requesting source as a visitor", async () => {
-  const transport = vi.fn();
+  const api = "https://api.example.com";
+  vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", api);
+  resetCheckoutAvailability();
+  const transport = vi.fn(async () =>
+    Response.json({
+      ok: true,
+      products: { [PROJECTS_SLUG]: { available: false } },
+    }),
+  );
   vi.stubGlobal("fetch", transport);
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const card = within(document.getElementById("project-editor")!);
   fireEvent.click(card.getByRole("button", { name: "Get the code" }));
-  const dialog = within(
-    screen.getByRole("dialog", { name: "Get the Projects source" }),
-  );
-  expect(dialog.getByText("€99 excluding tax")).toBeVisible();
+  const panel = screen.getByRole("dialog", { name: "Get the Projects source" });
+  const dialog = within(panel);
+  expect(panel).toHaveTextContent("€99 excluding tax");
   expect(
     dialog.getByRole("link", { name: "Explore the Projects pack" }),
   ).toHaveAttribute("href", "/ui-pro/projects");
   expect(
     dialog.getByRole("link", { name: "I already purchased" }),
   ).toHaveAttribute("href", "/orders/recover");
-  expect(transport).not.toHaveBeenCalled();
+  expect(
+    await dialog.findByText("Projects purchases are currently unavailable."),
+  ).toBeVisible();
+  expect(transport).toHaveBeenCalledExactlyOnceWith(
+    `${api}/api/v1/checkout/availability`,
+    expect.objectContaining({ cache: "no-store" }),
+  );
 });
 
 it("opens the matching component only after verifying the recovered Projects claim", async () => {
@@ -524,6 +567,7 @@ it("opens the matching component only after verifying the recovered Projects cla
   const panel = within(screen.getByRole("dialog"));
   expect(await panel.findByText("Purchased editor fixture")).toBeVisible();
   expect(panel.getByRole("button", { name: "Copy file" })).toBeVisible();
+  expect(panel.queryByRole("button", { name: "Buy Projects" })).toBeNull();
   expect(panel.queryByText("Purchased guide fixture")).toBeNull();
   fireEvent.click(panel.getByRole("button", { name: "Close" }));
   const otherCard = within(document.getElementById("project-views")!);

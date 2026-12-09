@@ -7,6 +7,10 @@ import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 export function ProjectsCheckout() {
   const t = useCopy();
   return (
-    <BuyProductButton productSlug={PROJECTS_SLUG} label={t("Buy Projects")} />
+    <BuyProductButton
+      productSlug={PROJECTS_SLUG}
+      label={t("Buy Projects")}
+      unavailableText="Projects purchases are currently unavailable."
+    />
   );
 }

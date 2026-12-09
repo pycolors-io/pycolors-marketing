@@ -21,6 +21,7 @@ type BuyProductButtonProps = {
   variant?: "default" | "outline" | "secondary" | "ghost" | "link";
   label: string;
   loadingLabel?: string;
+  unavailableText?: string;
   trustText?: string;
   showTrustText?: boolean;
   customerEmail?: string;
@@ -38,6 +39,7 @@ export function BuyProductButton({
   variant = "default",
   label,
   loadingLabel = "Redirecting to secure checkout...",
+  unavailableText = "Checkout is currently unavailable. Please try again later or contact purchase support.",
   trustText = "One-time payment · Access after payment and order processing",
   showTrustText = false,
   customerEmail,
@@ -137,11 +139,7 @@ export function BuyProductButton({
       {hasError ? <CheckoutFailureNotice locale={locale} /> : null}
       {availability === "unavailable" ? (
         <div role="status" className="text-xs text-muted-foreground">
-          <p>
-            {tSite(
-              "Checkout is currently unavailable. Please try again later or contact purchase support.",
-            )}
-          </p>
+          <p>{tSite(unavailableText)}</p>
           <Button
             type="button"
             variant="ghost"

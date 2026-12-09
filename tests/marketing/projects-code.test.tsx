@@ -118,6 +118,7 @@ it("keeps the active composition mounted behind its source licence dialog", asyn
     name: "Get the Projects source",
   });
   expect(dialog).toHaveTextContent("€99 excluding tax");
+  expect(screen.getByRole("button", { name: "Buy Projects" })).toBeEnabled();
   expect(
     screen.getByRole("link", { name: "I already purchased" }),
   ).toHaveAttribute("href", "/orders/recover");

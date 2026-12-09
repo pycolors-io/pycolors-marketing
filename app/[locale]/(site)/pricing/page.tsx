@@ -44,6 +44,7 @@ import { StarterSourceComparison } from "@/components/starters/starter-source-co
 import { StarterProImplementation } from "@/components/starters/starter-pro-readiness";
 import { ProjectsCheckout } from "@/components/ui-pro/projects-checkout";
 import { ProjectsCodeDialog } from "@/components/ui-pro/projects-code-dialog";
+import { ProjectsPrice } from "@/components/ui-pro/projects-price";
 import { projectsPackHref } from "@/lib/products/projects-catalog";
 import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
@@ -620,7 +621,7 @@ export default function PricingPage() {
               tabIndex={-1}
               className={cn(
                 styles.projectsOffer,
-                "mt-6 grid scroll-mt-24 gap-6 rounded-[var(--marketing-card-radius)] border border-border-subtle bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10",
+                "mt-6 grid scroll-mt-24 gap-6 rounded-[var(--marketing-card-radius)] border border-border-subtle bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-10",
               )}
             >
               <div>
@@ -636,7 +637,7 @@ export default function PricingPage() {
                     "Add a project directory, Kanban board and activity feed to your React app. The separate Projects licence covers the TypeScript source, demo and integration guide.",
                   )}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+                <ul className="mt-4 grid gap-2">
                   <MarketingCheckItem>
                     One developer, multiple projects
                   </MarketingCheckItem>
@@ -648,15 +649,10 @@ export default function PricingPage() {
                   </MarketingCheckItem>
                 </ul>
               </div>
-              <div className="flex flex-col justify-center border-t border-border-subtle pt-5 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
-                <p className="text-2xl font-semibold tracking-tight">
-                  {tSite("€99 excluding tax")}
-                </p>
-                <p className="mt-1 mb-4 text-sm text-muted-foreground">
-                  {tSite("One-time payment")}
-                </p>
+              <div className="min-w-0 space-y-4 rounded-lg border border-border-subtle bg-surface-muted p-4 sm:p-5">
+                <ProjectsPrice />
                 <ProjectsCheckout />
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-subtle pt-3">
                   <Link
                     href={`${projectsPackHref}#projects-licence`}
                     data-mono-product-link
@@ -667,7 +663,10 @@ export default function PricingPage() {
                     {tSite("View the Projects pack")}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
-                  <ProjectsCodeDialog dismissLabel={tSite("Back to pricing")} />
+                  <ProjectsCodeDialog
+                    dismissLabel={tSite("Back to pricing")}
+                    triggerVariant="outline"
+                  />
                 </div>
               </div>
             </aside>

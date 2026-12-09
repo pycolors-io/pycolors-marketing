@@ -274,7 +274,9 @@ describe("Starter Pro pricing screenshots", () => {
       navigation.getByRole("link", { name: "UI Pro Projects" }),
     ).toHaveAttribute("href", `#${offer.id}`);
     const card = within(offer);
-    expect(card.getByText("€99 excluding tax")).toBeVisible();
+    const price = card.getByText("€99");
+    expect(price).toBeVisible();
+    expect(price.closest("p")).toHaveTextContent("€99 excluding tax");
     expect(card.getByText("One-time payment")).toBeVisible();
     expect(card.getByText("One developer, multiple projects")).toBeVisible();
     expect(card.getByText("12 months of eligible updates")).toBeVisible();
@@ -296,7 +298,7 @@ describe("Starter Pro pricing screenshots", () => {
     expect(
       dialog.getByRole("link", { name: "I already purchased" }),
     ).toHaveAttribute("href", "/orders/recover");
-    expect(dialog.queryByRole("button", { name: /buy|checkout/i })).toBeNull();
+    expect(dialog.getByRole("button", { name: "Buy Projects" })).toBeEnabled();
     fireEvent.click(dialog.getByRole("button", { name: "Back to pricing" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     await waitFor(() => expect(trigger).toHaveFocus());
