@@ -9,11 +9,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Badge } from "@pycolors/ui";
-import {
-  Palette,
-  Rocket,
-  Terminal,
-} from "lucide-react";
+import { Palette, Rocket, Terminal } from "lucide-react";
 
 import { PreferAvoid } from "@/components/docs/prefer-avoid";
 import { DocsFeatureGrid } from "@/components/docs/docs-feature-grid";
@@ -47,17 +43,18 @@ The template is designed to work:
 />
 
 <Callout title="Core idea">
-  The template should be runnable, inspectable, and customizable without requiring access to the private PyColors monorepo.
+  The template should be runnable, inspectable, and customizable without
+  requiring access to the private PyColors monorepo.
 </Callout>
 
 ### Requirements
 
-| Tool | Recommended |
-| --- | --- |
-| Node.js | 20+ |
-| Package manager | pnpm |
-| Framework | Next.js 16+ |
-| Deployment | Vercel |
+| Tool            | Recommended |
+| --------------- | ----------- |
+| Node.js         | 20+         |
+| Package manager | pnpm        |
+| Framework       | Next.js 16+ |
+| Deployment      | Vercel      |
 
 ## Quick start
 
@@ -69,6 +66,7 @@ The template is designed to work:
 unzip na-ai-landing.zip
 cd na-ai-landing
 ```
+
   </Step>
 
   <Step>
@@ -77,6 +75,7 @@ cd na-ai-landing
 ```bash title="terminal"
 pnpm install
 ```
+
   </Step>
 
   <Step>
@@ -91,6 +90,7 @@ Open:
 ```txt title="browser"
 http://localhost:3000
 ```
+
   </Step>
 
   <Step>
@@ -99,6 +99,7 @@ http://localhost:3000
 ```bash title="terminal"
 pnpm build
 ```
+
   </Step>
 
   <Step>
@@ -107,6 +108,7 @@ pnpm build
 ```bash title="terminal"
 pnpm start
 ```
+
   </Step>
 </Steps>
 
@@ -117,62 +119,72 @@ pnpm start
   tone="platform"
   items={[
     {
-      title: 'Standalone structure',
+      title: "Standalone structure",
       icon: Terminal,
       description:
-        'The template runs independently after ZIP extraction without requiring the private PyColors monorepo.',
+        "The template runs independently after ZIP extraction without requiring the private PyColors monorepo.",
     },
     {
-      title: 'Production-ready frontend stack',
+      title: "Production-ready frontend stack",
       icon: Rocket,
       description:
-        'Next.js 16+, TypeScript, Tailwind CSS v4, PyColors UI, and PyColors Tokens configured together.',
+        "Next.js 16+, TypeScript, Tailwind CSS v4, PyColors UI, and PyColors Tokens configured together.",
     },
     {
-      title: 'Frontend-only setup',
+      title: "Frontend-only setup",
       icon: Palette,
       description:
-        'No authentication, Stripe, database, or backend configuration is required to run the base template.',
+        "No authentication, Stripe, database, or backend configuration is required to run the base template.",
     },
     {
-      title: 'Deployment-ready baseline',
+      title: "Deployment-ready baseline",
       icon: Rocket,
       description:
-        'Optimized for Vercel deployment and production-oriented frontend workflows.',
+        "Optimized for Vercel deployment and production-oriented frontend workflows.",
     },
   ]}
 />
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm install` | Install project dependencies |
-| `pnpm dev` | Run the local development server |
-| `pnpm build` | Build for production |
-| `pnpm start` | Start the production server |
+| Command            | Purpose                                              |
+| ------------------ | ---------------------------------------------------- |
+| `pnpm install`     | Install project dependencies                         |
+| `pnpm dev`         | Run the local development server                     |
+| `pnpm build`       | Build for production                                 |
+| `pnpm start`       | Start the production server                          |
+| `pnpm lint`        | Lint the source                                      |
+| `pnpm types:check` | Check TypeScript types                               |
+| `pnpm test`        | Run the unit tests for the contact form and site URL |
 
 ## Environment variables
 
-NA-AI Landing is frontend-only by design.
+The template runs locally without any variable. Copy `.env.example` to
+`.env.local` when you prepare a real deployment.
 
-It does not require environment variables for:
+| Variable              | Required       | Purpose                                                            |
+| --------------------- | -------------- | ------------------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_URL` | For production | Public origin for canonical URLs, share images, sitemap and robots |
+| `CONTACT_WEBHOOK_URL` | Optional       | Sends each enquiry as a JSON POST to your webhook                  |
+| `RESEND_API_KEY`      | Optional       | Sends each enquiry by email through Resend                         |
+| `CONTACT_TO_EMAIL`    | With Resend    | Inbox that receives the enquiries                                  |
 
-- authentication
-- database
-- Stripe
-- email
-- CMS
+```bash title=".env.local"
+NEXT_PUBLIC_APP_URL=https://www.example.com
 
-You can add your own variables later if you connect:
+# Contact form: choose one option
+CONTACT_WEBHOOK_URL=https://hooks.example.com/contact
+# RESEND_API_KEY=re_...
+# CONTACT_TO_EMAIL=sales@example.com
+```
 
-- APIs
-- forms
-- analytics
-- backend services
+Without a delivery option, the contact form stays in demo mode and sends
+nothing. Contact variables are read on the server only. The
+[deployment guide](/docs/templates/na-ai-landing/deployment) explains each
+option in detail.
 
-<Callout type="info" title="Frontend-only">
-  No backend configuration is required to run the base template.
+<Callout type="info" title="No backend to provision">
+  The template does not need authentication, a database, Stripe or a CMS.
 </Callout>
 
 ### Verify PyColors packages
@@ -203,18 +215,18 @@ Tailwind CSS v4 also scans the installed UI package:
   preferTitle="Confirm working setup"
   avoidTitle="Avoid early changes"
   prefer={[
-    'dependencies install successfully',
-    'local server starts',
-    'homepage renders correctly',
-    'dark and light mode work properly',
-    'production build passes',
+    "dependencies install successfully",
+    "local server starts",
+    "homepage renders correctly",
+    "dark and light mode work properly",
+    "production build passes",
   ]}
   avoid={[
-    'deleting data files before reading them',
-    'changing token imports too early',
-    'rewriting layouts before updating copy',
-    'adding backend logic inside section components',
-    'removing SEO assets before replacing them',
+    "deleting data files before reading them",
+    "changing token imports too early",
+    "rewriting layouts before updating copy",
+    "adding backend logic inside section components",
+    "removing SEO assets before replacing them",
   ]}
 />
 
@@ -233,8 +245,8 @@ A high-leverage setup path usually looks like this:
 This reduces unnecessary complexity early in the project lifecycle.
 
 <Callout title="Architecture rule">
-  Landing page sections should stay presentational.
-  Put API wiring, form handling, and service integration in dedicated modules.
+  Landing page sections should stay presentational. Put API wiring, form
+  handling, and service integration in dedicated modules.
 </Callout>
 
 ## Common issues
@@ -244,13 +256,16 @@ This reduces unnecessary complexity early in the project lifecycle.
     Check that the global stylesheet imports PyColors Tokens and that Tailwind scans `@pycolors/ui`.
   </Accordion>
 
-  <Accordion title="The project builds locally but not on Vercel">
-    Confirm your package manager and Node.js version match the expected runtime. Ensure the project is deployed from the root folder containing the Next.js app.
-  </Accordion>
+<Accordion title="The project builds locally but not on Vercel">
+  Confirm your package manager and Node.js version match the expected runtime.
+  Ensure the project is deployed from the root folder containing the Next.js
+  app.
+</Accordion>
 
-  <Accordion title="I want to connect a backend">
-    The base template is frontend-only. Keep backend logic outside the presentational section components.
-  </Accordion>
+<Accordion title="I want to connect a backend">
+  The base template is frontend-only. Keep backend logic outside the
+  presentational section components.
+</Accordion>
 
   <Accordion title="Can I use another package manager?">
     Yes, but the default setup and documentation are optimized around pnpm workflows.
@@ -263,17 +278,17 @@ This reduces unnecessary complexity early in the project lifecycle.
   variant="grid"
   items={[
     {
-      title: 'Customization',
-      href: '/docs/templates/na-ai-landing/customization',
+      title: "Customization",
+      href: "/docs/templates/na-ai-landing/customization",
       description:
-        'Update content, branding, sections, SEO metadata, and product assets.',
+        "Update content, branding, sections, SEO metadata, and product assets.",
       icon: Palette,
     },
     {
-      title: 'Deployment',
-      href: '/docs/templates/na-ai-landing/deployment',
+      title: "Deployment",
+      href: "/docs/templates/na-ai-landing/deployment",
       description:
-        'Deploy the template to Vercel and connect a production domain.',
+        "Deploy the template to Vercel and connect a production domain.",
       icon: Rocket,
     },
   ]}

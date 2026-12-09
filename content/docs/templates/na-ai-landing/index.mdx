@@ -66,8 +66,8 @@ It is a focused landing page foundation designed to help you launch, validate, a
 />
 
 <Callout title="Core idea">
-  NA-AI Landing helps you launch the marketing layer.
-  Starter Pro helps you wire the SaaS business layer.
+  NA-AI Landing helps you launch the marketing layer. Starter Pro helps you wire
+  the SaaS business layer.
 </Callout>
 
 ## What is included
@@ -77,95 +77,89 @@ It is a focused landing page foundation designed to help you launch, validate, a
   tone="platform"
   items={[
     {
-      title: 'Premium landing page',
+      title: "Premium landing page",
       icon: LayoutTemplate,
       description:
-        'Hero, feature cards, metrics, integrations, pricing, testimonials, FAQ, CTA, and contact sections.',
+        "Hero, feature cards, metrics, integrations, pricing, testimonials, FAQ, CTA, and contact sections.",
     },
     {
-      title: 'Modern frontend stack',
+      title: "Modern frontend stack",
       icon: Code2,
       description:
-        'Next.js 16+ App Router, TypeScript, Tailwind CSS v4, Framer Motion, Recharts, and Lucide icons.',
+        "Next.js 16+ App Router, TypeScript, Tailwind CSS v4, Framer Motion, Recharts, and Lucide icons.",
     },
     {
-      title: 'Powered by PyColors',
+      title: "Powered by PyColors",
       icon: Sparkles,
       description:
-        'Built with PyColors UI and PyColors Tokens for consistent surfaces, spacing, themes, and reusable primitives.',
+        "Built with PyColors UI and PyColors Tokens for consistent surfaces, spacing, themes, and reusable primitives.",
     },
     {
-      title: 'Data-driven content',
+      title: "Data-driven content",
       icon: BarChart3,
       description:
-        'Most content is controlled from src/@data so you can customize the page without digging through every component.',
+        "Most content is controlled from src/@data so you can customize the page without digging through every component.",
     },
   ]}
 />
 
 ### Built with
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 16+ App Router |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Design system | PyColors UI |
-| Tokens | PyColors Tokens |
-| UI primitives | Radix UI |
-| Animations | Framer Motion |
-| Charts | Recharts |
-| Icons | Lucide React |
-| Fonts | Plus Jakarta Sans, JetBrains Mono |
-| Theme | next-themes |
+| Layer         | Technology                        |
+| ------------- | --------------------------------- |
+| Framework     | Next.js 16+ App Router            |
+| Language      | TypeScript                        |
+| Styling       | Tailwind CSS v4                   |
+| Design system | PyColors UI                       |
+| Tokens        | PyColors Tokens                   |
+| UI primitives | Radix UI                          |
+| Animations    | Framer Motion                     |
+| Charts        | Recharts                          |
+| Icons         | Lucide React                      |
+| Fonts         | Plus Jakarta Sans, JetBrains Mono |
+| Theme         | next-themes                       |
 
 ## Important scope
 
-NA-AI Landing is a static frontend landing page.
+NA-AI Landing is a complete marketing site: a home page, pricing, changelog, about, blog and legal pages, with a working contact form.
 
 It does not include:
 
-- backend
 - authentication
 - database
 - payments
-- CMS
+- a hosted CMS
 - user dashboard
-- email delivery
 
-You can connect it to:
-
-- Node.js
-- NestJS
-- Django
-- Laravel
-- Supabase
-- Firebase
-- Stripe
-- any backend or API stack
+The contact form delivers enquiries through a webhook (Zapier, Make, Slack or your own API) or by email through Resend. Without configuration, it stays in local demo mode and sends nothing.
 
 <Callout type="info" title="Scope boundary">
-  NA-AI Landing is the marketing surface.
-  For auth, billing, protected routes, and SaaS app foundations, use Starter Pro.
+  NA-AI Landing is the marketing surface. For auth, billing, protected routes,
+  and SaaS app foundations, use Starter Pro.
 </Callout>
 
 ## Data-driven structure
 
 Most sections are controlled from dedicated content files.
 
-| Section | File |
-| --- | --- |
-| Hero | `src/@data/hero.ts` |
-| Features | `src/@data/features.ts` |
-| Integrations | `src/@data/integrations.ts` |
-| Pricing | `src/@data/pricing.ts` |
-| Pricing Table | `src/@data/pricing-table.ts` |
-| Testimonials | `src/@data/customers.ts` |
-| FAQ | `src/@data/faq.ts` |
-| CTA | `src/@data/cta.ts` |
-| Contact | `src/@data/contact.ts` |
-| Footer | `src/@data/footer.ts` |
-| Navbar | `src/@data/navbar.ts` |
+| Section           | File                         |
+| ----------------- | ---------------------------- |
+| Hero              | `src/@data/hero.ts`          |
+| Features          | `src/@data/features.ts`      |
+| How it works      | `src/@data/ask-ai.ts`        |
+| Integrations      | `src/@data/integrations.ts`  |
+| Pricing           | `src/@data/pricing.ts`       |
+| Pricing Table     | `src/@data/pricing-table.ts` |
+| Testimonials      | `src/@data/customers.ts`     |
+| FAQ               | `src/@data/faq.ts`           |
+| CTA               | `src/@data/cta.ts`           |
+| Contact           | `src/@data/contact.ts`       |
+| Changelog         | `src/@data/changelog.ts`     |
+| About             | `src/@data/about.ts`         |
+| Blog              | `src/@data/blog.ts`          |
+| Privacy and terms | `src/@data/legal.ts`         |
+| Footer            | `src/@data/footer.ts`        |
+| Navbar            | `src/@data/navbar.ts`        |
 
 This structure keeps customization faster and more maintainable.
 
@@ -177,24 +171,22 @@ Instead of editing multiple sections manually, most marketing content can be upd
   preferTitle="Included"
   avoidTitle="Not included"
   prefer={[
-    'full Next.js project structure',
-    'premium landing page sections',
-    'PyColors UI integration',
-    'PyColors Tokens integration',
-    'dark and light mode support',
-    'Recharts visualizations',
-    'SEO metadata configuration',
-    'sitemap and robots setup',
-    'commercial usage license',
+    "full Next.js project structure",
+    "home, pricing, changelog, about, blog and legal pages",
+    "working contact form with webhook or Resend delivery",
+    "PyColors UI and PyColors Tokens integration",
+    "dark and light mode support",
+    "Recharts visualizations",
+    "per-page metadata, generated share images and JSON-LD",
+    "sitemap and robots setup",
+    "commercial usage license",
   ]}
   avoid={[
-    'backend API',
-    'database schema',
-    'authentication system',
-    'Stripe payments',
-    'user dashboard',
-    'CMS integration',
-    'email delivery infrastructure',
+    "database schema",
+    "authentication system",
+    "Stripe payments",
+    "user dashboard",
+    "hosted CMS integration",
   ]}
 />
 
@@ -212,8 +204,8 @@ A high-leverage path usually looks like this:
 This helps you validate the market before rebuilding infrastructure too early.
 
 <Callout title="Templates are focused intentionally">
-  The goal is not to become a full SaaS product immediately.
-  The goal is to launch a credible public surface faster.
+  The goal is not to become a full SaaS product immediately. The goal is to
+  launch a credible public surface faster.
 </Callout>
 
 ## Next steps
@@ -222,31 +214,31 @@ This helps you validate the market before rebuilding infrastructure too early.
   variant="grid"
   items={[
     {
-      title: 'Setup',
-      href: '/docs/templates/na-ai-landing/setup',
+      title: "Setup",
+      href: "/docs/templates/na-ai-landing/setup",
       description:
-        'Install dependencies, run the template locally, and validate the production build.',
+        "Install dependencies, run the template locally, and validate the production build.",
       icon: Terminal,
     },
     {
-      title: 'Customization',
-      href: '/docs/templates/na-ai-landing/customization',
+      title: "Customization",
+      href: "/docs/templates/na-ai-landing/customization",
       description:
-        'Customize branding, content, sections, pricing, SEO metadata, and assets.',
+        "Customize branding, content, sections, pricing, SEO metadata, and assets.",
       icon: Palette,
     },
     {
-      title: 'Starter Free',
-      href: '/starters/free',
+      title: "Starter Free",
+      href: "/starters/free",
       description:
-        'Validate SaaS UX, dashboards, settings, and mocked product flows.',
+        "Validate SaaS UX, dashboards, settings, and mocked product flows.",
       icon: Sparkles,
     },
     {
-      title: 'Starter Pro',
-      href: '/starters/pro',
+      title: "Starter Pro",
+      href: "/starters/pro",
       description:
-        'Move into authentication, billing, protected routes, and backend foundations.',
+        "Move into authentication, billing, protected routes, and backend foundations.",
       icon: Rocket,
     },
   ]}

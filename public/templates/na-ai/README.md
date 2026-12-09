@@ -1,10 +1,16 @@
 # NA-AI Landing screen captures
 
-`landing-light.webp` and `landing-dark.webp` show the first 1440 × 960 pixels of
-the local NA-AI Landing application (`apps/na-ai-landing`) at its root route.
-Captured in Chromium on 2026-12-02 with each system color scheme and reduced
-motion. The template's sample copy and charts are visible in their original
-context. The Next.js development indicator was excluded.
+All captures are 1440 × 960 Chromium screenshots of the local NA-AI Landing
+application (`apps/na-ai-landing`), taken on 2026-12-09 with each system color
+scheme and reduced motion. The Next.js development indicator was excluded. The
+template's sample copy, customers and charts are visible in their original
+context.
 
-`pricing-preview.webp` is a 1440 × 960 Chromium capture of the same application
-at `/#pricing` in dark mode. It shows the template's sample subscription plans.
+| File                             | Route                        |
+| -------------------------------- | ---------------------------- |
+| `landing-{light,dark}.webp`      | `/` (hero)                   |
+| `ask-ai-{light,dark}.webp`       | `/#ask-ai` (AI conversation) |
+| `pricing-page-{light,dark}.webp` | `/pricing`                   |
+| `blog-{light,dark}.webp`         | `/blog`                      |
+| `changelog-{light,dark}.webp`    | `/changelog`                 |
+| `pricing-preview.webp`           | `/#pricing`, dark mode       |

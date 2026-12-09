@@ -128,11 +128,12 @@ function mosaicColumns(locale: string): Card[][] {
         },
       },
       {
-        ...projects,
+        ...pro,
         capture: {
-          light: "/images/ui-pro/projects-list-card.webp",
-          width: 1376,
-          height: 984,
+          light: "/images/starters/pro/demo-dashboard-indigo-light-2x.png",
+          dark: "/images/starters/pro/demo-dashboard-indigo-dark-2x.png",
+          width: 2880,
+          height: 2000,
         },
       },
       { ...blocks, capture: block("stats-overview") },
@@ -147,11 +148,20 @@ function mosaicColumns(locale: string): Card[][] {
           height: 1631,
         },
       },
-      { ...free, capture: free16("settings") },
       {
         ...landing,
         capture: {
-          light: "/templates/na-ai/pricing-preview.webp",
+          light: "/templates/na-ai/ask-ai-light.webp",
+          dark: "/templates/na-ai/ask-ai-dark.webp",
+          width: 1440,
+          height: 960,
+        },
+      },
+      {
+        ...landing,
+        capture: {
+          light: "/templates/na-ai/pricing-page-light.webp",
+          dark: "/templates/na-ai/pricing-page-dark.webp",
           width: 1440,
           height: 960,
         },
@@ -193,7 +203,7 @@ function MosaicCard({
     height: capture.height,
     sizes:
       "(min-width: 91.5rem) 220px, (min-width: 64rem) 16vw, (min-width: 48rem) 25vw, 50vw",
-    quality: 90,
+    quality: 100,
     loading: eager && !copy ? ("eager" as const) : ("lazy" as const),
   };
   return (

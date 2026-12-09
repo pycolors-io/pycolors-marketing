@@ -100,10 +100,10 @@ const kitebase = {
 } as const;
 
 const highlights = [
-  "Hero, features, pricing and FAQ sections",
-  "Responsive layouts with dark and light mode",
-  "Editable content in TypeScript config files",
-  "Metadata, sitemap and robots foundations",
+  "Landing, pricing, blog, changelog, about and legal pages",
+  "AI conversation section, live charts and an aurora hero",
+  "Working contact form with webhook or Resend delivery",
+  "Share images, JSON-LD, sitemap and unit tests",
 ] as const;
 
 const editableSections = [
@@ -126,7 +126,7 @@ const packageSteps = [
   {
     title: "Connect and publish",
     description:
-      "Connect your contact form to a service, review metadata and links, then deploy with your preferred hosting provider.",
+      "Add a webhook or Resend key so the contact form delivers enquiries, review metadata and links, then deploy with your preferred hosting provider.",
   },
 ] as const;
 
@@ -134,7 +134,7 @@ const templateFaqs = [
   {
     question: "Is this a complete SaaS application?",
     answer:
-      "NA-AI Landing is a frontend marketing template. Its charts, pricing and product visuals are presentation examples. Authentication, databases, backend APIs, Stripe billing and email delivery are not included.",
+      "NA-AI Landing is a complete marketing site with a working contact form. Its charts, pricing and product visuals are presentation examples. Authentication, databases, Stripe billing and a user dashboard are not included.",
     links: [{ href: "/starters", label: "Compare SaaS starters" }],
   },
   {
@@ -319,7 +319,7 @@ export default function TemplatesPage() {
                 </summary>
                 <p>
                   {tSite(
-                    "This template includes frontend sections. Authentication, database, payment processing and form delivery require your own integrations.",
+                    "This template includes the marketing pages and a contact form that sends through a webhook or Resend. Authentication, database and payment processing require your own integrations.",
                   )}
                 </p>
               </details>

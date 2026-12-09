@@ -124,57 +124,50 @@ Il s'agit d'une base de landing page ciblée conçue pour vous aider à lancer, 
 
 ## Portée importante [#important-scope]
 
-NA-AI Landing est une landing page statique.
+NA-AI Landing est un site marketing complet : une page d’accueil, des pages de tarifs, de changelog, à propos, de blog et légales, avec un formulaire de contact fonctionnel.
 
 Il ne comprend pas :
 
-- backend
-- Authentification
-- base de données
-- paiements
-- CMS
-- tableau de bord utilisateur
-- Livraison par email
+- l’authentification
+- de base de données
+- les paiements
+- un CMS hébergé
+- de tableau de bord utilisateur
 
-Vous pouvez le connecter à :
-
-- Node.js
-- NestJS
-- Django
-- Laravel
-- Supabase
-- Firebase
-- Stripe
-- n'importe quel backend ou pile API
+Le formulaire de contact transmet les demandes par webhook (Zapier, Make, Slack ou votre propre API) ou par e-mail via Resend. Sans configuration, il reste en mode démo local et n’envoie rien.
 
 <Callout type="info" title="Portée">
-  NA-AI Landing est la surface de marketing. Pour l'authentification, la
-  facturation, les routes protégés et les fondations d'applications SaaS,
+  NA-AI Landing est la surface marketing. Pour l’authentification, la
+  facturation, les routes protégées et les fondations d’une application SaaS,
   utilisez Starter Pro.
-
 </Callout>
 
 ## Structure pilotée par les données [#data-driven-structure]
 
-La plupart des sections sont contrôlées à partir de fichiers de contenu dédiés.
+La plupart des sections sont pilotées par des fichiers de contenu dédiés.
 
-| Chapitre         | Fichier                      |
-| ---------------- | ---------------------------- |
-| Hero             | `src/@data/hero.ts`          |
-| Caractéristiques | `src/@data/features.ts`      |
-| Intégrations     | `src/@data/integrations.ts`  |
-| Tarifs           | `src/@data/pricing.ts`       |
-| Tableau des prix | `src/@data/pricing-table.ts` |
-| Témoignages      | `src/@data/customers.ts`     |
-| FAQ              | `src/@data/faq.ts`           |
-| CTA              | `src/@data/cta.ts`           |
-| Contact          | `src/@data/contact.ts`       |
-| Footer           | `src/@data/footer.ts`        |
-| Navbar           | `src/@data/navbar.ts`        |
+| Section                       | Fichier                      |
+| ----------------------------- | ---------------------------- |
+| Hero                          | `src/@data/hero.ts`          |
+| Fonctionnalités               | `src/@data/features.ts`      |
+| Fonctionnement                | `src/@data/ask-ai.ts`        |
+| Intégrations                  | `src/@data/integrations.ts`  |
+| Tarifs                        | `src/@data/pricing.ts`       |
+| Tableau des tarifs            | `src/@data/pricing-table.ts` |
+| Témoignages                   | `src/@data/customers.ts`     |
+| FAQ                           | `src/@data/faq.ts`           |
+| CTA                           | `src/@data/cta.ts`           |
+| Contact                       | `src/@data/contact.ts`       |
+| Changelog                     | `src/@data/changelog.ts`     |
+| À propos                      | `src/@data/about.ts`         |
+| Blog                          | `src/@data/blog.ts`          |
+| Confidentialité et conditions | `src/@data/legal.ts`         |
+| Pied de page                  | `src/@data/footer.ts`        |
+| Navigation                    | `src/@data/navbar.ts`        |
 
-Cette structure maintient la personnalisation plus rapide et plus maintenable.
+Cette structure rend la personnalisation plus rapide et plus facile à maintenir.
 
-Au lieu de modifier plusieurs sections manuellement, la plupart du contenu marketing peut être mis à jour à partir de fichiers de données centralisés.
+Au lieu de modifier chaque section à la main, l’essentiel du contenu marketing se met à jour depuis des fichiers de données centralisés.
 
 ## Inclus vs non inclus [#included-vs-not-included]
 
@@ -183,23 +176,21 @@ Au lieu de modifier plusieurs sections manuellement, la plupart du contenu marke
   avoidTitle="Not included"
   prefer={[
     "structure complète du projet Next.js",
-    "Sections de page d'atterrissage premium",
-    "Intégration de PyColors UI",
-    "Intégration de PyColors Tokens",
-    "support du mode sombre et lumineux",
-    "Visualisations Recharts",
-    "Configuration des métadonnées SEO",
-    "Plan du site et configuration des robots",
-    "licence d'utilisation commerciale",
+    "pages d’accueil, de tarifs, de changelog, à propos, de blog et légales",
+    "formulaire de contact fonctionnel avec envoi par webhook ou Resend",
+    "intégration de PyColors UI et PyColors Tokens",
+    "thèmes clair et sombre",
+    "visualisations Recharts",
+    "métadonnées par page, images de partage générées et JSON-LD",
+    "sitemap et robots",
+    "licence d’utilisation commerciale",
   ]}
   avoid={[
-    "API backend",
     "schéma de base de données",
-    "Système d'authentification",
-    "Paiements Stripe",
+    "système d’authentification",
+    "paiements Stripe",
     "tableau de bord utilisateur",
-    "Intégration CMS",
-    "infrastructure de livraison d'emails",
+    "intégration d’un CMS hébergé",
   ]}
 />
 

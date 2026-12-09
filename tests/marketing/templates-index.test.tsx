@@ -105,7 +105,7 @@ describe("Templates discovery page", () => {
     }
   });
 
-  it("keeps catalog pricing, delivery scope and frontend limitations beside the offer", () => {
+  it("keeps catalog pricing, delivery scope and scope limitations beside the offer", () => {
     render(<TemplatesPage />);
     const product = screen.getByRole("article", { name: "NA-AI Landing" });
     expect(
@@ -116,7 +116,7 @@ describe("Templates discovery page", () => {
       "Full source ZIP and setup documentation.",
     );
     expect(product).toHaveTextContent(
-      "Authentication, database, payment processing and form delivery require your own integrations.",
+      "Authentication, database and payment processing require your own integrations.",
     );
     expect(
       within(product).getByRole("link", { name: "View template details" }),

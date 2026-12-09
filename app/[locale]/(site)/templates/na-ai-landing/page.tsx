@@ -41,6 +41,7 @@ import { BuyProductButton } from "@/components/pricing/buy-product-button";
 import { JsonLd, generateProductOfferJsonLd } from "@/components/seo/json-ld";
 import { TemplateColorPreview } from "@/components/templates/template-color-preview";
 import { TemplatePricingPreview } from "@/components/templates/template-pricing-preview";
+import { NaAiPageTour } from "@/components/templates/na-ai-page-tour";
 import { TemplateStickyCta } from "@/components/templates/template-sticky-cta";
 import styles from "@/components/templates/na-ai-landing.module.css";
 import frame from "@/components/marketing/framed-page.module.css";
@@ -50,7 +51,7 @@ import naAi from "./na-ai-landing-framed.module.css";
 const metadata: Metadata = {
   title: "AI SaaS Landing Page Template for Next.js",
   description:
-    "Premium AI SaaS landing page template built with Next.js, Tailwind CSS, shadcn/ui, charts, pricing sections, FAQ, dark mode, SEO foundations, and commercial-ready source code.",
+    "Premium AI SaaS marketing site template for Next.js: landing, pricing, blog, changelog, about and legal pages, a working contact form, share images, JSON-LD, dark mode and commercial-ready source code.",
   alternates: {
     canonical: "/templates/na-ai-landing",
   },
@@ -58,7 +59,7 @@ const metadata: Metadata = {
   openGraph: {
     title: "AI SaaS Landing Page Template for Next.js",
     description:
-      "Launch a polished AI or SaaS landing page faster with modern Next.js architecture, production-ready UI, SEO foundations, and commercial-ready source code.",
+      "Launch a complete AI or SaaS marketing site faster: eight pages, a working contact form, SEO foundations and commercial-ready Next.js source code.",
     url: "/templates/na-ai-landing",
     siteName: "PyColors",
     type: "website",
@@ -111,10 +112,10 @@ const includedGroups = [
     icon: LayoutTemplate,
     items: [
       "Hero, features and integrations",
-      "AI, security and revenue insight sections",
+      "AI conversation, security and revenue insight sections",
       "Analytics-style charts and product visuals",
-      "Monthly/yearly pricing and comparison table",
-      "Sample testimonials, native FAQ and local contact demo",
+      "Monthly/yearly pricing, comparison table and FAQ",
+      "Pricing, changelog, about, blog and legal pages",
     ],
   },
   {
@@ -139,8 +140,8 @@ const includedGroups = [
     items: [
       "Next.js App Router, React and TypeScript",
       "Content managed in TypeScript config files",
-      "Metadata and social preview foundations",
-      "Sitemap and robots configuration",
+      "Working contact form: server validation, webhook or Resend",
+      "Per-page metadata, share images, JSON-LD and sitemap",
       "Full source ZIP and setup documentation",
     ],
   },
@@ -149,9 +150,8 @@ const includedGroups = [
 const notIncluded = [
   "Authentication",
   "Database",
-  "Backend API",
   "Stripe billing",
-  "Email delivery",
+  "Hosted CMS",
   "User dashboard",
 ] as const;
 
@@ -189,7 +189,7 @@ const faqs = [
   {
     question: "Is NA-AI Landing a full SaaS app?",
     answer:
-      "No. NA-AI Landing is a frontend marketing template. It is designed for landing pages, product validation, and commercial presentation — not authentication, billing, or backend logic.",
+      "No. NA-AI Landing is a complete marketing site: landing, pricing, blog, changelog, about and legal pages with a working contact form. It does not include authentication, billing or a user dashboard.",
   },
   {
     question: "Can I use it for client work?",
@@ -507,6 +507,7 @@ export default function NaAiTemplatePage() {
             <div className={styles.secondaryScreen}>
               <TemplatePricingPreview demoUrl={PRODUCT.demoUrl} />
             </div>
+            <NaAiPageTour demoUrl={PRODUCT.demoUrl} />
           </MarketingSectionShell>
 
           <MarketingSectionShell
@@ -570,7 +571,7 @@ export default function NaAiTemplatePage() {
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">
                   {tSite(
-                    "NA-AI Landing is a frontend template. Its pricing, charts and contact form are presentation UI; connect real services for your product.",
+                    "NA-AI Landing is a marketing site, not a SaaS app. The contact form sends real enquiries once you add a webhook or Resend key; pricing and charts stay presentation UI until you connect your own services.",
                   )}
                 </p>
               </div>

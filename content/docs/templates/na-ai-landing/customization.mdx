@@ -170,6 +170,7 @@ src/@data
 | ------------- | ---------------------------- |
 | Hero          | `src/@data/hero.ts`          |
 | Features      | `src/@data/features.ts`      |
+| How it works  | `src/@data/ask-ai.ts`        |
 | Integrations  | `src/@data/integrations.ts`  |
 | Pricing       | `src/@data/pricing.ts`       |
 | Pricing Table | `src/@data/pricing-table.ts` |
@@ -272,32 +273,30 @@ so answers can be opened with a keyboard, including without JavaScript.
 
 ### Connect the contact form
 
-The form in `components/sections/contact.tsx` is a local demonstration: it validates
-required fields, then confirms that no message was sent. Entries are neither sent
-nor saved. Submission is disabled without JavaScript.
+The form in `components/sections/contact.tsx` has two modes:
+
+- **Demo (default):** it validates required fields in the browser, then confirms that no message was sent.
+- **Live:** with `CONTACT_WEBHOOK_URL`, or `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, it posts to the Server Action in `src/app/actions/contact.ts`.
 
 <Steps>
   <Step>
-    ### Add your own submission handler
+    ### Choose a delivery option
 
-    Connect your backend, validate the input on the server, and handle errors
-    before showing a delivery confirmation. No email service is included.
+    Set a webhook URL for Zapier, Make, Slack or your own API, or a Resend key with a recipient. See [Deployment](/docs/templates/na-ai-landing/deployment).
 
   </Step>
   <Step>
-    ### Adapt the copy
+    ### Adapt fields and rules
 
-    Update `src/@data/contact.ts`, the demo notice and confirmation message to
-    describe what your handler actually does. Legacy sales contact settings are
-    not used by the local demo.
+    Edit labels and goals in `src/@data/contact.ts` and validation rules in `src/lib/contact-schema.ts`. A hidden honeypot field ignores most bots.
 
   </Step>
   <Step>
     ### Check the complete interaction
 
     Test invalid input, keyboard focus, success and failure states on mobile
-    and desktop. Verify the receiving service before claiming that a message
-    has been delivered.
+    and desktop, and confirm a real enquiry arrives before launch. Review
+    `src/@data/legal.ts` with your counsel.
 
   </Step>
 </Steps>

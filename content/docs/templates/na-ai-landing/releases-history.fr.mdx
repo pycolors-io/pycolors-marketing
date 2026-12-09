@@ -1,7 +1,7 @@
 ---
 title: Historique des versions
 description: Versions documentées de NA-AI Landing et conseils pour mettre à jour un template personnalisé.
-lastUpdated: "2026-11-21"
+lastUpdated: "2026-12-09"
 appliesTo: NA-AI Landing
 ---
 
@@ -10,6 +10,23 @@ appliesTo: NA-AI Landing
 Comparez ces notes avec le manifeste inclus dans votre archive pour identifier la
 version reçue. Le [suivi des versions produits](/product-releases) rassemble aussi
 les versions documentées et les guides des autres produits PyColors.
+
+## v1.2.0 — Site marketing complet [#v120--complete-marketing-site]
+
+Cette version transforme la landing page en site marketing complet :
+
+- nouvelles pages tarifs, changelog, à propos, blog, confidentialité et
+  conditions ;
+- un formulaire de contact fonctionnel avec validation serveur, envoyé via un
+  webhook ou Resend, et un mode démo lorsque rien n'est configuré ;
+- des métadonnées par page, des images de partage générées, du JSON-LD et un
+  sitemap complet ;
+- un nouveau hero, une section de conversation IA et un appel à l'action final
+  lumineux ;
+- des tests unitaires lancés avec `pnpm test`.
+
+Vérifiez les [variables d'environnement](/docs/templates/na-ai-landing/setup#environment-variables)
+avant de déployer cette version.
 
 ## v1.1.22 — Maintenance du runtime [#v1122--runtime-maintenance]
 

@@ -245,14 +245,11 @@ describe("NA-AI Landing product page", () => {
     ).toEqual([
       "Authentication",
       "Database",
-      "Backend API",
       "Stripe billing",
-      "Email delivery",
+      "Hosted CMS",
       "User dashboard",
     ]);
-    expect(included).toHaveTextContent(
-      "connect real services for your product",
-    );
+    expect(included).toHaveTextContent("connect your own services");
     expect(
       within(included).getByRole("link", {
         name: "Need auth and billing? Explore Starter Pro",
@@ -294,6 +291,24 @@ describe("NA-AI Landing product page", () => {
           ]
         : [resolve("app/[locale]/(site)", href.slice(1), "page.tsx")];
       expect(candidates.some(existsSync), href).toBe(true);
+    }
+  });
+
+  it("tours the shipped pages with links into the live demo", () => {
+    render(<NaAiTemplatePage />);
+    const tour = screen.getByRole("list", {
+      name: "More than a single landing page.",
+    });
+    const links = within(tour).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://na-ai.pycolors.io/#ask-ai",
+      "https://na-ai.pycolors.io/pricing",
+      "https://na-ai.pycolors.io/blog",
+      "https://na-ai.pycolors.io/changelog",
+    ]);
+    for (const link of links) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAccessibleName(/opens in a new tab/);
     }
   });
 
