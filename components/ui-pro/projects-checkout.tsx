@@ -2,9 +2,15 @@
 
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
 import { useCheckoutAvailability } from "@/components/pricing/use-checkout-availability";
-import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
+import {
+  isLoopbackHostname,
+  PROJECTS_SLUG,
+} from "@/lib/products/projects-preview";
 
-export function ProjectsTestCheckout({ label }: Readonly<{ label: string }>) {
+export function ProjectsCheckout({
+  label,
+  testLabel,
+}: Readonly<{ label: string; testLabel: string }>) {
   const { status } = useCheckoutAvailability(PROJECTS_SLUG);
   if (status !== "available") return null;
 
@@ -12,7 +18,7 @@ export function ProjectsTestCheckout({ label }: Readonly<{ label: string }>) {
     <li>
       <BuyProductButton
         productSlug={PROJECTS_SLUG}
-        label={label}
+        label={isLoopbackHostname(window.location.hostname) ? testLabel : label}
         fullWidth={false}
       />
     </li>
