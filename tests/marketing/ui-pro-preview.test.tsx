@@ -1,4 +1,11 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import UiProPage from "@/app/[locale]/(site)/ui-pro/page";
@@ -6,11 +13,20 @@ import UiProLayout from "@/app/[locale]/(site)/ui-pro/layout";
 import ProjectsPackPage from "@/app/[locale]/(site)/ui-pro/projects/page";
 import ProjectsCompositionPage from "@/app/[locale]/(site)/ui-pro/components/[slug]/page";
 import { stageProjectsClaim } from "@/components/ui-pro/projects-claim-transfer";
+import { resetCheckoutAvailability } from "@/components/pricing/use-checkout-availability";
+import { navigateToCheckout } from "@/lib/api/checkout-navigation";
 import { projectsCompositions } from "@/lib/products/projects-catalog";
+import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
+
+vi.unmock("@/components/pricing/use-checkout-availability");
+vi.mock("@/lib/api/checkout-navigation", () => ({
+  navigateToCheckout: vi.fn(),
+}));
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  vi.clearAllMocks();
   window.history.replaceState(null, "", "/");
   sessionStorage.clear();
 });
@@ -102,6 +118,61 @@ it("opens the pack preview on Kanban in the connected workspace", async () => {
   expect(url.searchParams.get("view")).toBe("board");
   expect(url.searchParams.has("component")).toBe(false);
   expect(preview).toHaveTextContent("then open Activity to see the change");
+});
+
+it.each([{}, { [PROJECTS_SLUG]: { available: false } }])(
+  "does not offer test checkout when Projects is absent or unavailable (%j)",
+  async (products) => {
+    resetCheckoutAvailability();
+    vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://127.0.0.1:4000");
+    const fetch = vi.fn(async () => Response.json({ ok: true, products }));
+    vi.stubGlobal("fetch", fetch);
+    render(await ProjectsPackPage());
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    await act(async () => {
+      await fetch.mock.results[0]?.value;
+    });
+    expect(
+      screen.queryByRole("button", { name: "Test Projects checkout" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "I already purchased" }),
+    ).toBeVisible();
+  },
+);
+
+it("starts hosted Projects checkout only after the Sandbox offer is available", async () => {
+  resetCheckoutAvailability();
+  const api = "http://127.0.0.1:4000";
+  const providerUrl =
+    "https://checkout.stripe.com/c/pay/cs_test_projects_fixture";
+  vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", api);
+  const fetch = vi.fn(async (url: string, init?: RequestInit) => {
+    if (url === `${api}/api/v1/checkout/availability`)
+      return Response.json({
+        ok: true,
+        products: { [PROJECTS_SLUG]: { available: true } },
+      });
+    if (url !== `${api}/api/v1/checkout` || init?.method !== "POST")
+      throw new Error("Unexpected request");
+    return Response.json({ url: providerUrl });
+  });
+  vi.stubGlobal("fetch", fetch);
+  render(await ProjectsPackPage());
+
+  const purchase = await screen.findByRole("button", {
+    name: "Test Projects checkout",
+  });
+  expect(purchase).toBeEnabled();
+  fireEvent.click(purchase);
+  await waitFor(() =>
+    expect(navigateToCheckout).toHaveBeenCalledExactlyOnceWith(providerUrl),
+  );
+  expect(
+    fetch.mock.calls
+      .filter(([, init]) => init?.method === "POST")
+      .map(([, init]) => JSON.parse(String(init?.body))),
+  ).toEqual([{ productSlug: PROJECTS_SLUG, locale: "en" }]);
 });
 
 it("positions the private Projects pack alongside the four related PyColors products", async () => {

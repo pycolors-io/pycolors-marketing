@@ -10,6 +10,7 @@ import {
 } from "@/components/marketing/cta-panel";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ProjectsExperience } from "@/components/ui-pro/projects-experience";
+import { ProjectsCheckout } from "@/components/ui-pro/projects-checkout";
 import {
   ProjectsAnchor,
   ProjectsLink,
@@ -215,12 +216,16 @@ export default async function ProjectsPackPage() {
                 </h2>
                 <p>
                   {t(
-                    "€99 excluding tax, paid once for one developer. Eligible updates are included for 12 months. Licensed versions remain usable across your projects. Public sales are deferred.",
+                    "€99 excluding tax, paid once for one developer. Eligible updates are included for 12 months. Licensed versions remain usable across your projects.",
                   )}
                 </p>
               </div>
             </div>
             <ul className={cn(styles.integrationLinks, framed.linkRow)}>
+              <ProjectsCheckout
+                label={t("Buy now")}
+                testLabel={t("Test Projects checkout")}
+              />
               <li>
                 <ProjectsLink
                   action="integration"

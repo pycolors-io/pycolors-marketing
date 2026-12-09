@@ -1,49 +1,561 @@
 ---
 title: NativeSelect
-description: Un sélecteur HTML aux couleurs du thème pour les filtres et les formulaires.
-lastUpdated: "2026-12-01"
+description: Un select HTML natif aux couleurs du thème pour les filtres de tableau de bord et les formulaires, avec le sélecteur du navigateur, l’envoi de formulaire et le clavier intégrés.
+lastUpdated: "2026-12-09"
 appliesTo: UI
 ---
 
-import { NativeSelect } from "@pycolors/ui";
+import { Callout } from "fumadocs-ui/components/callout";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+import { Badge, NativeSelect } from "@pycolors/ui";
+import {
+  Accessibility,
+  CheckSquare,
+  ClipboardCheck,
+  FormInput,
+  ListFilter,
+} from "lucide-react";
+import { PreferAvoid } from "@/components/docs/prefer-avoid";
+import { DocsLinks } from "@/components/docs/docs-links";
 
-`NativeSelect` permet de choisir parmi des options avec le sélecteur du navigateur. Le composant est disponible dans les sources locales et prévu pour la prochaine version publique après la 1.7.1.
+<div className="flex flex-wrap items-center gap-2">
+  <Badge variant="outline">UI</Badge>
+  <Badge>NativeSelect</Badge>
+  <Badge variant="outline">Depuis la 1.8.0</Badge>
+</div>
+
+## Choisir parmi un ensemble d’options connu [#overview]
+
+`NativeSelect` habille l’élément `select` du navigateur avec les tokens PyColors. La personne choisit une option avec le sélecteur natif : la navigation au clavier, la recherche par saisie et le sélecteur mobile fonctionnent sans code supplémentaire.
+
+Utilisez-le pour :
+
+- les champs de statut, de rôle ou d’offre dans les formulaires
+- les filtres de tableau de bord, comme la période, le responsable ou la région
+- les réglages avec une liste courte et fixe de valeurs
+- les champs à plusieurs valeurs lorsqu’une liste visible convient
+
+Ce n’est pas une liste déroulante avec recherche, et il ne peut pas afficher de contenu personnalisé dans les options. Pour des actions comme « Renommer » ou « Supprimer », utilisez un [DropdownMenu](/docs/ui/dropdown-menu).
+
+<Callout title="Idée clé">
+  NativeSelect conserve l’élément natif. Tous les comportements du `select`
+  HTML, de l’envoi du formulaire à la validation `required` et à `form.reset()`,
+  fonctionnent exactement comme le navigateur les définit.
+</Callout>
+
+### Import [#import]
+
+```tsx title="native-select-import.tsx"
+import { NativeSelect, type NativeSelectProps } from "@pycolors/ui";
+```
 
 ## Aperçu [#preview]
 
-<label className="grid w-full max-w-xs gap-2 text-sm font-medium">
-  Statut du projet
-  <NativeSelect name="status" defaultValue="active">
-    <option value="active">Actif</option>
-    <option value="paused">En pause</option>
-    <option value="archived">Archivé</option>
-  </NativeSelect>
-</label>
+<Preview>
+  <label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+    {"Statut du projet"}
+    <NativeSelect name="status" defaultValue="active">
+      <option value="active">Actif</option>
+      <option value="paused">En pause</option>
+      <option value="archived">Archivé</option>
+    </NativeSelect>
+  </label>
+</Preview>
 
-## Utilisation [#basic-usage]
+## Exemples [#examples]
 
-```tsx
+### Utilisation de base [#basic-usage]
+
+Placez le select dans un `label`, ou reliez un `label` avec `htmlFor` et `id`. Fournissez des enfants `option`.
+
+<Tabs items={["Aperçu", "Code"]}>
+  <Tab value="Aperçu">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-role" className="text-sm font-medium">
+          {"Rôle"}
+        </label>
+        <NativeSelect id="docs-native-select-role" name="role" defaultValue="member">
+          <option value="owner">Propriétaire</option>
+          <option value="admin">Administrateur</option>
+          <option value="member">Membre</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="role-field.tsx"
 import { NativeSelect } from "@pycolors/ui";
 
-export function StatusField() {
+export function RoleField() {
   return (
-    <label>
-      Project status
-      <NativeSelect name="status" defaultValue="active">
-        <option value="active">Active</option>
-        <option value="paused">Paused</option>
+    <div className="grid gap-2">
+      <label htmlFor="role" className="text-sm font-medium">
+        Role
+      </label>
+      <NativeSelect id="role" name="role" defaultValue="member">
+        <option value="owner">Owner</option>
+        <option value="admin">Admin</option>
+        <option value="member">Member</option>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Champ obligatoire avec option d’invite [#required]
+
+Une première option vide invite à choisir. Avec `required`, le navigateur bloque l’envoi tant qu’aucune vraie valeur n’est sélectionnée.
+
+<Tabs items={["Aperçu", "Code"]}>
+  <Tab value="Aperçu">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-plan" className="text-sm font-medium">
+          {"Offre"}
+        </label>
+        <NativeSelect id="docs-native-select-plan" name="plan" required defaultValue="">
+          <option value="" disabled>
+            {"Choisissez une offre"}
+          </option>
+          <option value="free">Gratuite</option>
+          <option value="team">Équipe</option>
+          <option value="scale">Scale</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="plan-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function PlanField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="plan" className="text-sm font-medium">
+        Plan
+      </label>
+      <NativeSelect id="plan" name="plan" required defaultValue="">
+        <option value="" disabled>
+          Choose a plan
+        </option>
+        <option value="free">Free</option>
+        <option value="team">Team</option>
+        <option value="scale">Scale</option>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Options groupées [#grouped-options]
+
+Utilisez `optgroup` pour organiser les longues listes. Les libellés de groupe sont annoncés par les technologies d’assistance.
+
+<Tabs items={["Aperçu", "Code"]}>
+  <Tab value="Aperçu">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-region" className="text-sm font-medium">
+          {"Région des données"}
+        </label>
+        <NativeSelect id="docs-native-select-region" name="region" defaultValue="eu-west">
+          <optgroup label="Europe">
+            <option value="eu-west">Paris</option>
+            <option value="eu-central">Francfort</option>
+          </optgroup>
+          <optgroup label="Amérique du Nord">
+            <option value="us-east">Virginie</option>
+            <option value="us-west">Oregon</option>
+          </optgroup>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="region-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function RegionField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="region" className="text-sm font-medium">
+        Data region
+      </label>
+      <NativeSelect id="region" name="region" defaultValue="eu-west">
+        <optgroup label="Europe">
+          <option value="eu-west">Paris</option>
+          <option value="eu-central">Frankfurt</option>
+        </optgroup>
+        <optgroup label="North America">
+          <option value="us-east">Virginia</option>
+          <option value="us-west">Oregon</option>
+        </optgroup>
+      </NativeSelect>
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Filtre contrôlé de tableau de bord [#controlled]
+
+Passez `value` et `onChange` pour piloter l’état de l’application. Le gestionnaire reçoit l’événement de changement natif.
+
+```tsx title="period-filter.tsx"
+"use client";
+
+import * as React from "react";
+import { NativeSelect } from "@pycolors/ui";
+
+export function PeriodFilter() {
+  const [period, setPeriod] = React.useState("30d");
+
+  return (
+    <label className="grid gap-2 text-sm font-medium">
+      Period
+      <NativeSelect
+        value={period}
+        onChange={(event) => setPeriod(event.target.value)}
+      >
+        <option value="7d">Last 7 days</option>
+        <option value="30d">Last 30 days</option>
+        <option value="90d">Last 90 days</option>
       </NativeSelect>
     </label>
   );
 }
 ```
 
-## API
+### Erreur de validation [#validation-error]
 
-Le composant accepte les propriétés HTML de `select`, dont `value`, `defaultValue`, `onChange`, `required`, `disabled` et `form`. Fournissez les options avec `option` ou `optgroup`. Pour piloter un filtre depuis React, associez `value` à `onChange`. La ref pointe vers le `HTMLSelectElement`. Appliquez `className` au sélecteur et réglez la largeur sur son parent.
+NativeSelect n’a pas de prop `error`. Définissez `aria-invalid` pour afficher l’état d’erreur, et reliez le message avec `aria-describedby`.
 
-Activez `multiple` pour autoriser plusieurs choix. La propriété numérique `size` détermine le nombre de lignes visibles. Les listes à plusieurs lignes s’affichent sans chevron. En sélection multiple, `formData.getAll(name)` restitue toutes les valeurs soumises.
+<Tabs items={["Aperçu", "Code"]}>
+  <Tab value="Aperçu">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-owner" className="text-sm font-medium">
+          {"Responsable"}
+        </label>
+        <NativeSelect
+          id="docs-native-select-owner"
+          name="owner"
+          defaultValue=""
+          aria-invalid="true"
+          aria-describedby="docs-native-select-owner-error"
+        >
+          <option value="">Non attribué</option>
+          <option value="alex">Alex Martin</option>
+          <option value="sam">Sam Lee</option>
+        </NativeSelect>
+        <p id="docs-native-select-owner-error" className="text-xs text-destructive">
+          {"Choisissez un responsable avant de publier le projet."}
+        </p>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="owner-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function OwnerField({ error }: { error?: string }) {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="owner" className="text-sm font-medium">
+        Owner
+      </label>
+      <NativeSelect
+        id="owner"
+        name="owner"
+        defaultValue=""
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? "owner-error" : undefined}
+      >
+        <option value="">Unassigned</option>
+        <option value="alex">Alex Martin</option>
+        <option value="sam">Sam Lee</option>
+      </NativeSelect>
+      {error ? (
+        <p id="owner-error" role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Désactivé [#disabled]
+
+`disabled` atténue le champ et le chevron, et retire le select de l’envoi du formulaire.
+
+<Preview>
+  <label className="grid w-full max-w-xs gap-2 text-sm font-medium">
+    {"Devise de facturation"}
+    <NativeSelect name="currency" defaultValue="eur" disabled>
+      <option value="eur">Euro (EUR)</option>
+      <option value="usd">Dollar américain (USD)</option>
+    </NativeSelect>
+  </label>
+</Preview>
+
+### Sélection multiple [#multiple]
+
+Définissez `multiple`, ou un `size` numérique supérieur à 1, pour afficher une liste visible. Les listes n’affichent pas le chevron. Lisez toutes les valeurs envoyées avec `formData.getAll(name)`.
+
+<Tabs items={["Aperçu", "Code"]}>
+  <Tab value="Aperçu">
+    <Preview>
+      <div className="grid w-full max-w-xs gap-2">
+        <label htmlFor="docs-native-select-labels" className="text-sm font-medium">
+          {"Étiquettes"}
+        </label>
+        <NativeSelect
+          id="docs-native-select-labels"
+          name="labels"
+          multiple
+          size={4}
+          defaultValue={["design", "billing"]}
+        >
+          <option value="design">Design</option>
+          <option value="billing">Facturation</option>
+          <option value="onboarding">Prise en main</option>
+          <option value="support">Support</option>
+        </NativeSelect>
+      </div>
+    </Preview>
+  </Tab>
+
+  <Tab value="Code">
+
+```tsx title="labels-field.tsx"
+import { NativeSelect } from "@pycolors/ui";
+
+export function LabelsField() {
+  return (
+    <div className="grid gap-2">
+      <label htmlFor="labels" className="text-sm font-medium">
+        Labels
+      </label>
+      <NativeSelect
+        id="labels"
+        name="labels"
+        multiple
+        size={4}
+        defaultValue={["design", "billing"]}
+      >
+        <option value="design">Design</option>
+        <option value="billing">Billing</option>
+        <option value="onboarding">Onboarding</option>
+        <option value="support">Support</option>
+      </NativeSelect>
+    </div>
+  );
+}
+
+// On submit: formData.getAll("labels") -> ["design", "billing"]
+```
+
+  </Tab>
+</Tabs>
+
+## Variantes et dimensions [#variants]
+
+NativeSelect n’a ni `variant` ni échelle de tailles. Sa hauteur en mode liste déroulante correspond à la taille `md` par défaut de `Input`, et il s’adapte aux thèmes clair et sombre grâce aux tokens.
+
+| Besoin                        | Utilisation                                                       |
+| ----------------------------- | ----------------------------------------------------------------- |
+| Liste déroulante par défaut   | Aucune prop supplémentaire                                        |
+| Liste visible                 | `multiple` ou `size` supérieur à 1                                |
+| État d’erreur                 | `aria-invalid` avec `aria-describedby`                            |
+| État désactivé                | `disabled`                                                        |
+| Largeur                       | Définissez la largeur sur le parent ; le select la remplit        |
+| Hauteur ou style personnalisé | `className`, appliqué en dernier pour que vos classes l’emportent |
+
+<Callout type="warn" title="La prop size est native">
+  `size` est l’attribut HTML qui fixe le nombre de lignes visibles. Ce n’est pas
+  une échelle de tailles visuelle comme `sm` ou `lg`.
+</Callout>
+
+## Composition [#composition]
+
+Placez NativeSelect à côté d’un `Input` dans le même formulaire : avec la taille `md` par défaut de l’input, les deux partagent la bordure, le rayon, l’anneau de focus et la hauteur, et les champs restent alignés.
+
+```tsx title="invite-member-form.tsx"
+import { Button, Input, NativeSelect } from "@pycolors/ui";
+
+export function InviteMemberForm() {
+  return (
+    <form className="grid gap-4 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+      <Input label="Email" name="email" type="email" required />
+      <div className="grid gap-2">
+        <label htmlFor="invite-role" className="text-sm font-medium">
+          Role
+        </label>
+        <NativeSelect id="invite-role" name="role" defaultValue="member">
+          <option value="admin">Admin</option>
+          <option value="member">Member</option>
+        </NativeSelect>
+      </div>
+      <Button type="submit">Send invite</Button>
+    </form>
+  );
+}
+```
+
+Dans la barre d’outils d’un tableau, donnez un nom accessible au filtre avec `aria-label` lorsqu’il n’y a pas de place pour un libellé visible.
+
+## API [#api]
+
+NativeSelect accepte toutes les props du `select` HTML et transmet sa ref.
+
+| Prop                     | Type                                          | Défaut  | Description                                       |
+| ------------------------ | --------------------------------------------- | ------- | ------------------------------------------------- |
+| `value` / `defaultValue` | `string \| string[]`                          | —       | Sélection contrôlée ou initiale                   |
+| `onChange`               | `React.ChangeEventHandler<HTMLSelectElement>` | —       | Gestionnaire de changement natif                  |
+| `name`                   | `string`                                      | —       | Nom du champ utilisé à l’envoi du formulaire      |
+| `required`               | `boolean`                                     | `false` | Validation native obligatoire                     |
+| `disabled`               | `boolean`                                     | `false` | Désactive le champ et l’exclut de l’envoi         |
+| `multiple`               | `boolean`                                     | `false` | Autorise plusieurs choix et affiche une liste     |
+| `size`                   | `number`                                      | —       | Lignes visibles ; au-delà de 1, affiche une liste |
+| `className`              | `string`                                      | —       | Classes du `select`, appliquées en dernier        |
+| `ref`                    | `React.Ref<HTMLSelectElement>`                | —       | Pointe vers le `select` natif                     |
+
+```ts title="native-select-types.ts"
+export type NativeSelectProps = React.ComponentPropsWithoutRef<"select">;
+```
+
+Le select porte `data-slot="native-select"` et son conteneur `data-slot="native-select-wrapper"`, pour le style et les tests.
 
 ## Accessibilité [#accessibility]
 
-Donnez un libellé visible au sélecteur. La navigation au clavier, la recherche d’options et le menu mobile suivent le comportement du navigateur. Si la sélection est invalide, activez `aria-invalid` et associez un message explicatif avec `aria-describedby`.
+NativeSelect prend en charge :
+
+- la gestion du clavier par le navigateur, dont les flèches et la recherche par saisie ; la touche qui ouvre le sélecteur dépend de la plateforme
+- le sélecteur de la plateforme sur mobile
+- un anneau de focus visible
+- le style d’erreur lorsque `aria-invalid` est défini
+- le chevron décoratif, masqué aux technologies d’assistance
+- l’apparence native du contrôle en mode couleurs forcées (contraste élevé)
+
+Il vous reste à fournir :
+
+- un libellé visible, ou un `aria-label` lorsqu’aucun libellé visible ne trouve sa place
+- le lien entre le texte d’aide ou d’erreur et le champ avec `aria-describedby`
+- l’annonce des erreurs qui apparaissent après l’envoi, par exemple avec `role="alert"`
+- l’absence de sens porté uniquement par la couleur du texte des options, que les navigateurs peuvent ignorer
+
+## Privilégier / éviter [#prefer-avoid]
+
+<PreferAvoid
+  prefer={[
+    "un libellé visible pour chaque select",
+    "des libellés d’option courts et mutuellement exclusifs",
+    "une première option vide avec required pour les choix obligatoires",
+    "optgroup pour les longues listes",
+    "l’envoi et la validation natifs du formulaire",
+  ]}
+  avoid={[
+    "une option d’invite comme seul libellé",
+    "des listes très longues où il faut chercher",
+    "des options qui déclenchent immédiatement une action",
+    "le style d’options individuelles, rendu de façon incohérente par les navigateurs",
+    "size utilisé comme échelle de tailles visuelle",
+  ]}
+/>
+
+## Erreurs courantes [#common-mistakes]
+
+- **Prendre `size` pour une taille visuelle.** `size="2"` transforme la liste déroulante en liste visible de deux lignes.
+- **Lire une seule valeur d’un select multiple.** `formData.get(name)` ne renvoie que la première valeur ; utilisez `formData.getAll(name)`.
+- **Définir la largeur sur le select seul.** Le select remplit son conteneur ; définissez la largeur sur le parent.
+- **Utiliser un select pour la navigation ou des actions.** Utilisez des liens ou un DropdownMenu.
+
+## Questions fréquentes [#faq]
+
+<Accordions type="single">
+  <Accordion title="Pourquoi un select natif plutôt qu’une liste personnalisée ?">
+    L’élément natif apporte une gestion fiable du clavier, l’envoi du
+    formulaire, la validation et le sélecteur mobile, sans JavaScript.
+    Choisissez-le dès que les options sont du texte simple.
+  </Accordion>
+
+<Accordion title="Puis-je ajouter des icônes ou des descriptions dans les options ?">
+  Non. Les navigateurs affichent les options en texte simple. Lorsque chaque
+  choix demande un contenu riche, utilisez des boutons radio ou une liste
+  personnalisée conçue pour cela.
+</Accordion>
+
+<Accordion title="Fonctionne-t-il avec React Hook Form ?">
+  Oui. Appliquez le résultat de register sur NativeSelect : la ref, `name`,
+  `onChange` et `onBlur` atteignent le `select` natif.
+</Accordion>
+
+  <Accordion title="Quelle version inclut NativeSelect ?">
+    NativeSelect est disponible à partir de `@pycolors/ui` 1.8.0.
+  </Accordion>
+</Accordions>
+
+## Composants liés [#related]
+
+<DocsLinks
+  variant="list"
+  tone="platform"
+  items={[
+    {
+      title: "Input",
+      href: "/docs/ui/input",
+      description:
+        "Des champs texte qui partagent la hauteur et l’anneau de focus de NativeSelect.",
+      icon: FormInput,
+    },
+    {
+      title: "Checkbox",
+      href: "/docs/ui/checkbox",
+      description:
+        "Des choix indépendants activés ou non, plutôt qu’un select multiple.",
+      icon: CheckSquare,
+    },
+    {
+      title: "DropdownMenu",
+      href: "/docs/ui/dropdown-menu",
+      description: "Des menus d’actions plutôt que des valeurs de formulaire.",
+      icon: ListFilter,
+    },
+    {
+      title: "Formulaires avec validation",
+      href: "/docs/guides/forms-with-validation",
+      description:
+        "Libellés, erreurs et validation par schéma dans les champs de formulaire.",
+      icon: ClipboardCheck,
+    },
+    {
+      title: "Accessibilité",
+      href: "/docs/ui/accessibility",
+      description:
+        "Noms accessibles, descriptions et erreurs pour les contrôles de formulaire.",
+      icon: Accessibility,
+    },
+  ]}
+/>
