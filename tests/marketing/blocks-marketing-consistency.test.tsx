@@ -219,7 +219,7 @@ describe("Blocks Marketing consistency", () => {
             name: `Preview — ${entry.title}`,
           });
           expect(preview).toHaveAttribute("href", entry.demoHref);
-          expect(preview).toHaveAccessibleDescription("Pro Private preview");
+          expect(preview).toHaveAccessibleDescription("Pro Source licence");
           expect(
             card.querySelector('[data-catalog-action="source"]'),
           ).toBeNull();

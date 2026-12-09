@@ -6,8 +6,8 @@ import process from "node:process";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
-const controls =
-  "#pricing-offers [data-offer] a[href], #pricing-offers [data-offer] button";
+const offerScope = ":is(#pricing-offers [data-offer], #ui-pro-projects)";
+const controls = `${offerScope} :is(a[href], button)`;
 
 async function measureFocus(page) {
   return page.evaluate((selector) => {
@@ -166,6 +166,7 @@ export async function verifyPricingOfferFocus({
                     "starter-pro-mobile",
                     "starter-pro-fullstack",
                     "na-ai-landing",
+                    "ui-pro-projects",
                   ].map((slug) => [slug, { available: true }]),
                 ),
               }),
@@ -203,12 +204,22 @@ export async function verifyPricingOfferFocus({
             theme === "dark",
           );
 
-          await page.waitForFunction(() =>
-            [
-              ...globalThis.document.querySelectorAll(
-                "#pricing-offers [data-offer] button",
+          await page.waitForFunction(
+            (selector) =>
+              [...globalThis.document.querySelectorAll(selector)].every(
+                (button) => !button.disabled,
               ),
-            ].every((button) => !button.disabled),
+            `${offerScope} button`,
+          );
+          const projectsPurchase = page
+            .locator("#ui-pro-projects")
+            .getByRole("button", {
+              name: locale === "fr" ? "Acheter Projects" : "Buy Projects",
+              exact: true,
+            });
+          assert(
+            await projectsPurchase.isEnabled(),
+            `${state}: Projects purchase is included in the keyboard matrix`,
           );
           const count = await page.locator(controls).count();
           assert(count > 0, `${state}: pricing offers exist`);

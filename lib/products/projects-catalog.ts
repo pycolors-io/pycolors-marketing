@@ -44,6 +44,7 @@ export interface ProjectsComposition {
 }
 
 export const projectsPackHref = "/ui-pro/projects";
+export const projectsPricingHref = "/pricing#ui-pro-projects";
 export const projectsGuideHref = "/docs/guides/projects";
 
 export function projectsCompositionHref(file: string) {

@@ -301,7 +301,7 @@
   gap: 0.75rem;
 }
 /* Keep native Tab and Shift+Tab scrolling clear of the fixed site header. */
-.sourceAction :is(a, button) {
+:is(.sourceAction, .projectsOffer) :is(a, button) {
   scroll-margin-block-start: calc(var(--site-header-height, 3.5rem) + 1rem);
   scroll-margin-block-end: 1rem;
 }

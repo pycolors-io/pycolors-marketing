@@ -4,13 +4,13 @@ import { UiProjectsShowcase } from "@/app/[locale]/(site)/ui/ui-projects-showcas
 
 afterEach(() => vi.unstubAllEnvs());
 
-it("connects the portfolio, allocation and roadmap demos to their Projects component and identifies the private pack", () => {
+it("connects the portfolio, allocation and roadmap demos to their Projects component and identifies the licensed pack", () => {
   vi.stubEnv("UI_PRO_PROJECTS_PREVIEW_ORIGIN", "");
   render(<UiProjectsShowcase />);
   const region = within(
     screen.getByRole("region", { name: "Project planning" }),
   );
-  expect(region.getByText("Private preview")).toBeVisible();
+  expect(region.getByText("Source licence")).toBeVisible();
   expect(
     region.getByRole("link", { name: "Explore the Projects pack" }),
   ).toHaveAttribute("href", "/ui-pro/projects");

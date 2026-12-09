@@ -59,8 +59,11 @@ export function BuyProductButton({
     upgradeToken,
     locale,
   });
-  const { status: productAvailability, retry: retryAvailability } =
-    useCheckoutAvailability(productSlug);
+  const {
+    status: productAvailability,
+    mode,
+    retry: retryAvailability,
+  } = useCheckoutAvailability(productSlug);
   const availability = upgradeToken
     ? upgradeAvailable === true
       ? "available"
@@ -69,6 +72,11 @@ export function BuyProductButton({
 
   return (
     <div className={cn("space-y-2", fullWidth && "w-full")}>
+      {availability === "available" && mode === "sandbox" ? (
+        <p role="status" className="text-sm font-medium text-foreground">
+          {tSite("Stripe Sandbox · Test payment")}
+        </p>
+      ) : null}
       <Button
         type="button"
         onClick={handleBuy}

@@ -194,7 +194,7 @@ export function NoResults() {
                 >
                   {t("Pro")}
                 </Badge>
-                <span>{t("Private preview")}</span>
+                <span>{t("Source licence")}</span>
               </div>
               <h2 id="projects-components-title">{t("Projects components")}</h2>
               <p>

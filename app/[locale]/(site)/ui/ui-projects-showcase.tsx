@@ -56,7 +56,7 @@ export function UiProjectsShowcase() {
               </Badge>
               {t(projectsCatalogProduct.packLabel)}
               <span aria-hidden="true">·</span>
-              <span>{t("Private preview")}</span>
+              <span>{t("Source licence")}</span>
             </p>
             <h2 id="ui-pro-components-heading">{t("Project planning")}</h2>
             <p className={styles.description}>

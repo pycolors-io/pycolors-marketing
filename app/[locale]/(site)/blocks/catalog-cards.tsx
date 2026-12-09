@@ -135,7 +135,7 @@ export function ProCatalogCard({
             >
               {tSite("Pro")}
             </Badge>{" "}
-            {tSite("Private preview")}
+            {tSite("Source licence")}
           </span>
           <Link
             className={discovery.previewAction}

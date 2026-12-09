@@ -6,7 +6,11 @@ import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 
 type Availability = "checking" | "available" | "unavailable";
-type PublicAvailability = Record<string, { available: boolean }>;
+type CheckoutMode = "live" | "sandbox";
+type PublicAvailability = Record<
+  string,
+  { available: boolean; mode?: CheckoutMode }
+>;
 type Snapshot =
   | { status: "checking" | "unavailable" }
   | { status: "ready"; products: PublicAvailability };
@@ -135,7 +139,11 @@ function readAvailability(force = false) {
         typeof product.available !== "boolean"
       )
         throw new Error("Checkout availability is unavailable.");
-      result[slug] = { available: product.available };
+      const mode = "mode" in product ? product.mode : undefined;
+      result[slug] = {
+        available: product.available,
+        mode: mode === "live" || mode === "sandbox" ? mode : undefined,
+      };
     }
     return result;
   })();
@@ -174,19 +182,22 @@ function retryAvailability() {
 
 export function useCheckoutAvailability(productSlug: string): {
   status: Availability;
+  mode?: CheckoutMode;
   retry: () => void;
 } {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   useEffect(() => {
     readAvailability();
   }, [productSlug]);
+  const product = state.status === "ready" ? state.products[productSlug] : null;
   return {
     status:
       state.status === "ready"
-        ? state.products[productSlug]?.available === true
+        ? product?.available === true
           ? "available"
           : "unavailable"
         : state.status,
+    mode: product?.mode,
     retry: retryAvailability,
   };
 }

@@ -11,16 +11,13 @@ import {
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
-import { useProductCheckout } from "@/components/pricing/use-product-checkout";
-import { useCheckoutAvailability } from "@/components/pricing/use-checkout-availability";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { getSiteStyle } from "@/lib/use-site-style";
 import { Link } from "@/lib/i18n/navigation";
+import { projectsPackHref } from "@/lib/products/projects-catalog";
 import {
-  isLoopbackHostname,
   projectsDemoUrl,
   PROJECTS_NAME,
-  PROJECTS_SLUG,
 } from "@/lib/products/projects-preview";
 import { ProjectsBuyer } from "./projects-buyer";
 import { useProjectsClaim } from "./projects-access";
@@ -31,13 +28,6 @@ import styles from "./projects-experience.module.css";
 
 function ProjectsOffer({ version }: { version?: string }) {
   const t = useCopy();
-  const availability = useCheckoutAvailability(PROJECTS_SLUG);
-  const checkout = useProductCheckout({
-    productSlug: PROJECTS_SLUG,
-    productName: PROJECTS_NAME,
-    locale: t.locale,
-  });
-  const available = availability.status === "available";
   return (
     <section className={styles.offer} aria-label={t("Projects source licence")}>
       <div className={styles.pack}>
@@ -78,24 +68,11 @@ function ProjectsOffer({ version }: { version?: string }) {
             "New Projects versions are included for 12 months. You keep access to eligible versions after that period.",
           )}
         </p>
-        {available ? (
-          <Button disabled={checkout.isLoading} onClick={checkout.handleBuy}>
-            {checkout.isLoading
-              ? t("Opening checkout…")
-              : isLoopbackHostname(window.location.hostname)
-                ? t("Buy in Sandbox")
-                : t("Buy now")}
-          </Button>
-        ) : (
-          <p className={styles.availability}>
-            {t("Private preview. Public checkout is closed.")}
-          </p>
-        )}
-        {checkout.hasError && (
-          <p role="alert">
-            {t("Checkout could not be opened. Please try again.")}
-          </p>
-        )}
+        <Button asChild>
+          <Link href={`${projectsPackHref}#projects-licence`}>
+            {t("View the Projects offer")}
+          </Link>
+        </Button>
         <div className={styles.actions}>
           <Link className={styles.action} href="/orders/recover">
             {t("I already purchased")}

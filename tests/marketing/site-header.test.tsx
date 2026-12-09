@@ -481,7 +481,7 @@ describe("Marketing product discovery navigation", () => {
     expect(
       within(
         products.getByRole("list", { name: "Build your interface" }),
-      ).getByRole("link", { name: /PyColors UI Pro Private preview/ }),
+      ).getByRole("link", { name: /PyColors UI Pro/ }),
     ).toHaveAttribute("href", "/ui-pro");
     expect(products.getAllByRole("link")).toHaveLength(16);
     expect(
@@ -530,10 +530,6 @@ describe("Marketing product discovery navigation", () => {
         label: STARTER_FREE_PRICE_LABEL,
       },
     );
-    expect(items.find((item) => item.href === "/ui-pro")?.badge).toEqual({
-      kind: "status",
-      label: "Private preview",
-    });
     expect(products.queryByRole("menu")).not.toBeInTheDocument();
     expect(products.queryByRole("menuitem")).not.toBeInTheDocument();
     expect(trigger()).not.toHaveAttribute("aria-haspopup");

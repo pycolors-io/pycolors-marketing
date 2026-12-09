@@ -264,22 +264,24 @@ describe("Starter Pro pricing screenshots", () => {
     ).toBeVisible();
   });
 
-  it("opens the private Projects code offer on pricing and returns focus to its trigger", async () => {
+  it("offers a Projects purchase and keeps the code dialog easy to dismiss", async () => {
     render(<PricingPage />);
     const navigation = within(
       screen.getByRole("navigation", { name: "Pricing sections" }),
     );
-    const offer = screen.getByRole("complementary", {
-      name: "PyColors UI Pro · Projects",
-    });
+    const offer = document.getElementById("ui-pro-projects")!;
     expect(
-      navigation.getByRole("link", { name: "PyColors UI Pro" }),
+      navigation.getByRole("link", { name: "UI Pro Projects" }),
     ).toHaveAttribute("href", `#${offer.id}`);
     const card = within(offer);
     expect(card.getByText("€99 excluding tax")).toBeVisible();
-    expect(card.getByText("Public sales will open later.")).toBeVisible();
+    expect(card.getByText("One-time payment")).toBeVisible();
+    expect(card.getByText("One developer, multiple projects")).toBeVisible();
+    expect(card.getByText("12 months of eligible updates")).toBeVisible();
+    expect(card.getByText("Keep access to covered versions")).toBeVisible();
+    expect(card.getByRole("button", { name: "Buy Projects" })).toBeEnabled();
     expect(
-      card.getByRole("link", { name: "View licence details" }),
+      card.getByRole("link", { name: "View the Projects pack" }),
     ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
     const trigger = card.getByRole("button", { name: "Get the code" });
     fireEvent.click(trigger);
@@ -287,7 +289,7 @@ describe("Starter Pro pricing screenshots", () => {
       screen.getByRole("dialog", { name: "Get the Projects source" }),
     );
     expect(dialog.getByText("One developer, multiple projects")).toBeVisible();
-    expect(dialog.getByText("12 months of pack updates")).toBeVisible();
+    expect(dialog.getByText("12 months of eligible updates")).toBeVisible();
     expect(
       dialog.getByRole("link", { name: "Explore the Projects pack" }),
     ).toHaveAttribute("href", "/ui-pro/projects");
@@ -347,7 +349,7 @@ describe("Starter Pro pricing screenshots", () => {
       expect(link).toHaveAttribute("href", "/demo");
     }
     expect(metadata.alternates?.canonical).toBe("/pricing");
-    expect(metadata.description).toMatch(/UI Pro Projects.*private preview/);
+    expect(metadata.description).toMatch(/UI Pro Projects source pack/);
     expect(metadata.openGraph?.description).toBe(metadata.description);
   });
 

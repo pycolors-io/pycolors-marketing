@@ -447,8 +447,7 @@
   );
 }
 
-.label,
-.availability {
+.label {
   font-size: 0.81rem;
   font-weight: 600;
 }
@@ -467,10 +466,6 @@
   color: var(--muted-foreground);
   font-size: 0.94rem;
   line-height: 1.55;
-}
-
-.availability {
-  margin-top: 0.4rem;
 }
 
 .actions {

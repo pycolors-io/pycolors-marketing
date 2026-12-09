@@ -350,14 +350,13 @@ The Theme Builder retains its own editable presets and export controls.
 The standalone Projects demo includes its preview palettes in `demo/demo.css`.
 To reproduce the Azur example, open the demo with `?style=azur&theme=light`.
 An application integrating `ProjectWorkspace` supplies its own design tokens.
-The Projects offer is in private preview at €99 excluding tax and public
-checkout is closed.
+The Projects source licence costs €99 excluding tax. Pricing and the Projects
+pack page show current purchase availability from the public checkout API.
 
 For Projects engagement, the existing consent-gated `projects_engagement`
 events record explicit demo and code-access actions. Compare these actions
 as indicators of interest. A code-access click or a checkout return page
-does not confirm a purchase. Once sales open, confirmed paid orders are the
-source for purchase conversion.
+does not confirm a purchase. Use confirmed paid orders to measure purchases.
 
 ---
 

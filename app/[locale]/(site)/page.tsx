@@ -393,7 +393,7 @@ export default function HomePage() {
     {
       href: "/ui-pro/projects",
       title: tSite("PyColors UI Pro · Projects"),
-      line: tSite("Explore the Projects pack in private preview."),
+      line: tSite("Explore the Projects pack and its licence."),
       sketch: "board",
     },
   ] as const;

@@ -1,26 +1,12 @@
 "use client";
 
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
-import { useCheckoutAvailability } from "@/components/pricing/use-checkout-availability";
-import {
-  isLoopbackHostname,
-  PROJECTS_SLUG,
-} from "@/lib/products/projects-preview";
+import { useCopy } from "@/lib/i18n/use-copy";
+import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 
-export function ProjectsCheckout({
-  label,
-  testLabel,
-}: Readonly<{ label: string; testLabel: string }>) {
-  const { status } = useCheckoutAvailability(PROJECTS_SLUG);
-  if (status !== "available") return null;
-
+export function ProjectsCheckout() {
+  const t = useCopy();
   return (
-    <li>
-      <BuyProductButton
-        productSlug={PROJECTS_SLUG}
-        label={isLoopbackHostname(window.location.hostname) ? testLabel : label}
-        fullWidth={false}
-      />
-    </li>
+    <BuyProductButton productSlug={PROJECTS_SLUG} label={t("Buy Projects")} />
   );
 }

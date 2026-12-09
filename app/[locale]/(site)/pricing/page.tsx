@@ -42,8 +42,10 @@ import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
 import { StarterSourceComparison } from "@/components/starters/starter-source-comparison";
 import { StarterProImplementation } from "@/components/starters/starter-pro-readiness";
+import { ProjectsCheckout } from "@/components/ui-pro/projects-checkout";
 import { ProjectsCodeDialog } from "@/components/ui-pro/projects-code-dialog";
 import { projectsPackHref } from "@/lib/products/projects-catalog";
+import { PROJECTS_SLUG } from "@/lib/products/projects-slug";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import frame from "@/components/marketing/framed-page.module.css";
 import framed from "@/components/marketing/commerce-framed.module.css";
@@ -51,7 +53,7 @@ import framed from "@/components/marketing/commerce-framed.module.css";
 const metadata: Metadata = {
   title: "Next.js SaaS Pricing",
   description:
-    "Compare templates and Starter Pro Web, Mobile and Fullstack licences. Explore the separate UI Pro Projects source licence, currently in private preview.",
+    "Compare templates, Starter Pro licences and the PyColors UI Pro Projects source pack.",
   alternates: {
     canonical: "/pricing",
     languages: localizedAlternates("pricing", "en").languages,
@@ -374,7 +376,7 @@ export default function PricingPage() {
                 ["#pricing-offers", "Starter Pro"],
                 ["#source-licences", "Compare source licences"],
                 ["#other-products", "Other starting points"],
-                ["#ui-pro-projects", "PyColors UI Pro"],
+                ["#ui-pro-projects", "UI Pro Projects"],
                 ["#pricing-comparison", "Compare features"],
                 ["#pricing-preview", "Product preview"],
                 ["#implementation", "Services"],
@@ -612,15 +614,19 @@ export default function PricingPage() {
             </div>
             <aside
               id="ui-pro-projects"
+              data-offer={PROJECTS_SLUG}
               data-mono-accent="projects"
-              aria-labelledby="projects-preview-licence"
+              aria-labelledby="projects-pricing-heading"
               tabIndex={-1}
-              className="mt-6 grid scroll-mt-24 gap-6 rounded-[var(--marketing-card-radius)] border border-border-subtle bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10"
+              className={cn(
+                styles.projectsOffer,
+                "mt-6 grid scroll-mt-24 gap-6 rounded-[var(--marketing-card-radius)] border border-border-subtle bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10",
+              )}
             >
               <div>
-                <Badge variant="outline">{tSite("Private preview")}</Badge>
+                <Badge variant="outline">{tSite("Source licence")}</Badge>
                 <h3
-                  id="projects-preview-licence"
+                  id="projects-pricing-heading"
                   className="mt-3 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
                 >
                   {tSite("PyColors UI Pro · Projects")}
@@ -635,7 +641,10 @@ export default function PricingPage() {
                     One developer, multiple projects
                   </MarketingCheckItem>
                   <MarketingCheckItem>
-                    12 months of pack updates
+                    12 months of eligible updates
+                  </MarketingCheckItem>
+                  <MarketingCheckItem>
+                    Keep access to covered versions
                   </MarketingCheckItem>
                 </ul>
               </div>
@@ -643,11 +652,11 @@ export default function PricingPage() {
                 <p className="text-2xl font-semibold tracking-tight">
                   {tSite("€99 excluding tax")}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 mb-4 text-sm text-muted-foreground">
                   {tSite("One-time payment")}
                 </p>
+                <ProjectsCheckout />
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <ProjectsCodeDialog dismissLabel={tSite("Back to pricing")} />
                   <Link
                     href={`${projectsPackHref}#projects-licence`}
                     data-mono-product-link
@@ -655,13 +664,11 @@ export default function PricingPage() {
                     data-catalog-product="projects"
                     className={cn(styles.sourceLink, focusRing)}
                   >
-                    {tSite("View licence details")}
+                    {tSite("View the Projects pack")}
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
+                  <ProjectsCodeDialog dismissLabel={tSite("Back to pricing")} />
                 </div>
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {tSite("Public sales will open later.")}
-                </p>
               </div>
             </aside>
           </section>

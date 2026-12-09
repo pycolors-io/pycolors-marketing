@@ -124,7 +124,7 @@ function catalogProducts(locale: string): CatalogProduct[] {
       family: "ui-pro",
       accent: "projects",
       title: "PyColors UI Pro · Projects",
-      scope: "Private preview",
+      scope: "Source licence",
       description:
         "Projects gives React teams a directory, Kanban board, activity feed and overview that share one workflow.",
       detail: {

@@ -24,7 +24,7 @@ import framed from "./blocks-framed.module.css";
 
 const title = "PyColors Blocks — Free and Pro React compositions";
 const description =
-  "Browse free React Blocks and PyColors UI Pro compositions by use. Try the interfaces, copy public source and explore the Projects private preview.";
+  "Browse free React Blocks and PyColors UI Pro compositions. Try the interfaces, copy public source and explore the Projects source licence.";
 
 const metadata: Metadata = {
   title,

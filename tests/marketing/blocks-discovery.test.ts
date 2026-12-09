@@ -60,7 +60,6 @@ describe("shared composition catalogue", () => {
       if (entry.access === "pro") {
         expect(freeIds.has(entry.id)).toBe(false);
         expect(entry).toMatchObject({
-          availability: "private-preview",
           pack: "projects",
           preview: "screenshot",
           guideHref: "/docs/guides/projects",

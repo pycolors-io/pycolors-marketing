@@ -45,7 +45,6 @@ const proEntries = projectsCompositions.map((composition) => {
     category: composition.catalogCategory,
     nature: composition.kind,
     access: "pro",
-    availability: "private-preview",
     integration: composition.integration,
     pack: "projects",
     packHref: projectsPackHref,

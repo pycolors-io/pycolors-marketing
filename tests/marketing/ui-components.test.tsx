@@ -104,7 +104,7 @@ it("links the three licensed workspace components to their demos outside the pub
   ).toBeVisible();
   const projects = within(section);
   expect(section.querySelector("img, picture")).toBeNull();
-  expect(projects.getByText("Private preview")).toBeVisible();
+  expect(projects.getByText("Source licence")).toBeVisible();
   expect(projects.getByText("Pro")).toBeVisible();
   expect(
     projects.getByRole("link", { name: "Explore the Projects pack" }),

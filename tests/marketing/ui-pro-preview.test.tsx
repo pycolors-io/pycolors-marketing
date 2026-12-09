@@ -1,13 +1,13 @@
 import {
-  act,
   fireEvent,
   render,
   screen,
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import PricingPage from "@/app/[locale]/(site)/pricing/page";
 import UiProPage from "@/app/[locale]/(site)/ui-pro/page";
 import UiProLayout from "@/app/[locale]/(site)/ui-pro/layout";
 import ProjectsPackPage from "@/app/[locale]/(site)/ui-pro/projects/page";
@@ -31,7 +31,7 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-it("shows the private Projects preview and directs enquiries to the existing contact page", async () => {
+it("shows the Projects preview and links to the pack, pricing and contact", async () => {
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const main = within(screen.getByRole("main"));
   const hero = main.getByRole("region", { name: "PyColors UI Pro" });
@@ -41,9 +41,6 @@ it("shows the private Projects preview and directs enquiries to the existing con
   });
   expect(heading).toBeVisible();
   expect(heading.closest("[data-graphite-dark-hero]")).toBeInTheDocument();
-  expect(
-    within(hero).getByText("Private preview", { exact: true }),
-  ).toBeVisible();
   expect(within(hero).getByText("Pro")).toBeVisible();
   expect(
     within(hero).getByRole("link", {
@@ -66,6 +63,9 @@ it("shows the private Projects preview and directs enquiries to the existing con
   expect(
     within(hero).getByRole("link", { name: "Explore the Projects pack" }),
   ).toHaveAttribute("href", "/ui-pro/projects");
+  expect(
+    within(hero).getByRole("link", { name: "View Projects pricing" }),
+  ).toHaveAttribute("href", "/pricing#ui-pro-projects");
   const productNavigation = within(
     main.getByRole("navigation", { name: "On this page" }),
   );
@@ -120,69 +120,140 @@ it("opens the pack preview on Kanban in the connected workspace", async () => {
   expect(preview).toHaveTextContent("then open Activity to see the change");
 });
 
-it.each([{}, { [PROJECTS_SLUG]: { available: false } }])(
-  "does not offer test checkout when Projects is absent or unavailable (%j)",
-  async (products) => {
-    resetCheckoutAvailability();
-    vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://127.0.0.1:4000");
-    const fetch = vi.fn(async () => Response.json({ ok: true, products }));
-    vi.stubGlobal("fetch", fetch);
-    render(await ProjectsPackPage());
-    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
-    await act(async () => {
-      await fetch.mock.results[0]?.value;
+const checkoutSurfaces = [
+  { route: "/pricing", page: PricingPage, offerId: "ui-pro-projects" },
+  {
+    route: "/ui-pro/projects",
+    page: ProjectsPackPage,
+    offerId: "projects-licence",
+  },
+] as const;
+
+describe.each(checkoutSurfaces)(
+  "Projects checkout on $route",
+  ({ route, page, offerId }) => {
+    const api = "https://api.example.com";
+    const availabilityUrl = `${api}/api/v1/checkout/availability`;
+    const checkoutUrl = `${api}/api/v1/checkout`;
+    const providerUrl =
+      "https://checkout.stripe.com/c/pay/cs_test_projects_fixture";
+    const sandboxNotice = "Stripe Sandbox · Test payment";
+
+    beforeEach(() => {
+      resetCheckoutAvailability();
+      vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", api);
+      window.history.replaceState(null, "", route);
     });
-    expect(
-      screen.queryByRole("button", { name: "Test Projects checkout" }),
-    ).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "I already purchased" }),
-    ).toBeVisible();
+
+    async function renderOffer() {
+      render(await page());
+      const anchor = document.getElementById(offerId)!;
+      const offer = within(
+        route === "/pricing" ? anchor : anchor.parentElement!,
+      );
+      expect(offer.getByText("€99 excluding tax")).toBeVisible();
+      if (route === "/pricing") {
+        expect(
+          offer.getByRole("link", { name: "View the Projects pack" }),
+        ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
+      } else {
+        expect(
+          offer.getByRole("link", { name: "I already purchased" }),
+        ).toHaveAttribute("href", "/orders/recover");
+        expect(
+          offer.getByText(
+            "One-time payment for one developer. Eligible updates are included for 12 months. You keep access to covered versions.",
+          ),
+        ).toBeVisible();
+      }
+      return offer;
+    }
+
+    it.each([
+      ["live", { available: true, mode: "live" }],
+      ["Sandbox", { available: true, mode: "sandbox" }],
+    ])(
+      "opens hosted checkout for the available %s offer",
+      async (mode, product) => {
+        const fetch = vi.fn(async (url: string, init?: RequestInit) => {
+          if (url === availabilityUrl)
+            return Response.json({
+              ok: true,
+              products: { [PROJECTS_SLUG]: product },
+            });
+          if (url !== checkoutUrl || init?.method !== "POST")
+            throw new Error("Unexpected request");
+          return Response.json({ url: providerUrl });
+        });
+        vi.stubGlobal("fetch", fetch);
+        const offer = await renderOffer();
+        const purchase = offer.getByRole("button", { name: "Buy Projects" });
+        await waitFor(() => expect(purchase).toBeEnabled());
+        if (mode === "Sandbox") {
+          expect(offer.getByText(sandboxNotice)).toBeVisible();
+        } else {
+          expect(offer.queryByText(sandboxNotice)).toBeNull();
+        }
+        fireEvent.click(purchase);
+        await waitFor(() =>
+          expect(navigateToCheckout).toHaveBeenCalledExactlyOnceWith(
+            providerUrl,
+          ),
+        );
+        expect(
+          fetch.mock.calls
+            .filter(([, init]) => init?.method === "POST")
+            .map(([, init]) => JSON.parse(String(init?.body))),
+        ).toEqual([{ productSlug: PROJECTS_SLUG, locale: "en" }]);
+      },
+    );
+
+    it.each([
+      ["omitted", () => Response.json({ ok: true, products: {} })],
+      [
+        "closed",
+        () =>
+          Response.json({
+            ok: true,
+            products: { [PROJECTS_SLUG]: { available: false } },
+          }),
+      ],
+      ["HTTP error", () => Response.json({}, { status: 503 })],
+      [
+        "network error",
+        () => {
+          throw new Error("Network error");
+        },
+      ],
+    ])(
+      "keeps checkout disabled when availability is %s",
+      async (_, readAvailability) => {
+        const fetch = vi.fn(async () => readAvailability());
+        vi.stubGlobal("fetch", fetch);
+        const offer = await renderOffer();
+        expect(
+          await offer.findByText(/Checkout is currently unavailable/),
+        ).toBeVisible();
+        const purchase = offer.getByRole("button", { name: "Buy Projects" });
+        expect(purchase).toBeDisabled();
+        fireEvent.click(purchase);
+        expect(fetch).toHaveBeenCalledExactlyOnceWith(
+          availabilityUrl,
+          expect.objectContaining({ cache: "no-store" }),
+        );
+        expect(navigateToCheckout).not.toHaveBeenCalled();
+      },
+    );
   },
 );
 
-it("starts hosted Projects checkout only after the Sandbox offer is available", async () => {
-  resetCheckoutAvailability();
-  const api = "http://127.0.0.1:4000";
-  const providerUrl =
-    "https://checkout.stripe.com/c/pay/cs_test_projects_fixture";
-  vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", api);
-  const fetch = vi.fn(async (url: string, init?: RequestInit) => {
-    if (url === `${api}/api/v1/checkout/availability`)
-      return Response.json({
-        ok: true,
-        products: { [PROJECTS_SLUG]: { available: true } },
-      });
-    if (url !== `${api}/api/v1/checkout` || init?.method !== "POST")
-      throw new Error("Unexpected request");
-    return Response.json({ url: providerUrl });
-  });
-  vi.stubGlobal("fetch", fetch);
-  render(await ProjectsPackPage());
-
-  const purchase = await screen.findByRole("button", {
-    name: "Test Projects checkout",
-  });
-  expect(purchase).toBeEnabled();
-  fireEvent.click(purchase);
-  await waitFor(() =>
-    expect(navigateToCheckout).toHaveBeenCalledExactlyOnceWith(providerUrl),
-  );
-  expect(
-    fetch.mock.calls
-      .filter(([, init]) => init?.method === "POST")
-      .map(([, init]) => JSON.parse(String(init?.body))),
-  ).toEqual([{ productSlug: PROJECTS_SLUG, locale: "en" }]);
-});
-
-it("positions the private Projects pack alongside the four related PyColors products", async () => {
+it("positions the Projects pack alongside the four related PyColors products", async () => {
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const section = within(
     screen.getByRole("region", { name: "Where UI Pro fits in PyColors." }),
   );
   const pack = within(section.getByRole("article"));
   expect(pack.getByRole("heading", { name: "Projects pack" })).toBeVisible();
-  expect(pack.getByText("Private preview")).toBeVisible();
   expect(
     pack.getByText(
       new RegExp(`${projectsCompositions.length} React compositions`),
@@ -237,15 +308,11 @@ it.each([
         params: Promise.resolve({ locale: "en", slug: "project-board" }),
       }),
   ],
-] as const)(
-  "labels the %s hero with its access and availability",
-  async (_, page) => {
-    render(await page());
-    const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
-    expect(within(hero).getByText("Pro")).toBeVisible();
-    expect(within(hero).getByText("Private preview")).toBeVisible();
-  },
-);
+] as const)("labels the %s hero as Pro", async (_, page) => {
+  render(await page());
+  const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+  expect(within(hero).getByText("Pro")).toBeVisible();
+});
 
 it("links each use category to its visible compositions and counts its cards", async () => {
   const expected = [

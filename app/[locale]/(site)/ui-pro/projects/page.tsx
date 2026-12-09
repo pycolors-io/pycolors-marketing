@@ -90,23 +90,49 @@ export default async function ProjectsPackPage() {
                 "Find and edit records in the directory, move them in Kanban, follow changes in Activity, and jump back into a filtered list from Overview.",
               )}
               actions={
-                <MarketingActionGroup align="center">
-                  <MarketingLinkButton>
-                    <ProjectsAnchor action="demo" href="#preview">
-                      {t("Try Projects")}
-                    </ProjectsAnchor>
-                  </MarketingLinkButton>
-                  <MarketingLinkButton variant="outline">
-                    <ProjectsLink action="integration" href={projectsGuideHref}>
-                      {t("Read the Projects integration guide")}
-                    </ProjectsLink>
-                  </MarketingLinkButton>
-                </MarketingActionGroup>
+                <div className="grid w-full max-w-sm justify-items-center gap-3">
+                  <h2
+                    id="projects-licence"
+                    tabIndex={-1}
+                    className={cn(
+                      styles.licenceHeading,
+                      "text-2xl font-semibold",
+                    )}
+                  >
+                    {t("€99 excluding tax")}
+                  </h2>
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    {t(
+                      "One-time payment for one developer. Eligible updates are included for 12 months. You keep access to covered versions.",
+                    )}
+                  </p>
+                  <ProjectsCheckout />
+                  <Link href="/orders/recover" className={frame.textLink}>
+                    {t("I already purchased")}
+                  </Link>
+                </div>
               }
               extra={
-                <p className={framed.heroMeta}>
-                  {t("Preview version {value0}", { value0: version })}
-                </p>
+                <div className="space-y-4">
+                  <MarketingActionGroup align="center">
+                    <MarketingLinkButton variant="outline">
+                      <ProjectsAnchor action="demo" href="#preview">
+                        {t("Try Projects")}
+                      </ProjectsAnchor>
+                    </MarketingLinkButton>
+                    <MarketingLinkButton variant="outline">
+                      <ProjectsLink
+                        action="integration"
+                        href={projectsGuideHref}
+                      >
+                        {t("Read the Projects integration guide")}
+                      </ProjectsLink>
+                    </MarketingLinkButton>
+                  </MarketingActionGroup>
+                  <p className={framed.heroMeta}>
+                    {t("Preview version {value0}", { value0: version })}
+                  </p>
+                </div>
               }
             />
           </header>
@@ -206,26 +232,8 @@ export default async function ProjectsPackPage() {
                   )}
                 </p>
               </div>
-              <div>
-                <h2
-                  id="projects-licence"
-                  tabIndex={-1}
-                  className={styles.licenceHeading}
-                >
-                  {t("Prepared licence offer")}
-                </h2>
-                <p>
-                  {t(
-                    "€99 excluding tax, paid once for one developer. Eligible updates are included for 12 months. Licensed versions remain usable across your projects.",
-                  )}
-                </p>
-              </div>
             </div>
             <ul className={cn(styles.integrationLinks, framed.linkRow)}>
-              <ProjectsCheckout
-                label={t("Buy now")}
-                testLabel={t("Test Projects checkout")}
-              />
               <li>
                 <ProjectsLink
                   action="integration"
@@ -234,11 +242,6 @@ export default async function ProjectsPackPage() {
                 >
                   {t("Read the Projects integration guide")}
                 </ProjectsLink>
-              </li>
-              <li>
-                <Link href="/orders/recover" className={frame.textLink}>
-                  {t("I already purchased")}
-                </Link>
               </li>
             </ul>
           </section>

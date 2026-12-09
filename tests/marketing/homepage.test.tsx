@@ -50,7 +50,7 @@ const shippedCells = [
   ],
   ["Blocks Public, copyable sections", "/blocks"],
   [
-    "PyColors UI Pro · Projects Explore the Projects pack in private preview.",
+    "PyColors UI Pro · Projects Explore the Projects pack and its licence.",
     "/ui-pro/projects",
   ],
 ];

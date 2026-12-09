@@ -94,7 +94,7 @@ export function ProjectsCodeDialog({
                 </Dialog.Title>
                 <Dialog.Description className={styles.description}>
                   {t(
-                    "Projects is in private preview. Public sales will open later.",
+                    "Visit the Projects pack page to check purchase availability.",
                   )}
                 </Dialog.Description>
                 <ul className={styles.features}>
@@ -104,11 +104,11 @@ export function ProjectsCodeDialog({
                   </li>
                   <li>
                     <Check aria-hidden="true" />
-                    {t("Keep the versions you receive")}
+                    {t("Keep access to covered versions")}
                   </li>
                   <li>
                     <Check aria-hidden="true" />
-                    {t("12 months of pack updates")}
+                    {t("12 months of eligible updates")}
                   </li>
                 </ul>
                 <div className={styles.actions}>

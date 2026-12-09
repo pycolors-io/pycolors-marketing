@@ -36,6 +36,7 @@ import {
   projectsCompositions,
   projectsGuideHref,
   projectsPackHref,
+  projectsPricingHref,
   projectsScreenshot,
 } from "@/lib/products/projects-catalog";
 import { projectsPreviewBadges } from "./projects-preview-badges";
@@ -43,9 +44,9 @@ import styles from "./ui-pro.module.css";
 import framed from "./ui-pro-framed.module.css";
 import { version } from "../../../../../../packages/ui-pro/delivery/VERSION.json";
 
-const title = "PyColors UI Pro — Private preview";
+const title = "PyColors UI Pro";
 const description =
-  "Try PyColors UI Pro Projects in private preview. Explore the directory, Kanban, activity and overview in one React workflow.";
+  "Try the PyColors UI Pro Projects demo and explore the source licence for its React workspace.";
 const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -159,14 +160,14 @@ const ecosystem = [
 
 const questions = [
   {
-    question: "Can I buy UI Pro now?",
+    question: "Where can I buy Projects?",
     answer:
-      "UI Pro is currently in private preview. It is not available for public purchase.",
+      "Check the Projects offer on the pricing page for current availability.",
+    links: [{ href: projectsPricingHref, label: "Pricing" }],
   },
   {
     question: "Is UI Pro included in Starter Pro?",
-    answer:
-      "Not at this stage. Starter Pro editions keep their current scope. We’ll confirm any inclusion of UI Pro before it becomes available.",
+    answer: "Projects is a separate source licence from Starter Pro.",
   },
   {
     question: "What does this preview include?",
@@ -187,9 +188,9 @@ const questions = [
       "Blocks is the catalogue for both free compositions and UI Pro. Free entries offer public source. Projects brings a connected workflow and licensed source for integration into an existing React web application.",
   },
   {
-    question: "What will pricing and access look like?",
+    question: "What does the Projects licence include?",
     answer:
-      "The proposed Projects pack costs €99 excluding tax for one developer, paid once. New versions are included for 12 months. You can continue to use and modify the versions you obtained.",
+      "Projects costs €99 excluding tax, paid once for one developer. It includes 12 months of eligible updates. You keep access to the versions covered by your licence.",
   },
 ] as const;
 
@@ -272,6 +273,11 @@ export default async function UiProPage() {
                   >
                     {t("Explore the Projects pack")}
                     <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </MarketingLinkButton>
+                <MarketingLinkButton variant="outline">
+                  <Link href={projectsPricingHref}>
+                    {t("View Projects pricing")}
                   </Link>
                 </MarketingLinkButton>
                 <MarketingLinkButton variant="outline">
@@ -498,7 +504,7 @@ export default async function UiProPage() {
                       size="sm"
                       className={styles.previewStatus}
                     >
-                      {t("Private preview")}
+                      {t("Source licence")}
                     </Badge>
                   </div>
                   <h3>{t(projectsCatalogProduct.packLabel)}</h3>

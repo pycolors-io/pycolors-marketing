@@ -134,7 +134,6 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
         href: "/ui-pro",
         description: "UI packs for React apps",
         icon: PanelsTopLeft,
-        badge: { kind: "status", label: "Private preview" },
       },
       {
         label: "Theme Builder",
