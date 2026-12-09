@@ -6,10 +6,14 @@
 }
 
 /* Hero: the section switcher keeps the breadcrumb at the shared position. */
+.hero.hero {
+  padding-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
 .heroNav {
   align-self: stretch;
   min-width: 0;
-  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
   text-align: left;
 }
 
@@ -42,7 +46,7 @@
   justify-content: space-between;
   gap: 1rem 2rem;
   margin: 0;
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad) 1.5rem;
+  padding-block: clamp(2rem, 5vw, 3rem) 1.5rem;
 }
 
 .catalogBar h2 {
@@ -91,13 +95,17 @@
 }
 
 /* Featured block */
+.featured {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
 .featureHeading.featureHeading {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 2rem;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .featureHeading h2 {
@@ -105,11 +113,6 @@
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.035em;
-}
-
-.featured > article {
-  max-width: 65rem;
-  margin-inline: auto;
 }
 
 /* Closing band */
@@ -133,7 +136,7 @@
 }
 
 .categoryLayout > section {
-  padding: clamp(2rem, 5vw, 3rem) var(--frame-pad) clamp(3rem, 8vw, 5.5rem);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 5vw, 4rem);
   scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
 }
 
@@ -149,7 +152,8 @@
 
   .categoryLayout > section {
     align-self: stretch;
-    border-left: 1px solid var(--frame-line);
+    padding-inline-start: clamp(1.25rem, 3vw, 2rem);
+    border-inline-start: 1px solid var(--frame-line);
   }
 }
 
@@ -199,7 +203,7 @@
 }
 
 .showcase.showcase {
-  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+  padding-block: clamp(2rem, 5vw, 3.5rem);
   scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
 }
 

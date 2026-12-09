@@ -1,0 +1,80 @@
+---
+title: Overview
+description: Kitebase is a free, MIT-licensed Next.js landing page template for developer tools and API platforms, built with PyColors UI.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Badge } from "@pycolors/ui";
+import { FileClock, Globe, Scale, Terminal, Wrench } from "lucide-react";
+
+import { DocsLinks } from "@/components/docs/docs-links";
+
+<div className="flex flex-wrap items-center gap-2">
+  <Badge variant="outline">Templates</Badge>
+  <Badge>Kitebase · Free · MIT</Badge>
+</div>
+
+## A free landing page for developer tools
+
+Kitebase is a complete marketing site for an API platform or developer product. It is free and published under the MIT license.
+
+Open the [live demo](https://kitebase.pycolors.io) to see the result before you start.
+
+It includes three pages:
+
+| Route        | Content                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `/`          | Hero with a product panel, how it works, features, SDK tabs, observability, pricing, FAQ and a CTA |
+| `/pricing`   | Monthly and yearly plans, a full comparison table and a pricing FAQ                                |
+| `/changelog` | Dated release entries                                                                              |
+
+Built with Next.js (App Router), TypeScript, Tailwind CSS, PyColors UI and PyColors Tokens, with light and dark themes.
+
+<Callout title="Kitebase is a fictional product">
+  Kitebase is a sample event API used to demonstrate the template. Replace the
+  copy, plans and sample data with your own product before you publish.
+</Callout>
+
+## What it does not include
+
+Kitebase is a frontend marketing site. Sign-up buttons, checkout and the API shown on the page are not connected to any service. Add your own integrations, or use [Starter Pro](/starters/pro) when you need authentication, Stripe billing, transactional email and a product dashboard behind the page.
+
+## Guides
+
+<DocsLinks
+  variant="grid"
+  items={[
+    {
+      title: "Setup",
+      href: "/docs/templates/kitebase/setup",
+      description: "Requirements, installation and the first local run.",
+      icon: Terminal,
+    },
+    {
+      title: "Customization",
+      href: "/docs/templates/kitebase/customization",
+      description: "Content, navigation, links, palette and pages.",
+      icon: Wrench,
+    },
+    {
+      title: "Deployment",
+      href: "/docs/templates/kitebase/deployment",
+      description: "Build and deploy on your own domain with correct SEO URLs.",
+      icon: Globe,
+    },
+    {
+      title: "License",
+      href: "/docs/templates/kitebase/license",
+      description: "What the MIT license allows.",
+      icon: Scale,
+    },
+    {
+      title: "Kitebase template page",
+      href: "/templates/kitebase",
+      description: "Previews, scope and next steps.",
+      icon: FileClock,
+    },
+  ]}
+/>

@@ -1,0 +1,119 @@
+/* Vercel pricing-style plan columns; scoped to appearance="plans". */
+.root {
+  --plans-highlight: color-mix(
+    in oklab,
+    var(--foreground) 7%,
+    var(--background)
+  );
+  border-color: var(--border);
+}
+
+.root > div:first-child {
+  padding-block: 0.875rem;
+}
+
+.table thead th,
+.table tbody th,
+.table tbody td {
+  border-color: var(--border);
+}
+
+.table tr > :nth-child(n + 2) {
+  border-inline-start: 1px solid var(--border);
+}
+
+.table tr > :nth-child(3) {
+  background: var(--plans-highlight);
+  color: var(--foreground);
+}
+
+.table thead th {
+  padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem);
+  vertical-align: top;
+}
+
+.table thead th:first-child {
+  vertical-align: bottom;
+}
+
+.table thead th > span:first-child {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.table thead th > p:first-of-type {
+  min-block-size: 3em;
+}
+
+.table thead th > p:nth-of-type(2) > span:first-child {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.table thead th > a {
+  display: flex;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  justify-content: center;
+  margin-block-start: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.table thead th > a:hover {
+  border-color: var(--muted-foreground);
+  color: var(--foreground);
+}
+
+.table thead th:last-child > a {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.table thead th:last-child > a:hover {
+  background: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  color: var(--background);
+}
+
+.table tbody th {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.table tbody th,
+.table tbody td {
+  padding-block: 1.125rem;
+  font-size: 0.875rem;
+}
+
+.table tbody tr:hover > * {
+  background-color: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+}
+
+.table tbody tr:hover > :nth-child(3) {
+  background-color: color-mix(
+    in oklab,
+    var(--foreground) 5%,
+    var(--background)
+  );
+}
+
+.root > div:last-child h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.root > div:last-child p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}

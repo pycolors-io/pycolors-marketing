@@ -162,7 +162,7 @@ export function StarterProPlatformPage({
               </section>
             </header>
 
-            <div className={cn(frame.band, framed.console)}>
+            <div className={cn(frame.band, framed.console, framed.wideSection)}>
               <span className={frame.cross} aria-hidden="true" />
               <figure
                 data-graphite-panel
@@ -172,7 +172,7 @@ export function StarterProPlatformPage({
                 <SaasProductShowcase
                   product={isMobile ? "mobile" : "fullstack"}
                   priority
-                  sizes="(min-width: 1440px) 1300px, 94vw"
+                  sizes="(min-width: 91.5rem) 1400px, 94vw"
                 />
                 <figcaption className={platform.caption}>
                   <span className={platform.captionTitle}>

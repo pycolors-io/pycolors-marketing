@@ -280,7 +280,7 @@ function StarterScreenGallery() {
                         )}
                         fill
                         priority={index === 0}
-                        sizes="(min-width: 1280px) 850px, (min-width: 1024px) 65vw, 94vw"
+                        sizes="(min-width: 91.5rem) 1024px, (min-width: 64rem) 72vw, 94vw"
                         className="object-contain"
                       />
                     </div>
@@ -431,7 +431,7 @@ export default function ExamplesPage() {
               }
             />
           </header>
-          <div className={cn(frame.band, framed.section)}>
+          <div className={cn(frame.band, framed.visualSection)}>
             <span className={frame.cross} aria-hidden="true" />
             <section
               id="example-data-table"
@@ -462,7 +462,7 @@ export default function ExamplesPage() {
             id="example-screens"
             aria-labelledby="example-screens-title"
             width="full"
-            className={cn("scroll-mt-24", frame.band, framed.section)}
+            className={cn("scroll-mt-24", frame.band, framed.visualSection)}
           >
             <span className={frame.cross} aria-hidden="true" />
             <MarketingSectionHeader
@@ -480,7 +480,7 @@ export default function ExamplesPage() {
             id="example-components"
             aria-labelledby="example-components-title"
             width="full"
-            className={cn("scroll-mt-24", frame.band, framed.section)}
+            className={cn("scroll-mt-24", frame.band, framed.visualSection)}
           >
             <span className={frame.cross} aria-hidden="true" />
             <MarketingSectionHeader

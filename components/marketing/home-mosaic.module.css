@@ -1,49 +1,46 @@
 /* Animated product wall under the home hero. Transform-only motion. */
 .mosaic {
-  --mosaic-height: clamp(26rem, 52vw, 44rem);
+  --mosaic-height: clamp(22rem, 45vw, 40rem);
   --mosaic-gap: clamp(0.75rem, 1.2vw, 1.125rem);
-  --mosaic-column: clamp(10rem, 17vw, 15.5rem);
-  position: relative;
+  --mosaic-visible-columns: 2;
   height: var(--mosaic-height);
-  overflow: hidden;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
-  mask-composite: intersect;
+  overflow: auto hidden;
+  mask-image: linear-gradient(to bottom, #000 88%, transparent);
+}
+
+.mosaic:focus-within {
+  mask-image: none;
 }
 
 .wall {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% + var(--mosaic-gap)) / var(--mosaic-visible-columns) -
+      var(--mosaic-gap)
+  );
   gap: var(--mosaic-gap);
   height: 100%;
-  transform: translateX(-50%);
 }
 
 .column {
-  width: var(--mosaic-column);
+  min-width: 0;
   height: 100%;
   overflow: hidden;
 }
 
-/* Staggered columns, like a masonry wall. */
+/* Small offsets distinguish the columns while keeping cards visible at the top. */
 .column[data-column="1"],
 .column[data-column="4"] {
-  padding-top: calc(var(--mosaic-column) * 0.45);
+  padding-block-start: 16%;
 }
 
 .column[data-column="2"] {
-  padding-top: calc(var(--mosaic-column) * 0.15);
+  padding-block-start: 6%;
 }
 
 .column[data-column="5"] {
-  padding-top: calc(var(--mosaic-column) * 0.7);
+  padding-block-start: 20%;
 }
 
 .track {
@@ -127,7 +124,7 @@
 
 .card:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .card:is(:hover, :focus-visible) .label {
@@ -135,11 +132,16 @@
   transform: none;
 }
 
-/* Two columns stay visible on phones, three on small tablets. */
-@media (max-width: 47.999rem) {
+@media (min-width: 48rem) {
   .mosaic {
-    --mosaic-height: 24rem;
-    --mosaic-column: 11rem;
+    --mosaic-visible-columns: 4;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mosaic {
+    --mosaic-visible-columns: 6;
+    overflow: hidden;
   }
 }
 

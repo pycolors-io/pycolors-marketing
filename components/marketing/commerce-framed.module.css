@@ -90,9 +90,18 @@
   outline-offset: 2px;
 }
 
+/* Use the container gutters and extend the paint of tinted visual chapters. */
+.wideSection {
+  --commerce-section-padding: clamp(2rem, 5vw, 4rem) 0;
+  --mono-band-outset: 100vw;
+}
+
 /* A product console under the hero: media or contents beside the offer. */
 .console {
-  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+  padding: var(
+    --commerce-section-padding,
+    clamp(2rem, 5vw, 3.5rem) var(--frame-pad)
+  );
 }
 
 .consoleGrid {
@@ -259,8 +268,11 @@
    frame owns the chapter box, so its spacing is authoritative here. */
 .chapter.chapter {
   margin: 0 !important;
-  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad) !important;
-  border: 0 !important;
+  padding: var(
+    --commerce-section-padding,
+    clamp(3rem, 8vw, 5.5rem) var(--frame-pad)
+  ) !important;
+  border-width: 0 !important;
   border-radius: 0 !important;
   box-shadow: none;
   scroll-margin-top: 6rem;

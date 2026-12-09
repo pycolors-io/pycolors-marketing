@@ -111,7 +111,7 @@ export default function DemoPage() {
   const livePro = Boolean(proDemoUrl());
   return (
     <main
-      data-page-width="starters"
+      data-page-width="wide"
       id="content"
       tabIndex={-1}
       className={`${styles.page} ${resourceStyles.page}`}
@@ -183,7 +183,7 @@ export default function DemoPage() {
               <SaasProductShowcase
                 product="demo"
                 priority
-                sizes="(min-width: 1152px) 1024px, 94vw"
+                sizes="(min-width: 91.5rem) 810px, (min-width: 64rem) 57vw, 94vw"
               />
               <figcaption id="demo-preview-caption">
                 <span>{tSite("Starter Pro")}</span>

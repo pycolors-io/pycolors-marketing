@@ -10,7 +10,7 @@
 }
 
 .workspace {
-  padding: clamp(1.5rem, 4vw, 3rem) var(--frame-pad);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
 .proof {

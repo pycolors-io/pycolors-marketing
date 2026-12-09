@@ -298,7 +298,7 @@ export default function ServicesPage() {
 
           <aside
             aria-labelledby="services-brief-title"
-            className={`${frame.band} ${frame.overview}`}
+            className={`${frame.band} ${frame.overview} ${styles.overview}`}
           >
             <span className={frame.cross} aria-hidden="true" />
             <p className={frame.eyebrow}>
@@ -365,7 +365,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <dl
-              className={frame.principles}
+              className={`${frame.principles} ${styles.principles}`}
               aria-label={tSite("Working with PyColors")}
             >
               {commitments.map(([title, detail]) => (
@@ -489,7 +489,7 @@ export default function ServicesPage() {
             id="source-foundations"
             tabIndex={-1}
             aria-labelledby="services-source-foundations-title"
-            className={`${frame.band} ${frame.padded}`}
+            className={`${frame.band} ${styles.visualSection}`}
           >
             <div className={styles.approachHeader}>
               <div>
@@ -599,7 +599,7 @@ export default function ServicesPage() {
 
           <section
             aria-labelledby="services-engagements-title"
-            className={`${frame.band} ${frame.padded}`}
+            className={`${frame.band} ${styles.visualSection}`}
           >
             <div className={styles.approachHeader}>
               <div>

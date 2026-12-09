@@ -1,0 +1,118 @@
+.heroTitle {
+  max-inline-size: 16ch;
+}
+
+.heroNote {
+  margin-block-start: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.pills {
+  margin-block-start: 1.75rem;
+}
+
+.previewIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: clamp(3rem, 8vw, 5rem) var(--frame-pad) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.gallery {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding: 0 var(--frame-pad) clamp(3rem, 8vw, 5rem);
+}
+
+.capture {
+  margin: 0;
+}
+
+.captureMedia {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--background);
+}
+
+.captureMedia img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.capture figcaption {
+  margin-block-start: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.checklist {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: clamp(2rem, 5vw, 3rem) var(--frame-pad) clamp(3rem, 8vw, 5rem);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.step > span {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.75rem;
+}
+
+.step h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.step p {
+  margin-block-start: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.next {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad);
+}
+
+.next h2 {
+  margin-block-start: 0.75rem;
+}
+
+.next h2 + p {
+  max-inline-size: 60ch;
+  margin-block-start: 1rem;
+}
+
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .gallery,
+  .checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .next {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}

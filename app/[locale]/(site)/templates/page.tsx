@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@pycolors/ui";
+import { KITEBASE } from "@/lib/products/kitebase";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
@@ -77,17 +78,17 @@ const previews = [
 ] as const;
 
 const kitebase = {
-  name: "Kitebase",
+  name: KITEBASE.name,
   previews: [
     {
       mode: "dark",
       label: "Dark",
-      src: "/templates/kitebase/landing-dark.webp",
+      src: KITEBASE.captures.landing.dark,
     },
     {
       mode: "light",
       label: "Light",
-      src: "/templates/kitebase/landing-light.webp",
+      src: KITEBASE.captures.landing.light,
     },
   ],
   highlights: [
@@ -202,7 +203,7 @@ export default function TemplatesPage() {
               id="template-count"
               className={cn(frame.cellLabel, framed.count)}
             >
-              {tSite("1 template available · 1 in preparation")}
+              {tSite("2 templates available · 1 free")}
             </p>
             <article
               aria-labelledby="na-ai-template-title"
@@ -269,7 +270,7 @@ export default function TemplatesPage() {
                         })}
                         width={1440}
                         height={960}
-                        sizes="auto, (min-width: 1280px) 620px, (min-width: 1024px) 46vw, (min-width: 640px) 56vw, 90vw"
+                        sizes="auto, (min-width: 91.5rem) 580px, (min-width: 64rem) 41vw, (min-width: 40rem) 60vw, calc(100vw - 3.5rem)"
                       />
                       <figcaption>
                         {preview.mode === "dark" ? (
@@ -329,7 +330,7 @@ export default function TemplatesPage() {
             >
               <div className={framed.productCopy}>
                 <p className={frame.cellLabel}>
-                  {tSite("Free Next.js template · In preparation")}
+                  {tSite("Free Next.js template · Developer tools")}
                 </p>
                 <h2 id="kitebase-template-title">{tSite(kitebase.name)}</h2>
                 <p className={frame.cellText}>
@@ -347,6 +348,29 @@ export default function TemplatesPage() {
                     </MarketingCheckItem>
                   ))}
                 </ul>
+                <div className={framed.productActions}>
+                  <MarketingLinkButton>
+                    <Link href={KITEBASE.href}>
+                      {tSite("View template details")}{" "}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <a
+                      href={KITEBASE.demoUrl}
+                      data-mono-product-link
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {tSite("Open Kitebase live demo")}{" "}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <span className="sr-only">
+                        {" "}
+                        {tSite(" (opens in a new tab)")}
+                      </span>
+                    </a>
+                  </MarketingLinkButton>
+                </div>
               </div>
               <div className={framed.showroom}>
                 <div className={framed.showroomBar}>
@@ -375,7 +399,7 @@ export default function TemplatesPage() {
                         })}
                         width={1440}
                         height={960}
-                        sizes="auto, (min-width: 1280px) 620px, (min-width: 1024px) 46vw, (min-width: 640px) 56vw, 90vw"
+                        sizes="auto, (min-width: 91.5rem) 910px, (min-width: 64rem) 64vw, (min-width: 40rem) calc(100vw - 4.5rem), calc(100vw - 3.5rem)"
                       />
                       <figcaption>
                         {preview.mode === "dark" ? (
@@ -395,14 +419,29 @@ export default function TemplatesPage() {
                   <span>{tSite("MIT license")}</span>
                 </div>
                 <p>
-                  {tSite(
-                    "The source and live demo will be published when the template is released.",
-                  )}
+                  {KITEBASE.sourcePublished
+                    ? tSite("Free source on GitHub and setup documentation.")
+                    : tSite(
+                        "Live demo available now. The source repository opens with the public release.",
+                      )}
                 </p>
                 <div className={framed.purchaseActions}>
-                  <Link href="/roadmap" className={frame.textLink}>
-                    {tSite("Follow the roadmap")}
+                  <Link href={KITEBASE.docsHref} className={frame.textLink}>
+                    {tSite("Read the documentation")}
                   </Link>
+                  {KITEBASE.sourcePublished ? (
+                    <a
+                      href={KITEBASE.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={frame.textLink}
+                    >
+                      {tSite("View on GitHub")}
+                      <span className="sr-only">
+                        {tSite(" (opens in a new tab)")}
+                      </span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>

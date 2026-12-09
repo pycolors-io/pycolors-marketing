@@ -47,10 +47,6 @@
   --marketing-action-hover: var(--brand-primary-hover);
 }
 
-.frame::after {
-  display: none;
-}
-
 .frame :global(.marketing-section) {
   border-image: none;
 }

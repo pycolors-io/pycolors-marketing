@@ -16,6 +16,7 @@ import {
   Globe,
   History,
   LayoutDashboard,
+  LayoutTemplate,
   ListChecks,
   Map,
   Palette,
@@ -24,6 +25,7 @@ import {
   Terminal,
   type LucideIcon,
 } from "lucide-react";
+import { KITEBASE } from "@/lib/products/kitebase";
 
 import { Container } from "@/components/container";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
@@ -123,6 +125,21 @@ const repositories: Repository[] = [
     detail: "Next.js · Fumadocs",
     guide: { href: "/about", label: "About PyColors" },
   },
+  // Listed once the standalone repository contains the template source.
+  ...(KITEBASE.sourcePublished
+    ? [
+        {
+          name: "Kitebase",
+          slug: "kitebase-landing",
+          category: "Free template",
+          icon: LayoutTemplate,
+          description:
+            "A landing page for developer tools and API platforms, with pricing and changelog pages. Replace the sample product with your own.",
+          detail: "Next.js · PyColors UI",
+          guide: { href: KITEBASE.href, label: "Explore Kitebase" },
+        },
+      ]
+    : []),
 ];
 
 const publishedPackages = [
@@ -196,8 +213,11 @@ const offerPillars = [
     label: "Open source",
     title: "Inspect, adopt and adapt.",
     description:
-      "UI components, tokens, developer tooling and Starter Free. Use the source under each repository’s license and connect your own application services.",
-    links: [{ href: "/ui", label: "Explore PyColors UI" }],
+      "UI components, tokens, developer tooling, Starter Free and the free Kitebase template. Use the source under each repository’s license and connect your own application services.",
+    links: [
+      { href: "/ui", label: "Explore PyColors UI" },
+      { href: KITEBASE.href, label: "Kitebase template" },
+    ],
   },
   {
     id: "commercial-products-heading",
@@ -229,7 +249,7 @@ const faqs = [
   {
     question: "Which PyColors repositories are public?",
     answer:
-      "PyColors UI, PyColors Tokens, the shared ESLint and TypeScript configurations, Starter Free and the PyColors website are public repositories in the pycolors-io organization.",
+      "PyColors UI, PyColors Tokens, the shared ESLint and TypeScript configurations, Starter Free, the Kitebase template and the PyColors website are public repositories in the pycolors-io organization.",
   },
   {
     question: "Under which license is the code published?",
@@ -485,7 +505,7 @@ export default function OpenSourcePage() {
   return (
     <main id="content" tabIndex={-1} className={frame.page}>
       <Container>
-        <div className={frame.frame}>
+        <div className={`${frame.frame} ${styles.frame}`}>
           <header className={frame.hero}>
             <Breadcrumb
               className={frame.breadcrumb}

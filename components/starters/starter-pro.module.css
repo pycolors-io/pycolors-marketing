@@ -59,11 +59,6 @@
   --starter-pro-teal-ink: var(--foreground);
 }
 
-/* Keep the existing alignment while removing the outer vertical frame. */
-:global(.site-frame):has(.productPage)::after {
-  display: none;
-}
-
 /* A shared action hierarchy for this product page, including guide links. */
 .productPage :global([data-slot="button"]) {
   border-radius: 5px;

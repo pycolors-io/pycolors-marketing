@@ -33,7 +33,7 @@
 }
 
 .flow {
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
 }
 
 .flow > figure {

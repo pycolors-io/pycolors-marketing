@@ -12,6 +12,7 @@ import {
   STARTER_FREE_PRICE_LABEL,
 } from "@/lib/products/public-catalog";
 import styles from "./starter-pro.module.css";
+import plans from "./starter-comparison-plans.module.css";
 
 // Compare shipped foundations, not a customer's configured deployment.
 // Offer, license, and support terms remain in their existing sources.
@@ -63,11 +64,20 @@ const comparisonRows = [
   },
 ] as const;
 
-export function StarterComparisonTable(): React.ReactElement {
+export function StarterComparisonTable({
+  appearance = "default",
+}: Readonly<{
+  /** `plans` renders Vercel-style plan columns with button actions. */
+  appearance?: "default" | "plans";
+}> = {}): React.ReactElement {
   const tSite = useCopy();
+  const isPlans = appearance === "plans";
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-[5px] border border-border-subtle bg-background">
+    <div
+      data-comparison-appearance={appearance}
+      className={`min-w-0 overflow-hidden rounded-[5px] border border-border-subtle bg-background ${isPlans ? plans.root : ""}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border-subtle px-5 py-4 sm:px-6">
         <p className="text-xs font-medium text-foreground">
           {tSite("Same UI foundation. Different integration depth.")}
@@ -89,7 +99,7 @@ export function StarterComparisonTable(): React.ReactElement {
         className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <table
-          className={`${styles.comparisonTable} w-full min-w-[40rem] table-fixed border-collapse text-left text-sm`}
+          className={`${isPlans ? plans.table : styles.comparisonTable} w-full min-w-[40rem] table-fixed border-collapse text-left text-sm`}
           aria-describedby="starter-comparison-setup"
         >
           <caption className="sr-only">

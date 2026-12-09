@@ -166,10 +166,10 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       },
       {
         label: "Kitebase",
-        href: "/templates#kitebase-template-title",
-        description: "Free Next.js template",
+        href: "/templates/kitebase",
+        description: "Landing page for developer tools",
         icon: PanelTop,
-        badge: { kind: "status", label: "In preparation" },
+        badge: { kind: "price", label: STARTER_FREE_PRICE_LABEL },
       },
       {
         label: "All templates",

@@ -136,7 +136,7 @@ export default async function ContactPage({
   return (
     <main id="content" tabIndex={-1} className={frame.page}>
       <Container>
-        <div className={frame.frame}>
+        <div className={`${frame.frame} ${framed.frame}`}>
           <div className={frame.formLayout}>
             <header className={frame.formIntro}>
               <div className={frame.formIntroBreadcrumb}>

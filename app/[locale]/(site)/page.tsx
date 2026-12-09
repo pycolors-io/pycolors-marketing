@@ -75,6 +75,8 @@ const metadata: Metadata = {
 
 const starterPro = PRODUCT_DISPLAY["starter-pro"];
 const starterDemo = "https://starter-demo.pycolors.io";
+const homePreviewSizes =
+  "(min-width: 91.5rem) 1044px, (min-width: 64rem) 72vw, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)";
 
 const libraryInventory = [
   {
@@ -153,7 +155,7 @@ function HomeProductPreview() {
           PRODUCT_DISPLAY["starter-pro"].href,
           tSite.locale,
         )}
-        sizes="(min-width: 1440px) 900px, (min-width: 1024px) 62vw, 92vw"
+        sizes={homePreviewSizes}
         priority
       />
       <figcaption className="sr-only">
@@ -533,10 +535,7 @@ export default function HomePage() {
             title={tSite("Explore the application experience.")}
             reverse
             visual={
-              <HomeWindow
-                product="starter-free"
-                sizes="(min-width: 1440px) 900px, (min-width: 1024px) 62vw, 92vw"
-              />
+              <HomeWindow product="starter-free" sizes={homePreviewSizes} />
             }
           >
             <article aria-labelledby="home-free-title" className={framed.story}>
@@ -569,7 +568,7 @@ export default function HomePage() {
               <div className={framed.pair}>
                 <HomeWindow
                   product="fullstack"
-                  sizes="(min-width: 1440px) 780px, (min-width: 1024px) 54vw, 80vw"
+                  sizes="(min-width: 91.5rem) 898px, (min-width: 64rem) 62vw, 86vw"
                 />
                 <div className={framed.phone}>
                   <Image
@@ -613,10 +612,7 @@ export default function HomePage() {
             title={tSite("Your brand. Your interface.")}
             reverse
             visual={
-              <HomeWindow
-                product="theme-builder"
-                sizes="(min-width: 1440px) 900px, (min-width: 1024px) 62vw, 92vw"
-              />
+              <HomeWindow product="theme-builder" sizes={homePreviewSizes} />
             }
           >
             <p className={framed.statement}>

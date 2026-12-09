@@ -1,0 +1,82 @@
+---
+title: Vue d’ensemble
+description: Kitebase est un template Next.js gratuit, sous licence MIT, pour la page de destination d’un outil développeur ou d’une plateforme d’API, construit avec PyColors UI.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Badge } from "@pycolors/ui";
+import { FileClock, Globe, Scale, Terminal, Wrench } from "lucide-react";
+
+import { DocsLinks } from "@/components/docs/docs-links";
+
+<div className="flex flex-wrap items-center gap-2">
+  <Badge variant="outline">Templates</Badge>
+  <Badge>Kitebase · Gratuit · MIT</Badge>
+</div>
+
+## Une page de destination gratuite pour les outils développeur
+
+Kitebase est un site marketing complet pour une plateforme d’API ou un produit destiné aux développeurs. Il est gratuit et publié sous licence MIT.
+
+Ouvrez la [démo en ligne](https://kitebase.pycolors.io) pour voir le résultat avant de commencer.
+
+Il comprend trois pages :
+
+| Route        | Contenu                                                                                                                 |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`          | Hero avec panneau produit, fonctionnement, fonctionnalités, onglets SDK, observabilité, tarifs, FAQ et appel à l’action |
+| `/pricing`   | Offres mensuelles et annuelles, tableau comparatif complet et FAQ tarifaire                                             |
+| `/changelog` | Entrées de version datées                                                                                               |
+
+Construit avec Next.js (App Router), TypeScript, Tailwind CSS, PyColors UI et PyColors Tokens, en thème clair et sombre.
+
+<Callout title="Kitebase est un produit fictif">
+  Kitebase est une API d’événements d’exemple qui sert à présenter le template.
+  Remplacez les textes, les offres et les données d’exemple par votre propre
+  produit avant de publier.
+</Callout>
+
+## Ce qui n’est pas inclus
+
+Kitebase est un site marketing frontend. Les boutons d’inscription, le paiement et l’API présentés sur la page ne sont reliés à aucun service. Ajoutez vos propres intégrations, ou utilisez [Starter Pro](/starters/pro) lorsque vous avez besoin de l’authentification, de la facturation Stripe, des e-mails transactionnels et d’un tableau de bord produit derrière la page.
+
+## Guides
+
+<DocsLinks
+  variant="grid"
+  items={[
+    {
+      title: "Installation",
+      href: "/docs/templates/kitebase/setup",
+      description: "Prérequis, installation et premier lancement local.",
+      icon: Terminal,
+    },
+    {
+      title: "Personnalisation",
+      href: "/docs/templates/kitebase/customization",
+      description: "Contenu, navigation, liens, palette et pages.",
+      icon: Wrench,
+    },
+    {
+      title: "Déploiement",
+      href: "/docs/templates/kitebase/deployment",
+      description:
+        "Compiler et déployer sur votre domaine avec les bonnes URL SEO.",
+      icon: Globe,
+    },
+    {
+      title: "Licence",
+      href: "/docs/templates/kitebase/license",
+      description: "Ce que permet la licence MIT.",
+      icon: Scale,
+    },
+    {
+      title: "Page du template Kitebase",
+      href: "/templates/kitebase",
+      description: "Aperçus, périmètre et étapes suivantes.",
+      icon: FileClock,
+    },
+  ]}
+/>

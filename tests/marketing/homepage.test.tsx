@@ -432,6 +432,7 @@ describe("product homepage", () => {
         "/blocks",
         "/ui-pro/projects",
         "/templates/na-ai-landing",
+        "/templates/kitebase",
         "/tools/theme-builder",
       ]),
     );

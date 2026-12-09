@@ -1,0 +1,51 @@
+---
+title: Déploiement
+description: Compiler Kitebase et le déployer sur votre propre domaine avec des URL canoniques, des cartes sociales, un sitemap et un robots.txt corrects.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+## Définir votre URL publique
+
+Les URL canoniques, les cartes Open Graph et Twitter, `robots.txt` et `sitemap.xml` utilisent tous une seule origine publique. Définissez-la avant le build :
+
+```bash
+NEXT_PUBLIC_APP_URL=https://www.example.com
+```
+
+- Indiquez l’origine complète avec `https://`. Un domaine seul comme `example.com` est accepté et traité comme `https://example.com`.
+- La barre oblique finale est retirée.
+- Une valeur invalide arrête le build avec une erreur explicite.
+
+<Callout type="warn" title="La valeur est lue au moment du build">
+  Modifier `NEXT_PUBLIC_APP_URL` n’a aucun effet sur un build existant.
+  Redéployez après l’avoir changée.
+</Callout>
+
+## Déployer sur Vercel
+
+1. Importez le dépôt dans Vercel. Le préréglage Next.js ne nécessite aucun changement.
+2. Ajoutez `NEXT_PUBLIC_APP_URL` aux variables d’environnement du projet, avec votre domaine.
+3. Ajoutez votre domaine dans les réglages de domaine du projet, puis déployez.
+
+Si `NEXT_PUBLIC_APP_URL` n’est pas défini, le build utilise le domaine de production Vercel du projet. Sans l’un ni l’autre, il se rabat sur `http://localhost:3000` et affiche un avertissement `[kitebase]` : ne publiez pas ce build.
+
+## Déployer sur un autre hébergeur
+
+Kitebase est une application Next.js standard :
+
+```bash
+NEXT_PUBLIC_APP_URL=https://www.example.com pnpm build
+pnpm start
+```
+
+## Vérifier le résultat
+
+Après le déploiement, ouvrez ces URL sur votre domaine :
+
+- `/robots.txt` pointe vers `https://www.example.com/sitemap.xml` ;
+- `/sitemap.xml` liste `/`, `/pricing` et `/changelog` sur votre domaine ;
+- le code source de la page contient un lien canonique et un `og:url` sur votre domaine ;
+- `/opengraph-image` renvoie l’image de partage.

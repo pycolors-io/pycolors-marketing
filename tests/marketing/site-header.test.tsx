@@ -129,6 +129,27 @@ afterEach(async () => {
   document.body.style.overflow = "";
 });
 
+it("uses the scrolled surface only while the page is below the top", () => {
+  vi.stubGlobal("scrollY", 0);
+  render(<Fixture />);
+  const header = screen.getByRole("banner");
+  expect(header).not.toHaveAttribute("data-scrolled");
+
+  vi.stubGlobal("scrollY", 1);
+  fireEvent.scroll(window);
+  expect(header).toHaveAttribute("data-scrolled", "true");
+
+  vi.stubGlobal("scrollY", 0);
+  fireEvent.scroll(window);
+  expect(header).not.toHaveAttribute("data-scrolled");
+});
+
+it("detects the scroll position when it mounts", () => {
+  vi.stubGlobal("scrollY", 128);
+  render(<Fixture />);
+  expect(screen.getByRole("banner")).toHaveAttribute("data-scrolled", "true");
+});
+
 it("keeps four desktop entries and moves catalogue shortcuts into Products", () => {
   render(<Fixture />);
   const nav = screen.getByRole("navigation", { name: "Primary" });
@@ -430,7 +451,7 @@ describe("Marketing product discovery navigation", () => {
       "/tools/theme-builder",
       "/starters/free",
       "/templates/na-ai-landing",
-      "/templates#kitebase-template-title",
+      "/templates/kitebase",
       "/templates",
     ]);
     for (const item of [

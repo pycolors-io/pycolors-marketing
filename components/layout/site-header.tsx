@@ -71,6 +71,15 @@ const productHrefs = [
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+function isPageScrolled() {
+  return window.scrollY > 0;
+}
+
 function getMostSpecificActiveHref(pathname: string | null, hrefs: string[]) {
   if (!pathname) return null;
   return (
@@ -451,6 +460,11 @@ export function SiteHeader({
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [openMenu, setOpenMenu] = React.useState<PrimaryMenu | null>(null);
+  const isScrolled = React.useSyncExternalStore(
+    subscribeToScroll,
+    isPageScrolled,
+    () => false,
+  );
   const desktopNavRef = React.useRef<HTMLElement>(null);
   const productsButtonRef = React.useRef<HTMLButtonElement>(null);
   const resourcesButtonRef = React.useRef<HTMLButtonElement>(null);
@@ -617,6 +631,7 @@ export function SiteHeader({
   return (
     <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <header
+        data-scrolled={isScrolled || undefined}
         className={cn(
           styles.header,
           "site-frame fixed inset-x-0 top-0 z-50 border-b border-(--site-frame-line) transition-colors duration-200 motion-reduce:transition-none",

@@ -254,7 +254,7 @@ export default function PatternsPage() {
               }
             />
           </header>
-          <div className={cn(frame.band, framed.section, framed.anatomy)}>
+          <div className={cn(frame.band, framed.visualSection)}>
             <span className={frame.cross} aria-hidden="true" />
             <PatternAnatomy />
           </div>

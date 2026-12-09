@@ -14,6 +14,7 @@ import {
   MousePointer2,
   Palette,
   PanelsTopLeft,
+  PanelTop,
   ShieldCheck,
   Table2,
   Terminal,
@@ -150,6 +151,13 @@ const nextSteps = [
     icon: Layers3,
     href: "/ui/patterns",
     label: "Explore patterns",
+  },
+  {
+    title: "Launch a landing page",
+    accent: "template",
+    icon: PanelTop,
+    href: "/templates/kitebase",
+    label: "Explore Kitebase, free",
   },
   {
     title: "Start with an app",
@@ -342,7 +350,7 @@ export default function UiPage() {
               aria-label={tSite("Try PyColors UI")}
               className={`marketing-section marketing-section-divided ${styles.uiSection} ${styles.uiPreviewChapter}`}
             >
-              <Container>
+              <Container className={framed.previewContent}>
                 <UiLivePreview modes={generatedTheme.modes} />
               </Container>
             </section>
@@ -352,7 +360,7 @@ export default function UiPage() {
             id="ui-components"
             tabIndex={-1}
             aria-labelledby="ui-components-heading"
-            className={cn(styles.uiSection, frame.band, framed.section)}
+            className={cn(styles.uiSection, frame.band, framed.visualSection)}
           >
             <span className={frame.cross} aria-hidden="true" />
             <div>

@@ -404,19 +404,6 @@ span[data-slot="badge"] {
   }
 }
 
-@media (min-width: 768px) {
-  .site-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    width: min(100%, var(--site-frame-width));
-    margin-inline: auto;
-    border-inline: 1px solid var(--site-frame-line);
-    pointer-events: none;
-  }
-}
-
 /* Small registration marks only where the frame has generous outer gutters. */
 @media (min-width: 1536px) {
   .marketing-section-pattern::after {
@@ -1705,47 +1692,43 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
   will-change: width, opacity;
 }
 
-/* Pages that must match the /starters width (Vercel content width, 1400px):
-   widen the header, page container and footer promotion, and draw the side
-   rails on the content edge, exactly where the /starters frame lines sit. */
-.site-frame:has(main[data-page-width="starters"]) {
+/* Wide layouts share the same header, content and footer width. */
+.site-frame:has(
+  main:is([data-page-width="starters"], [data-page-width="wide"])
+) {
   --site-frame-width: 91.5rem;
   --page-frame-max: 87.5rem;
-  --starters-rail-gutter: 1rem;
+}
+
+.site-frame:has(main[data-page-width="starters"]) {
+  --starters-page-gutter: 1rem;
 
   @media (min-width: 40rem) {
-    --starters-rail-gutter: 1.5rem;
+    --starters-page-gutter: 1.5rem;
   }
 
   @media (min-width: 64rem) {
-    --starters-rail-gutter: 2rem;
+    --starters-page-gutter: 2rem;
   }
 }
 
-.site-frame:has(main[data-page-width="starters"])::after {
-  width: min(calc(100% - 2 * var(--starters-rail-gutter)), 87.5rem);
-}
-
-html[data-marketing-style]
-  [data-marketing-body]:has(main[data-page-width="starters"])::after {
-  inset-inline: var(--starters-rail-gutter);
-  max-inline-size: 87.5rem;
-}
-
-body:has(main[data-page-width="starters"]) header.site-frame::after {
-  display: none;
-}
-
-/* Same inner space between the rails and the content as the /starters frame. */
 [class*="max-w-(--site-frame-width)"]:has(> main[data-page-width="starters"]),
 main[data-page-width="starters"]
   [class*="max-w-(--site-frame-width)"]:not(
     [class*="max-w-(--site-frame-width)"] *
   ) {
-  /* Rail gutter + the 1px rail + the /starters frame padding. */
+  /* Include both the outer gutter and the shared framed-page padding. */
   padding-inline: calc(
-    var(--starters-rail-gutter, 1rem) + 1px + clamp(1.25rem, 4vw, 3rem)
+    var(--starters-page-gutter, 1rem) + clamp(1.25rem, 4vw, 3rem)
   );
+}
+
+/* Breadcrumbs sit on the header logo line (as on /starters/pro), outside the
+   shared framed-page padding added above. */
+main[data-page-width="starters"] [data-marketing-breadcrumb] {
+  inline-size: max-content;
+  max-inline-size: calc(100% + clamp(1.25rem, 4vw, 3rem));
+  margin-inline-start: calc(clamp(1.25rem, 4vw, 3rem) * -1);
 }
 
 /* One hero title style on every marketing page: the Horizon display face

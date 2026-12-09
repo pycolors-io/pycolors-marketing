@@ -227,3 +227,10 @@
     transition: none;
   }
 }
+
+/* Same vertical frame rules as /open-source; the breadcrumb stays inside
+   them, aligned with the page content. */
+.frame {
+  --breadcrumb-inset: 0px;
+  border-inline: var(--page-frame-border-width, 1px) solid var(--frame-line);
+}

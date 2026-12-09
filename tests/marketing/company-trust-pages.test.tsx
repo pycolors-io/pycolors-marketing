@@ -196,13 +196,13 @@ describe("company and trust pages", () => {
     }
   });
 
-  it("keeps all six repositories, their categories, safe links and license boundary", () => {
+  it("keeps all seven repositories, their categories, safe links and license boundary", () => {
     render(<OpenSourcePage />);
     const repositories = screen.getByRole("region", {
       name: "The code behind the ecosystem.",
     });
     const articles = within(repositories).getAllByRole("article");
-    expect(articles).toHaveLength(6);
+    expect(articles).toHaveLength(7);
     const expected = [
       ["pycolors-ui", "UI components"],
       ["pycolors-tokens", "Design tokens"],
@@ -210,6 +210,7 @@ describe("company and trust pages", () => {
       ["pycolors-typescript-config", "Type checking"],
       ["pycolors-starter-free", "Frontend demo"],
       ["pycolors-marketing", "Marketing & docs"],
+      ["kitebase-landing", "Free template"],
     ];
     expected.forEach(([name, category], i) => {
       const link = within(articles[i]!).getByRole("link", {

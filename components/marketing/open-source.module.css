@@ -1,4 +1,12 @@
 /* Open Source page specifics; layout primitives live in framed-page.module.css. */
+:global(.site-frame):has(.frame) {
+  --page-frame-border-width: 1px;
+}
+
+.frame {
+  border-inline: var(--page-frame-border-width, 1px) solid var(--frame-line);
+}
+
 .console {
   margin-top: clamp(2.5rem, 6vw, 4rem);
   overflow: hidden;

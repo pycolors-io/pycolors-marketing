@@ -331,13 +331,15 @@ export default function StarterFreePage() {
             </section>
           </header>
 
-          <div className={cn(framed.console, framed.crossed)}>
+          <div
+            className={cn(framed.console, framed.wideSection, framed.crossed)}
+          >
             <div className={framed.consoleGrid}>
               <figure data-graphite-panel className={framed.consoleFigure}>
                 <SaasProductShowcase
                   product="free"
                   priority
-                  sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 94vw"
+                  sizes="(min-width: 91.5rem) 865px, (min-width: 64rem) 62vw, 94vw"
                 />
                 <figcaption>
                   {tSite(
@@ -387,7 +389,7 @@ export default function StarterFreePage() {
             data-mono-band
             id="product-preview"
             width="full"
-            className={framed.chapter}
+            className={cn(framed.chapter, framed.wideSection)}
             aria-labelledby="preview-heading"
           >
             <MarketingSectionHeader
@@ -425,7 +427,7 @@ export default function StarterFreePage() {
                             data-preview-theme="light"
                             fill
                             loading="lazy"
-                            sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
+                            sizes="(min-width: 91.5rem) 1048px, (min-width: 64rem) 75vw, 94vw"
                             className="object-contain dark:hidden"
                           />
                           <Image
@@ -441,7 +443,7 @@ export default function StarterFreePage() {
                             data-preview-theme="dark"
                             fill
                             loading="lazy"
-                            sizes="(min-width: 1280px) 860px, (min-width: 1024px) 65vw, 95vw"
+                            sizes="(min-width: 91.5rem) 1048px, (min-width: 64rem) 75vw, 94vw"
                             className="hidden object-contain dark:block"
                           />
                         </div>
@@ -500,7 +502,7 @@ export default function StarterFreePage() {
           <MarketingSectionShell
             id="included"
             width="full"
-            className={framed.chapter}
+            className={cn(framed.chapter, framed.wideSection)}
             aria-labelledby="included-heading"
           >
             <MarketingSectionHeader
@@ -651,7 +653,7 @@ export default function StarterFreePage() {
           <MarketingSectionShell
             id="free-vs-pro"
             width="full"
-            className={framed.chapter}
+            className={cn(framed.chapter, framed.wideSection)}
             aria-labelledby="comparison-heading"
           >
             <MarketingSectionHeader
@@ -787,7 +789,7 @@ export default function StarterFreePage() {
 
           <MarketingSectionShell
             width="full"
-            className={framed.chapter}
+            className={cn(framed.chapter, framed.wideSection)}
             aria-labelledby="next-heading"
           >
             <MarketingSectionHeader

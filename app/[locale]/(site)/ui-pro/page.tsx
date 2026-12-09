@@ -364,7 +364,7 @@ export default async function UiProPage() {
             aria-labelledby="components-title"
             className={cn(
               frame.band,
-              frame.padded,
+              framed.visualSection,
               styles.components,
               framed.section,
             )}
@@ -477,7 +477,7 @@ export default async function UiProPage() {
             aria-labelledby="ecosystem-title"
             className={cn(
               frame.band,
-              frame.padded,
+              framed.visualSection,
               styles.ecosystemSection,
               framed.section,
             )}

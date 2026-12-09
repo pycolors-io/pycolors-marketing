@@ -106,7 +106,7 @@ export default async function BlockCategoryPage({
     >
       <Container>
         <div className={frame.frame}>
-          <header className={frame.hero}>
+          <header className={cn(frame.hero, framed.hero)}>
             <div className={framed.heroNav}>
               <UiSectionNav
                 active="blocks"

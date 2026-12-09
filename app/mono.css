@@ -148,57 +148,6 @@
     position: relative;
     padding-block-end: 1.5rem;
 
-    &::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset-inline: 1rem;
-      inset-block-end: 1rem;
-      max-inline-size: var(--site-frame-width);
-      margin-inline: auto;
-      border-block-end: 1px solid var(--mono-rule);
-      pointer-events: none;
-    }
-
-    @media (min-width: 40rem) {
-      &::after {
-        inset-inline: 1.5rem;
-      }
-    }
-
-    @media (min-width: 64rem) {
-      &::after {
-        inset-inline: 2rem;
-        max-inline-size: calc(var(--site-frame-width) - 4rem);
-      }
-    }
-
-    /* The header supplies the top edge. Keep mobile gutters open and join the
-       desktop rails to the closing rule with a single three-sided border. */
-    &:has(
-      [data-home-hero],
-      [data-hero-surface],
-      [data-catalog-pack],
-      [data-mono-product-link],
-      [data-mono-band],
-      [data-resource-page]
-    ) {
-      --frame-line: color-mix(in srgb, var(--mono-ink) 13%, transparent);
-
-      &::after {
-        border-block-end-color: var(--frame-line);
-      }
-
-      @media (min-width: 64rem) {
-        &::after {
-          inset-block-start: var(--site-header-height);
-          inset-inline: 1rem;
-          max-inline-size: calc(var(--site-frame-width) - 2rem);
-          border-inline: 1px solid var(--frame-line);
-        }
-      }
-    }
-
     /* The arrow identifies the destination even on a touchscreen. */
     & a[data-mono-product-link] {
       &:focus-visible {

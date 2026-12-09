@@ -79,9 +79,18 @@
 }
 
 /* Bands */
-.section.section {
-  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad);
+.section.section,
+.visualSection.visualSection {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
   scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
+}
+
+.section.section {
+  padding-inline: var(--frame-pad);
+}
+
+.visualSection.visualSection {
+  padding-inline: 0;
 }
 
 .flush {
@@ -147,7 +156,7 @@
 }
 
 .playgroundCell {
-  padding: clamp(1.25rem, 4vw, 2.5rem) var(--frame-pad);
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .indexCell.indexCell.indexCell {
@@ -166,7 +175,12 @@
 .previewBand.previewBand.previewBand {
   max-width: none;
   margin: 0;
+  padding-inline: 0;
   border-bottom: 0;
+}
+
+.previewContent {
+  padding-inline: 0;
 }
 
 /* Wrapped sections rendered by local components become bands. */
@@ -183,7 +197,7 @@
 }
 
 .wrapped.wrapped > section > div {
-  padding-inline: var(--frame-pad);
+  padding-inline: 0;
 }
 
 /* Left title, right list. */
@@ -213,6 +227,10 @@
 @media (min-width: 58rem) {
   .workbench {
     grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  }
+
+  .playgroundCell {
+    padding-inline-end: var(--frame-pad);
   }
 
   .indexCell.indexCell.indexCell {
@@ -302,14 +320,8 @@
   }
 }
 
-/* Patterns: anatomy console, sticky library index and starter cells. */
-.anatomy > * {
-  max-width: 64rem;
-  margin-inline: auto;
-}
-
+/* Patterns: sticky library index and starter cells. */
 .library.library {
-  padding-inline: var(--frame-pad);
   border-top: 1px solid var(--frame-line);
 }
 

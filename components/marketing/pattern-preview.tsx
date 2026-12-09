@@ -42,7 +42,7 @@ export function PatternAnatomy() {
         <span>{tSite("Starter Pro")}</span>
       </div>
       <div className={styles.anatomyStage}>
-        <ProductStudioCapture sizes="(min-width: 56rem) 45vw, 95vw" />
+        <ProductStudioCapture sizes="(min-width: 91.5rem) 1366px, 94vw" />
       </div>
       <figcaption className={styles.anatomyCaption}>
         <span>{tSite("Dashboard preview · Sample data")}</span>

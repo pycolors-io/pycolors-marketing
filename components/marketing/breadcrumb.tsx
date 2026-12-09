@@ -54,6 +54,10 @@ const trails = {
     { label: "Example delivery", href: "/starters/pro/implementation-example" },
   ],
   "/templates": [{ label: "Templates", href: "/templates" }],
+  "/templates/kitebase": [
+    { label: "Templates", href: "/templates" },
+    { label: "Kitebase", href: "/templates/kitebase" },
+  ],
   "/tools/theme-builder": [
     { label: "Theme Builder", href: "/tools/theme-builder" },
   ],

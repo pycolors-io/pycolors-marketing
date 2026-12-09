@@ -1,13 +1,11 @@
-/* Home page: the vercel.com/home composition inside the shared framed rails.
-   Measured reference (1440px): 56px titles, a 333px side column, ~200px
-   between showcases, and a 580px / 2 × 280px bento. */
+/* Home page composition within the shared content width. */
 .main {
   --home-ink: var(--foreground);
   --home-muted: var(--muted-foreground);
   --home-line: var(--frame-line);
   --home-surface: color-mix(in srgb, var(--foreground) 2%, var(--background));
   --home-gap: 1.5rem;
-  --home-section-space: clamp(5rem, 11vw, 10rem);
+  --home-section-space: clamp(3.5rem, 8vw, 7rem);
   position: relative;
   isolation: isolate;
 }
@@ -169,15 +167,17 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 3rem;
+  gap: clamp(1.75rem, 4vw, 3rem);
   align-items: center;
-  min-height: min(calc(100svh - var(--site-header-height, 4rem)), 52rem);
-  padding: calc(var(--site-header-height, 4rem) + 4rem) var(--frame-pad) 4rem;
+  padding-block: calc(
+      var(--site-header-height, 4rem) + clamp(5.5rem, 12vw, 10rem)
+    )
+    clamp(5rem, 10vw, 8.5rem);
 }
 
 .heroCopy {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.25rem, 3vw, 2rem);
   justify-items: start;
   min-width: 0;
 }
@@ -271,14 +271,14 @@
 
 .strip {
   display: grid;
-  gap: 1.25rem;
-  padding: 2rem var(--frame-pad) clamp(2rem, 6vw, 5rem);
+  gap: 0.75rem;
+  padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .stripGroup {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
+  gap: 0.25rem 1rem;
 }
 
 .stripItem {
@@ -325,8 +325,8 @@
 .showcase {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  padding: var(--home-section-space) var(--frame-pad) 0;
+  gap: 2rem;
+  padding-block-start: var(--home-section-space);
 }
 
 .showcaseTitle {
@@ -395,6 +395,7 @@
   justify-items: start;
   gap: 2rem;
   min-width: 0;
+  max-inline-size: 34ch;
 }
 
 .story {
@@ -473,8 +474,8 @@
 
 .shipped {
   display: grid;
-  gap: 2.5rem;
-  padding: var(--home-section-space) var(--frame-pad) 0;
+  gap: 2rem;
+  padding-block-start: var(--home-section-space);
 }
 
 .shippedHeader {
@@ -881,13 +882,14 @@
   .hero {
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 0.7fr);
     gap: var(--home-gap);
+    min-height: clamp(29rem, 60svh, 34rem);
   }
 
   .heroLines {
     justify-self: end;
   }
 
-  /* One quiet row, spread edge to edge like the reference's logo strip. */
+  /* The inventory and catalogue groups can wrap as units. */
   .strip {
     display: flex;
     flex-wrap: wrap;
@@ -908,7 +910,6 @@
   .showcase {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--home-gap);
-    row-gap: 3rem;
   }
 
   .showcaseTitle {
@@ -916,7 +917,7 @@
   }
 
   .showcaseVisual {
-    grid-column: 1 / 9;
+    grid-column: 1 / 10;
     grid-row: 2;
   }
 
@@ -927,7 +928,7 @@
 
   .showcase[data-showcase="reverse"] .showcaseTitle,
   .showcase[data-showcase="reverse"] .showcaseVisual {
-    grid-column: 5 / 13;
+    grid-column: 4 / 13;
   }
 
   .showcase[data-showcase="reverse"] .showcaseAside {

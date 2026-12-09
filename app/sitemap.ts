@@ -47,6 +47,7 @@ const STATIC_ROUTES = [
    * Acquisition
    */
   "/templates",
+  "/templates/kitebase",
   "/guides",
   "/blog",
   "/ui",
@@ -139,9 +140,14 @@ function getPriority(route: string): number {
    * Core acquisition pages
    */
   if (
-    ["/templates", "/guides", "/blog", "/ui", "/tools/theme-builder"].includes(
-      route,
-    )
+    [
+      "/templates",
+      "/templates/kitebase",
+      "/guides",
+      "/blog",
+      "/ui",
+      "/tools/theme-builder",
+    ].includes(route)
   ) {
     return 0.9;
   }

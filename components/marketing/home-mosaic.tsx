@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
+import { KITEBASE } from "@/lib/products/kitebase";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import styles from "./home-mosaic.module.css";
 
@@ -37,6 +38,15 @@ function mosaicColumns(locale: string): Card[][] {
     href: "/templates/na-ai-landing",
   };
   const theme = { product: "Theme Builder", href: "/tools/theme-builder" };
+  const kitebase = {
+    product: "Kitebase · Free template",
+    href: KITEBASE.href,
+  };
+  const kitebaseCapture = (page: "landing" | "pricing"): Capture => ({
+    ...KITEBASE.captures[page],
+    width: KITEBASE.captures.width,
+    height: KITEBASE.captures.height,
+  });
   const mobile = {
     product: PRODUCT_DISPLAY["starter-pro-mobile"].name,
     href: "/starters/mobile",
@@ -126,6 +136,7 @@ function mosaicColumns(locale: string): Card[][] {
         },
       },
       { ...blocks, capture: block("stats-overview") },
+      { ...kitebase, capture: kitebaseCapture("landing") },
     ],
     [
       {
@@ -156,6 +167,7 @@ function mosaicColumns(locale: string): Card[][] {
         },
       },
       { ...blocks, capture: block("sign-in") },
+      { ...kitebase, capture: kitebaseCapture("pricing") },
       {
         ...projects,
         capture: {
@@ -179,7 +191,8 @@ function MosaicCard({
     alt: "",
     width: capture.width,
     height: capture.height,
-    sizes: "(min-width: 1024px) 240px, 42vw",
+    sizes:
+      "(min-width: 91.5rem) 220px, (min-width: 64rem) 16vw, (min-width: 48rem) 25vw, 50vw",
     quality: 90,
     loading: eager && !copy ? ("eager" as const) : ("lazy" as const),
   };

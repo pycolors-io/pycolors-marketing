@@ -8,10 +8,10 @@ import { Link } from "@/lib/i18n/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Check,
   Code2,
   CreditCard,
   Database,
@@ -35,9 +35,8 @@ import { starterProBuyerFaqs } from "@/lib/products/starter-pro-buyer-faq";
 import { STARTER_PRO_UPDATES_SUMMARY } from "@/lib/products/commercial-policy";
 import { Container } from "@/components/container";
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
-import { PageHero } from "@/components/marketing/page-hero";
+import { PycolorsMark } from "@/components/brand/pycolors-mark";
 import { ProductFlow } from "@/components/marketing/product-flow";
-import brief from "@/components/starters/starter-media-brief.module.css";
 import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import { ProductPreviewWindow } from "@/components/marketing/product-preview-window";
 import effects from "@/components/marketing/product-light.module.css";
@@ -45,10 +44,6 @@ import {
   MarketingCheckItem,
   type MarketingCheckItemProps,
 } from "@/components/marketing/check-item";
-import {
-  MarketingPill,
-  MarketingPillList,
-} from "@/components/marketing/pill-list";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingFaq } from "@/components/marketing/faq";
@@ -57,7 +52,11 @@ import { StarterProIncludedDialog } from "@/components/starters/starter-pro-incl
 import { StarterProCarousel } from "@/components/starters/starter-pro-carousel";
 import { StarterProTour } from "@/components/starters/starter-pro-tour";
 import { StarterProFoundations } from "@/components/starters/starter-pro-foundations";
-import { StarterProSectionNav } from "@/components/starters/starter-pro-section-nav";
+import { StarterProProductStory } from "@/components/starters/starter-pro-product-story";
+import {
+  StarterProControl,
+  StarterProStatement,
+} from "@/components/starters/starter-pro-control";
 import {
   StarterProReadiness,
   StarterProImplementation,
@@ -67,8 +66,8 @@ import styles from "@/components/starters/starter-pro.module.css";
 import editorial from "@/components/starters/starter-pro-editorial.module.css";
 import { StarterProReference } from "@/components/starters/starter-pro-reference";
 import { SiteText } from "@/components/site-text";
-import heroSurface from "@/components/marketing/hero-surface.module.css";
 import frame from "@/components/marketing/framed-page.module.css";
+import included from "@/components/starters/starter-pro-included.module.css";
 import proFramed from "./pro-framed.module.css";
 
 const metadata: Metadata = {
@@ -525,7 +524,7 @@ function StarterProPreviews() {
                       fill
                       loading="lazy"
                       quality={100}
-                      sizes="(min-width: 1440px) 1200px, (min-width: 1024px) 83vw, 92vw"
+                      sizes="(min-width: 91.5rem) 1320px, (min-width: 64rem) 90vw, 92vw"
                       className={`${styles.media} object-cover object-top`}
                     />
                   </div>
@@ -567,79 +566,34 @@ function StarterProPreviews() {
   );
 }
 
-/** Static, local SVG artwork; each placement owns its gradient references. */
-function StarterProWaves({ id }: Readonly<{ id: string }>) {
-  return (
-    <svg
-      data-starter-pro-waves=""
-      className={styles.waves}
-      viewBox="0 0 1440 560"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={`${id}-spectrum`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--starter-pro-wave-start)" />
-          <stop offset="0.16" stopColor="var(--starter-pro-sun)" />
-          <stop offset="0.38" stopColor="var(--starter-pro-wave-middle)" />
-          <stop offset="0.58" stopColor="var(--primary)" />
-          <stop offset="1" stopColor="var(--starter-pro-wave-end)" />
-        </linearGradient>
-        <clipPath id={`${id}-ribbon-clip`}>
-          <path d="M-140 490C160 520 350 290 670 295S1120 450 1580 130L1580 620H-140Z" />
-        </clipPath>
-      </defs>
-      <path
-        d="M-140 490C160 520 350 290 670 295S1120 450 1580 130L1580 620H-140Z"
-        fill={`url(#${id}-spectrum)`}
-      />
-      <g clipPath={`url(#${id}-ribbon-clip)`} className={styles.waveContours}>
-        {Array.from({ length: 12 }, (_, index) => (
-          <path
-            key={index}
-            d={`M-140 ${490 + index * 13}C160 ${520 + index * 11} 350 ${290 + index * 10} 670 ${295 + index * 10}S1120 ${450 + index * 7} 1580 ${130 + index * 12}`}
-          />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-function StarterProHeroPreview() {
+function StarterProDashboardPreview() {
   const tSite = useCopy();
 
   return (
     <figure
-      className={brief.board}
-      data-pro-hero-window
+      className={proFramed.dashboardPreview}
       aria-label={tSite("Dashboard")}
     >
       <SaasProductShowcase
         product="web"
-        priority
-        sizes="(min-width: 1152px) 1056px, 94vw"
+        sizes="(min-width: 91.5rem) 760px, (min-width: 64rem) 54vw, 94vw"
       />
-      <figcaption
-        className={`${styles.heroCaption} ${brief.caption}`}
-        data-pro-hero-caption
-      >
+      <figcaption className={proFramed.dashboardCaption}>
         <p>{tSite("Dashboard preview · Sample data")}</p>
-        <p className={brief.annotation}>
-          {tSite(heroScreenshots[0].description)}
-        </p>
-        <a
-          href="#product-preview"
-          className={`${textLink} text-xs`}
-          data-mono-product-link
-        >
-          {tSite("Product preview")}
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </a>
-        <Link href={INTERNAL.docsWhatIsIncluded} className={brief.inspect}>
-          {tSite("Review scope")}
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
+        <p>{tSite(heroScreenshots[0].description)}</p>
+        <div>
+          <a href="#product-preview" className={`${textLink} text-xs`}>
+            {tSite("Product preview")}
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </a>
+          <Link
+            href={INTERNAL.docsWhatIsIncluded}
+            className={`${textLink} text-xs`}
+          >
+            {tSite("Review scope")}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </figcaption>
     </figure>
   );
@@ -668,181 +622,80 @@ export default function StarterProPage() {
       data-pro-editorial
     >
       <JsonLd id="starter-pro-product-jsonld" data={starterProJsonLd} />
-      <div className={styles.productBar}>
-        <Container className={styles.productBarInner}>
-          <span className={styles.productIdentity}>{tSite("Starter Pro")}</span>
-          <StarterProSectionNav
-            items={[
-              ["#product-tour", "Product tour"],
-              ["#product-preview", "Product preview"],
-              ["#built-with-pycolors", "Built with Starter Pro"],
-              ["#readiness", "Validation & workflows"],
-              ["#implementation", "Scoped implementation"],
-              ["#included", "What’s included"],
-              ["#purchase", "Purchase & delivery"],
-              ["#free-vs-pro", "Free vs Pro"],
-              ["#setup", "Getting started"],
-              ["#buyer-faq", "FAQ"],
-            ].map(([href, label]) => ({ href, label: tSite(label) }))}
-          />
-        </Container>
-      </div>
       <Container className={styles.pageFrame}>
         <div className={`${frame.frame} ${proFramed.stack}`}>
-          <div
-            className={`${styles.hero} ${heroSurface.surface}`}
-            data-hero-surface="diffuse"
-            data-pro-hero
-            data-marketing-motion="off"
+          <header
+            className={`${proFramed.intro} ${proFramed.mediaBand}`}
+            data-starter-pro-intro
           >
-            <div
-              className={styles.heroAtmosphere}
-              data-pro-hero-atmosphere
-              aria-hidden="true"
-            >
-              <StarterProWaves id="starter-pro-atmosphere-waves" />
-            </div>
             <MarketingBreadcrumb route="/starters/pro" />
-            <div
-              className={`${styles.heroGrid} ${brief.hero}`}
-              data-pro-hero-layout
-            >
-              <PageHero
-                data-product-hero
-                data-graphite-intro
-                variant="compact"
-                align="center"
-                maxWidth="4xl"
-                className={`${styles.heroCopy} ${effects.copyEntry}`}
-                contentClassName={styles.heroContent}
-                actionsClassName={styles.heroActions}
-                extraClassName={styles.heroExtra}
-                badges={[{ label: "Starter Pro", variant: "outline" }]}
-                title={tSite("The foundation for your next SaaS.")}
-                titleAccent={tSite("next SaaS")}
-                titleTone="blue"
-                description={tSite(
-                  "Accounts, workspaces, billing and a real project workflow in one Next.js codebase. Start with connected foundations, inspect their checks and adapt the product to your market.",
-                )}
-                actions={
-                  <>
-                    <div
-                      className="flex flex-wrap items-center gap-3 sm:col-span-2"
-                      data-pro-hero-ctas
-                    >
-                      <BuyStarterProButton
-                        fullWidth={false}
-                        className={effects.primaryAction}
-                      />
-                      <span className={styles.demoAction}>
-                        <ProDemoLink />
-                      </span>
-                    </div>
-                    <div className={styles.heroSecondary}>
-                      <a href="#product-tour" className={textLink}>
+            <div className={proFramed.introGrid} data-starter-pro-intro-grid>
+              <div className={proFramed.introHeading}>
+                <p className={proFramed.eyebrow}>
+                  <PycolorsMark width={20} height={20} />
+                  {tSite("Starter Pro")}
+                </p>
+                <h1>
+                  {tSite("The foundation for your next")}{" "}
+                  <span className={proFramed.word}>SaaS</span>.
+                </h1>
+              </div>
+              <div className={proFramed.introDetails}>
+                <p>
+                  {tSite(
+                    "Accounts, workspaces, billing and a real project workflow in one Next.js codebase. Start with connected foundations, inspect their checks and adapt the product to your market.",
+                  )}
+                </p>
+                <div className={proFramed.actions}>
+                  <BuyStarterProButton fullWidth={false} />
+                  {proDemoUrl() ? (
+                    <ProDemoLink />
+                  ) : (
+                    <Button asChild size="lg" variant="outline">
+                      <a href="#product-tour">
                         {tSite("Watch the product tour")}
-                        <ArrowDown className="size-3.5" aria-hidden="true" />
                       </a>
-                      <Link href={INTERNAL.docsStarterPro} className={textLink}>
-                        {tSite("Read the docs")}
-                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </>
-                }
-                extra={
-                  <ul className="flex flex-wrap gap-x-6 gap-y-3">
-                    <StarterProCheckItem>
-                      {tSite("Full source code")}
-                    </StarterProCheckItem>
-                    <StarterProCheckItem>
-                      {tSite("Commercial usage rights")}
-                    </StarterProCheckItem>
-                  </ul>
-                }
-              />
-              <div
-                className={`${styles.heroVisual} ${effects.visual}`}
-                data-pro-hero-visual
-                data-graphite-panel
-              >
-                <div
-                  className={styles.heroArtwork}
-                  data-pro-hero-artwork
-                  aria-hidden="true"
-                >
-                  <StarterProWaves id="starter-pro-hero-waves" />
+                    </Button>
+                  )}
                 </div>
-                <StarterProHeroPreview />
-                <div
-                  className={styles.heroCompanion}
-                  data-pro-connections
-                  aria-hidden="true"
-                >
-                  <div className={styles.heroCompanionTitle}>
-                    <Code2 focusable="false" />
-                    <span>{tSite("Full source code")}</span>
-                  </div>
-                  <div className={styles.heroConnections}>
-                    {[
-                      { label: "Better Auth", icon: Lock },
-                      { label: "Prisma", icon: Database },
-                      { label: "Stripe", icon: CreditCard },
-                    ].map(({ label, icon: Icon }) => (
-                      <span key={label}>
-                        <Icon focusable="false" />
-                        {tSite(label)}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <Link href={INTERNAL.docsStarterPro} className={textLink}>
+                  {tSite("Read the docs")}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
-          </div>
-
-          <ProductFlow product="web" />
+          </header>
 
           <div
-            className={`${styles.stackStrip} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}
+            className={`${proFramed.stackStrip} ${proFramed.mediaBand}`}
+            data-starter-pro-stack
           >
-            <MarketingPillList
+            <ul
               aria-label={tSite("Starter Pro technology stack")}
+              className={proFramed.logoRow}
             >
               {stackItems.map((item) => (
-                <MarketingPill
-                  key={item}
-                  className="border-transparent bg-transparent px-0 pr-3 text-muted-foreground"
-                >
-                  {tSite(item)}
-                </MarketingPill>
+                <li key={item}>{tSite(item)}</li>
               ))}
-            </MarketingPillList>
-            <Link
-              href={INTERNAL.docsWhatIsIncluded}
-              className={`${textLink} shrink-0 text-xs`}
-            >
-              {tSite("Explore the stack")}
-              {tSite(" ")}
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
+            </ul>
           </div>
 
-          <div className={styles.waveDivider} aria-hidden="true">
-            <StarterProWaves id="starter-pro-tour-waves" />
+          <div className={`${proFramed.storyBand} ${proFramed.mediaBand}`}>
+            <StarterProProductStory
+              dashboardPreview={<StarterProDashboardPreview />}
+            />
+            <ProductFlow product="web" />
           </div>
 
-          <div className={styles.softBand}>
+          <div className={proFramed.mediaBand}>
+            <StarterProStatement />
+          </div>
+          <div className={`${styles.softBand} ${proFramed.mediaBand}`}>
             <StarterProTour />
             <StarterProPreviews />
           </div>
-          <div className={styles.referenceBand}>
-            <StarterProReference />
-          </div>
-          <div className={styles.workflowBand}>
-            <StarterProReadiness />
-          </div>
-          <div className={styles.servicesBand}>
-            <StarterProImplementation />
+          <div className={proFramed.mediaBand}>
+            <StarterProControl />
           </div>
 
           <MarketingSectionShell
@@ -852,13 +705,11 @@ export default function StarterProPage() {
             aria-labelledby="included-heading"
           >
             <StarterProFoundations
-              labels={includedGroups.map((group) => tSite(group.title))}
               introduction={
                 <>
                   <MarketingSectionHeader
                     titleId="included-heading"
-                    align="center"
-                    className={styles.bodyHeading}
+                    align="left"
                     eyebrow={tSite("What’s included")}
                     title={tSite("The recurring work, already connected.")}
                     description={tSite(
@@ -931,112 +782,106 @@ export default function StarterProPage() {
                   <article
                     key={group.title}
                     data-foundation-card=""
-                    data-card-art=""
                     data-card-tone={group.tone}
                     aria-labelledby={`foundation-${index}-title`}
-                    className={styles.foundationTile}
+                    className={included.card}
                   >
-                    <div className={styles.foundationTileHeader}>
-                      <span
-                        aria-hidden="true"
-                        className={styles.foundationTileNumber}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className={styles.foundationTileTechnology}>
-                        <Icon
-                          className="size-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
+                    <div className={included.copy}>
+                      <p className={included.eyebrow}>
+                        <Icon className="size-4" aria-hidden="true" />
                         {tSite(group.technology)}
-                      </span>
-                    </div>
-                    {group.artwork && (
-                      <div
-                        className={`${styles.foundationConcept} ${styles.foundationArtConcept}`}
-                        aria-hidden="true"
+                      </p>
+                      <h3
+                        id={`foundation-${index}-title`}
+                        className={included.title}
                       >
-                        <div className={styles.foundationSculpture}>
+                        {tSite(group.title)}
+                      </h3>
+                      <p className={included.description}>
+                        {tSite(group.description)}
+                      </p>
+                      <div className={included.actions}>
+                        <Link href={group.href} className={included.link}>
+                          {tSite(group.link)}
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </Link>
+                        <StarterProIncludedDialog
+                          title={tSite(group.title)}
+                          description={tSite(group.description)}
+                          technology={tSite(group.technology)}
+                          artwork={group.artwork}
+                          href={group.href}
+                          guide={tSite(group.link)}
+                        >
+                          <ul className="space-y-3">
+                            {group.items.map((item) => (
+                              <StarterProCheckItem
+                                key={item}
+                                className="text-[13px]"
+                              >
+                                {tSite(item)}
+                              </StarterProCheckItem>
+                            ))}
+                          </ul>
+                          {"flow" in group ? (
+                            <>
+                              <p className={styles.foundationFlowLabel}>
+                                {tSite("Integration overview")}
+                              </p>
+                              <ol
+                                className={styles.foundationTileFlow}
+                                aria-label={tSite("{value0} flow overview", {
+                                  value0: group.title,
+                                })}
+                              >
+                                {group.flow.map(
+                                  ({ title, detail, icon: StepIcon }) => (
+                                    <li key={title}>
+                                      <StepIcon
+                                        className="size-4"
+                                        aria-hidden="true"
+                                      />
+                                      <span>{tSite(title)}</span>
+                                      <span>{tSite(detail)}</span>
+                                    </li>
+                                  ),
+                                )}
+                              </ol>
+                              <p className={styles.foundationTileSetup}>
+                                <strong>{tSite("Your setup.")}</strong>
+                                {tSite(" ")}
+                                {tSite(group.setupNote)}
+                              </p>
+                            </>
+                          ) : null}
+                        </StarterProIncludedDialog>
+                      </div>
+                    </div>
+                    <div
+                      className={included.visual}
+                      aria-hidden={group.artwork ? "true" : undefined}
+                    >
+                      {group.artwork ? (
+                        <div className={included.screen}>
                           <Image
                             src={group.artwork}
                             alt=""
                             fill
                             loading="lazy"
-                            quality={75}
-                            sizes="(min-width: 1024px) 360px, (min-width: 640px) 420px, 80vw"
-                            className={styles.productIllustration}
+                            quality={80}
+                            sizes="(min-width: 91.5rem) 640px, (min-width: 64rem) 45vw, 92vw"
                           />
                         </div>
-                      </div>
-                    )}
-                    <div className={styles.foundationTileCopy}>
-                      <h3 id={`foundation-${index}-title`}>
-                        {tSite(group.title)}
-                      </h3>
-                      <p>{tSite(group.description)}</p>
-                      <Button
-                        asChild
-                        variant="outline"
-                        className={styles.foundationTileAction}
-                      >
-                        <Link href={group.href}>
-                          {tSite(group.link)}
-                          <ArrowUpRight
-                            className="size-3.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </Button>
-                      <StarterProIncludedDialog
-                        title={tSite(group.title)}
-                        description={tSite(group.description)}
-                        technology={tSite(group.technology)}
-                        artwork={group.artwork}
-                        href={group.href}
-                        guide={tSite(group.link)}
-                      >
-                        <ul className="space-y-3">
+                      ) : (
+                        <ul className={included.inventory}>
                           {group.items.map((item) => (
-                            <StarterProCheckItem
-                              key={item}
-                              className="text-[13px]"
-                            >
+                            <li key={item}>
+                              <Check className="size-4" aria-hidden="true" />
                               {tSite(item)}
-                            </StarterProCheckItem>
+                            </li>
                           ))}
                         </ul>
-                        {"flow" in group ? (
-                          <>
-                            <p className={styles.foundationFlowLabel}>
-                              {tSite("Integration overview")}
-                            </p>
-                            <ol
-                              className={styles.foundationTileFlow}
-                              aria-label={tSite("{value0} flow overview", {
-                                value0: group.title,
-                              })}
-                            >
-                              {group.flow.map(
-                                ({ title, detail, icon: StepIcon }) => (
-                                  <li key={title}>
-                                    <StepIcon
-                                      className="size-4"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{tSite(title)}</span>
-                                    <span>{tSite(detail)}</span>
-                                  </li>
-                                ),
-                              )}
-                            </ol>
-                            <p className={styles.foundationTileSetup}>
-                              <strong>{tSite("Your setup.")}</strong>
-                              {tSite(" ")}
-                              {tSite(group.setupNote)}
-                            </p>
-                          </>
-                        ) : null}
-                      </StarterProIncludedDialog>
+                      )}
                     </div>
                   </article>
                 );
@@ -1121,6 +966,16 @@ export default function StarterProPage() {
             </p>
           </MarketingSectionShell>
 
+          <div className={`${styles.referenceBand} ${proFramed.mediaBand}`}>
+            <StarterProReference />
+          </div>
+          <div className={styles.workflowBand}>
+            <StarterProReadiness />
+          </div>
+          <div className={styles.servicesBand}>
+            <StarterProImplementation />
+          </div>
+
           <MarketingSectionShell
             data-mono-band
             id="purchase"
@@ -1130,7 +985,7 @@ export default function StarterProPage() {
           >
             <MarketingSectionHeader
               titleId="purchase-heading"
-              align="center"
+              align="left"
               className={styles.bodyHeading}
               eyebrow={tSite("Purchase & delivery")}
               title={tSite("What you receive after purchase")}
@@ -1388,7 +1243,7 @@ export default function StarterProPage() {
           >
             <MarketingSectionHeader
               titleId="comparison-heading"
-              align="center"
+              align="left"
               className={styles.comparisonHeading}
               eyebrow={tSite("Free vs Pro")}
               title={tSite("Choose the starting point your product needs.")}
@@ -1396,10 +1251,10 @@ export default function StarterProPage() {
                 "Explore the interface with Free. Move to Pro when authentication, billing and database integration become the next implementation step.",
               )}
             />
-            <div className={styles.comparisonSurface}>
-              <StarterComparisonTable />
-            </div>
-            <div className={styles.comparisonResources}>
+            <StarterComparisonTable appearance="plans" />
+            <div
+              className={`${styles.comparisonResources} ${proFramed.resources}`}
+            >
               <Link href={INTERNAL.pricing} className={textLink}>
                 {tSite("Compare all products")}
                 {tSite(" ")}
@@ -1422,7 +1277,7 @@ export default function StarterProPage() {
           >
             <MarketingSectionHeader
               titleId="setup-heading"
-              align="center"
+              align="left"
               className={styles.bodyHeading}
               eyebrow={tSite("Getting started")}
               title={tSite("Your source. Your environment. Your product.")}
@@ -1525,7 +1380,7 @@ export default function StarterProPage() {
           >
             <MarketingSectionHeader
               titleId="docs-heading"
-              align="center"
+              align="left"
               className={styles.bodyHeading}
               eyebrow={tSite("Documentation")}
               title={tSite("Inspect the details before you decide.")}
@@ -1602,30 +1457,18 @@ export default function StarterProPage() {
 
           <section
             aria-labelledby="starter-pro-next-step"
-            className={`${styles.closingCta} flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}
-            data-pro-closing
+            className={`${proFramed.closing} ${proFramed.mediaBand}`}
           >
-            <div className={styles.closingArtwork} aria-hidden="true">
-              <StarterProWaves id="starter-pro-closing-waves" />
-            </div>
-            <div className="max-w-2xl">
-              <h2
-                id="starter-pro-next-step"
-                className="text-2xl font-semibold tracking-heading"
-              >
-                {tSite("Start from the foundation. Build your product.")}
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {tSite(
-                  "Review the source, configure your providers and make Starter Pro your own.",
-                )}
-              </p>
-            </div>
-            <div className="shrink-0">
-              <BuyStarterProButton
-                fullWidth={false}
-                className={effects.primaryAction}
-              />
+            <h2 id="starter-pro-next-step">
+              {tSite("Build your SaaS on Starter Pro")}
+            </h2>
+            <div className={proFramed.actions}>
+              <BuyStarterProButton fullWidth={false} />
+              <Button asChild size="lg" variant="outline">
+                <Link href={INTERNAL.docsStarterPro}>
+                  {tSite("Read the docs")}
+                </Link>
+              </Button>
             </div>
           </section>
         </div>

@@ -52,6 +52,7 @@ const approved = new Set([
   "lib/privacy-consent.ts",
   "lib/api/client.ts",
   "lib/api/checkout-navigation.ts",
+  "lib/products/kitebase.ts",
   "lib/products/public-catalog.ts",
   "lib/products/public-catalog.generated.ts",
   "lib/products/projects-slug.ts",

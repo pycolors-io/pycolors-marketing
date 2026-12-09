@@ -1240,9 +1240,7 @@
   }
 }
 
-/* Framed promotion: continues the page frame (one rail per side), with a band
-   border, corner markers and bordered cells. Its width follows the framed page
-   via --page-frame-max, set in framed-page.module.css. */
+/* The promotion's top divider follows the width of the page content. */
 :global(html) .publicFooter.promotion.framedPromotion {
   padding: 0;
   border-top: 0;
@@ -1256,7 +1254,7 @@
   max-width: var(--page-frame-max, none);
   margin-inline: auto;
   border-top: 1px solid var(--framed-line);
-  border-inline: 1px solid var(--framed-line);
+  border-inline: var(--page-frame-border-width, 0) solid var(--framed-line);
   color: var(--foreground);
 }
 

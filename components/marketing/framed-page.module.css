@@ -1,4 +1,4 @@
-/* Shared framed marketing layout: bordered rails, bands, split lists, FAQ and CTAs. */
+/* Shared marketing layout for bands, split lists, FAQ and CTAs. */
 .page {
   --frame-line: var(--border-subtle, var(--border));
   --frame-pad: clamp(1.25rem, 4vw, 3rem);
@@ -15,7 +15,7 @@
   --frame-max: 87.5rem;
 }
 
-/* The shared footer promotion continues the page frame at the same width. */
+/* Align the shared footer promotion with the page content. */
 :global(.site-frame):has(.frame) {
   --page-frame-max: 72rem;
   /* Let the header, page container and footer reach the Vercel content width
@@ -27,23 +27,51 @@
   --page-frame-max: 87.5rem;
 }
 
-/* Join the page frame to the footer promotion without a gap. */
+/* Framed pages define their own spacing before the footer promotion. */
 :global(html) :global([data-marketing-body]):has(.frame.frame) {
   padding-block-end: 0;
-}
-
-/* A framed page draws its own rails; hide the global site and Monochrome rails so a single line remains. */
-:global(.site-frame):has(.frame)::after,
-:global([data-marketing-body]):has(.frame)::after,
-:global(body):has(.frame) :global(header.site-frame)::after {
-  display: none;
 }
 
 .frame {
   position: relative;
   margin-inline: auto;
   max-width: var(--frame-max, 72rem);
-  border-inline: 1px solid var(--frame-line);
+}
+
+/* Breadcrumbs sit on the header logo line (as on /starters/pro): undo the
+   frame padding, plus the centring of the narrow 72rem frame on form pages.
+   /open-source keeps its own placement. */
+.page {
+  --breadcrumb-inset: var(--frame-pad);
+}
+
+.page :global([data-marketing-breadcrumb]):not(.breadcrumb) {
+  inline-size: max-content;
+  max-inline-size: calc(100% + var(--breadcrumb-inset));
+  margin-inline-start: calc(var(--breadcrumb-inset) * -1);
+}
+
+.page:has(.formLayout) {
+  --breadcrumb-inset: calc(
+    var(--frame-pad) +
+      max(
+        0px,
+        (min(100vw - 2 * var(--breadcrumb-gutter, 2rem), 87.5rem) - 72rem) / 2
+      )
+  );
+  --breadcrumb-gutter: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .page:has(.formLayout) {
+    --breadcrumb-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page:has(.formLayout) {
+    --breadcrumb-gutter: 2rem;
+  }
 }
 
 .textLink {
@@ -539,6 +567,7 @@
 }
 
 .formIntroBreadcrumb {
+  align-self: stretch;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 

@@ -373,7 +373,10 @@ export default function StartersPage() {
     >
       <Container>
         <div className={frame.frame}>
-          <header data-marketing-hero="cool" className={frame.hero}>
+          <header
+            data-marketing-hero="cool"
+            className={cn(frame.hero, framed.hero)}
+          >
             <div className={framed.breadcrumb}>
               <MarketingBreadcrumb route="/starters" />
             </div>
@@ -417,7 +420,7 @@ export default function StartersPage() {
             </MarketingPillList>
           </header>
 
-          <div className={cn(frame.band, framed.overview)}>
+          <div className={cn(frame.band, framed.productBand)}>
             <span className={frame.cross} aria-hidden="true" />
             <div className={framed.console}>
               <div className={framed.showroom}>
@@ -445,7 +448,7 @@ export default function StartersPage() {
                     <SaasProductShowcase
                       product={option.preview}
                       priority={option.preview === "fullstack"}
-                      sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 94vw"
+                      sizes="(min-width: 91.5rem) 890px, (min-width: 64rem) 64vw, 94vw"
                     />
                     <div className={framed.showroomCaption}>
                       <strong>{tSite(option.name)}</strong>
@@ -509,7 +512,7 @@ export default function StartersPage() {
             id="choose-starter"
             tabIndex={-1}
             aria-labelledby="choose-starter-title"
-            className={cn(frame.band, frame.padded, "scroll-mt-24")}
+            className={cn(frame.band, framed.productBand, "scroll-mt-24")}
           >
             <span className={frame.cross} aria-hidden="true" />
             <BandHeader
@@ -528,7 +531,9 @@ export default function StartersPage() {
             </div>
           </section>
 
-          <div className={cn(frame.band, frame.padded, framed.comparison)}>
+          <div
+            className={cn(frame.band, framed.productBand, framed.comparison)}
+          >
             <StarterSourceComparison />
             <Link href="#compare-starters" className={frame.textLink}>
               {tSite("Compare Free with the Web foundation.")}
@@ -540,7 +545,7 @@ export default function StartersPage() {
             id="explore-starters"
             tabIndex={-1}
             aria-labelledby="explore-starters-title"
-            className={cn(frame.band, frame.padded)}
+            className={cn(frame.band, framed.productBand)}
           >
             <span className={frame.cross} aria-hidden="true" />
             <BandHeader
@@ -550,7 +555,12 @@ export default function StartersPage() {
                 "Starter Free to validate your screens. NA-AI Landing to present your product.",
               )}
             />
-            <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-y-0">
+            <div
+              className={cn(
+                framed.bandBody,
+                "grid items-stretch gap-5 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-y-0",
+              )}
+            >
               {offers.map((offer) => (
                 <StarterOfferCard key={offer.slug} offer={offer} />
               ))}
@@ -561,7 +571,7 @@ export default function StartersPage() {
             id="compare-starters"
             tabIndex={-1}
             aria-labelledby="compare-starters-title"
-            className={cn(frame.band, frame.padded, "scroll-mt-24")}
+            className={cn(frame.band, framed.productBand, "scroll-mt-24")}
           >
             <BandHeader
               titleId="compare-starters-title"

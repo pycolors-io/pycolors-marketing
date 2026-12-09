@@ -393,7 +393,12 @@ export default function PricingPage() {
             id="pricing-offers"
             tabIndex={-1}
             aria-label={tSite("Choose a PyColors product")}
-            className={cn(styles.sourceOffers, framed.chapter, framed.crossed)}
+            className={cn(
+              styles.sourceOffers,
+              framed.chapter,
+              framed.wideSection,
+              framed.crossed,
+            )}
           >
             <div className={styles.purchaseDetails}>
               <span>
@@ -502,7 +507,13 @@ export default function PricingPage() {
             </p>
           </section>
 
-          <div className={cn(styles.sourceComparison, framed.chapter)}>
+          <div
+            className={cn(
+              styles.sourceComparison,
+              framed.chapter,
+              framed.wideSection,
+            )}
+          >
             <StarterSourceComparison />
           </div>
 
@@ -511,7 +522,12 @@ export default function PricingPage() {
             id="other-products"
             tabIndex={-1}
             aria-labelledby="other-products-heading"
-            className={cn(styles.otherProducts, framed.chapter, framed.crossed)}
+            className={cn(
+              styles.otherProducts,
+              framed.chapter,
+              framed.wideSection,
+              framed.crossed,
+            )}
           >
             <header className={styles.otherHeading}>
               <p>{tSite("Other starting points")}</p>
@@ -654,7 +670,11 @@ export default function PricingPage() {
             id="pricing-comparison"
             tabIndex={-1}
             width="full"
-            className={cn(styles.comparisonSection, framed.chapter)}
+            className={cn(
+              styles.comparisonSection,
+              framed.chapter,
+              framed.wideSection,
+            )}
             aria-labelledby="pricing-comparison-heading"
           >
             <MarketingSectionHeader
@@ -697,6 +717,7 @@ export default function PricingPage() {
             className={cn(
               styles.previewSection,
               framed.chapter,
+              framed.wideSection,
               framed.crossed,
             )}
             aria-labelledby="pricing-product-preview-heading"

@@ -1,7 +1,11 @@
 /* Starters index specifics; layout primitives live in framed-page.module.css. */
+.hero.hero {
+  padding-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
 .breadcrumb {
   align-self: flex-start;
-  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
 .heroTitle {
@@ -14,11 +18,11 @@
   margin-top: 1.5rem;
 }
 
-/* Product console */
-.overview {
-  padding: clamp(2.5rem, 6vw, 4rem) var(--frame-pad);
+.productBand {
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
+/* Product console */
 .console {
   display: grid;
   overflow: hidden;
@@ -180,7 +184,7 @@
 }
 
 .bandBody {
-  margin-top: clamp(2rem, 5vw, 3rem);
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .comparison {

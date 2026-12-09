@@ -59,7 +59,7 @@ export default function ProductStudioPage() {
 
   return (
     <main
-      data-page-width="starters"
+      data-page-width="wide"
       id="content"
       tabIndex={-1}
       className="bg-background text-foreground"

@@ -307,9 +307,6 @@
     border: 0 !important;
     border-radius: 0;
   }
-  :global(body):has(.page) :global(.site-frame)::after {
-    display: none;
-  }
   :global(body):has(.page) :global(header:not(main header)),
   :global(body):has(.page) :global(footer),
   :global(body):has(.page) :global([data-site-floating-dock]),

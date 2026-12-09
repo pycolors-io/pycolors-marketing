@@ -161,7 +161,7 @@ export function NoResults() {
               </div>
             </dl>
           </div>
-          <div className={cn(frame.band, framed.section)}>
+          <div className={cn(frame.band, framed.visualSection)}>
             <span className={frame.cross} aria-hidden="true" />
             <ComponentBrowser
               groups={uiComponentGroups.map((group) => ({

@@ -1,0 +1,51 @@
+---
+title: Deployment
+description: Build Kitebase and deploy it on your own domain with correct canonical URLs, social cards, sitemap and robots.txt.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+## Set your public URL
+
+Canonical URLs, Open Graph and Twitter cards, `robots.txt` and `sitemap.xml` all use one public origin. Set it before you build:
+
+```bash
+NEXT_PUBLIC_APP_URL=https://www.example.com
+```
+
+- Use the full origin with `https://`. A bare domain such as `example.com` is accepted and treated as `https://example.com`.
+- A trailing slash is removed.
+- An invalid value stops the build with an explicit error.
+
+<Callout type="warn" title="The value is read at build time">
+  Changing `NEXT_PUBLIC_APP_URL` has no effect on an existing build. Redeploy
+  after you change it.
+</Callout>
+
+## Deploy on Vercel
+
+1. Import the repository in Vercel. The Next.js preset needs no changes.
+2. Add `NEXT_PUBLIC_APP_URL` to the project's environment variables, with your domain.
+3. Add your domain in the project's domain settings, then deploy.
+
+If `NEXT_PUBLIC_APP_URL` is not set, the build uses the project's Vercel production domain. Without either, it falls back to `http://localhost:3000` and prints a `[kitebase]` warning: do not publish that build.
+
+## Deploy on another host
+
+Kitebase is a standard Next.js application:
+
+```bash
+NEXT_PUBLIC_APP_URL=https://www.example.com pnpm build
+pnpm start
+```
+
+## Check the result
+
+After deploying, open these URLs on your domain:
+
+- `/robots.txt` points to `https://www.example.com/sitemap.xml`;
+- `/sitemap.xml` lists `/`, `/pricing` and `/changelog` on your domain;
+- the page source contains a canonical link and `og:url` on your domain;
+- `/opengraph-image` returns the share image.

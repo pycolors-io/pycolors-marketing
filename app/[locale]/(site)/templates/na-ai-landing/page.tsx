@@ -280,7 +280,9 @@ export default function NaAiTemplatePage() {
             </MarketingPillList>
           </header>
 
-          <div className={cn(framed.console, framed.crossed)}>
+          <div
+            className={cn(framed.console, framed.crossed, framed.wideSection)}
+          >
             <div className={framed.consoleGrid}>
               <div className={framed.consoleMain}>
                 <nav aria-label={tSite("NA-AI Landing sections")}>
@@ -403,7 +405,7 @@ export default function NaAiTemplatePage() {
             tabIndex={-1}
             aria-labelledby="template-preview-title"
             width="full"
-            className={cn(framed.chapter, framed.crossed)}
+            className={cn(framed.chapter, framed.crossed, framed.wideSection)}
           >
             <MarketingSectionHeader
               align="left"
@@ -482,7 +484,7 @@ export default function NaAiTemplatePage() {
                           )}
                           width={1440}
                           height={960}
-                          sizes="(min-width: 1440px) 1312px, 92vw"
+                          sizes="(min-width: 91.5rem) 1400px, (min-width: 64rem) calc(100vw - 4rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
                           className="h-auto w-full"
                         />
                       </a>
@@ -511,7 +513,7 @@ export default function NaAiTemplatePage() {
             id="template-included"
             aria-labelledby="template-included-title"
             width="full"
-            className={framed.chapter}
+            className={cn(framed.chapter, framed.wideSection)}
           >
             <MarketingSectionHeader
               align="left"
@@ -602,7 +604,7 @@ export default function NaAiTemplatePage() {
             id="template-customization"
             aria-labelledby="template-customization-title"
             width="full"
-            className={cn(framed.chapter, framed.crossed)}
+            className={cn(framed.chapter, framed.crossed, framed.wideSection)}
           >
             <MarketingSectionHeader
               align="left"

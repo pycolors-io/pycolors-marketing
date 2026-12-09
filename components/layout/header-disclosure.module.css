@@ -12,13 +12,29 @@
     transparent
   );
   border-bottom-color: var(--border);
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
 
-.header::after {
-  display: none;
+/* The menus use viewport coordinates. Filter a separate background layer so
+   the header stays out of their fixed positioning. */
+.header::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--background);
+  content: "";
+}
+
+@media screen {
+  @supports (backdrop-filter: blur(14px)) or
+    (-webkit-backdrop-filter: blur(14px)) {
+    .header:where([data-scrolled])::before {
+      background-color: color-mix(in srgb, var(--background) 90%, transparent);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
 }
 
 .header .headerFrame {
@@ -792,6 +808,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .header::before {
+    transition: background-color 200ms ease;
+  }
+
   .disclosureChevron {
     transition: transform 140ms ease;
   }
@@ -855,7 +875,7 @@
 }
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .header,
+  .header::before,
   .panelSurface {
     background: var(--background);
     -webkit-backdrop-filter: none;
@@ -882,6 +902,7 @@
   }
 
   .header,
+  .header::before,
   .panelSurface,
   .mobileSheet {
     background: Canvas;

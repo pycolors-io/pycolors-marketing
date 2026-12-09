@@ -59,7 +59,7 @@
 /* Live demo band: the Projects experience keeps its own controls. */
 .demo {
   min-width: 0;
-  padding: clamp(1rem, 3vw, 2.5rem) var(--frame-pad);
+  padding-block: clamp(0.75rem, 2.4vw, 1.75rem);
   background: var(--card);
   scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
 }
@@ -106,6 +106,10 @@
 /* Bands */
 .section {
   scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.visualSection {
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 
 .sectionHeader.sectionHeader {

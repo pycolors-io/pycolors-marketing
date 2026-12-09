@@ -49,7 +49,7 @@ afterEach(() => {
 afterAll(() => vi.unstubAllEnvs());
 
 describe("Templates discovery page", () => {
-  it("preserves its canonical route, skip target, the available product and the template in preparation", () => {
+  it("preserves its canonical route, skip target, the available products", () => {
     render(<TemplatesPage />);
     expect(metadata.alternates?.canonical).toBe("/templates");
     expect(metadata.openGraph?.url).toBe("/templates");
@@ -63,23 +63,27 @@ describe("Templates discovery page", () => {
     expect(
       screen.getByRole("article", { name: "NA-AI Landing" }),
     ).toBeVisible();
-    expect(
-      screen.getByText("1 template available · 1 in preparation"),
-    ).toBeVisible();
+    expect(screen.getByText("2 templates available · 1 free")).toBeVisible();
     expect(screen.queryByText(/Coming soon/)).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("presents Kitebase as a free template in preparation without a purchase or download", () => {
+  it("presents Kitebase as a free template with its page, live demo and docs, without a purchase", () => {
     render(<TemplatesPage />);
     const card = within(screen.getByRole("article", { name: "Kitebase" }));
     expect(
-      card.getByText("Free Next.js template · In preparation"),
+      card.getByText("Free Next.js template · Developer tools"),
     ).toBeVisible();
     expect(card.queryByRole("button")).toBeNull();
     expect(
-      card.getByRole("link", { name: "Follow the roadmap" }),
-    ).toHaveAttribute("href", "/roadmap");
+      card.getByRole("link", { name: /View template details/ }),
+    ).toHaveAttribute("href", "/templates/kitebase");
+    expect(
+      card.getByRole("link", { name: /Open Kitebase live demo/ }),
+    ).toHaveAttribute("href", "https://kitebase.pycolors.io");
+    expect(
+      card.getByRole("link", { name: "Read the documentation" }),
+    ).toHaveAttribute("href", "/docs/templates/kitebase");
     const picker = within(
       card.getByRole("group", { name: "Kitebase preview" }),
     );
@@ -214,7 +218,13 @@ describe("Templates discovery page", () => {
       const href = link.getAttribute("href")!;
       if (href.startsWith("#"))
         expect(document.getElementById(href.slice(1))).not.toBeNull();
-      if (href.startsWith("/"))
+      if (href.startsWith("/docs/")) {
+        const doc = resolve("content", href.slice(1));
+        expect(
+          existsSync(`${doc}.mdx`) || existsSync(resolve(doc, "index.mdx")),
+          href,
+        ).toBe(true);
+      } else if (href.startsWith("/"))
         expect(
           existsSync(resolve("app/[locale]/(site)", href.slice(1), "page.tsx")),
           href,

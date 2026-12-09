@@ -140,7 +140,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
     >
       <Container>
         <div className={frame.frame}>
-          <header className={frame.hero}>
+          <header className={cn(frame.hero, framed.hero)}>
             <div className={framed.heroNav}>
               <UiSectionNav
                 active="blocks"
@@ -247,7 +247,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
           {access && featured && (
             <section
               aria-labelledby="blocks-featured"
-              className={cn(frame.band, frame.padded, framed.featured)}
+              className={cn(frame.band, framed.featured)}
             >
               <span className={frame.cross} aria-hidden="true" />
               <div
