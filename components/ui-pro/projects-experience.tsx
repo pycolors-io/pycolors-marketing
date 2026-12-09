@@ -23,6 +23,7 @@ import { ProjectsBuyer } from "./projects-buyer";
 import { useProjectsClaim } from "./projects-access";
 import { ProjectsDemoStage } from "./projects-demo-stage";
 import { ProjectsCodeDialog } from "./projects-code-dialog";
+import { ProjectsPrice } from "./projects-price";
 import { ProjectsLink, trackProjects } from "./projects-events";
 import styles from "./projects-experience.module.css";
 
@@ -56,7 +57,9 @@ function ProjectsOffer({ version }: { version?: string }) {
       <div className={styles.terms}>
         <div>
           <p className={styles.label}>{t("Projects source licence")}</p>
-          <p className={styles.price}>{t("€99 excluding tax")}</p>
+          <div className="mt-1.5">
+            <ProjectsPrice />
+          </div>
         </div>
         <p className={styles.condition}>
           {t(

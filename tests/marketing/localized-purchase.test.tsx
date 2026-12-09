@@ -79,6 +79,7 @@ it("offers the localized Projects price and starts French checkout in the code d
 
   fireEvent.click(screen.getByRole("button", { name: "Obtenir le code" }));
   const dialog = screen.getByRole("dialog");
+  expect(dialog).toHaveTextContent("118,80 € TTC en France");
   expect(dialog).toHaveTextContent("99 € HT");
   fireEvent.click(
     within(dialog).getByRole("button", { name: "Acheter Projects" }),

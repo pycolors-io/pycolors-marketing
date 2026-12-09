@@ -151,13 +151,18 @@ describe.each(checkoutSurfaces)(
       if (surface === "pack") {
         const anchor = document.getElementById("projects-licence")!;
         const offer = within(anchor.parentElement!);
-        expect(offer.getByText("€99 excluding tax")).toBeVisible();
+        expect(offer.getByText("€118.80").closest("p")).toHaveTextContent(
+          "€118.80 including VAT in France",
+        );
+        expect(
+          offer.getByText("€99 excluding tax · One-time payment"),
+        ).toBeVisible();
         expect(
           offer.getByRole("link", { name: "I already purchased" }),
         ).toHaveAttribute("href", "/orders/recover");
         expect(
           offer.getByText(
-            "One-time payment for one developer. Eligible updates are included for 12 months. You keep access to covered versions.",
+            "One developer. Eligible updates are included for 12 months. You keep access to covered versions.",
           ),
         ).toBeVisible();
         return offer;
@@ -165,8 +170,8 @@ describe.each(checkoutSurfaces)(
 
       const card = within(document.getElementById("ui-pro-projects")!);
       if (surface === "pricing") {
-        expect(card.getByText("€99").closest("p")).toHaveTextContent(
-          "€99 excluding tax",
+        expect(card.getByText("€118.80").closest("p")).toHaveTextContent(
+          "€118.80 including VAT in France",
         );
         expect(
           card.getByRole("link", { name: "View the Projects pack" }),
@@ -179,6 +184,7 @@ describe.each(checkoutSurfaces)(
         name: "Get the Projects source",
       });
       const offer = within(dialog);
+      expect(dialog).toHaveTextContent("€118.80 including VAT in France");
       expect(dialog).toHaveTextContent("€99 excluding tax");
       expect(
         offer.getByRole("link", { name: "Explore the Projects pack" }),

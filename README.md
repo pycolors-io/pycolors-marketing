@@ -350,8 +350,10 @@ The Theme Builder retains its own editable presets and export controls.
 The standalone Projects demo includes its preview palettes in `demo/demo.css`.
 To reproduce the Azur example, open the demo with `?style=azur&theme=light`.
 An application integrating `ProjectWorkspace` supplies its own design tokens.
-The Projects source licence costs €99 excluding tax. Pricing and the Projects
-pack page show current purchase availability from the public checkout API.
+The Projects source licence costs €118.80 including VAT in France. Its Stripe
+price is €99 excluding tax, with tax calculated at checkout from the billing
+address. Pricing, the Projects pack and the purchase dialog share the price
+display. Availability comes from the public checkout API.
 
 For Projects engagement, the existing consent-gated `projects_engagement`
 events record explicit demo and code-access actions. Compare these actions

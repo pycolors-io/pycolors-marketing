@@ -11,6 +11,7 @@ import {
 import { PageHero } from "@/components/marketing/page-hero";
 import { ProjectsExperience } from "@/components/ui-pro/projects-experience";
 import { ProjectsCheckout } from "@/components/ui-pro/projects-checkout";
+import { ProjectsPrice } from "@/components/ui-pro/projects-price";
 import {
   ProjectsAnchor,
   ProjectsLink,
@@ -90,7 +91,7 @@ export default async function ProjectsPackPage() {
                 "Find and edit records in the directory, move them in Kanban, follow changes in Activity, and jump back into a filtered list from Overview.",
               )}
               actions={
-                <div className="grid w-full max-w-sm justify-items-center gap-3">
+                <div className="grid w-full max-w-sm justify-items-center gap-3 text-center">
                   <h2
                     id="projects-licence"
                     tabIndex={-1}
@@ -99,11 +100,12 @@ export default async function ProjectsPackPage() {
                       "text-2xl font-semibold",
                     )}
                   >
-                    {t("€99 excluding tax")}
+                    {t("Projects source licence")}
                   </h2>
+                  <ProjectsPrice />
                   <p className="text-sm leading-6 text-muted-foreground">
                     {t(
-                      "One-time payment for one developer. Eligible updates are included for 12 months. You keep access to covered versions.",
+                      "One developer. Eligible updates are included for 12 months. You keep access to covered versions.",
                     )}
                   </p>
                   <ProjectsCheckout />

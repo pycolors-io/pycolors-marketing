@@ -266,6 +266,13 @@ describe("Starter Pro pricing screenshots", () => {
 
   it("offers a Projects purchase and keeps the code dialog easy to dismiss", async () => {
     render(<PricingPage />);
+    const starterWeb = within(
+      screen.getByRole("article", { name: "Starter Pro Web" }),
+    );
+    expect(starterWeb.getByText("299 €")).toBeVisible();
+    expect(
+      starterWeb.getByText("One-time payment · VAT included"),
+    ).toBeVisible();
     const navigation = within(
       screen.getByRole("navigation", { name: "Pricing sections" }),
     );
@@ -274,10 +281,19 @@ describe("Starter Pro pricing screenshots", () => {
       navigation.getByRole("link", { name: "UI Pro Projects" }),
     ).toHaveAttribute("href", `#${offer.id}`);
     const card = within(offer);
-    const price = card.getByText("€99");
+    const price = card.getByText("€118.80");
     expect(price).toBeVisible();
-    expect(price.closest("p")).toHaveTextContent("€99 excluding tax");
-    expect(card.getByText("One-time payment")).toBeVisible();
+    expect(price.closest("p")).toHaveTextContent(
+      "€118.80 including VAT in France",
+    );
+    expect(
+      card.getByText("€99 excluding tax · One-time payment"),
+    ).toBeVisible();
+    expect(
+      card.getByText(
+        "Tax is calculated from your billing address at checkout.",
+      ),
+    ).toBeVisible();
     expect(card.getByText("One developer, multiple projects")).toBeVisible();
     expect(card.getByText("12 months of eligible updates")).toBeVisible();
     expect(card.getByText("Keep access to covered versions")).toBeVisible();
