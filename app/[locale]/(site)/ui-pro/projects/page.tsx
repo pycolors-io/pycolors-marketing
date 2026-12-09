@@ -10,6 +10,7 @@ import {
 } from "@/components/marketing/cta-panel";
 import { PageHero } from "@/components/marketing/page-hero";
 import { ProjectsExperience } from "@/components/ui-pro/projects-experience";
+import { ProjectsTestCheckout } from "@/components/ui-pro/projects-test-checkout";
 import {
   ProjectsAnchor,
   ProjectsLink,
@@ -221,6 +222,7 @@ export default async function ProjectsPackPage() {
               </div>
             </div>
             <ul className={cn(styles.integrationLinks, framed.linkRow)}>
+              <ProjectsTestCheckout label={t("Test Projects checkout")} />
               <li>
                 <ProjectsLink
                   action="integration"
