@@ -42,11 +42,14 @@ async function requestAccess(
     "/api/v1/projects/access",
     process.env.NEXT_PUBLIC_API_BASE_URL,
   );
-  if (
-    !isLoopbackHostname(window.location.hostname) ||
-    !isLoopbackHostname(url.hostname)
-  )
-    throw Error();
+  const local =
+    isLoopbackHostname(window.location.hostname) &&
+    isLoopbackHostname(url.hostname);
+  const production =
+    ["https://pycolors.io", "https://www.pycolors.io"].includes(
+      window.location.origin,
+    ) && url.origin === "https://api.pycolors.io";
+  if (!local && !production) throw Error();
   url.search = query.toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },

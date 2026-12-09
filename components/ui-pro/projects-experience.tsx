@@ -37,10 +37,7 @@ function ProjectsOffer({ version }: { version?: string }) {
     productName: PROJECTS_NAME,
     locale: t.locale,
   });
-  const localSale =
-    availability.status === "available" &&
-    typeof window !== "undefined" &&
-    isLoopbackHostname(window.location.hostname);
+  const available = availability.status === "available";
   return (
     <section className={styles.offer} aria-label={t("Projects source licence")}>
       <div className={styles.pack}>
@@ -81,9 +78,13 @@ function ProjectsOffer({ version }: { version?: string }) {
             "New Projects versions are included for 12 months. You keep access to eligible versions after that period.",
           )}
         </p>
-        {localSale ? (
+        {available ? (
           <Button disabled={checkout.isLoading} onClick={checkout.handleBuy}>
-            {checkout.isLoading ? t("Opening checkout…") : t("Buy in Sandbox")}
+            {checkout.isLoading
+              ? t("Opening checkout…")
+              : isLoopbackHostname(window.location.hostname)
+                ? t("Buy in Sandbox")
+                : t("Buy now")}
           </Button>
         ) : (
           <p className={styles.availability}>
