@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
+import { CopyBlockPrompt } from "./copy-block-prompt";
+import { createBlockIntegrationPrompt } from "@/lib/blocks/integration-prompt";
 import { catalogEntries } from "@/lib/blocks/discovery";
 import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 import { Link } from "@/lib/i18n/navigation";
@@ -25,6 +27,8 @@ export function BlockNextStep({
     block: { nextStep },
   } = entry;
 
+  const prompt = createBlockIntegrationPrompt(blockId, t.locale);
+
   return (
     <div
       data-catalog-id={id}
@@ -45,6 +49,7 @@ export function BlockNextStep({
       <p className="text-sm leading-6 text-muted-foreground">
         {t(nextStep.description)}
       </p>
+      {prompt ? <CopyBlockPrompt prompt={prompt} /> : null}
     </div>
   );
 }
