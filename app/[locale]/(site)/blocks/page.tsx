@@ -53,6 +53,11 @@ const accessCounts = {
 };
 const table = catalogEntries.find((entry) => entry.id === "data/data-table");
 const board = catalogEntries.find((entry) => entry.id === "project-board");
+const additionalPilotBlocks = catalogEntries.flatMap((entry) =>
+  entry.access === "free" && entry.id !== table?.id && "nextStep" in entry.block
+    ? [entry]
+    : [],
+);
 
 function CategoryTile({
   group,
@@ -272,7 +277,17 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                 </Link>
               </div>
               {featured.access === "free" ? (
-                <BlockCatalogCard entry={featured} lead headingLevel={3} />
+                <div className="grid gap-8">
+                  <BlockCatalogCard entry={featured} lead headingLevel={3} />
+                  {additionalPilotBlocks.map((entry) => (
+                    <BlockCatalogCard
+                      key={entry.id}
+                      entry={entry}
+                      lead={false}
+                      headingLevel={3}
+                    />
+                  ))}
+                </div>
               ) : (
                 <ProCatalogCard entry={featured} headingLevel={3} />
               )}

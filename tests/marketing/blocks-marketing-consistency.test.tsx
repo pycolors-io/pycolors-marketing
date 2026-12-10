@@ -131,6 +131,14 @@ describe("Blocks Marketing consistency", () => {
     expect(
       screen.getByTestId("block-showcase").closest("article"),
     ).toHaveAttribute("data-catalog-id", "data/data-table");
+    for (const id of [
+      "account/workspace-members",
+      "commerce/billing-overview",
+    ]) {
+      expect(
+        main.querySelector(`article[data-catalog-id="${id}"] > details`),
+      ).not.toHaveAttribute("open");
+    }
   });
 
   it.each(["all", "free", "pro"] as const)(
