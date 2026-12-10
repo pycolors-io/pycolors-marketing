@@ -45,14 +45,15 @@ import { UiGuideDirectory } from "./ui-guide-directory";
 import { UiProjectsShowcase } from "./ui-projects-showcase";
 import { UiProjectPlayground } from "./ui-project-playground";
 
+const title = "PyColors UI — Open-source React library";
 const description =
-  "React components and semantic colors for Next.js product interfaces. Try PyColors UI, customize a light and dark theme, and start building with the documentation.";
+  "PyColors UI is an open-source library of accessible components and color tokens for tables, forms and chat interfaces.";
 const metadata: Metadata = {
-  title: "PyColors UI — Components for your next product",
+  title,
   description,
   alternates: { canonical: "/ui" },
   openGraph: {
-    title: "PyColors UI — Components for your next product",
+    title,
     description,
     url: "/ui",
     siteName: "PyColors",
@@ -61,7 +62,7 @@ const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PyColors UI — Components for your next product",
+    title,
     description,
     images: ["/seo/twitter-main.png"],
   },
@@ -244,17 +245,15 @@ export default function UiPage() {
               composition="original"
               variant="compact"
               align="center"
-              title="PyColors UI"
-              titleAccent="UI"
-              description={tSite(
-                "Tables, forms and chat components for React. Try them here, then use them in your own app.",
-              )}
+              title="Build your React interface"
+              titleAccent="React"
+              description={tSite(description)}
               actionsClassName={styles.uiHeroActions}
               actions={
                 <>
                   <Button asChild className="site-primary-action">
                     <Link href="/docs/ui/installation">
-                      {tSite("Installation")}
+                      {tSite("Install PyColors UI")}
                       <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </Button>

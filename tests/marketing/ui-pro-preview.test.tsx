@@ -31,25 +31,32 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-it("shows the Projects preview and links to the pack, pricing and contact", async () => {
+it("introduces licensed Projects source and links to the preview and licence", async () => {
+  vi.stubEnv("UI_PRO_PROJECTS_PREVIEW_ORIGIN", "");
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const main = within(screen.getByRole("main"));
   const hero = main.getByRole("region", { name: "PyColors UI Pro" });
   const heading = within(hero).getByRole("heading", {
     level: 1,
-    name: "Build your project workspace with PyColors UI Pro.",
+    name: "Projects — Project management UI kit for React",
   });
   expect(heading).toBeVisible();
   expect(heading.closest("[data-graphite-dark-hero]")).toBeInTheDocument();
   expect(within(hero).getByText("Pro")).toBeVisible();
   expect(
+    within(hero).getByRole("link", { name: "Preview Projects" }),
+  ).toHaveAttribute("href", "#preview");
+  expect(
+    within(hero).getByRole("link", { name: "View pricing and licence" }),
+  ).toHaveAttribute("href", "/ui-pro/projects#projects-licence");
+  expect(hero).toHaveTextContent(
+    "Integrate a Kanban board, a project directory and a roadmap into your app with licensed React source code.",
+  );
+  expect(
     within(hero).getByRole("link", {
       name: `${projectsCompositions.length} compositions`,
     }),
   ).toHaveAttribute("href", "#components");
-  expect(hero).toHaveTextContent(
-    `${projectsCompositions.length} React compositions`,
-  );
   const preview = within(hero).getByRole("region", {
     name: "Interactive demo",
   });
@@ -60,12 +67,6 @@ it("shows the Projects preview and links to the pack, pricing and contact", asyn
   );
   expect(within(preview).getByRole("status")).toHaveTextContent("unavailable");
   expect(within(preview).queryByText("Try the connected workflow")).toBeNull();
-  expect(
-    within(hero).getByRole("link", { name: "Explore the Projects pack" }),
-  ).toHaveAttribute("href", "/ui-pro/projects");
-  expect(
-    within(hero).getByRole("link", { name: "View Projects pricing" }),
-  ).toHaveAttribute("href", "/pricing#ui-pro-projects");
   const productNavigation = within(
     main.getByRole("navigation", { name: "On this page" }),
   );
@@ -596,12 +597,14 @@ it("starts the board in the hero and loads each isolated composition without an 
   window.history.replaceState(null, "", "/ui-pro#components");
   render(<UiProLayout>{await UiProPage()}</UiProLayout>);
   const hero = within(screen.getByRole("region", { name: "PyColors UI Pro" }));
+  expect(
+    hero.getByRole("link", { name: "Try the Projects demo" }),
+  ).toHaveAttribute("href", "#preview");
   const board = await hero.findByTitle("Interactive Projects demo");
   expect(board).toHaveAttribute("loading", "eager");
   expect(new URL(board.getAttribute("src")!).searchParams.get("view")).toBe(
     "board",
   );
-  expect(hero.getByText(/inspect assignments by owner/)).toBeVisible();
   const tour = hero.getByText("Try the connected workflow").closest("details")!;
   fireEvent.click(within(tour).getByText("Try the connected workflow"));
   expect(tour).toHaveAttribute("open");

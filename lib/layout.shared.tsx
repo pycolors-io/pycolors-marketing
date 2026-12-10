@@ -9,12 +9,12 @@ import {
   LayoutDashboard,
   LayoutGrid,
   LayoutTemplate,
+  ListFilter,
   Map,
   MonitorPlay,
   MousePointerClick,
   Newspaper,
   Package2,
-  Palette,
   PanelTop,
   PanelsTopLeft,
   Layers3,
@@ -42,8 +42,6 @@ export type ProductMenuGroupItem = {
   description: string;
   icon: LucideIcon;
   badge?: { kind: "price" | "status"; label: string };
-  /** Secondary destinations rendered as small links under the entry. */
-  links?: PrimaryNavItem[];
 };
 
 export type ProductMenuGroup = {
@@ -120,31 +118,31 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       {
         label: "PyColors UI",
         href: "/ui",
-        description: "Accessible React primitives",
+        description: "Open-source React library",
         icon: Package2,
+      },
+      {
+        label: "Component catalog",
+        href: "/ui/components",
+        description: "Find and try components",
+        icon: ListFilter,
+      },
+      {
+        label: "Projects · UI Pro",
+        href: "/ui-pro",
+        description: "Licensed React kit for project management",
+        icon: PanelsTopLeft,
       },
       {
         label: "Blocks",
         href: "/blocks",
-        description: "Free and Pro compositions",
+        description: "Reusable sections and screens",
         icon: Boxes,
-      },
-      {
-        label: "PyColors UI Pro",
-        href: "/ui-pro",
-        description: "UI packs for React apps",
-        icon: PanelsTopLeft,
-      },
-      {
-        label: "Theme Builder",
-        href: "/tools/theme-builder",
-        description: "Preview and export tokens",
-        icon: Palette,
       },
     ],
   },
   {
-    title: "Free & templates",
+    title: "Starter Free & templates",
     items: [
       {
         label: "Starter Free",
@@ -173,35 +171,24 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       {
         label: "All templates",
         href: "/templates",
-        description: "Browse every template",
+        description: "Marketing sites to customize",
         icon: LayoutGrid,
       },
     ],
   },
 ];
 
-/** Secondary Products destinations shown as the card's footer row. */
+/** Shortcuts at the foot of the desktop Products menu and in the mobile menu. */
 export const PRODUCT_MENU_QUICK_LINKS: PrimaryNavItem[] = [
-  { label: "Components", href: "/ui/components" },
   { label: "Examples", href: "/ui/examples" },
+  { label: "Theme Builder", href: "/tools/theme-builder" },
   { label: "Compare products", href: "/pricing" },
 ];
 
-/** Destinations of the featured Starter Pro card in the desktop Products menu. */
-export const PRODUCT_MENU_SECONDARY_ITEMS: PrimaryNavItem[] = [
-  { label: "View the demo", href: "/demo#demo-pro" },
-];
-
-export const PRODUCT_MENU_FEATURE = {
-  title: "Starter Pro Web",
-  description: "Auth, billing and dashboard",
-  image: {
-    light: "/images/starters/pro/web-dashboard-landscape-light.webp",
-    dark: "/images/starters/pro/web-dashboard-landscape-dark.webp",
-    width: 1440,
-    height: 1000,
-  },
-} as const;
+export const PRODUCT_MENU_DEMO = {
+  label: "Starter Pro demo",
+  href: "/demo#demo-pro",
+} as const satisfies PrimaryNavItem;
 
 export const MOBILE_BROWSE_NAV_ITEMS: PrimaryNavItem[] = [
   { label: "Docs", href: "/docs" },
@@ -230,7 +217,7 @@ export const RESOURCE_MENU_GROUPS: {
       {
         label: "UI Explorer",
         href: UI_EXPLORER_URL,
-        description: "Try components live",
+        description: "Try component variants and states",
         icon: MousePointerClick,
       },
       {
@@ -280,7 +267,7 @@ export const GITHUB_NAV_ITEM: PrimaryNavItem = {
   href: "https://github.com/pycolors",
 };
 
-/** Company links shown as a compact footer row in the Resources menu. */
+/** Company links grouped in the Resources menu. */
 export const PYCOLORS_NAV_ITEMS: PrimaryNavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },

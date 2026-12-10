@@ -229,27 +229,11 @@ export default async function UiProPage() {
                   ...projectsPreviewBadges,
                   { label: projectsCatalogProduct.packLabel },
                 ]}
-                title={
-                  <>
-                    {t("Build your")}{" "}
-                    <span data-graphite-mark="violet">
-                      {t("project workspace")}
-                    </span>{" "}
-                    <span className={styles.heroSignature}>
-                      {t("with PyColors UI Pro.")}
-                    </span>
-                  </>
-                }
-                description={
-                  demoOrigin
-                    ? t(
-                        "Move cards on the Kanban, inspect assignments by owner and track milestones on the roadmap.",
-                      )
-                    : t(
-                        "Explore {count} React compositions for managing projects, from a Kanban board to a milestone roadmap and an allocation matrix.",
-                        { count: projectsCompositions.length },
-                      )
-                }
+                title={t("Projects — Project management UI kit for React")}
+                titleAccent="Projects"
+                description={t(
+                  "Integrate a Kanban board, a project directory and a roadmap into your app with licensed React source code.",
+                )}
                 extraClassName={styles.studioGuide}
                 extra={
                   <ProjectsLink
@@ -266,18 +250,21 @@ export default async function UiProPage() {
               />
               <div className={frame.heroActions} data-hero-actions>
                 <MarketingLinkButton>
+                  <ProjectsAnchor action="demo" href="#preview">
+                    {demoOrigin
+                      ? t("Try the Projects demo")
+                      : t("Preview Projects")}
+                    <ArrowDown className="size-4" aria-hidden="true" />
+                  </ProjectsAnchor>
+                </MarketingLinkButton>
+                <MarketingLinkButton variant="outline">
                   <Link
-                    href={projectsPackHref}
+                    href={`${projectsPackHref}#projects-licence`}
                     data-catalog-action="product"
                     data-catalog-product="projects"
                   >
-                    {t("Explore the Projects pack")}
+                    {t("View pricing and licence")}
                     <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href={projectsPricingHref}>
-                    {t("View Projects pricing")}
                   </Link>
                 </MarketingLinkButton>
                 <MarketingLinkButton variant="outline">

@@ -64,10 +64,6 @@
   letter-spacing: -0.052em;
 }
 
-:global(html[data-site-palette="graphite"]) .heroSignature {
-  display: block;
-}
-
 @media (max-width: 22.5rem) {
   :global(html[data-site-palette="graphite"]) .heroIntro .heroCopy h1 {
     font-size: clamp(2rem, 10vw, 2.25rem);
@@ -1130,10 +1126,6 @@
       text-wrap: balance;
     }
 
-    & .heroSignature {
-      display: inline;
-    }
-
     & .heroIntro .heroCopy > p {
       max-width: 60ch;
       margin: 1.125rem auto 0;
@@ -1424,10 +1416,6 @@
       max-width: 24ch;
       margin: 0.75rem 0 0;
       font-size: clamp(2rem, 3.8vw, 3.25rem);
-    }
-
-    & .heroSignature {
-      display: inline;
     }
 
     & .heroCopy p {

@@ -118,9 +118,16 @@ describe.each(["en", "fr"] as const)(
       render(<UiPage />);
       const copy = copyFor(locale);
       const hero = within(
-        screen.getByRole("heading", { level: 1 }).closest("section")!,
+        screen
+          .getByRole("heading", {
+            level: 1,
+            name: copy("Build your React interface"),
+          })
+          .closest("section")!,
       );
-      const install = hero.getByRole("link", { name: copy("Installation") });
+      const install = hero.getByRole("link", {
+        name: copy("Install PyColors UI"),
+      });
       expect(install).toHaveAttribute(
         "href",
         localizedHref("/docs/ui/installation", locale),

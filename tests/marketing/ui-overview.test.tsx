@@ -61,9 +61,12 @@ describe("UI overview", () => {
     expect(
       within(
         screen
-          .getByRole("heading", { name: "PyColors UI", level: 1 })
+          .getByRole("heading", {
+            name: "Build your React interface",
+            level: 1,
+          })
           .closest("section")!,
-      ).getByRole("link", { name: "Installation" }),
+      ).getByRole("link", { name: "Install PyColors UI" }),
     ).toHaveAttribute("href", "/docs/ui/installation");
     expect(screen.getByRole("link", { name: "Live demo" })).toHaveAttribute(
       "href",

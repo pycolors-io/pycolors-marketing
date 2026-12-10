@@ -19,9 +19,9 @@ import {
 
 import { DocsHeader } from "@/components/docs-header";
 import {
+  PRODUCT_MENU_DEMO,
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_QUICK_LINKS,
-  PRODUCT_MENU_SECONDARY_ITEMS,
   PYCOLORS_NAV_ITEMS,
   RESOURCE_MENU_ITEMS,
 } from "@/lib/layout.shared";
@@ -234,14 +234,22 @@ describe("Shared navigation in documentation", () => {
       products.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toEqual([
       ...PRODUCT_MENU_GROUPS.flatMap((group) =>
-        group.items.flatMap((item) => [
-          item.href,
-          ...(item.links ?? []).map((link) => link.href),
-        ]),
+        group.items.map((item) => item.href),
       ),
-      ...PRODUCT_MENU_SECONDARY_ITEMS.map((item) => item.href),
       ...PRODUCT_MENU_QUICK_LINKS.map((item) => item.href),
+      PRODUCT_MENU_DEMO.href,
     ]);
+    expect(
+      within(
+        products.getByRole("list", { name: "Build your interface" }),
+      ).getByRole("link", { name: /^Component catalog\b/ }),
+    ).toHaveAttribute("href", "/ui/components");
+    expect(
+      within(products.getByRole("list", { name: "Quick links" })).getByRole(
+        "link",
+        { name: "Theme Builder" },
+      ),
+    ).toHaveAttribute("href", "/tools/theme-builder");
     expect(
       products.queryByRole("link", { name: "Button article" }),
     ).not.toBeInTheDocument();
@@ -314,7 +322,7 @@ describe("Shared navigation in documentation", () => {
     expect(appearance.setTheme).toHaveBeenLastCalledWith("light");
     fireEvent.keyDown(light, { key: "Escape" });
     const products = openDesktop();
-    const link = products.getByRole("link", { name: /React primitives/ });
+    const link = products.getByRole("link", { name: /^PyColors UI\b/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
     fireEvent.click(link);
@@ -401,7 +409,7 @@ describe("Shared navigation in documentation", () => {
 
   it("uses the same desktop breakpoint and restores focus when layouts change", async () => {
     render(<Fixture />);
-    const link = openDesktop().getByRole("link", { name: /React primitives/ });
+    const link = openDesktop().getByRole("link", { name: /^PyColors UI\b/ });
     act(() => link.focus());
     resize(1023);
     expect(panel()).not.toBeVisible();

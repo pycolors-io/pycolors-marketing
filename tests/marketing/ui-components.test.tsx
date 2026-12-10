@@ -16,15 +16,19 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-it("describes the live gallery and links its install shortcut to the package command", async () => {
+it("leads with the live catalog and keeps the package installation shortcut", async () => {
   render(await UiComponentsPage());
-  const total = within(screen.getByRole("region", { name: "UI Components" }))
+  const catalog = screen.getByRole("region", { name: "UI Components" });
+  const nav = within(screen.getByRole("navigation", { name: "On this page" }));
+  const firstAction = nav.getAllByRole("link")[0];
+  expect(firstAction).toHaveAccessibleName("Browse components");
+  expect(firstAction).toHaveAttribute("href", `#${catalog.id}`);
+  const total = within(catalog)
     .getAllByRole("link")
     .filter((link) => link.closest("h3")).length;
   expect(
     screen.getByText(
-      `Search ${total} public React components across ${uiComponentGroups.length} categories`,
-      { exact: false },
+      `Search ${total} public React components across ${uiComponentGroups.length} categories, try live previews, and find code examples in the documentation.`,
     ),
   ).toBeVisible();
   const facts = screen.getByText("Preview environment").closest("dl")!;
@@ -64,7 +68,7 @@ it("describes the live gallery and links its install shortcut to the package com
 it("links each public component to its guide and renders its specimen", async () => {
   render(await UiComponentsPage());
   expect(
-    screen.getByRole("heading", { name: "UI Components", level: 1 }),
+    screen.getByRole("heading", { name: "React component catalog", level: 1 }),
   ).toBeVisible();
   const expected = uiComponentGroups.flatMap((group) =>
     group.components.map(([, slug]) => `/docs/ui/${slug}`),
@@ -93,9 +97,11 @@ it("links the three licensed workspace components to their demos outside the pub
   render(await UiComponentsPage());
   const section = screen.getByRole("region", { name: "Projects components" });
   const nav = within(screen.getByRole("navigation", { name: "On this page" }));
+  expect(nav.queryByRole("link", { name: "Projects components" })).toBeNull();
+  const catalog = screen.getByRole("region", { name: "UI Components" });
   expect(
-    nav.getByRole("link", { name: "Projects components" }),
-  ).toHaveAttribute("href", `#${section.id}`);
+    catalog.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "nonexistent" },
   });

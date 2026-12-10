@@ -25,9 +25,9 @@ import frame from "@/components/marketing/framed-page.module.css";
 import framed from "../ui-framed.module.css";
 import styles from "./components.module.css";
 
-const title = "UI Components";
+const title = "React component catalog";
 const description =
-  "Explore public React components, copy code examples and try licensed workspace components from the PyColors UI Pro Projects pack.";
+  "Search and preview public React components, then find code examples and usage guides in the documentation.";
 
 // Date of the last editorial change to this catalog, independent of deployments.
 const catalogUpdatedOn = "2026-12-01";
@@ -99,9 +99,9 @@ export function NoResults() {
               variant="compact"
               className={framed.pageHero}
               title={title}
-              titleAccent={t("Components")}
+              titleAccent="React"
               description={t(
-                "Search {count} public React components across {groups} categories, or explore workspace components from the Projects pack.",
+                "Search {count} public React components across {groups} categories, try live previews, and find code examples in the documentation.",
                 {
                   count: uiComponentCount,
                   groups: uiComponentGroups.length,
@@ -112,14 +112,12 @@ export function NoResults() {
               className={cn(styles.links, framed.heroLinks)}
               aria-label={t("On this page")}
             >
-              <SiteButton asChild variant="outline" size="sm">
-                <a href="#installation">
-                  <Terminal aria-hidden="true" />
-                  {t("Install @pycolors/ui")}
-                </a>
+              <SiteButton asChild size="sm">
+                <a href="#component-catalog">{t("Browse components")}</a>
               </SiteButton>
-              <a href="#projects-components" className={styles.textLink}>
-                {t("Projects components")}
+              <a href="#installation" className={styles.textLink}>
+                <Terminal aria-hidden="true" />
+                {t("Install @pycolors/ui")}
               </a>
               <a href="#component-guide" className={styles.textLink}>
                 {t("Selection guide")}

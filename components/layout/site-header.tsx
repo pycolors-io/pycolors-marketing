@@ -2,7 +2,6 @@
 
 import { useCopy } from "@/lib/i18n/use-copy";
 import * as React from "react";
-import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu } from "lucide-react";
@@ -20,10 +19,9 @@ import { SiteButton as Button } from "@/components/site-button";
 import {
   MOBILE_BROWSE_NAV_ITEMS,
   PRIMARY_NAV_ITEMS,
-  PRODUCT_MENU_FEATURE,
+  PRODUCT_MENU_DEMO,
   PRODUCT_MENU_GROUPS,
   PRODUCT_MENU_QUICK_LINKS,
-  PRODUCT_MENU_SECONDARY_ITEMS,
   PYCOLORS_NAV_ITEMS,
   RESOURCE_MENU_GROUPS,
   RESOURCE_MENU_ITEMS,
@@ -48,13 +46,8 @@ type SiteHeaderProps = Readonly<{
 
 // Keep this media query aligned with the header's lg responsive utilities.
 const DESKTOP_NAV_QUERY = "(min-width: 64rem)";
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-// Panels opened within this delay after another one closed morph from it.
-const MORPH_WINDOW_MS = 300;
-const PANEL_VIEWPORT_MARGIN = 16;
 const [starterLink, ...menuNavItems] = PRIMARY_NAV_ITEMS;
-// Vercel-style desktop bar: four entries. Starters, components, blocks and
-// templates stay one click away in the Products menu and the mobile sheet.
+// Keep global destinations in the bar and catalogue links in the menus.
 const desktopOrder = ["products", "/docs", "resources", "/pricing"];
 const desktopNavItems = [...menuNavItems].sort(
   (a, b) =>
@@ -62,11 +55,9 @@ const desktopNavItems = [...menuNavItems].sort(
     desktopOrder.indexOf("href" in b ? b.href : b.menu),
 );
 const productHrefs = [
-  ...PRODUCT_MENU_GROUPS.flatMap((group) =>
-    group.items.flatMap((item) => [item, ...(item.links ?? [])]),
-  ),
-  ...PRODUCT_MENU_SECONDARY_ITEMS,
+  ...PRODUCT_MENU_GROUPS.flatMap((group) => group.items),
   ...PRODUCT_MENU_QUICK_LINKS,
+  PRODUCT_MENU_DEMO,
 ].map((item) => item.href);
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -207,27 +198,6 @@ function ProductGroups({
               onNavigate={onNavigate}
               compact={compact}
             />
-            {item.links ? (
-              <ul
-                aria-label={tSite(item.label)}
-                className={styles.menuSubLinks}
-              >
-                {item.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={onNavigate}
-                      aria-current={
-                        activeHref === link.href ? "page" : undefined
-                      }
-                      className={cn(styles.menuSubLink, focusRing)}
-                    >
-                      {tSite(link.label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </li>
         ))}
       </ul>
@@ -235,61 +205,21 @@ function ProductGroups({
   ));
 }
 
-function ProductFeature({ activeHref, onNavigate }: NavigationContentProps) {
-  const tSite = useCopy();
-  const { image } = PRODUCT_MENU_FEATURE;
-  const imageProps = {
-    alt: "",
-    width: image.width,
-    height: image.height,
-    sizes: "13rem",
-  } as const;
-
-  return (
-    <aside className={styles.feature}>
-      <div className={styles.featureMedia}>
-        <Image
-          {...imageProps}
-          src={image.light}
-          className={styles.featureLight}
-        />
-        <Image
-          {...imageProps}
-          src={image.dark}
-          className={styles.featureDark}
-        />
-      </div>
-      <p className={styles.featureTitle}>{tSite(PRODUCT_MENU_FEATURE.title)}</p>
-      <p className={styles.featureDescription}>
-        {tSite(PRODUCT_MENU_FEATURE.description)}
-      </p>
-      {PRODUCT_MENU_SECONDARY_ITEMS.map((link) => (
-        <Link
-          key={link.href}
-          href={link.href}
-          onClick={onNavigate}
-          aria-current={activeHref === link.href ? "page" : undefined}
-          className={cn(styles.featureLink, focusRing)}
-        >
-          {tSite(link.label)}
-          <ArrowRight aria-hidden="true" strokeWidth={1.5} />
-        </Link>
-      ))}
-    </aside>
-  );
-}
-
 function NavigationLinks({
   items,
   activeHref,
   onNavigate,
   className,
+  label,
 }: NavigationContentProps &
-  Readonly<{ items: PrimaryNavItem[]; className?: string }>) {
+  Readonly<{ items: PrimaryNavItem[]; className?: string; label?: string }>) {
   const tSite = useCopy();
 
   return (
-    <ul className={cn(styles.secondaryLinks, className)}>
+    <ul
+      aria-label={tSite(label)}
+      className={cn(styles.secondaryLinks, className)}
+    >
       {items.map((item) => (
         <li key={item.href}>
           <Link
@@ -385,33 +315,33 @@ function ResourceLinks({ activeHref, onNavigate }: NavigationContentProps) {
   const tSite = useCopy();
 
   return (
-    <div className={styles.resourceMenu}>
-      <div className={styles.resourceGroups}>
-        {RESOURCE_MENU_GROUPS.map((group) => (
-          <div key={group.title} className={styles.menuGroup}>
-            <p className={styles.menuGroupTitle}>{tSite(group.title)}</p>
-            <ul aria-label={tSite(group.title)} className={styles.menuList}>
-              {group.items.map((item) => (
-                <li key={item.href} className="min-w-0">
-                  <MenuLink
-                    item={item}
-                    activeHref={activeHref}
-                    onNavigate={onNavigate}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <aside className={styles.menuFooter}>
+    <div className={styles.panelColumns}>
+      {RESOURCE_MENU_GROUPS.map((group) => (
+        <div key={group.title} className={styles.menuGroup}>
+          <p className={styles.menuGroupTitle}>{tSite(group.title)}</p>
+          <ul aria-label={tSite(group.title)} className={styles.menuList}>
+            {group.items.map((item) => (
+              <li key={item.href} className="min-w-0">
+                <MenuLink
+                  item={item}
+                  activeHref={activeHref}
+                  onNavigate={onNavigate}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div className={styles.menuGroup}>
         <p className={styles.menuGroupTitle}>{tSite("Company")}</p>
         <NavigationLinks
           items={PYCOLORS_NAV_ITEMS}
           activeHref={activeHref}
           onNavigate={onNavigate}
+          label="Company"
+          className={styles.companyLinks}
         />
-      </aside>
+      </div>
     </div>
   );
 }
@@ -469,10 +399,6 @@ export function SiteHeader({
   const productsButtonRef = React.useRef<HTMLButtonElement>(null);
   const resourcesButtonRef = React.useRef<HTMLButtonElement>(null);
   const mobileButtonRef = React.useRef<HTMLButtonElement>(null);
-  const lastPanelRef = React.useRef<{
-    rect: DOMRect;
-    closedAt: number | null;
-  } | null>(null);
   const mobileExcluded = new Set([
     starterLink.href,
     "/demo",
@@ -529,97 +455,6 @@ export function SiteHeader({
     media.addEventListener("change", onResize);
     return () => media.removeEventListener("change", onResize);
   }, []);
-
-  // Floating panels sit centred under their trigger, inside the viewport.
-  // Switching menus morphs the card from the previous panel's geometry.
-  React.useLayoutEffect(() => {
-    const trigger =
-      openMenu === "products"
-        ? productsButtonRef.current
-        : openMenu === "resources"
-          ? resourcesButtonRef.current
-          : null;
-    const panel = openMenu
-      ? desktopNavRef.current?.querySelector<HTMLElement>(
-          `[data-menu-panel="${openMenu}"]`,
-        )
-      : null;
-    if (!trigger || !panel) {
-      if (lastPanelRef.current && lastPanelRef.current.closedAt === null)
-        lastPanelRef.current.closedAt = performance.now();
-      return;
-    }
-    const surface = panel.firstElementChild as HTMLElement | null;
-    const place = () => {
-      const triggerRect = trigger.getBoundingClientRect();
-      const viewport = document.documentElement.clientWidth;
-      const width = panel.offsetWidth;
-      // The wide Products card centres on the page; narrower cards follow
-      // their trigger.
-      const centred =
-        openMenu === "products"
-          ? (viewport - width) / 2
-          : triggerRect.left + triggerRect.width / 2 - width / 2;
-      const left = Math.max(
-        PANEL_VIEWPORT_MARGIN,
-        Math.min(centred, viewport - PANEL_VIEWPORT_MARGIN - width),
-      );
-      panel.style.left = `${Math.round(left)}px`;
-    };
-    place();
-    const previous = lastPanelRef.current;
-    const next = surface?.getBoundingClientRect();
-    if (
-      surface &&
-      next &&
-      previous &&
-      (previous.closedAt === null ||
-        performance.now() - previous.closedAt < MORPH_WINDOW_MS) &&
-      previous.rect.width > 0 &&
-      typeof surface.animate === "function" &&
-      !window.matchMedia(REDUCED_MOTION_QUERY).matches
-    ) {
-      panel.dataset.morph = "true";
-      surface.animate(
-        [
-          {
-            transform: `translateX(${previous.rect.left - next.left}px)`,
-            width: `${previous.rect.width}px`,
-            height: `${previous.rect.height}px`,
-          },
-          {
-            transform: "translateX(0)",
-            width: `${next.width}px`,
-            height: `${next.height}px`,
-          },
-        ],
-        { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-      ).onfinish = () => delete panel.dataset.morph;
-    }
-    if (next) lastPanelRef.current = { rect: next, closedAt: null };
-    const remember = () => {
-      if (surface)
-        lastPanelRef.current = {
-          rect: surface.getBoundingClientRect(),
-          closedAt: null,
-        };
-    };
-    const onResize = () => {
-      place();
-      remember();
-    };
-    window.addEventListener("resize", onResize);
-    const observer =
-      typeof ResizeObserver === "undefined" || !surface
-        ? null
-        : new ResizeObserver(onResize);
-    if (surface) observer?.observe(surface);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      observer?.disconnect();
-      delete panel.dataset.morph;
-    };
-  }, [openMenu]);
 
   function onNavigate(event: React.MouseEvent<HTMLAnchorElement>) {
     if (isSameTabNavigation(event)) {
@@ -705,31 +540,38 @@ export function SiteHeader({
                       }
                     >
                       {item.menu === "products" ? (
-                        <div className={styles.productMenu}>
-                          <ProductGroups
-                            activeHref={activeProductHref}
-                            onNavigate={onNavigate}
-                          />
-                          <ProductFeature
-                            activeHref={activeProductHref}
-                            onNavigate={onNavigate}
-                          />
-                          <aside
+                        <>
+                          <div
                             className={cn(
-                              styles.menuFooter,
-                              styles.productFooter,
+                              styles.panelColumns,
+                              styles.productColumns,
                             )}
                           >
-                            <p className={styles.menuGroupTitle}>
-                              {tSite("Quick links")}
-                            </p>
+                            <ProductGroups
+                              activeHref={activeProductHref}
+                              onNavigate={onNavigate}
+                            />
+                          </div>
+                          <div className={styles.panelFooter}>
                             <NavigationLinks
                               items={PRODUCT_MENU_QUICK_LINKS}
                               activeHref={activeProductHref}
                               onNavigate={onNavigate}
+                              label="Quick links"
                             />
-                          </aside>
-                        </div>
+                            <Link
+                              href={PRODUCT_MENU_DEMO.href}
+                              onClick={onNavigate}
+                              className={cn(styles.panelAction, focusRing)}
+                            >
+                              {tSite(PRODUCT_MENU_DEMO.label)}
+                              <ArrowRight
+                                aria-hidden="true"
+                                strokeWidth={1.5}
+                              />
+                            </Link>
+                          </div>
+                        </>
                       ) : (
                         <ResourceLinks
                           activeHref={activeResourceHref}
