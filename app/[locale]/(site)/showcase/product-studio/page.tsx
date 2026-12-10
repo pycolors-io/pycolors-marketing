@@ -16,6 +16,7 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { ProductStudioCapture } from "@/components/marketing/product-studio-capture";
+import { ProductStudioProjectsTour } from "@/components/marketing/product-studio-projects-tour";
 import { ProDemoLink } from "@/components/marketing/pro-demo-link";
 import { SiteButton } from "@/components/site-button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -182,6 +183,7 @@ export default function ProductStudioPage() {
             </figcaption>
           </figure>
         </MarketingSectionShell>
+        <ProductStudioProjectsTour />
         <MarketingSectionShell
           width="full"
           aria-labelledby="studio-foundation-heading"

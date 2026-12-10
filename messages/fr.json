@@ -9015,6 +9015,17 @@
     "mdb0faa90": "Découvrir les rôles dans Starter Pro Web",
     "mdc81f612": "Voyez comment la démo Web isolée gère les invitations et les changements de rôle.",
     "m3ad3ff8d": "Ouvrir le guide Stripe de Starter Pro Web",
-    "ma884dc89": "Ce bloc utilise des factures fictives. Suivez le guide pour tester la facturation dans un environnement Stripe de test séparé."
+    "ma884dc89": "Ce bloc utilise des factures fictives. Suivez le guide pour tester la facturation dans un environnement Stripe de test séparé.",
+    "m582be7b5": "Dans le pilote Web, créez Launch checklist dans Product studio. Les notes de livraison et le nom du projet sont fictifs.",
+    "m37930646": "Déplacez le projet de Prévu à Terminé sur le tableau Web. Rechargez la page et retrouvez-le dans Terminé.",
+    "mf09958d2": "Un membre tente d’enregistrer une modification après la révocation de son accès à l’espace. Le serveur refuse la modification et l’espace disparaît.",
+    "m5a7ab724": "Connectez-vous avec le même compte propriétaire dans l’application native Expo. L’API partagée renvoie Launch checklist avec le statut Terminé. La fiche du projet et ses tâches sont en lecture seule dans Expo.",
+    "m11e3c29": "Le même projet sur Web et Expo",
+    "m72d19043": "Une séquence de 72 secondes de captures de test locales avec des données fictives, du déplacement sur le Kanban Web à la consultation du même projet dans le simulateur iOS.",
+    "mf57ae44a": "Parcours d’un projet sur le Web et dans l’application native Expo",
+    "ma6b8e734": "Starter Pro Web 1.5.1 et Starter Pro Mobile 0.0.0 avec Expo SDK 58. Le parcours local utilise une base PostgreSQL isolée et des comptes fictifs.",
+    "m5ee77a3d": "Transcription du parcours",
+    "meaccef1f": "Le tableau est un prototype interne d’intégration de Projects à Starter Pro Web. L’adaptateur est absent des archives acheteur. Le pack Projects ne contient aucun composant natif. Son intégration à Starter Pro Web ou Fullstack exige les deux licences.",
+    "m81b741d3": "Avec les droits requis, créez un autre projet dans Expo et choisissez son statut initial. Utilisez le tableau Web pour changer le statut d’un projet existant."
   }
 }

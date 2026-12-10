@@ -65,6 +65,39 @@ describe("PyColors-owned product reference", () => {
     ).toHaveAttribute("href", "/starters/pro#purchase");
   });
 
+  it("offers an opt-in walkthrough with bilingual captions and a visible transcript", () => {
+    render(<ProductStudioPage />);
+    const section = screen.getByRole("region", {
+      name: "The same project on Web and Expo",
+    });
+    const video = within(section).getByLabelText(
+      "Web and native Expo project walkthrough",
+    );
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).not.toHaveAttribute("autoplay");
+    const tracks = [...video.querySelectorAll("track")];
+    expect(tracks.map((track) => track.srclang)).toEqual(["en", "fr"]);
+    for (const track of tracks) {
+      expect(track.kind).toBe("captions");
+      expect(
+        readFileSync(
+          resolve("public", new URL(track.src).pathname.slice(1)),
+          "utf8",
+        ),
+      ).toMatch(/^WEBVTT/);
+    }
+    expect(
+      within(section).getByRole("heading", {
+        name: "Walkthrough transcript",
+      }),
+    ).toBeVisible();
+    expect(within(section).getByText(/access is revoked/)).toBeVisible();
+    expect(
+      within(section).getByText(/adapter is unavailable in buyer archives/),
+    ).toBeVisible();
+  });
+
   it("uses the safe demo-link configuration and retains the recipe when a live target is invalid", () => {
     vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", "javascript:alert(1)");
     render(<ProductStudioPage />);
