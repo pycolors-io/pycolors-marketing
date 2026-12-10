@@ -109,6 +109,13 @@ export const BLOCKS_CATALOG = [
     description:
       "Search by name, filter by status and sort a column. Change the number of rows per page to try pagination.",
     href: "/docs/blocks/data/data-table",
+    nextStep: {
+      product: "projects",
+      href: "/docs/guides/projects#saved-views-and-kanban",
+      label: "Try saved views and Kanban in Projects",
+      description:
+        "Save a view in the Projects demo, then open the Kanban board. Your Block filters stay in the Block.",
+    },
   },
   {
     id: "account/onboarding-checklist",
@@ -141,6 +148,13 @@ export const BLOCKS_CATALOG = [
     description:
       "See the current plan, renewal date and payment details in one panel.",
     href: "/docs/blocks/commerce/billing-overview",
+    nextStep: {
+      product: "starter-pro",
+      href: "/docs/starter-pro/billing-testing",
+      label: "Open the Starter Pro Web Stripe guide",
+      description:
+        "This Block uses sample invoices. Follow the guide to test billing in a separate Stripe test environment.",
+    },
   },
   {
     id: "commerce/payment-method",
@@ -173,6 +187,13 @@ export const BLOCKS_CATALOG = [
     description:
       "List workspace members with their role, status and available actions.",
     href: "/docs/blocks/account/workspace-members",
+    nextStep: {
+      product: "starter-pro",
+      href: "/docs/starter-pro/local-development#explore-the-isolated-demo",
+      label: "Explore member roles in Starter Pro Web",
+      description:
+        "See how the isolated Web demo handles invitations and role changes.",
+    },
   },
   {
     id: "account/workspace-invitations",

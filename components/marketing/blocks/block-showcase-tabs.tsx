@@ -113,6 +113,7 @@ type ShowcaseProps = Readonly<{
   previewHref: string;
   sourceHref: string;
   source: BlockSource;
+  sourceFooter?: ReactNode;
 }>;
 
 /** Each showcase owns its palette: choosing one never restyles the site. */
@@ -129,6 +130,7 @@ function BlockShowcaseContent({
   previewHref,
   sourceHref,
   source,
+  sourceFooter,
   "data-graphite-panel": graphitePanel,
 }: ShowcaseProps) {
   const tSite = useCopy();
@@ -449,6 +451,7 @@ function BlockShowcaseContent({
           source={source}
           active={view === "source"}
         />
+        {sourceFooter}
       </div>
     </div>
   );

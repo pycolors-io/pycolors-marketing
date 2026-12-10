@@ -9,6 +9,7 @@ import { Badge } from "@pycolors/ui";
 import { Callout } from "fumadocs-ui/components/callout";
 import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { Preview } from "@/components/docs/preview";
 import {
   DataTableEmptyExample,
@@ -134,6 +135,8 @@ The separate controls keep customization local; data operations remain yours.
     </Tabs>
   </Tab>
 </Tabs>
+
+<BlockNextStep blockId="data/data-table" inDocs />
 
 The Preview tab renders the real canonical `DataTable` through its deterministic
 local fixture. It performs no data fetch or network request. The Source tab

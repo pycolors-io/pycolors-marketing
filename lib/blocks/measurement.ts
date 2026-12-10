@@ -8,6 +8,7 @@ export interface CatalogIdentity {
 
 export function catalogSurface(pathname: string) {
   const path = pathname.replace(/^\/(?:fr|en)(?=\/|$)/, "").replace(/\/$/, "");
+  if (path.startsWith("/docs/blocks/")) return "block-docs";
   if (path === "/blocks") return "blocks";
   if (path.startsWith("/blocks/")) return "block-detail";
   if (path === "/ui-pro") return "ui-pro";

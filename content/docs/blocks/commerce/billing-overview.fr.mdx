@@ -9,6 +9,7 @@ appliesTo: Blocks
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { Preview } from "@/components/docs/preview";
 import { BillingOverviewExample } from "@/components/docs/blocks/canonical-examples";
 
@@ -54,6 +55,8 @@ Configurez le [paquetage public de l'interface utilisateur et tokens](/docs/ui/i
 </Tab>
 
 </Tabs>
+
+<BlockNextStep blockId="commerce/billing-overview" inDocs />
 
 L'onglet Aperçu rend le canonique réel `BillingOverviewPanel` des valeurs déterministes fictives et des contrôles locaux inertes. Il n'effectue aucune facturation ou opération de réseau. L'onglet Source inclut le fichier canonique complet au moment de la construction, pas une implémentation dupliquée.
 

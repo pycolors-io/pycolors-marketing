@@ -186,7 +186,7 @@ export function BlockSourceExplorer({
           size="sm"
           className={styles.download}
           onClick={downloadBlock}
-          disabled={isDownloading}
+          aria-disabled={isDownloading}
           aria-busy={isDownloading}
           aria-label={tSite("Download complete block as ZIP")}
           title={tSite("Download all {value0} {value1}", {

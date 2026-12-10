@@ -2,6 +2,7 @@ import { Badge } from "@pycolors/ui";
 import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { BlockCatalogExample } from "@/components/marketing/blocks/block-catalog-example";
 import { BlockCatalogPreview } from "@/components/marketing/blocks/block-catalog-preview";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { BlockShowcaseTabs } from "@/components/marketing/blocks/block-showcase-tabs";
 import styles from "@/components/marketing/catalogue-hub.module.css";
 import presentation from "@/components/marketing/presentation.module.css";
@@ -99,6 +100,7 @@ export function BlockCatalogCard({
           previewHref={tSite.href(entry.demoHref)}
           sourceHref={tSite.href(`${entry.guideHref}#copy-source`)}
           source={source}
+          sourceFooter={<BlockNextStep blockId={block.id} />}
         />
       </BlockCatalogExample>
     </article>

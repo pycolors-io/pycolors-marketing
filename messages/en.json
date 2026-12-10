@@ -9002,6 +9002,12 @@
     "m354d32a0": "AI conversation section, live charts and an aurora hero",
     "m480ffa55": "Working contact form with webhook or Resend delivery",
     "m16b8345e": "Share images, JSON-LD, sitemap and unit tests",
-    "m38939c2b": "Add a webhook or Resend key so the contact form delivers enquiries, review metadata and links, then deploy with your preferred hosting provider."
+    "m38939c2b": "Add a webhook or Resend key so the contact form delivers enquiries, review metadata and links, then deploy with your preferred hosting provider.",
+    "mc15bc782": "Try saved views and Kanban in Projects",
+    "m53869b89": "Save a view in the Projects demo, then open the Kanban board. Your Block filters stay in the Block.",
+    "mdb0faa90": "Explore member roles in Starter Pro Web",
+    "mdc81f612": "See how the isolated Web demo handles invitations and role changes.",
+    "m3ad3ff8d": "Open the Starter Pro Web Stripe guide",
+    "ma884dc89": "This Block uses sample invoices. Follow the guide to test billing in a separate Stripe test environment."
   }
 }

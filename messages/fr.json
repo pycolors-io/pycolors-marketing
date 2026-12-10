@@ -9002,6 +9002,12 @@
     "m354d32a0": "Section de conversation IA, graphiques animés et hero aurora",
     "m480ffa55": "Formulaire de contact fonctionnel, envoyé par webhook ou Resend",
     "m16b8345e": "Images de partage, JSON-LD, sitemap et tests unitaires",
-    "m38939c2b": "Ajoutez un webhook ou une clé Resend pour que le formulaire de contact transmette les demandes, vérifiez les métadonnées et les liens, puis déployez chez l'hébergeur de votre choix."
+    "m38939c2b": "Ajoutez un webhook ou une clé Resend pour que le formulaire de contact transmette les demandes, vérifiez les métadonnées et les liens, puis déployez chez l'hébergeur de votre choix.",
+    "mc15bc782": "Essayer les vues enregistrées et le Kanban dans Projects",
+    "m53869b89": "Enregistrez une vue dans la démo Projects, puis ouvrez le tableau Kanban. Les filtres appliqués dans ce bloc y restent.",
+    "mdb0faa90": "Découvrir les rôles dans Starter Pro Web",
+    "mdc81f612": "Voyez comment la démo Web isolée gère les invitations et les changements de rôle.",
+    "m3ad3ff8d": "Ouvrir le guide Stripe de Starter Pro Web",
+    "ma884dc89": "Ce bloc utilise des factures fictives. Suivez le guide pour tester la facturation dans un environnement Stripe de test séparé."
   }
 }
