@@ -124,6 +124,47 @@ describe("Theme Builder files", () => {
     );
   });
 
+  it("exports the last valid theme as a fixed-name Markdown guide without the theme name", () => {
+    render(<ThemeBuilder />);
+    chooseFormat("DESIGN.md");
+    const download = () => {
+      fireEvent.click(
+        screen.getByRole("button", { name: "Download DESIGN.md" }),
+      );
+      return vi.mocked(downloadThemeFile).mock.lastCall?.[0];
+    };
+    const preset = download();
+    expect(preset).toMatchObject({
+      fileName: "DESIGN.md",
+      mediaType: "text/markdown",
+      content: expect.stringContaining("# DESIGN.md"),
+    });
+    const name = screen.getByRole("textbox", { name: "Theme name" });
+    fireEvent.change(name, { target: { value: "Équipe privée - lancement" } });
+    expect(download()).toEqual(preset);
+    const brand = screen.getByRole("textbox", { name: /^Brand color/ });
+    fireEvent.change(brand, { target: { value: "#0ea5e9" } });
+    const custom = download();
+    expect(custom?.content).not.toEqual(preset?.content);
+    expect(custom?.content).not.toContain("Équipe privée");
+    fireEvent.change(brand, { target: { value: "#0e" } });
+    expect(download()).toEqual(custom);
+    fireEvent.change(brand, { target: { value: "#0ea5e9" } });
+    fireEvent.change(name, {
+      target: { value: "Équipe privée | [Notes] <client>" },
+    });
+    expect(download()).toEqual(custom);
+    fireEvent.click(
+      screen.getByRole("button", { name: "View generated code" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Copy DESIGN.md" }),
+    ).toBeVisible();
+    expect(
+      screen.getByLabelText("DESIGN.md output. Selectable text.").textContent,
+    ).toBe(custom?.content);
+  });
+
   it("saves and reopens a theme after a fresh editor mount", async () => {
     const first = render(<ThemeBuilder />);
     fireEvent.click(screen.getByRole("button", { name: "Indigo Ledger" }));

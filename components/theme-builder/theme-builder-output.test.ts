@@ -4,6 +4,8 @@ import test from "node:test";
 
 import { SEMANTIC_ROLES, serializeTheme } from "@pycolors/color-engine";
 
+import { createThemeDesignFile } from "./theme-design-file";
+import { DEFAULT_THEME_FONT } from "./theme-typography";
 import { createThemePreviewVariables } from "./theme-preview-variables";
 import {
   createThemeBuilderState,
@@ -209,4 +211,40 @@ test("keeps customization inline and exports reachable outside the preview", () 
   assert.doesNotMatch(previewSource, /ThemeModeControl|settingsControl/u);
   assert.match(outputSource, /Integration checklist/u);
   assert.match(outputSource, /INTEGRATION_STEPS/u);
+});
+
+test("documents the exact semantic colors and measured ratios in both modes", () => {
+  const state = updateThemeBuilderField(
+    createThemeBuilderState(),
+    "brandColor",
+    "#0ea5e9",
+  );
+  const theme = state.generatedTheme;
+  const design = () =>
+    createThemeDesignFile(
+      theme,
+      DEFAULT_THEME_FONT.id,
+      "subtle",
+      (text) => text,
+    );
+  const { content } = design();
+  for (const role of SEMANTIC_ROLES) {
+    const light = theme.modes.light.semantic[role];
+    const dark = theme.modes.dark.semantic[role];
+    assert.ok(
+      content.includes(
+        `| \`--${role}\` | \`${light.srgbHex}\` / \`${light.oklch}\` | \`${dark.srgbHex}\` / \`${dark.oklch}\` |`,
+      ),
+    );
+  }
+  for (const check of theme.contrasts) {
+    assert.ok(
+      content.includes(
+        `| ${check.ratio.toFixed(2)}:1 | ${check.target.minimumRatio}:1 |`,
+      ),
+    );
+  }
+  assert.ok(content.includes(DEFAULT_THEME_FONT.family));
+  assert.ok(content.includes("Verify accessibility in the finished interface"));
+  assert.deepEqual(design(), design());
 });

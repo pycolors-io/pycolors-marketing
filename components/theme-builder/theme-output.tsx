@@ -31,6 +31,7 @@ import { SiteButton as Button } from "@/components/site-button";
 
 import { CopyButton } from "./copy-button";
 import { DownloadButton } from "./download-button";
+import { createThemeDesignFile } from "./theme-design-file";
 import { HighlightedThemeCode } from "./theme-code-highlighter";
 import type {
   ThemeCodeColorScheme,
@@ -81,7 +82,7 @@ function outputArtifact(
 type CodePanelProps = Readonly<{
   title: string;
   content: string;
-  language: ThemeCodeLanguage;
+  language?: ThemeCodeLanguage;
   active: boolean;
   colorScheme: ThemeCodeColorScheme;
 }>;
@@ -111,27 +112,34 @@ function CodePanel({
       <pre
         data-theme-builder-code
         tabIndex={0}
-        aria-label={`${title} output. Selectable code.`}
+        aria-label={tSite("{value0} output. Selectable text.", {
+          value0: title,
+        })}
         className="max-h-105 max-w-full overflow-auto p-4 font-mono text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        <HighlightedThemeCode
-          content={content}
-          language={language}
-          active={active}
-          colorScheme={colorScheme}
-        />
+        {language ? (
+          <HighlightedThemeCode
+            content={content}
+            language={language}
+            active={active}
+            colorScheme={colorScheme}
+          />
+        ) : (
+          <code>{content}</code>
+        )}
       </pre>
     </div>
   );
 }
 
-const exportTabs = ["css", "tailwind-v4", "json"] as const;
+const exportTabs = ["css", "tailwind-v4", "json", "design-md"] as const;
 type ExportTab = (typeof exportTabs)[number];
 
 const EXPORT_FORMAT_LABELS: Record<ExportTab, string> = {
   css: "CSS",
   "tailwind-v4": "Tailwind v4",
   json: "JSON",
+  "design-md": "DESIGN.md",
 };
 
 const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
@@ -149,6 +157,11 @@ const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
     "Store this evidence alongside your design-token source of truth.",
     "Consume the serialized modes and semantic roles without rebuilding values.",
     "Keep the contrast records available for design review and regression checks.",
+  ],
+  "design-md": [
+    "Keep DESIGN.md beside your theme files.",
+    "Use the semantic colors and typography from the guide.",
+    "Review the focus and contrast checks in your finished interface.",
   ],
 };
 
@@ -172,7 +185,18 @@ export function ThemeOutput({
   const css = outputArtifact(theme, "css");
   const tailwind = outputArtifact(theme, "tailwind-v4");
   const json = outputArtifact(theme, "json");
-  const artifacts = { css, "tailwind-v4": tailwind, json };
+  const design = createThemeDesignFile(
+    theme,
+    font.id,
+    appearance.radius,
+    tSite,
+  );
+  const artifacts = {
+    css,
+    "tailwind-v4": tailwind,
+    json,
+    "design-md": { ...design, extension: ".md", error: undefined },
+  };
   const activeArtifact = artifacts[activeFormat];
   const error = activeArtifact.error;
   const codeColorScheme: ThemeCodeColorScheme =
@@ -227,7 +251,10 @@ export function ThemeOutput({
               file={{
                 content: activeArtifact.content,
                 mediaType: activeArtifact.mediaType,
-                fileName: `${fileBase}${fileSuffix}${activeArtifact.extension}`,
+                fileName:
+                  activeFormat === "design-md"
+                    ? design.fileName
+                    : `${fileBase}${fileSuffix}${activeArtifact.extension}`,
               }}
               label={tSite("Download {value0}", { value0: activeFormatLabel })}
             />
@@ -269,6 +296,9 @@ export function ThemeOutput({
               <TabsTrigger value="json" size="sm">
                 {tSite("JSON")}
               </TabsTrigger>
+              <TabsTrigger value="design-md" size="sm">
+                DESIGN.md
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="css">
               <p className="text-sm leading-6 text-muted-foreground">
@@ -290,6 +320,13 @@ export function ThemeOutput({
               <p className="text-sm leading-6 text-muted-foreground">
                 {tSite(
                   "Both modes, color scales, semantic roles, contrast checks, and generation notes in one file.",
+                )}
+              </p>
+            </TabsContent>
+            <TabsContent value="design-md">
+              <p className="text-sm leading-6 text-muted-foreground">
+                {tSite(
+                  "A Markdown guide to your colors, typography, focus and contrast checks.",
                 )}
               </p>
             </TabsContent>
@@ -342,7 +379,13 @@ export function ThemeOutput({
               <CodePanel
                 title={tSite(activeFormatLabel)}
                 content={activeArtifact.content}
-                language={activeFormat === "json" ? "json" : "css"}
+                language={
+                  activeFormat === "design-md"
+                    ? undefined
+                    : activeFormat === "json"
+                      ? "json"
+                      : "css"
+                }
                 active={codeVisible}
                 colorScheme={codeColorScheme}
               />
