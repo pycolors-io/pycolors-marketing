@@ -1,7 +1,7 @@
 # NA-AI Landing screen captures
 
 All captures are 1440 × 960 Chromium screenshots of the local NA-AI Landing
-application (`apps/na-ai-landing`), taken on 2026-12-09 with each system color
+application, taken on 2026-12-09 with each system color
 scheme and reduced motion. The Next.js development indicator was excluded. The
 template's sample copy, customers and charts are visible in their original
 context.

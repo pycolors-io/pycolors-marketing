@@ -15,8 +15,8 @@ commercial results.
 | `demo-dashboard-indigo-light-2x.png` | Indigo Ledger · light   | Synthetic demo workspace              |
 | `demo-dashboard-indigo-dark-2x.png`  | Indigo Ledger · dark    | Same synthetic demo workspace         |
 
-The WebP dashboard images use the Starter Pro landing page's own captures,
-under `apps/starter-pro/public/images/home/`. The `workspace-desktop-{light,dark}.png`
+The WebP dashboard images use the Starter Pro landing page's own captures.
+The `workspace-desktop-{light,dark}.png`
 sources are 1440 × 1000 and the `workspace-mobile-{light,dark}.png` sources
 are 390 × 844. They show the same Product Studio workspace in the PyColors
 palette. The corresponding `web-dashboard-landscape-*` and

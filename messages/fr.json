@@ -9050,6 +9050,22 @@
     "m6c1d3e60": "Conservez DESIGN.md à côté des fichiers de thème.",
     "m8a1f4ad8": "Utilisez les couleurs sémantiques et la typographie du guide.",
     "m34e86663": "Vérifiez le focus et le contraste dans votre interface finale.",
-    "mc6d89512": "Un guide Markdown pour vos couleurs, votre typographie et les vérifications de focus et de contraste."
+    "mc6d89512": "Un guide Markdown pour vos couleurs, votre typographie et les vérifications de focus et de contraste.",
+    "ma727c014": "Créez un site avec Kitebase et partagez votre thème",
+    "mbe25fa42": "PyColors Marketing v1.36.0 · 11 décembre 2026",
+    "m6c36daa9": "Kitebase est un modèle de site Next.js gratuit sous licence MIT pour les outils de développement et les API. Adaptez les pages d’accueil, de tarifs et de nouveautés, puis exportez vos choix graphiques depuis le Theme Builder au format DESIGN.md.",
+    "mcce3bcd8": "PyColors Marketing v1.36.0",
+    "m34fb1803": "Avec PyColors Marketing v1.36.0, le 11 décembre 2026, découvrez Kitebase, un modèle de site gratuit pour les outils de développement et les API.",
+    "m6553101e": "Accédez aux composants React depuis le menu, copiez les consignes d’intégration de trois blocs, exportez DESIGN.md et regardez la démonstration du prototype Projects sur le Web et dans Expo.",
+    "m59f426b8": "Décembre 2026",
+    "m9db310af": "Déc. 2026",
+    "m3a4e9d86": "Trouver un composant",
+    "m7d8b90ef": "Le menu Produits donne directement accès au catalogue de composants React. La navigation permet aussi de retrouver UI Explorer et le Theme Builder.",
+    "ma64e332e": "Intégrer les blocs à votre application",
+    "m1de8a3d2": "Pour le tableau de données, les invitations et les exemples de factures, copiez une consigne d’intégration ou suivez le lien proposé près du code. Vous pouvez aussi sélectionner la consigne au clavier.",
+    "m178fad20": "Déployer Kitebase",
+    "mfe15dcc9": "Le guide explique comment utiliser votre propre domaine. Les URL canoniques, les cartes de partage, le plan du site et le fichier robots.txt reprennent le domaine configuré.",
+    "m70feb741": "Copiez ou téléchargez DESIGN.md en français ou en anglais pour présenter les couleurs, la typographie, le rayon des angles et les mesures de contraste de votre thème.",
+    "mfcaceb5e": "Suivez le déplacement d’un projet sur un tableau Kanban web, puis retrouvez sa fiche dans Expo sur un simulateur iOS. La démo Projects de 72 secondes est accompagnée d’une transcription. Les téléchargements actuels ne comprennent pas cette intégration expérimentale."
   }
 }

@@ -28,7 +28,7 @@ import {
   projectsPackHref,
 } from "@/lib/products/projects-catalog";
 import { projectsDemoOrigin } from "@/lib/products/projects-preview";
-import { version } from "../../../../../../../packages/ui-pro/delivery/VERSION.json";
+import { PRODUCT_COMPONENT_VERSIONS } from "@/lib/products/public-catalog.generated";
 import { projectsPreviewBadges } from "../projects-preview-badges";
 import styles from "../ui-pro.module.css";
 import framed from "../ui-pro-framed.module.css";
@@ -132,7 +132,9 @@ export default async function ProjectsPackPage() {
                     </MarketingLinkButton>
                   </MarketingActionGroup>
                   <p className={framed.heroMeta}>
-                    {t("Preview version {value0}", { value0: version })}
+                    {t("Preview version {value0}", {
+                      value0: PRODUCT_COMPONENT_VERSIONS.projectsPreview,
+                    })}
                   </p>
                 </div>
               }
@@ -161,7 +163,7 @@ export default async function ProjectsPackPage() {
             <ProjectsExperience
               demoOrigin={demoOrigin}
               view="board"
-              version={version}
+              version={PRODUCT_COMPONENT_VERSIONS.projectsPreview}
             />
           </section>
           <section

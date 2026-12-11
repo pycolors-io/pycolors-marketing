@@ -61,4 +61,5 @@ export const PRODUCT_COMPONENT_VERSIONS = {
   web: "1.5.1",
   mobile: "0.0.0",
   naAi: "1.2.0",
+  projectsPreview: "0.1.0-preview.6",
 } as const;

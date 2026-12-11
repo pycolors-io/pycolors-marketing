@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.36.0
+
+Release notes for 11 December 2026 (2026-12-11).
+
+### Build a launch site with Kitebase and share your theme
+
+Kitebase gives developer tools and APIs a free Next.js site under the MIT licence. Start with the homepage, pricing and changelog, then export your design choices from Theme Builder as DESIGN.md.
+
+- **Finding components** — Open the React component catalogue directly from Products. The navigation also links to UI Explorer and Theme Builder.
+- **Using Blocks in your app** — For the data table, team invitations and sample invoices, copy an integration prompt or follow the next step beside the code. You can also select the prompt with the keyboard.
+- **Deploying Kitebase** — The deployment guide covers your own domain. Canonical URLs, social cards, the sitemap and robots.txt use the domain you configure.
+- **For developers and candidates** — Copy or download DESIGN.md in English or French to explain your theme’s colours, typography, corner radius and contrast measurements.
+- **For companies and recruiters** — Watch a project move across a Web Kanban board, then open the same record in Expo on an iOS simulator. The 72-second Projects demo includes a transcript. The prototype integration is not included in current downloads.
+
+[Explore Kitebase](https://pycolors.io/templates/kitebase).
+
+### Créez un site avec Kitebase et partagez votre thème
+
+Kitebase est un modèle de site Next.js gratuit sous licence MIT pour les outils de développement et les API. Adaptez les pages d’accueil, de tarifs et de nouveautés, puis exportez vos choix graphiques depuis le Theme Builder au format DESIGN.md.
+
+- **Trouver un composant** — Le menu Produits donne directement accès au catalogue de composants React. La navigation permet aussi de retrouver UI Explorer et le Theme Builder.
+- **Intégrer les blocs à votre application** — Pour le tableau de données, les invitations et les exemples de factures, copiez une consigne d’intégration ou suivez le lien proposé près du code. Vous pouvez aussi sélectionner la consigne au clavier.
+- **Déployer Kitebase** — Le guide explique comment utiliser votre propre domaine. Les URL canoniques, les cartes de partage, le plan du site et le fichier robots.txt reprennent le domaine configuré.
+- **Pour développeurs et candidats** — Copiez ou téléchargez DESIGN.md en français ou en anglais pour présenter les couleurs, la typographie, le rayon des angles et les mesures de contraste de votre thème.
+- **Pour les entreprises et les recruteurs** — Suivez le déplacement d’un projet sur un tableau Kanban web, puis retrouvez sa fiche dans Expo sur un simulateur iOS. La démo Projects de 72 secondes est accompagnée d’une transcription. Les téléchargements actuels ne comprennent pas cette intégration expérimentale.
+
+[Découvrir Kitebase](https://pycolors.io/fr/templates/kitebase).
+
 ## 1.35.0
 
 Release notes for 27 November 2026 (2026-11-27).

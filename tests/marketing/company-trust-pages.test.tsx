@@ -270,7 +270,7 @@ describe("company and trust pages", () => {
     expect(totals).toHaveLength(4);
     ["Now", "Next", "Later", "Shipped"].forEach((status, index) => {
       expect(totals[index]).toHaveTextContent(status);
-      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 100][index]));
+      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 101][index]));
       const href = within(totals[index]!)
         .getByRole("link")
         .getAttribute("href")!;
@@ -279,10 +279,10 @@ describe("company and trust pages", () => {
       expect(target).toHaveAttribute("tabindex", "-1");
     });
     const disclosures = [...container.querySelectorAll("details")];
-    expect(disclosures).toHaveLength(13);
+    expect(disclosures).toHaveLength(14);
     expect(disclosures[0]).toHaveAttribute("open");
     expect(disclosures[0]?.querySelector("summary")).toHaveTextContent(
-      "November 2026",
+      "December 2026",
     );
     disclosures
       .slice(1)
@@ -303,12 +303,13 @@ describe("company and trust pages", () => {
       "September 2026",
       "October 2026",
       "November 2026",
+      "December 2026",
       "H1 2026",
     ];
     const historyRows = groups.flatMap((name) =>
       Array.from(screen.getByRole("list", { name }).children),
     );
-    expect(historyRows).toHaveLength(100);
+    expect(historyRows).toHaveLength(101);
     historyRows.forEach((row) =>
       expect(
         within(row as HTMLElement).getByText("Shipped", { exact: true }),
@@ -320,7 +321,7 @@ describe("company and trust pages", () => {
       ).getAllByRole("listitem"),
     );
     const rows = [...activeRows, ...historyRows];
-    expect(rows).toHaveLength(106);
+    expect(rows).toHaveLength(107);
     expect(
       rows
         .map(
@@ -384,6 +385,22 @@ describe("company and trust pages", () => {
       notes.open = true;
       expect(within(article).getAllByRole("list").length).toBeGreaterThan(0);
     });
+  });
+
+  it("finds the Kitebase release by product and links to the free template", () => {
+    render(<ChangelogPage />);
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Product mentioned" }),
+      {
+        target: { value: "kitebase" },
+      },
+    );
+    const history = screen.getByRole("list", { name: "Release history" });
+    const release = within(history).getByRole("article");
+    expect(release).toHaveAttribute("id", "release-v1-36-0");
+    expect(
+      within(release).getByRole("link", { name: "Explore Kitebase" }),
+    ).toHaveAttribute("href", "/templates/kitebase");
   });
 
   it("finds the Starter Pro editions release by product and version", () => {
@@ -474,6 +491,7 @@ describe("company and trust pages", () => {
 
 // Public data frozen before the #631 composition migration. Update only with an intentional content change.
 const roadmapTitles = [
+  "PyColors Marketing v1.36.0",
   "PyColors Marketing v1.35.0",
   "Sandbox purchase and download checks",
   "Versioned archive preparation",
@@ -591,6 +609,12 @@ const reviewedRoadmap = [
   ["Measure the path from docs to purchase", "Now"],
 ] as const;
 const releases = [
+  [
+    "v1.36.0",
+    "2026-12-11",
+    "Build a launch site with Kitebase and share your theme",
+    "/templates/kitebase",
+  ],
   [
     "v1.35.0",
     "2026-11-27",

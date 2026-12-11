@@ -364,16 +364,9 @@ does not confirm a purchase. Use confirmed paid orders to measure purchases.
 
 ## Local development
 
-In the monorepo, start the marketing site and its interactive Projects demo together:
-
-```bash
-pnpm exec turbo run dev --filter=pycolors-marketing --filter=@pycolors/ui-pro
-```
-
-The root `pnpm dev` command also starts both. If the site is already running with
-`pnpm --filter pycolors-marketing dev`, start `pnpm --filter @pycolors/ui-pro dev`
-in a second terminal. The preview serves the compiled demo on
-`http://127.0.0.1:4194`. Restart that task after editing the demo to rebuild its assets.
+Run `pnpm dev` from the monorepo root to start the marketing site and the
+interactive Projects demo together. The preview serves the compiled demo at
+`http://127.0.0.1:4194`. Restart the demo after editing it to rebuild its assets.
 
 For a production build, set `UI_PRO_PROJECTS_PREVIEW_ORIGIN` to a separate HTTPS
 origin serving the compiled demo's `index.html` and assets. Keep TypeScript,

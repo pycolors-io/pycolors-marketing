@@ -70,6 +70,49 @@ const CHANGELOG: ChangelogItem[] = [
     dateLabel: LATEST_MARKETING_RELEASE.dateLabel,
     dateISO: LATEST_MARKETING_RELEASE.dateISO,
     status: "Stable",
+    releaseWeekLabel: "PyColors Marketing v1.36.0 · 11 December 2026",
+    summary:
+      "Kitebase gives developer tools and APIs a free Next.js site under the MIT licence. Start with the homepage, pricing and changelog, then export your design choices from Theme Builder as DESIGN.md.",
+    highlights: [
+      {
+        title: "Finding components",
+        items: [
+          "Open the React component catalogue directly from Products. The navigation also links to UI Explorer and Theme Builder.",
+        ],
+      },
+      {
+        title: "Using Blocks in your app",
+        items: [
+          "For the data table, team invitations and sample invoices, copy an integration prompt or follow the next step beside the code. You can also select the prompt with the keyboard.",
+        ],
+      },
+      {
+        title: "Deploying Kitebase",
+        items: [
+          "The deployment guide covers your own domain. Canonical URLs, social cards, the sitemap and robots.txt use the domain you configure.",
+        ],
+      },
+      {
+        title: "For developers and candidates",
+        items: [
+          "Copy or download DESIGN.md in English or French to explain your theme’s colours, typography, corner radius and contrast measurements.",
+        ],
+      },
+      {
+        title: "For companies and recruiters",
+        items: [
+          "Watch a project move across a Web Kanban board, then open the same record in Expo on an iOS simulator. The 72-second Projects demo includes a transcript. The prototype integration is not included in current downloads.",
+        ],
+      },
+    ],
+    cta: { label: "Explore Kitebase", href: "/templates/kitebase" },
+  },
+  {
+    version: "v1.35.0",
+    title: "Choose a Starter Pro edition and follow its setup guide",
+    dateLabel: "Fri 27 Nov 2026",
+    dateISO: "2026-11-27",
+    status: "Stable",
     releaseWeekLabel: "Nov 2026 (weekly release)",
     summary:
       "Compare Web, Mobile and Fullstack, then follow the guide for the edition you buy. The UI Explorer also lets you try components before copying an example.",
@@ -2510,6 +2553,7 @@ const productMentions = [
     pattern: /@pycolors\/ui\b|\bpycolors ui\b|\bui (?:core|explorer)\b/i,
   },
   { key: "blocks", label: "Blocks", pattern: /\bBlocks\b|\/blocks\b/ },
+  { key: "kitebase", label: "Kitebase", pattern: /\bkitebase\b/i },
   { key: "template", label: "NA-AI Landing", pattern: /\bna-ai\b/i },
   {
     key: "theme-builder",

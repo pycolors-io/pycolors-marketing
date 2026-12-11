@@ -74,6 +74,7 @@ type Milestone =
   | "Sep 2026"
   | "Oct 2026"
   | "Nov 2026"
+  | "Dec 2026"
   | "H1 2026";
 
 type RoadmapItem = {
@@ -125,6 +126,12 @@ const milestones: Array<{
   title: string;
   subtitle: string;
 }> = [
+  {
+    id: "Dec 2026",
+    title: "December 2026",
+    subtitle:
+      "PyColors Marketing v1.36.0, dated 11 December 2026, introduces Kitebase, a free website template for developer tools and APIs.",
+  },
   {
     id: "Nov 2026",
     title: "November 2026",
@@ -205,6 +212,15 @@ const milestones: Array<{
 ];
 
 const items: RoadmapItem[] = [
+  {
+    title: "PyColors Marketing v1.36.0",
+    description:
+      "Find React components from the menu, copy integration prompts for three Blocks, export DESIGN.md and watch the Projects prototype on Web and Expo.",
+    status: "Shipped",
+    milestone: "Dec 2026",
+    tags: ["Marketing", "Templates", "Blocks"],
+    href: "/changelog",
+  },
   {
     title: "PyColors Marketing v1.35.0",
     description:
@@ -1230,6 +1246,7 @@ function RoadmapCard({
 }
 
 const historyOrder: Milestone[] = [
+  "Dec 2026",
   "Nov 2026",
   "Oct 2026",
   "Sep 2026",

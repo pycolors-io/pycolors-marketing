@@ -23,7 +23,7 @@ import {
   projectsScreenshot,
 } from "@/lib/products/projects-catalog";
 import { projectsDemoOrigin } from "@/lib/products/projects-preview";
-import { version } from "../../../../../../../../packages/ui-pro/delivery/VERSION.json";
+import { PRODUCT_COMPONENT_VERSIONS } from "@/lib/products/public-catalog.generated";
 import { projectsPreviewBadges } from "../../projects-preview-badges";
 import styles from "../../ui-pro.module.css";
 import framed from "../../ui-pro-framed.module.css";
@@ -113,7 +113,7 @@ export default async function ProjectsCompositionPage({ params }: Props) {
             <ProjectsExperience
               data-graphite-panel
               demoOrigin={demoOrigin}
-              version={version}
+              version={PRODUCT_COMPONENT_VERSIONS.projectsPreview}
               catalogId={entry.file}
               frameTitle={t("Interactive preview: {name}", {
                 name: t(entry.title),

@@ -65,14 +65,14 @@ function releaseHistory() {
     }));
 }
 
-describe("Marketing v1.35.0 localized release contract", () => {
-  it("renders every new release benefit in French with the same dates, history and guide destination", () => {
+describe("Marketing v1.36.0 localized release contract", () => {
+  it("renders every new release benefit in French with the same dates, history and template destination", () => {
     localeState.value = "en";
     render(<ChangelogPage />);
     const history = releaseHistory();
     const latest = history[0]!.article;
-    const guideLink = within(latest).getByRole("link", {
-      name: "Compare Starter Pro editions",
+    const templateLink = within(latest).getByRole("link", {
+      name: "Explore Kitebase",
     });
     const messages = [
       within(latest).getByRole("heading", { level: 2 }).textContent!,
@@ -81,13 +81,14 @@ describe("Marketing v1.35.0 localized release contract", () => {
         latest.querySelectorAll("h3, li"),
         (node) => node.textContent!,
       ),
-      guideLink.textContent!,
+      templateLink.textContent!,
     ].map(frenchFor);
-    expect(history[1]?.id).toBe("release-v1-34-0");
-    expect(history[1]?.date).toBe("2026-11-20");
-    expect(history[0]!.date).toBe("2026-11-27");
-    expect(within(latest).getByText("v1.35.0", { exact: true })).toBeVisible();
-    expect(guideLink).toHaveAttribute("href", "/starters/pro");
+    expect(history[0]?.id).toBe("release-v1-36-0");
+    expect(history[1]?.id).toBe("release-v1-35-0");
+    expect(history[1]?.date).toBe("2026-11-27");
+    expect(history[0]!.date).toBe("2026-12-11");
+    expect(within(latest).getByText("v1.36.0", { exact: true })).toBeVisible();
+    expect(templateLink).toHaveAttribute("href", "/templates/kitebase");
 
     cleanup();
     localeState.value = "fr";
@@ -112,6 +113,9 @@ describe("Marketing v1.35.0 localized release contract", () => {
       history.map(({ id, date }) => ({ id, date })),
     );
     const localizedLatest = localizedHistory[0]!.article;
+    expect(localizedLatest).toHaveTextContent(
+      frenchFor("PyColors Marketing v1.36.0 · 11 December 2026"),
+    );
     messages.forEach((message) =>
       expect(localizedLatest).toHaveTextContent(message),
     );
@@ -122,24 +126,24 @@ describe("Marketing v1.35.0 localized release contract", () => {
         year: "numeric",
         weekday: "short",
         timeZone: "UTC",
-      }).format(new Date("2026-11-27T00:00:00Z")),
+      }).format(new Date("2026-12-11T00:00:00Z")),
     );
     expect(
       within(localizedLatest).getByRole("link", {
-        name: frenchFor("Compare Starter Pro editions"),
+        name: frenchFor("Explore Kitebase"),
       }),
-    ).toHaveAttribute("href", "/fr/starters/pro");
+    ).toHaveAttribute("href", "/fr/templates/kitebase");
   });
 
-  it("translates the November milestone and release row while preserving pending work", () => {
+  it("translates the December milestone and release row while preserving pending work", () => {
     localeState.value = "en";
     render(<RoadmapPage />);
-    const title = "PyColors Marketing v1.35.0";
+    const title = "PyColors Marketing v1.36.0";
     const row = screen
       .getByRole("heading", { level: 3, name: title })
       .closest("li")!;
     const milestone = screen.getByText(
-      /PyColors Marketing v1\.35\.0, dated 27 November 2026/,
+      /PyColors Marketing v1\.36\.0, dated 11 December 2026/,
     );
     const messages = [
       title,
@@ -159,6 +163,7 @@ describe("Marketing v1.35.0 localized release contract", () => {
     cleanup();
     localeState.value = "fr";
     render(<RoadmapPage />);
+    expect(screen.getByText(frenchFor("December 2026"))).toBeVisible();
     const localizedRow = screen
       .getByRole("heading", { level: 3, name: frenchFor(title) })
       .closest("li")!;

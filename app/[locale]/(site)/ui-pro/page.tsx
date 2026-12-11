@@ -42,7 +42,7 @@ import {
 import { projectsPreviewBadges } from "./projects-preview-badges";
 import styles from "./ui-pro.module.css";
 import framed from "./ui-pro-framed.module.css";
-import { version } from "../../../../../../packages/ui-pro/delivery/VERSION.json";
+import { PRODUCT_COMPONENT_VERSIONS } from "@/lib/products/public-catalog.generated";
 
 const title = "PyColors UI Pro";
 const description =
@@ -287,7 +287,7 @@ export default async function UiProPage() {
                 priority
                 view="board"
                 demoOrigin={demoOrigin}
-                version={version}
+                version={PRODUCT_COMPONENT_VERSIONS.projectsPreview}
                 fallback={
                   <picture className={styles.boardPoster}>
                     <source
@@ -414,7 +414,11 @@ export default async function UiProPage() {
                   )}
                 />
                 <ul className={styles.stack} aria-label={t("Pack environment")}>
-                  <li>{t("Preview version {value0}", { value0: version })}</li>
+                  <li>
+                    {t("Preview version {value0}", {
+                      value0: PRODUCT_COMPONENT_VERSIONS.projectsPreview,
+                    })}
+                  </li>
                   <li>React 19</li>
                   <li>TypeScript</li>
                   <li>Tailwind CSS 4</li>
