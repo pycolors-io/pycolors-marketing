@@ -112,9 +112,11 @@ function CodePanel({
       <pre
         data-theme-builder-code
         tabIndex={0}
-        aria-label={tSite("{value0} output. Selectable text.", {
-          value0: title,
-        })}
+        aria-label={
+          language
+            ? `${title} output. Selectable code.`
+            : tSite("{value0} output. Selectable text.", { value0: title })
+        }
         className="max-h-105 max-w-full overflow-auto p-4 font-mono text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         {language ? (
