@@ -1,6 +1,12 @@
 import * as React from "react";
 import NextLink from "next/link";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import ChangelogPage from "@/app/[locale]/(site)/changelog/page";
@@ -176,6 +182,15 @@ describe("Marketing v1.36.0 localized release contract", () => {
       "/fr/changelog",
     );
     const copy = copyFor("fr");
+    expect(
+      within(localizedRow).getByText(copy("Shipped"), { exact: true }),
+    ).toBeVisible();
+    const november = screen
+      .getByText(frenchFor("November 2026"))
+      .closest("summary")!;
+    expect(november.closest("details")).not.toHaveAttribute("open");
+    fireEvent.click(november);
+    expect(november.closest("details")).toHaveAttribute("open");
     const buyerGuidance = screen
       .getByRole("heading", {
         level: 3,
