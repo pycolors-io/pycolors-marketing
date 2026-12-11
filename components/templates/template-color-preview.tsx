@@ -2,7 +2,7 @@
 
 import { useCopy } from "@/lib/i18n/use-copy";
 import { type ReactNode, useSyncExternalStore } from "react";
-import { useTheme } from "fumadocs-ui/provider/base";
+import { useEffectiveTheme } from "@/lib/use-effective-theme";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@pycolors/ui";
 
 type TemplateColorPreviewProps = Readonly<{
@@ -19,7 +19,7 @@ const getServerSnapshot = () => false;
 
 /** The page owns the screenshots; only color-mode selection runs on the client. */
 export function TemplateColorPreview({ previews }: TemplateColorPreviewProps) {
-  const { resolvedTheme } = useTheme();
+  const resolvedTheme = useEffectiveTheme();
   const hydrated = useSyncExternalStore(
     subscribe,
     getClientSnapshot,

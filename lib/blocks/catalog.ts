@@ -1,12 +1,57 @@
 // Navigation metadata only; Block implementations remain in content/blocks.
 export const BLOCK_CATEGORIES = [
-  { slug: "app-shells", label: "Application shells" },
-  { slug: "auth", label: "Authentication" },
-  { slug: "commerce", label: "Commerce" },
-  { slug: "account", label: "Account & workspace" },
-  { slug: "data", label: "Data & records" },
-  { slug: "feedback", label: "Feedback & states" },
+  {
+    slug: "app-shells",
+    label: "Application shells",
+    description:
+      "Structure an app with sidebar navigation or a conversational workspace.",
+    cover: "responsive-sidebar",
+  },
+  {
+    slug: "auth",
+    label: "Authentication",
+    description: "Build sign-in, registration and password recovery screens.",
+    cover: "sign-in",
+  },
+  {
+    slug: "commerce",
+    label: "Commerce",
+    description: "Compare plans, show payment methods and list invoices.",
+    cover: "billing-overview",
+  },
+  {
+    slug: "account",
+    label: "Account & workspace",
+    description:
+      "Guide onboarding, manage members and follow workspace activity.",
+    cover: "onboarding-checklist",
+  },
+  {
+    slug: "data",
+    label: "Data & records",
+    description:
+      "Filter a data table, compare metrics and browse release notes.",
+    cover: "stats-overview",
+  },
+  {
+    slug: "feedback",
+    label: "Feedback & states",
+    description:
+      "Give users a next step when a view is empty or a search returns no results.",
+    cover: "empty-state-panel",
+  },
 ] as const;
+
+export const CHANGELOG_BLOCK = {
+  id: "data/changelog-page",
+  title: "Changelog page",
+  category: "Data & records",
+  description:
+    "Highlight the latest release and let readers expand earlier notes in a compact timeline.",
+  href: "/docs/blocks/data/changelog-page",
+} as const;
+
+export const changelogShowcaseHref = "/blocks/marketing/changelog-page";
 
 export const BLOCKS_CATALOG = [
   {
@@ -14,7 +59,7 @@ export const BLOCKS_CATALOG = [
     title: "AI chat",
     category: "Application shells",
     description:
-      "A controlled conversation with streaming, stop, retry and honest copy feedback. Bring your own messages and transport; copy the complete source.",
+      "Follow a streamed reply, stop it or retry a message in a chat interface.",
     href: "/docs/blocks/app-shells/ai-chat",
   },
   {
@@ -22,7 +67,7 @@ export const BLOCKS_CATALOG = [
     title: "Responsive sidebar",
     category: "Application shells",
     description:
-      "An application shell with desktop navigation, a mobile Sheet and a consumer-owned router adapter. Keep your brand, navigation and page content in your application.",
+      "Switch between sidebar navigation on desktop and a slide-out menu on mobile.",
     href: "/docs/blocks/app-shells/responsive-sidebar",
   },
   {
@@ -30,15 +75,14 @@ export const BLOCKS_CATALOG = [
     title: "Sign in",
     category: "Authentication",
     description:
-      "Present credentials, provider actions, errors and recovery links without moving authentication state or session behavior into the Block.",
+      "Try signing in with email and password or choose the GitHub option.",
     href: "/docs/blocks/auth/sign-in",
   },
   {
     id: "auth/sign-up",
     title: "Sign up",
     category: "Authentication",
-    description:
-      "Compose account creation, provider actions and consent copy while keeping validation, account persistence and authentication consumer-owned.",
+    description: "Collect account details and consent in a registration form.",
     href: "/docs/blocks/auth/sign-up",
   },
   {
@@ -46,15 +90,16 @@ export const BLOCKS_CATALOG = [
     title: "Password recovery",
     category: "Authentication",
     description:
-      "Present a recovery form, status, errors and help content while your application owns reset tokens, email delivery and password updates.",
+      "Request a password reset and show the next step after submission.",
     href: "/docs/blocks/auth/password-recovery",
   },
+  CHANGELOG_BLOCK,
   {
     id: "data/stats-overview",
     title: "Stats overview",
     category: "Data & records",
     description:
-      "Give your dashboard a clear summary with key metrics, comparison labels and reporting periods. Your application owns the values, formatting and calculations.",
+      "Compare key metrics for a reporting period and see how each one has changed.",
     href: "/docs/blocks/data/stats-overview",
   },
   {
@@ -62,15 +107,22 @@ export const BLOCKS_CATALOG = [
     title: "Data table",
     category: "Data & records",
     description:
-      "Search, filter, sort and paginate records with a clear path out of empty results. Reuse controlled query and page-size controls while keeping your data layer and row actions.",
+      "Search by name, filter by status and sort a column. Change the number of rows per page to try pagination.",
     href: "/docs/blocks/data/data-table",
+    nextStep: {
+      product: "projects",
+      href: "/docs/guides/projects#saved-views-and-kanban",
+      label: "Try saved views and Kanban in Projects",
+      description:
+        "Save a view in the Projects demo, then open the Kanban board. Your Block filters stay in the Block.",
+    },
   },
   {
     id: "account/onboarding-checklist",
     title: "Onboarding checklist",
     category: "Account & workspace",
     description:
-      "Guide new users through workspace setup with clear steps, progress and meaningful next actions. Your application owns completion, navigation and persistence.",
+      "Show the steps to set up a workspace and track which ones are complete.",
     href: "/docs/blocks/account/onboarding-checklist",
   },
   {
@@ -78,7 +130,7 @@ export const BLOCKS_CATALOG = [
     title: "Settings panel",
     category: "Account & workspace",
     description:
-      "A controlled settings form with labelled fields, validation messages and submission feedback. Your application owns values, validation and persistence.",
+      "Edit settings in a form with field validation and save feedback.",
     href: "/docs/blocks/account/settings-panel",
   },
   {
@@ -86,7 +138,7 @@ export const BLOCKS_CATALOG = [
     title: "Pricing plans",
     category: "Commerce",
     description:
-      "Compare offers with clear prices, billing terms, features and consumer-owned actions. Request a billing-period change without handing over pricing or payment logic.",
+      "Compare plan prices and features, then switch the billing period.",
     href: "/docs/blocks/commerce/pricing-plans",
   },
   {
@@ -94,15 +146,22 @@ export const BLOCKS_CATALOG = [
     title: "Billing overview",
     category: "Commerce",
     description:
-      "Summarize plan, billing cadence, status, renewal and payment details while your application remains the source of truth for billing state and actions.",
+      "See the current plan, renewal date and payment details in one panel.",
     href: "/docs/blocks/commerce/billing-overview",
+    nextStep: {
+      product: "starter-pro",
+      href: "/docs/starter-pro/billing-testing",
+      label: "Open the Starter Pro Web Stripe guide",
+      description:
+        "This Block uses sample invoices. Follow the guide to test billing in a separate Stripe test environment.",
+    },
   },
   {
     id: "commerce/payment-method",
     title: "Payment method",
     category: "Commerce",
     description:
-      "Present a payment method, expiry, billing contact and status with consumer-owned actions and no hidden provider or payment mutation behavior.",
+      "Show the saved payment method, its expiry date and the billing contact.",
     href: "/docs/blocks/commerce/payment-method",
   },
   {
@@ -110,7 +169,7 @@ export const BLOCKS_CATALOG = [
     title: "Invoice history",
     category: "Commerce",
     description:
-      "Show invoice dates, amounts, statuses and row actions in a readable table while retrieval, documents and authorization stay application-owned.",
+      "List invoices with their date, amount, payment status and available actions.",
     href: "/docs/blocks/commerce/invoice-history",
   },
   {
@@ -118,7 +177,7 @@ export const BLOCKS_CATALOG = [
     title: "Empty state panel",
     category: "Feedback & states",
     description:
-      "Give an empty section a clear next step, from first use to no matching results. Keep content, native actions, state and focus under your application's control.",
+      "Offer a first action in an empty workspace or help users recover from an empty search.",
     href: "/docs/blocks/feedback/empty-state-panel",
   },
   {
@@ -126,15 +185,22 @@ export const BLOCKS_CATALOG = [
     title: "Workspace members",
     category: "Account & workspace",
     description:
-      "Present workspace members with readable role and status labels and native actions. Keep identities, permissions, member changes and focus under your application's control.",
+      "List workspace members with their role, status and available actions.",
     href: "/docs/blocks/account/workspace-members",
+    nextStep: {
+      product: "starter-pro",
+      href: "/docs/starter-pro/local-development#explore-the-isolated-demo",
+      label: "Explore member roles in Starter Pro Web",
+      description:
+        "See how the isolated Web demo handles invitations and role changes.",
+    },
   },
   {
     id: "account/workspace-invitations",
     title: "Workspace invitations",
     category: "Account & workspace",
     description:
-      "Present invitation recipients, roles, status, sent and expiry dates with consumer-owned actions while delivery, tokens and membership mutations remain application-owned.",
+      "Review invitations by recipient, role, status and expiry date.",
     href: "/docs/blocks/account/workspace-invitations",
   },
   {
@@ -142,7 +208,7 @@ export const BLOCKS_CATALOG = [
     title: "Audit log",
     category: "Account & workspace",
     description:
-      "Present ordered workspace activity, timestamps, details, filters and actions while event collection, retention, permissions and audit integrity remain application-owned.",
+      "Browse a chronological record of workspace events with timestamps and event details.",
     href: "/docs/blocks/account/audit-log",
   },
 ] as const;

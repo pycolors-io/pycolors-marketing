@@ -1,14 +1,21 @@
 import * as React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderToString } from "react-dom/server";
+import { BLOCKS_CATALOG } from "@/lib/blocks/catalog";
+import { uiComponentCount } from "@/lib/docs/ui-component-groups";
 import { localizedAlternates } from "@/lib/i18n/routes";
 import HomePage, {
   generateMetadata as getLocalizedMetadata0,
 } from "../../app/[locale]/(site)/page";
 import { PRODUCT_DISPLAY } from "../../lib/products/public-catalog";
 import { STARTER_PRO_SERVICES } from "../../lib/products/starter-pro-services";
+import { UI_VERSION } from "../../lib/version";
+import {
+  LATEST_MARKETING_RELEASE,
+  MARKETING_RELEASE_HREF,
+} from "../../lib/marketing-release";
 
 const metadata = await getLocalizedMetadata0({
   params: Promise.resolve({ locale: "en" }),
@@ -16,59 +23,94 @@ const metadata = await getLocalizedMetadata0({
 
 vi.mock("@/lib/api/client", () => ({ createStarterProCheckout: vi.fn() }));
 
+// Section headings in reading order: showcases, then the bento. The shared
+// footer promotion is the page's closing invitation.
 const headings = [
-  "Start with what your project needs now.",
-  "Your next application. Web, Mobile, or both.",
-  "From the interface to your implementation.",
   "Choose the infrastructure your project needs.",
-  "A working example. A foundation to adapt.",
+  "Explore the application experience.",
+  "Your next application. Web, Mobile, or both.",
   "Your brand. Your interface.",
-  "Inspect the project before you commit.",
-  "Choose the foundation for your next step.",
+  "Custom software, built around your business.",
+  "Start with what your project needs now.",
 ];
+const [
+  infrastructureHeading,
+  freeHeading,
+  connectedHeading,
+  themeHeading,
+  servicesHeading,
+  startHeading,
+] = headings;
 
-const destinations = [
-  ["Templates", "/templates/na-ai-landing"],
-  ["PyColors UI", "/ui"],
-  ["Blocks", "/blocks"],
-  ["PyColors Starter Free", "/starters/free"],
-  [PRODUCT_DISPLAY["starter-pro"].name, "/starters/pro"],
-  [PRODUCT_DISPLAY["starter-pro-mobile"].name, "/starters/mobile"],
-  [PRODUCT_DISPLAY["starter-pro-fullstack"].name, "/starters/fullstack"],
+// The three bento cells: one full-height cell, then two stacked cells.
+const shippedCells = [
+  [
+    `${PRODUCT_DISPLAY["starter-pro"].name} Commercial SaaS foundation`,
+    "/starters/pro",
+  ],
+  ["Blocks Public, copyable sections", "/blocks"],
+  [
+    "PyColors UI Pro · Projects Explore the Projects pack and its licence.",
+    "/ui-pro/projects",
+  ],
 ];
 
 describe("product homepage", () => {
-  it("connects source evaluation to the three setup guides before implementation services", () => {
-    render(<HomePage />);
-    const documentation = screen.getByRole("region", {
-      name: "Choose your Starter Pro documentation.",
-    });
-    expect(within(documentation).getAllByRole("article")).toHaveLength(3);
+  it("introduces the product library beside a left-aligned hero", () => {
+    const { container } = render(<HomePage />);
+    const hero = within(
+      container.querySelector<HTMLElement>("[data-home-hero]")!,
+    );
+    const heading = hero.getByRole("heading", { level: 1 });
+    const marks = container.querySelectorAll(
+      "[data-home-hero] svg[data-pycolors-mark]",
+    );
+    expect(marks).toHaveLength(1);
+    expect(marks[0]).toHaveAttribute("aria-hidden", "true");
+    expect(marks[0]).toHaveAttribute("focusable", "false");
+    expect(heading).toHaveTextContent(
+      "Build your next SaaS, one screen at a time.",
+    );
     expect(
-      within(documentation).getAllByRole("heading", { level: 4 }),
-    ).toHaveLength(3);
-    expect(within(documentation).getAllByRole("link")).toHaveLength(6);
-    for (const slug of [
-      "starter-pro",
-      "starter-pro-mobile",
-      "starter-pro-fullstack",
-    ] as const) {
-      const product = PRODUCT_DISPLAY[slug];
-      expect(
-        documentation.querySelector(`a[href="${product.docsHref}"]`),
-      ).toHaveAccessibleName();
-      expect(
-        documentation.querySelector(`a[href="${product.href}"]`),
-      ).toHaveAccessibleName();
-    }
-    expect(within(documentation).queryByRole("button")).toBeNull();
-    const services = screen.getByRole("complementary", {
-      name: "Custom software, built around your business.",
+      hero.getByRole("link", { name: `@pycolors/ui v${UI_VERSION}` }),
+    ).toHaveAttribute("href", "/ui");
+    const inventory = hero.getByRole("navigation", {
+      name: "Browse the library",
     });
     expect(
-      documentation.compareDocumentPosition(services) &
+      within(inventory)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      "/ui/components",
+      "/blocks?access=free#block-catalog",
+      "/ui-pro",
+    ]);
+    const [components, blocks] = within(inventory).getAllByRole("link");
+    expect(components).toHaveTextContent(`${uiComponentCount} UI Components`);
+    expect(blocks).toHaveTextContent(`${BLOCKS_CATALOG.length} public blocks`);
+  });
+
+  it("connects the catalogue strip to the featured Web showcase", () => {
+    const { container } = render(<HomePage />);
+    const hero = container.querySelector<HTMLElement>("[data-home-hero]")!;
+    const families = within(hero).getByRole("navigation", { name: "Catalog" });
+    expect(
+      within(families)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/ui/components", "/blocks", "/ui/examples", "/templates"]);
+    const infrastructure = screen.getByRole("region", {
+      name: infrastructureHeading,
+    });
+    const preview = infrastructure.querySelector("figure")!;
+    expect(
+      families.compareDocumentPosition(preview) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+    expect(
+      within(preview).getByRole("link", { name: "Explore demo" }),
+    ).toHaveAttribute("href", "/demo#demo-pro");
   });
 
   it("hands off to the product tour without embedding a video on the homepage", () => {
@@ -82,21 +124,28 @@ describe("product homepage", () => {
 
   it("presents genuine light and dark product captures with their demonstration-data boundary", () => {
     render(<HomePage />);
-    const images = screen.getAllByAltText(
-      "Starter Pro dashboard with saved project counts, weekly chart and workspace team",
+    const showcase = screen.getByRole("img", {
+      name: "Starter Pro Web dashboard on desktop and phone.",
+    });
+    const preview = showcase.closest("figure")!;
+    expect(preview.querySelector("figcaption")).toHaveTextContent(
+      "Starter Pro Web on desktop and phone. Both dashboards show the same sample workspace.",
     );
-    expect(images).toHaveLength(2);
-    expect(images[0]!.getAttribute("src")).toContain(
-      "dashboard-pycolors-2x.png",
-    );
-    expect(images[1]!.getAttribute("src")).toContain(
-      "dashboard-dark-pycolors-2x.png",
-    );
-    const preview = images[0]!.closest("figure")!;
-    expect(preview).toContainElement(images[1]!);
-    expect(preview).toHaveTextContent(
-      "Project counts, weekly creation history and team roles come from a seeded PostgreSQL workspace. These captures use demonstration data, not customer results.",
-    );
+    for (const [device, screenName] of [
+      ["desktop", "web-dashboard-landscape"],
+      ["rear-phone", "web-login-portrait"],
+      ["front-phone", "web-dashboard-portrait"],
+    ]) {
+      const images = showcase.querySelectorAll(`[data-device="${device}"] img`);
+      expect(Array.from(images, (img) => img.getAttribute("src"))).toEqual([
+        `/images/starters/pro/${screenName}-light.webp`,
+        `/images/starters/pro/${screenName}-dark.webp`,
+      ]);
+    }
+    expect(within(preview).getByText("Starter Pro Web")).toBeInTheDocument();
+    expect(
+      within(preview).getByRole("link", { name: "Explore demo" }),
+    ).toHaveAttribute("href", "/demo#demo-pro");
     expect(within(preview).queryByRole("button")).toBeNull();
   });
 
@@ -107,26 +156,22 @@ describe("product homepage", () => {
     expect(main).toHaveAttribute("tabindex", "-1");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Ship credible SaaS products faster.",
+      "Build your next SaaS, one screen at a time.",
     );
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
     ).toEqual(headings);
-    const sections = Array.from(main.children).filter(
-      (el) => el.tagName === "SECTION",
+    const bands = Array.from(main.children).filter((el) =>
+      el.matches("section.marketing-section, aside"),
     );
-    expect(sections).toHaveLength(9);
-    expect(sections[1]).toBe(screen.getByRole("region", { name: headings[0] }));
+    expect(bands).toHaveLength(headings.length);
+    bands.forEach((band, index) =>
+      expect(band).toHaveAccessibleName(headings[index]),
+    );
     expect(screen.queryByRole("table", { name: "Projects" })).toBeNull();
-    expect(sections[5]).toBe(screen.getByRole("region", { name: headings[4] }));
-    expect(sections[6]).toBe(screen.getByRole("region", { name: headings[5] }));
-    expect(screen.getByRole("region", { name: headings[0] })).toHaveAttribute(
+    expect(screen.getByRole("region", { name: startHeading })).toHaveAttribute(
       "id",
       "start-with-pycolors",
-    );
-    expect(screen.getByRole("region", { name: headings[2] })).toHaveAttribute(
-      "id",
-      "what-you-get",
     );
     for (const obsolete of [
       "home-product-ladder-heading",
@@ -139,9 +184,14 @@ describe("product homepage", () => {
     }
   });
 
-  it("keeps exactly two hero/final actions and situation-led rows with one canonical destination each", () => {
+  it("keeps exactly two hero actions and three single-destination bento cells", () => {
     render(<HomePage />);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
+    expect(
+      hero
+        .closest("[data-home-hero]")!
+        .querySelectorAll('a[href="#start-with-pycolors"]'),
+    ).toHaveLength(1);
     expect(
       within(hero)
         .getAllByRole("link")
@@ -150,91 +200,122 @@ describe("product homepage", () => {
       ["Choose your starting point", "#start-with-pycolors"],
       ["Explore Starter Free", "/starters/free"],
     ]);
-    expect(
-      hero.querySelector("p")!.textContent!.split(/\s+/).length,
-    ).toBeLessThanOrEqual(35);
+    const lines = within(hero).getAllByRole("listitem");
+    expect(lines.map((line) => line.textContent)).toEqual([
+      "Public UI foundation",
+      "Source you can inspect",
+      "Free starting point",
+    ]);
     expect(within(hero).queryByRole("button")).toBeNull();
-    const rows = within(
-      screen.getByRole("list", { name: "PyColors starting points" }),
-    ).getAllByRole("listitem");
-    expect(rows).toHaveLength(7);
-    destinations.forEach(([name, href], i) => {
-      expect(
-        within(rows[i]!).getByRole("heading", { level: 3, name }),
-      ).toBeVisible();
-      expect(within(rows[i]!).getAllByRole("link")).toHaveLength(1);
-      expect(within(rows[i]!).getByRole("link")).toHaveAttribute("href", href);
+    const shipped = screen.getByRole("region", { name: startHeading });
+    const release = within(shipped).getByRole("complementary", {
+      name: "Latest release",
     });
-    expect(rows[0]).toHaveTextContent(PRODUCT_DISPLAY["na-ai-landing"].name);
-    const closing = screen.getByRole("region", { name: headings[7] });
-    expect(
-      within(closing)
-        .getAllByRole("link")
-        .map((a) => a.getAttribute("href")),
-    ).toEqual(["#start-with-pycolors", "/starters/pro"]);
-  });
-
-  it("discovers Mobile and Fullstack as distinct source offers", () => {
-    render(<HomePage />);
-    const gallery = screen.getByRole("region", { name: headings[0] });
-    expect(gallery).toHaveTextContent("One system. Seven entry points.");
-    expect(within(gallery).getByText("01 / 07")).toBeVisible();
-    const mobile = within(gallery)
-      .getByRole("heading", {
-        level: 3,
-        name: PRODUCT_DISPLAY["starter-pro-mobile"].name,
-      })
-      .closest("li")!;
-    expect(mobile).toHaveTextContent(
-      PRODUCT_DISPLAY["starter-pro-mobile"].priceLabel,
+    expect(within(release).getByRole("link")).toHaveAttribute(
+      "href",
+      MARKETING_RELEASE_HREF,
     );
-    expect(mobile).toHaveTextContent("React Native · Expo");
-    expect(mobile).toHaveTextContent(
-      "Native iOS and Android source with a compatible backend, configuration, database schema and setup guides. No Web purchase is required.",
+    expect(release).toHaveTextContent(`v${LATEST_MARKETING_RELEASE.version}`);
+    const bento = within(within(shipped).getByRole("list")).getAllByRole(
+      "listitem",
     );
-    expect(
-      within(mobile).getByRole("link", { name: "Explore Starter Pro Mobile" }),
-    ).toHaveAttribute("href", "/starters/mobile");
-    expect(within(mobile).getAllByRole("link")).toHaveLength(1);
-    expect(within(mobile).queryByRole("button")).toBeNull();
-  });
-
-  it("uses Starter Pro decorative artwork in the gallery and keeps real evidence in the infrastructure stories", () => {
-    const { container } = render(<HomePage />);
-    const gallery = screen.getByRole("region", { name: headings[0] });
-    const images = gallery.querySelectorAll("img");
-    expect(images).toHaveLength(7);
-    expect(
-      new Set(Array.from(images, (image) => image.getAttribute("src"))).size,
-    ).toBe(6);
-    for (const image of images) {
-      expect(image).toHaveAttribute("alt", "");
-      expect(image).toHaveAttribute("aria-hidden", "true");
-      expect(decodeURIComponent(image.getAttribute("src")!)).toContain(
-        "/images/starters/pro/concepts/",
+    expect(bento).toHaveLength(shippedCells.length);
+    shippedCells.forEach(([name, href], index) => {
+      const links = within(bento[index]!).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveAccessibleName(name);
+      expect(links[0]).toHaveAttribute("href", href);
+      const visual = links[0]!.querySelector('[aria-hidden="true"]');
+      expect(visual).not.toBeNull();
+      expect(links[0]!.firstElementChild).toBe(visual);
+      expect(visual).toContainElement(
+        visual!.querySelector('[data-browser-appearance="safari"]'),
       );
+      expect(visual!.querySelector("[data-device-title]")!.textContent).toBe(
+        `pycolors.io${href}`,
+      );
+    });
+    expect(document.getElementById("home-next-heading")).toBeNull();
+  });
+
+  it("presents Mobile and Fullstack as source licences between the Web and Theme Builder showcases", () => {
+    render(<HomePage />);
+    const products = screen.getByRole("region", { name: connectedHeading });
+    const infrastructure = screen.getByRole("region", {
+      name: infrastructureHeading,
+    });
+    const theme = screen.getByRole("region", { name: themeHeading });
+    expect(products).toHaveAttribute("id", "starter-pro-mobile");
+    expect(
+      infrastructure.compareDocumentPosition(products) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      products.compareDocumentPosition(theme) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    for (const slug of [
+      "starter-pro-mobile",
+      "starter-pro-fullstack",
+    ] as const) {
+      expect(products).toHaveTextContent(PRODUCT_DISPLAY[slug].name);
     }
-    const infrastructure = screen.getByRole("region", { name: headings[3] });
+    expect(products).toHaveTextContent("Compatible backend included");
+    expect(within(products).getAllByRole("link")).toHaveLength(1);
+    expect(
+      within(products).getByRole("link", { name: "Compare source licences" }),
+    ).toHaveAttribute("href", "/pricing#source-licences");
+    expect(within(products).queryByRole("button")).toBeNull();
+    expect(products.textContent).not.toMatch(/Coming soon|Now available/);
+  });
+
+  it("shows each product’s own screen in its showcase and in the bento", () => {
+    const { container } = render(<HomePage />);
+    const captureIn = (name: string) =>
+      Array.from(
+        screen
+          .getByRole("region", { name })
+          .querySelectorAll("[data-home-capture]"),
+        (capture) => capture.getAttribute("data-home-capture"),
+      );
+    expect(captureIn(freeHeading)).toEqual(["starter-free"]);
+    expect(captureIn(connectedHeading)).toEqual(["fullstack"]);
+    expect(captureIn(themeHeading)).toEqual(["theme-builder"]);
+    for (const capture of container.querySelectorAll("[data-home-capture]")) {
+      expect(capture).toHaveAttribute("role", "img");
+      expect(capture).toHaveAccessibleName();
+      expect(
+        capture.querySelector('[data-browser-appearance="safari"]'),
+      ).not.toBeNull();
+    }
+    for (const image of container.querySelectorAll("[data-home-capture] img"))
+      expect(decodeURIComponent(image.getAttribute("src")!)).not.toContain(
+        "/concepts/",
+      );
+    const infrastructure = screen.getByRole("region", {
+      name: infrastructureHeading,
+    });
     expect(infrastructure).toHaveAttribute("id", "infrastructure");
+    const free = screen.getByRole("region", { name: freeHeading });
     const stories = [
-      within(infrastructure).getByRole("article", {
-        name: "PyColors Starter Free",
-      }),
+      within(free).getByRole("article", { name: "PyColors Starter Free" }),
       within(infrastructure).getByRole("article", {
         name: PRODUCT_DISPLAY["starter-pro"].name,
       }),
     ];
-    expect(stories).toHaveLength(2);
-    expect(stories[0]).toHaveAccessibleName("PyColors Starter Free");
-    expect(stories[1]).toHaveAccessibleName(
-      PRODUCT_DISPLAY["starter-pro"].name,
-    );
     expect(
-      container.querySelectorAll("[data-product-preview=starter-free]"),
+      container.querySelectorAll("[data-home-capture=starter-free]"),
     ).toHaveLength(1);
     expect(
-      container.querySelectorAll("[data-product-preview=starter-pro]"),
-    ).toHaveLength(1);
+      within(free).getByRole("img", {
+        name: "Starter Free dashboard with example projects and metrics",
+      }),
+    ).toBeVisible();
+    expect(
+      within(infrastructure).getByRole("img", {
+        name: "Starter Pro Web dashboard on desktop and phone.",
+      }),
+    ).toBeVisible();
     expect(stories[0]).toHaveTextContent(
       "Mock authentication, payments & data",
     );
@@ -245,7 +326,7 @@ describe("product homepage", () => {
 
   it("offers one clear handoff to the complete Theme Builder without a second editor", () => {
     render(<HomePage />);
-    const section = screen.getByRole("region", { name: headings[5] });
+    const section = screen.getByRole("region", { name: themeHeading });
     expect(within(section).getAllByRole("link")).toHaveLength(1);
     expect(
       within(section).getByRole("link", { name: "Open Theme Builder" }),
@@ -267,96 +348,36 @@ describe("product homepage", () => {
     ).toBeNull();
   });
 
-  it("features Mobile and Fullstack before implementation with distinct product and setup actions", () => {
+  it("keeps one discreet handoff per showcase and the purchase action", () => {
     render(<HomePage />);
-    const products = screen.getByRole("region", {
-      name: "Your next application. Web, Mobile, or both.",
-    });
-    const gallery = screen.getByRole("region", { name: headings[0] });
-    const foundations = screen.getByRole("region", { name: headings[2] });
-    expect(
-      gallery.compareDocumentPosition(products) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      products.compareDocumentPosition(foundations) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(products).toHaveAttribute("id", "starter-pro-mobile");
-    expect(within(products).getAllByRole("article")).toHaveLength(2);
-    for (const slug of [
-      "starter-pro-mobile",
-      "starter-pro-fullstack",
-    ] as const) {
-      const product = PRODUCT_DISPLAY[slug];
-      const card = within(products).getByRole("article", {
-        name: product.name,
-      });
-      expect(within(card).getByRole("heading", { level: 3 })).toHaveTextContent(
-        product.name,
-      );
-      expect(card).toHaveTextContent(product.priceLabel);
-      expect(card).toHaveTextContent("One-time payment · VAT included");
-      expect(card).toHaveTextContent("Source licence");
-      expect(
-        card.querySelector(`a[href="${product.href}"]`),
-      ).toHaveAccessibleName();
-      expect(
-        card.querySelector(`a[href="${product.docsHref}"]`),
-      ).toHaveAccessibleName();
-      expect(within(card).getAllByRole("link")).toHaveLength(2);
-      expect(within(card).getByText("Concept illustration")).toBeVisible();
-    }
-    expect(products).toHaveTextContent(
-      "Mobile includes a compatible backend. Fullstack adds the Web interface with the same accounts and data.",
-    );
-    expect(
-      within(products).getByRole("link", { name: "Compare source licences" }),
-    ).toHaveAttribute("href", "/pricing#source-licences");
-    expect(within(products).queryByRole("button")).toBeNull();
-    expect(products.textContent).not.toMatch(/Coming soon|Now available/);
-  });
-
-  it("retains the documentation, product and trust handoffs", () => {
-    render(<HomePage />);
-    expect(
-      screen.getByRole("link", { name: "Read the UI Explorer guide" }),
-    ).toHaveAttribute("href", "/docs/ui/storybook");
     for (const href of [
-      "/docs/ui/installation",
-      "/docs/ui/accessibility",
-      "/docs/ui/theming",
-      "/docs/ui/composition",
-      "/docs/ui/storybook",
-      "/ui/patterns",
+      "/ui",
+      "/ui/components",
       "/ui/examples",
-      "/docs/starter/installation",
-      "/docs/starter/upgrade",
-      "/docs/starter-pro/what-is-included",
-      "/docs/starter-pro/getting-started",
-      "/docs/starter-pro/delivery",
-      "/pricing",
-      "/roadmap",
-      "/changelog",
-      "/open-source",
-      "/license",
-      "/terms",
-      "/privacy",
-      "/orders/support",
+      "/templates",
+      "/ui-pro",
+      "/ui-pro/projects",
+      "/blocks",
+      "/demo#demo-pro",
+      "/starters/pro#product-tour",
+      "/pricing#source-licences",
+      "/tools/theme-builder",
+      "/services",
+      "/starters/free",
+      "/starters/pro",
     ]) {
       expect(document.querySelector(`main a[href="${href}"]`)).not.toBeNull();
     }
-    const production = screen.getByRole("region", { name: headings[3] });
+    const production = screen.getByRole("region", {
+      name: infrastructureHeading,
+    });
+    const free = screen.getByRole("region", { name: freeHeading });
     expect(
-      within(production).getByRole("link", {
-        name: "Open the Starter Free demo",
-      }),
+      within(free).getByRole("link", { name: "Open the Starter Free demo" }),
     ).toHaveAttribute("href", "https://starter-demo.pycolors.io");
+    expect(free).toHaveTextContent("mocked auth, payments and data");
     expect(production).toHaveTextContent(
-      "Authentication, payments and data are mocked.",
-    );
-    expect(production).toHaveTextContent(
-      "configuration, integration and production checks",
+      "Configure and validate for production.",
     );
     expect(
       screen.getAllByRole("button", {
@@ -366,93 +387,73 @@ describe("product homepage", () => {
     expect(
       within(production).getByRole("button", { name: /Buy Starter Pro/ }),
     ).toBeVisible();
+    for (const name of [infrastructureHeading, freeHeading, connectedHeading]) {
+      expect(
+        within(screen.getByRole("region", { name })).getAllByRole("link")
+          .length,
+      ).toBeLessThanOrEqual(2);
+    }
   });
 
-  it("provides a clear project-quote handoff alongside the starters", () => {
+  it("provides a clear project-quote handoff after the product showcases", () => {
     render(<HomePage />);
-    const production = screen.getByRole("region", { name: headings[3] });
-    const implementation = within(production).getByRole("complementary", {
-      name: "Custom software, built around your business.",
+    const implementation = screen.getByRole("complementary", {
+      name: servicesHeading,
     });
     expect(implementation).toHaveTextContent("written proposal");
+    expect(within(implementation).getAllByRole("link")).toHaveLength(1);
     expect(
       within(implementation).getByRole("link", {
         name: "Explore our services",
       }),
     ).toHaveAttribute("href", "/services");
-    expect(implementation).toHaveTextContent(
-      "Source licence and provider costs are separate.",
-    );
     const process = within(implementation).getByRole("list", {
       name: "Implementation process",
     });
     expect(within(process).getAllByRole("listitem")).toHaveLength(3);
-    const details = implementation.querySelector("details")!;
-    const summary = within(implementation)
-      .getByText("Explore implementation services")
-      .closest("summary")!;
-    expect(details.open).toBe(true);
-    expect(
-      within(implementation).getByRole("region", { name: "Guided setup" }),
-    ).toBeVisible();
-    fireEvent.click(summary);
-    expect(details.open).toBe(false);
-    fireEvent.click(summary);
-    expect(details.open).toBe(true);
-    for (const service of Object.values(STARTER_PRO_SERVICES)) {
-      const offer = within(implementation).getByRole("region", {
-        name: service.title,
-      });
-      expect(offer).toBeVisible();
-      expect(offer).toHaveTextContent(service.priceLabel);
-      expect(offer).toHaveTextContent(service.description);
-      expect(offer).toHaveTextContent(service.deliverable);
-      for (const highlight of service.highlights)
-        expect(offer).toHaveTextContent(highlight);
-      expect(
-        within(offer).getByRole("link", { name: service.action }),
-      ).toHaveAttribute("href", service.href);
-    }
-    expect(
-      within(implementation).getByRole("link", {
-        name: "Review scope & support",
-      }),
-    ).toHaveAttribute("href", "/docs/starter-pro/implementation-support");
+    for (const service of Object.values(STARTER_PRO_SERVICES))
+      expect(implementation).toHaveTextContent(service.title);
   });
 
-  it("supports purchase decisions with public source, a real demo and delivery guidance", () => {
+  it("drifts a wall of product captures whose loop copies stay out of reach", () => {
     render(<HomePage />);
-    const trust = screen.getByRole("region", { name: headings[6] });
-    for (const [label, href] of [
-      ["Explore PyColors UI", "/ui"],
-      ["Open the Starter Free demo", "https://starter-demo.pycolors.io"],
-      ["Understand purchase and delivery", "/docs/starter-pro/delivery"],
-    ]) {
-      expect(within(trust).getByRole("link", { name: label })).toHaveAttribute(
-        "href",
-        href,
-      );
-    }
-    expect(trust).toHaveTextContent("mock authentication, payments and data");
-    expect(trust).toHaveTextContent(
-      "licence, included files, setup requirements and delivery process",
+    const mosaic = screen.getByRole("navigation", { name: "Product previews" });
+    const hero = document.querySelector("[data-home-hero]")!;
+    expect(
+      hero.compareDocumentPosition(mosaic) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const links = within(mosaic).getAllByRole("link");
+    expect(links.length).toBeGreaterThanOrEqual(15);
+    expect(new Set(links.map((link) => link.getAttribute("href")))).toEqual(
+      new Set([
+        "/starters/pro",
+        "/starters/free",
+        "/starters/mobile",
+        "/blocks",
+        "/ui-pro/projects",
+        "/templates/na-ai-landing",
+        "/templates/kitebase",
+        "/tools/theme-builder",
+      ]),
     );
-    const infrastructure = screen.getByRole("region", { name: headings[3] });
-    for (const name of [
-      "Starter Free dashboard with example projects and metrics",
-      "Starter Pro dashboard with sample projects and workspace metrics",
-    ]) {
-      expect(within(infrastructure).getByRole("img", { name })).toBeVisible();
+    for (const link of links) {
+      expect(link).toHaveAccessibleName();
+      expect(link).not.toHaveAttribute("tabindex");
+      for (const image of link.querySelectorAll("img"))
+        expect(image).toHaveAttribute("alt", "");
     }
+    const copies = mosaic.querySelectorAll('[aria-hidden="true"] a');
+    expect(copies).toHaveLength(links.length);
+    for (const copy of copies) expect(copy).toHaveAttribute("tabindex", "-1");
   });
 
   it("keeps metadata and breadcrumb identity and meaningful initial server markup", () => {
     expect(metadata).toEqual({
       title: {
-        absolute: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        absolute: "PyColors — Build your SaaS. Launch sooner.",
       },
       description:
-        "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+        "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
       alternates: {
         canonical: "https://pycolors.io",
         languages: localizedAlternates("home", "en").languages,
@@ -460,9 +461,9 @@ describe("product homepage", () => {
       openGraph: {
         locale: "en_US",
         alternateLocale: "fr_FR",
-        title: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        title: "PyColors — Build your SaaS. Launch sooner.",
         description:
-          "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+          "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
         url: "https://pycolors.io",
         siteName: "PyColors",
         type: "website",
@@ -470,9 +471,9 @@ describe("product homepage", () => {
       },
       twitter: {
         card: "summary_large_image",
-        title: "React & Next.js UI, Blocks and SaaS Starters · PyColors",
+        title: "PyColors — Build your SaaS. Launch sooner.",
         description:
-          "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.",
+          "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.",
         images: ["/seo/twitter-main.png"],
       },
     });
@@ -484,7 +485,6 @@ describe("product homepage", () => {
       "/tools/theme-builder",
       "CSS tokens",
       "start-with-pycolors",
-      "what-you-get",
     ])
       expect(html).toContain(text);
     render(<HomePage />);

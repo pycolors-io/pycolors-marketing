@@ -46,6 +46,26 @@
   background: #fff;
   color: #17181d;
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .filters {
+    --background: var(--mono-panel);
+    --card: var(--mono-canvas);
+    --foreground: var(--mono-ink);
+    --muted-foreground: var(--mono-muted);
+    --primary: var(--mono-ink);
+    --primary-foreground: var(--mono-canvas);
+    --border: var(--mono-line);
+    --border-subtle: var(--mono-line);
+    --accent: var(--mono-canvas);
+    --accent-foreground: var(--mono-ink);
+    --ring: var(--mono-ink);
+    border-radius: var(--marketing-panel-radius);
+    & :global([aria-pressed="true"]) {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+  }
+}
 @media (max-width: 39.999rem) {
   .page h1 {
     font-size: clamp(2.5rem, 10vw, 3rem);

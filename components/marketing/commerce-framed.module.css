@@ -1,0 +1,370 @@
+/* Commerce and product pages in the framed layout (pricing, upgrade, starters,
+   templates). Shell only: offers, buy buttons and comparison tables keep their
+   own modules. Layout primitives live in framed-page.module.css. */
+.page {
+  /* Keep monochrome chapter paint inside the frame rails. */
+  --mono-band-outset: 0px;
+}
+
+/* The framed hero clears the fixed header itself. */
+.page.page {
+  padding-top: 0;
+}
+
+/* Shared section shells draw full-bleed rules and patterns; the frame bands
+   replace them. */
+.page :global(.marketing-section) {
+  border-image: none;
+}
+
+.page :global(.marketing-section-pattern)::before,
+.page :global(.marketing-section-pattern)::after {
+  display: none;
+}
+
+.page :global(.marketing-section-pattern) > div {
+  padding-top: 0;
+}
+
+/* Hero */
+.breadcrumb {
+  align-self: flex-start;
+  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  text-align: left;
+}
+
+/* Hero copy grouped in its own section below the breadcrumb. */
+.heroCopy {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroTitle {
+  margin-top: 1.25rem;
+  max-width: 18ch;
+}
+
+.heroNote {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.heroPills {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.sectionNav {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.sectionNav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 5px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.sectionNav a:hover {
+  color: var(--foreground);
+}
+
+.sectionNav a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Use the container gutters and extend the paint of tinted visual chapters. */
+.wideSection {
+  --commerce-section-padding: clamp(2rem, 5vw, 4rem) 0;
+  --mono-band-outset: 100vw;
+}
+
+/* A product console under the hero: media or contents beside the offer. */
+.console {
+  padding: var(
+    --commerce-section-padding,
+    clamp(2rem, 5vw, 3.5rem) var(--frame-pad)
+  );
+}
+
+.consoleGrid {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--frame-line);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.consoleGrid > * {
+  min-width: 0;
+}
+
+.consoleGrid > * + * {
+  border-top: 1px solid var(--frame-line);
+}
+
+.consoleMain {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* Offer panels embedded in the console lose their own card chrome. */
+.consoleOffer.consoleOffer {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.consoleMedia.consoleMedia {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.consoleFigure {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+}
+
+.consoleFigure > :global([data-saas-showcase]) {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+.consoleFigure > figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--frame-line);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.contents {
+  display: grid;
+}
+
+.contents li + li {
+  border-top: 1px solid var(--frame-line);
+}
+
+.contents a {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.contents a:hover {
+  color: var(--primary);
+}
+
+.contents a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.contents a > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contentsIndex {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.consoleFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.consoleFacts > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Chapters are direct children of the frame: each one after the hero opens
+   with a full-width 1px rule. A pseudo-element keeps the rule visible on
+   painted monochrome chapters, whose border-image replaces their borders. */
+.stack > * + * {
+  position: relative;
+}
+
+.stack > * + *::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 1px;
+  background: var(--frame-line);
+  pointer-events: none;
+}
+
+/* Shared components that render their own section shell. */
+.stack > :global(.marketing-section) {
+  margin-block: 0;
+  padding-inline: var(--frame-pad);
+  border-top: 0;
+  scroll-margin-top: 6rem;
+}
+
+/* A "+" marker on the rule's left corner. */
+.crossed::after {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
+  z-index: 2;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--muted-foreground), var(--muted-foreground)) center /
+      100% 1px no-repeat,
+    linear-gradient(var(--muted-foreground), var(--muted-foreground)) center /
+      1px 100% no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Chapters: every section shell becomes a full-width band inside the frame.
+   Product modules carry style-specific spacing with high specificity; the
+   frame owns the chapter box, so its spacing is authoritative here. */
+.chapter.chapter {
+  margin: 0 !important;
+  padding: var(
+    --commerce-section-padding,
+    clamp(3rem, 8vw, 5.5rem) var(--frame-pad)
+  ) !important;
+  border-width: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  scroll-margin-top: 6rem;
+}
+
+/* Section headers keep their component, aligned with the framed typography. */
+.chapter :global([data-marketing-reveal]) h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+/* FAQ: the monochrome FAQ grid (title left, disclosures right) spans the
+   band from rail to rail; the chapter rule replaces its outer borders. */
+.faqSection.faqSection {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+  scroll-margin-top: 6rem;
+}
+
+.page .faqSection .faq.faq {
+  --faq-inset: var(--frame-pad);
+  max-width: none;
+  margin: 0;
+  border-block: 0;
+}
+
+.faqLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 1.25rem;
+  padding: 1rem var(--frame-pad);
+  border-top: 1px solid var(--frame-line);
+}
+
+/* Final CTA in two columns. */
+.finalTitle {
+  max-width: 18ch;
+}
+
+.finalText {
+  margin-top: 1rem;
+  max-width: 36rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.finalPurchase {
+  width: 100%;
+  max-width: 22rem;
+}
+
+.legal {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.legal a {
+  border-radius: 5px;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 64rem) {
+  .consoleGrid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .consoleGrid > * + * {
+    border-top: 0;
+    border-left: 1px solid var(--frame-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sectionNav a,
+  .contents a {
+    transition: none;
+  }
+}

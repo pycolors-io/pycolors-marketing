@@ -1,0 +1,251 @@
+import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
+import { localizePageMetadata } from "@/lib/i18n/metadata";
+import { useCopy } from "@/lib/i18n/use-copy";
+import { Link } from "@/lib/i18n/navigation";
+import type { Metadata } from "next";
+import Image from "next/image";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Code2,
+  ExternalLink,
+  FolderTree,
+  Layers3,
+  Palette,
+  Terminal,
+} from "lucide-react";
+import { SiteButton as Button } from "@/components/site-button";
+import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
+import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
+import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
+import { Container } from "@/components/container";
+import { NpmBadges } from "@/components/npm-badges";
+import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
+import { PageHero } from "@/components/marketing/page-hero";
+import productLayout from "@/components/marketing/product-layout.module.css";
+import { MarketingCheckItem } from "@/components/marketing/check-item";
+import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
+import {
+  MarketingPill,
+  MarketingPillList,
+} from "@/components/marketing/pill-list";
+import { MarketingSectionHeader } from "@/components/marketing/section-header";
+import { MarketingDetailCard } from "@/components/marketing/detail-card";
+import { MarketingSectionShell } from "@/components/marketing/section-shell";
+import chapterStyles from "@/components/marketing/presentation.module.css";
+import { StarterFreePreview } from "@/components/starters/starter-free-preview";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
+import styles from "@/components/starters/starter-free.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
+
+const description =
+  "Free Next.js SaaS starter with dashboard, project flows, auth screens and PyColors UI. Explore with demo data, customize the interface and connect your own backend.";
+
+const metadata: Metadata = {
+  title: "Free Next.js SaaS Starter",
+  description,
+  alternates: { canonical: "/starters/free" },
+  openGraph: {
+    title: "Free Next.js SaaS Starter — PyColors",
+    description,
+    url: "/starters/free",
+    siteName: "PyColors",
+    type: "website",
+    images: ["/seo/og-main.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Next.js SaaS Starter — PyColors",
+    description,
+    images: ["/seo/twitter-main.png"],
+  },
+};
+
+const starterProPriceLabel = PRODUCT_DISPLAY["starter-pro"].priceLabel;
+const EXTERNAL = {
+  demo: "https://starter-demo.pycolors.io",
+  repo: "https://github.com/pycolors-io/pycolors-starter-free",
+} as const;
+
+const quickStart = `git clone https://github.com/pycolors-io/pycolors-starter-free.git
+cd pycolors-starter-free
+pnpm install
+pnpm dev`;
+
+const textLink =
+  "inline-flex min-h-11 items-center gap-2 rounded-[5px] text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+const sectionClass = "scroll-mt-24 border-t border-border-subtle";
+
+const screens = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    title: "A home for your product.",
+    description:
+      "An overview with sample metrics, project activity and clear next actions. Start with a complete page structure and make it relevant to your product.",
+    images: {
+      light: "/images/starters/free/product-preview/dashboard-light.png",
+      dark: "/images/starters/free/product-preview/dashboard-dark.png",
+    },
+    route: "/dashboard",
+    points: ["Responsive app navigation", "Sample KPIs and summary cards"],
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    title: "Give your workflows a shape.",
+    description:
+      "Explore a project table, detail routes and create, rename and delete dialogs. Use the client-side examples to shape your own data workflows.",
+    images: {
+      light: "/images/starters/free/product-preview/projects-light.png",
+      dark: "/images/starters/free/product-preview/projects-dark.png",
+    },
+    route: "/projects",
+    points: ["Tables and contextual actions", "Dialogs and empty states"],
+  },
+  {
+    id: "assistant",
+    label: "Assistant",
+    title: "Try a conversation inside your product.",
+    description:
+      "Explore sample replies, local agent definitions and task states. This playground runs in your browser; no AI service is connected.",
+    images: {
+      light: "/images/starters/free/product-preview/assistant-light.png",
+      dark: "/images/starters/free/product-preview/assistant-dark.png",
+    },
+    route: "/assistant",
+    points: ["Conversation and attachment UI", "Local agent and task previews"],
+  },
+  {
+    id: "auth",
+    label: "Authentication",
+    title: "Design the first interaction.",
+    description:
+      "Try local sign-in, registration and password reset feedback. These interface previews do not create accounts, sessions or emails.",
+    images: {
+      light: "/images/starters/free/product-preview/auth-light.png",
+      dark: "/images/starters/free/product-preview/auth-dark.png",
+    },
+    route: "/login",
+    points: ["Labelled account forms", "Local validation and feedback"],
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    title: "Make account details feel at home.",
+    description:
+      "Profile, preferences and security sections with clear action hierarchy. Connect saving and session management to your own backend.",
+    images: {
+      light: "/images/starters/free/product-preview/settings-light.png",
+      dark: "/images/starters/free/product-preview/settings-dark.png",
+    },
+    route: "/settings",
+    points: ["Profile and security layouts", "Destructive action patterns"],
+  },
+  {
+    id: "billing",
+    label: "Billing",
+    title: "Explore the paid experience.",
+    description:
+      "Sample plans, invoices and payment details help you design the subscription experience. Checkout and the customer portal are not connected.",
+    images: {
+      light: "/images/starters/free/product-preview/billing-light.png",
+      dark: "/images/starters/free/product-preview/billing-dark.png",
+    },
+    route: "/billing",
+    points: ["Plan and subscription UI", "Invoice and payment layouts"],
+  },
+  {
+    id: "admin",
+    label: "Admin",
+    title: "Plan a workspace for your team.",
+    description:
+      "Member, role and invitation screens give your workspace a clear structure. Add real authorization and invitation delivery when you connect your services.",
+    images: {
+      light: "/images/starters/free/product-preview/admin-light.png",
+      dark: "/images/starters/free/product-preview/admin-dark.png",
+    },
+    route: "/admin",
+    points: ["Member and role layouts", "Invitation UI examples"],
+  },
+] as const;
+
+const foundations = [
+  {
+    title: "Application structure",
+    icon: FolderTree,
+    label: "App Router",
+    description: "Start with routes and layouts you can follow.",
+    items: [
+      "Next.js App Router with TypeScript",
+      "Shared app shell and mobile navigation",
+      "Feature components organized by flow",
+    ],
+    href: "/docs/starter/project-structure",
+    link: "Explore the structure",
+  },
+  {
+    title: "A shared design system",
+    icon: Layers3,
+    label: "PyColors UI",
+    description: "Keep every screen speaking the same language.",
+    items: [
+      "PyColors UI components included",
+      "Tailwind v4 and semantic color tokens",
+      "Forms, tables, dialogs and sheets",
+    ],
+    href: "/ui",
+    link: "Discover PyColors UI",
+  },
+  {
+    title: "A focused local workflow",
+    icon: Code2,
+    label: "Local development",
+    description: "Explore the interface before choosing services.",
+    items: [
+      "Mock data and client-side examples",
+      "No database or API keys to explore",
+      "Lint, type and build checks with pnpm verify",
+    ],
+    href: "/docs/starter/getting-started",
+    link: "Read the starter guide",
+  },
+] as const;
+
+const faqs = [
+  {
+    question: "What can I do with Starter Free?",
+    answer:
+      "Clone the source, run the app and adapt the dashboard, project flows, account screens and styles to your product. The public Starter Free repository is MIT licensed; its license is included with the source.",
+  },
+  {
+    question: "Do authentication and payments work out of the box?",
+    answer:
+      "The screens use demo data and client-side state. No real account, session or payment is created. Connect your own authentication, database and payment services, or review the integration foundations in Starter Pro.",
+    links: [
+      {
+        href: "/docs/starter/auth-concept",
+        label: "Understand the auth screens",
+      },
+    ],
+  },
+  {
+    question: "Do I need a database to try it?",
+    answer:
+      "No. Clone the repository, install its dependencies and run the development server with Node.js and pnpm. The included screens can be explored without configuring a database or external services.",
+    links: [
+      {
+        href: "/docs/starter/installation",
+        label: "Follow the installation guide",
+      },
+    ],
+  },
+  {
+    question: "Can I move to Starter Pro later?",
+    answer:
+      "Yes. Free and Pro share the PyColors UI foundation. Bring your interface changes across deliberately and configure the Pro integrations for your product. Purchasing Pro does not automatically migrate your application or data.",
+    links: [{ href: "/docs/starter/upgrade", label: "Plan the upgrade" }],
+  },
+] as const;
+

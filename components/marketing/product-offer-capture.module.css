@@ -1,0 +1,62 @@
+.capture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.85;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--marketing-card-radius);
+  background: var(--surface-muted);
+}
+.capture img {
+  object-fit: contain;
+}
+/* The existing grid and fill images own the layout. */
+.capture [data-product-device]:where(:not([data-browser-appearance="safari"])),
+.capture
+  :where([data-product-device]:not([data-browser-appearance="safari"]))
+  :is([data-device-body], [data-device-screen]) {
+  display: contents;
+}
+.capture[data-hero-capture] {
+  border-radius: var(--marketing-hero-figure-radius);
+}
+.capture[data-hero-capture][data-offer-capture="starter-pro-mobile"] {
+  height: clamp(24rem, 48vw, 34rem);
+  aspect-ratio: auto;
+}
+.capture[data-hero-capture][data-offer-capture="starter-pro-fullstack"] {
+  aspect-ratio: 1.65;
+}
+.capture[data-offer-capture="starter-pro-mobile"],
+.capture[data-offer-capture="starter-pro-fullstack"] {
+  padding: clamp(0.5rem, 1.1vw, 1rem);
+  grid-template-rows: minmax(0, 1fr);
+}
+.capture[data-offer-capture="starter-pro-fullstack"] {
+  grid-template-columns: minmax(0, 3.25fr) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.capture:is(
+    [data-offer-capture="starter-pro-mobile"],
+    [data-offer-capture="starter-pro-fullstack"]
+  )
+  img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+}
+.capture[data-offer-capture="starter-pro-fullstack"]
+  [data-browser-appearance="safari"]
+  img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}

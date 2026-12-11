@@ -186,6 +186,49 @@
   font-size: 0.625rem;
   line-height: 1.5rem;
 }
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .systemVisual {
+    background: var(--mono-panel);
+
+    & .visualGrid {
+      background: radial-gradient(var(--mono-line) 1px, transparent 1px)
+        center / 14px 14px;
+    }
+
+    & .systemCore {
+      --background: var(--mono-canvas);
+      --foreground: var(--mono-ink);
+      --muted-foreground: var(--mono-muted);
+      border-color: var(--mono-line);
+      box-shadow: none;
+    }
+
+    & .coreMark,
+    & .systemNode {
+      --node-color: var(--mono-accent, var(--mono-violet));
+      background: var(--mono-canvas);
+      border-color: var(--mono-line);
+    }
+
+    & .systemNode {
+      color: var(--mono-ink);
+    }
+
+    & .coreMark,
+    & .systemNode svg {
+      color: var(--node-color);
+    }
+
+    & .systemCore::after,
+    & .systemNode::before {
+      background: var(--mono-rule);
+    }
+  }
+
+  :global(html[data-marketing-style="mono"]) .productRow h3 svg {
+    color: var(--mono-accent);
+  }
+}
 .visualCaption span {
   color: var(--muted-foreground);
 }
@@ -313,6 +356,11 @@
   line-height: 1;
   letter-spacing: -0.065em;
   color: color-mix(in srgb, var(--foreground) 40%, var(--background));
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]:not(.dark)) .principleNumber {
+    color: var(--muted-foreground);
+  }
 }
 .principle:nth-child(2) {
   --background: var(--marketing-peach, var(--surface-muted));
@@ -492,7 +540,9 @@
   margin-top: 1rem;
 }
 
-.page :is(.purposeHeading, .principle:nth-child(2), .cta) {
+:global(:where(html.dark))
+  .page
+  :is(.purposeHeading, .principle:nth-child(2), .cta) {
   --background: #000;
   --foreground: #fff;
   --card-foreground: #fff;
@@ -514,6 +564,32 @@
   --border-subtle: #36363e;
   background: #17181d;
   color: #fff;
+}
+@media (forced-colors: none) {
+  .systemVisual {
+    --marketing-cobalt: #2059bf;
+    --marketing-cobalt-ink: #ffffff;
+    --marketing-gold: #ffd43b;
+    --marketing-gold-ink: #35261b;
+    --marketing-peach: #ffe1cd;
+    --marketing-peach-ink: #49291b;
+  }
+  .page .systemVisual .systemCore {
+    --background: var(--marketing-cobalt);
+    --foreground: var(--marketing-cobalt-ink);
+    --muted-foreground: color-mix(
+      in srgb,
+      var(--foreground) 85%,
+      var(--background)
+    );
+    --border-subtle: color-mix(
+      in srgb,
+      var(--foreground) 16%,
+      var(--background)
+    );
+    background: var(--background);
+    color: var(--foreground);
+  }
 }
 @media (forced-colors: active) {
   .page :is(.purposeHeading, .principle:nth-child(2), .cta, .systemCore) {

@@ -1,0 +1,153 @@
+.story {
+  --scroll-story-card-width: min(27rem, calc(100vw - 3rem));
+  --scroll-story-top: calc(var(--site-header-height) + 1rem);
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  min-width: 0;
+}
+
+.stage {
+  top: var(--scroll-story-top);
+  min-width: 0;
+  padding-block: 0.5rem;
+  background: var(--scroll-story-canvas, var(--background));
+}
+
+.track[data-scroll-linked="true"] > .stage {
+  position: sticky;
+}
+
+.controls,
+.controls > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controls {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.position {
+  min-width: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls button {
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.controls svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.rail {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  padding: 0.25rem 0.25rem 1rem;
+}
+
+.rail:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--scroll-story-card-width);
+  align-items: stretch;
+  gap: 1.25rem;
+  width: max-content;
+  padding-inline-end: max(
+    0px,
+    calc(
+      var(--scroll-story-viewport-width, 100vw) -
+        var(--scroll-story-card-width) - 0.5rem
+    )
+  );
+}
+
+.items > :global([data-scroll-story-item]) {
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-margin-top: var(--scroll-story-top);
+}
+
+.items > :global([data-scroll-story-item]) > article {
+  height: 100%;
+}
+
+.progress {
+  height: 2px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+.progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  background: var(--primary);
+}
+
+.track[data-scroll-linked="true"] .rail {
+  scroll-snap-type: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .items > :global([data-scroll-story-item]) {
+    transition: border-color 180ms ease;
+  }
+
+  .track[data-scroll-linked="true"]
+    .items
+    > :global([data-scroll-story-active="true"]) {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (forced-colors: active) {
+  .stage {
+    background: Canvas;
+  }
+
+  .controls button {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .rail {
+    scrollbar-color: CanvasText Canvas;
+  }
+
+  .progress {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .progress > span {
+    background: CanvasText;
+  }
+}

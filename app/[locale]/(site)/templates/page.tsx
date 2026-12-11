@@ -1,4 +1,6 @@
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
+import { CatalogPreviewPicker } from "@/components/marketing/catalog-preview-picker";
+import { TemplatePricingPreview } from "@/components/templates/template-pricing-preview";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import Image from "next/image";
@@ -8,31 +10,25 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Code2,
-  FileArchive,
-  SlidersHorizontal,
-  LayoutTemplate,
+  ChevronDown,
+  FolderCode,
+  Moon,
+  Sun,
 } from "lucide-react";
 
-import { Badge, cn } from "@pycolors/ui";
-import { SiteButton as Button } from "@/components/site-button";
+import { cn } from "@pycolors/ui";
+import { KITEBASE } from "@/lib/products/kitebase";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
-import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
-import { MarketingFeatureCard } from "@/components/marketing/feature-card";
 import {
   MarketingPill,
   MarketingPillList,
 } from "@/components/marketing/pill-list";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import chapterStyles from "@/components/marketing/presentation.module.css";
-import { MarketingResourceCard } from "@/components/marketing/resource-card";
-import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
-import { TemplateColorPreview } from "@/components/templates/template-color-preview";
-import styles from "@/components/templates/templates-index.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "./templates-framed.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Templates",
@@ -72,199 +68,73 @@ const previews = [
   {
     mode: "dark",
     label: "Dark",
-    src: "/templates/na-ai/na-ai-analytics-workspace-dark.webp",
+    src: "/templates/na-ai/landing-dark.webp",
   },
   {
     mode: "light",
     label: "Light",
-    src: "/templates/na-ai/na-ai-analytics-workspace-light.webp",
+    src: "/templates/na-ai/landing-light.webp",
   },
 ] as const;
 
+const kitebase = {
+  name: KITEBASE.name,
+  previews: [
+    {
+      mode: "dark",
+      label: "Dark",
+      src: KITEBASE.captures.landing.dark,
+    },
+    {
+      mode: "light",
+      label: "Light",
+      src: KITEBASE.captures.landing.light,
+    },
+  ],
+  highlights: [
+    "Landing, pricing and changelog pages",
+    "Signature graphite style in light and dark mode",
+    "Code samples, dashboard and pricing toggle built with PyColors UI",
+    "Free source under the MIT license",
+  ],
+} as const;
+
 const highlights = [
-  "Hero, features, pricing and FAQ sections",
-  "Responsive layouts with dark and light mode",
-  "Editable content in TypeScript config files",
-  "Metadata, sitemap and robots foundations",
+  "Landing, pricing, blog, changelog, about and legal pages",
+  "AI conversation section, live charts and an aurora hero",
+  "Working contact form with webhook or Resend delivery",
+  "Share images, JSON-LD, sitemap and unit tests",
+] as const;
+
+const editableSections = [
+  { section: "Hero", file: "hero.ts", anchor: "hero" },
+  { section: "Features", file: "features.ts", anchor: "features" },
+  { section: "Pricing", file: "pricing.ts", anchor: "pricing" },
 ] as const;
 
 const packageSteps = [
   {
-    number: "01",
-    phase: "Download",
     title: "Start with the source",
     description:
       "Download the Next.js project and setup documentation. Run it locally and inspect the sections before making changes.",
-    icon: FileArchive,
   },
   {
-    number: "02",
-    phase: "Customize",
     title: "Make the story yours",
     description:
       "Edit the copy and pricing in TypeScript config files. Replace sample testimonials, metrics and visuals with your own content.",
-    icon: Code2,
   },
   {
-    number: "03",
-    phase: "Publish",
     title: "Connect and publish",
     description:
-      "Connect your contact form to a service, review metadata and links, then deploy with your preferred hosting provider.",
-    icon: SlidersHorizontal,
+      "Add a webhook or Resend key so the contact form delivers enquiries, review metadata and links, then deploy with your preferred hosting provider.",
   },
 ] as const;
-
-function WorkflowPreview({
-  step,
-}: Readonly<{ step: (typeof packageSteps)[number] }>) {
-  const tSite = useCopy();
-
-  return (
-    <div className={styles.workflowPreview} aria-hidden="true">
-      <div className={styles.previewWindow}>
-        <div className={styles.windowBar}>
-          <step.icon className="size-3.5" />
-          <span>
-            {tSite(
-              step.number === "01"
-                ? "na-ai-landing/"
-                : step.number === "02"
-                  ? "Content & appearance"
-                  : "Before you publish",
-            )}
-          </span>
-          <span className={styles.windowDot} />
-        </div>
-        {step.number === "01" ? (
-          <div className={styles.fileRows}>
-            <div>
-              <code>src/app/</code>
-              <span>{tSite("Pages")}</span>
-            </div>
-            <div>
-              <code>src/@data/</code>
-              <span>{tSite("Content")}</span>
-            </div>
-            <div>
-              <code>src/components/</code>
-              <span>{tSite("Sections")}</span>
-            </div>
-          </div>
-        ) : step.number === "02" ? (
-          <div className={styles.brandPreview}>
-            <div className="space-y-2">
-              <span className="text-[10px] text-muted-foreground">
-                {tSite("Your product")}
-              </span>
-              <div className={styles.brandHeadline} />
-              <div className={styles.brandSubline} />
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <span className={styles.brandAction} />
-              <span className={styles.swatches}>
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.fileRows}>
-            <div>
-              <span>{tSite("Content & links")}</span>
-              <span>{tSite("Review")}</span>
-            </div>
-            <div>
-              <span>{tSite("Forms & services")}</span>
-              <span>{tSite("Connect")}</span>
-            </div>
-            <div>
-              <span>{tSite("Metadata & assets")}</span>
-              <span>{tSite("Verify")}</span>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function ProductPathPreview({
-  kind,
-}: Readonly<{ kind: "blocks" | "starters" }>) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        styles.productPreview,
-        kind === "starters" && styles.starterPreview,
-      )}
-    >
-      <div className={styles.productWindow}>
-        <div className={styles.productWindowBar}>
-          <span />
-          <span />
-          <span />
-          <i />
-        </div>
-        {kind === "blocks" ? (
-          <div className={styles.blockTiles}>
-            <div>
-              <i />
-              <span />
-              <span />
-              <b />
-            </div>
-            <div>
-              <span />
-              <div className={styles.miniChart}>
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-            <div>
-              <i />
-              <span />
-              <span />
-            </div>
-          </div>
-        ) : (
-          <div className={styles.appCanvas}>
-            <div className={styles.appSidebar}>
-              <i />
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className={styles.appContent}>
-              <span />
-              <div className={styles.metricTiles}>
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className={styles.appTable}>
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 const templateFaqs = [
   {
     question: "Is this a complete SaaS application?",
     answer:
-      "NA-AI Landing is a frontend marketing template. Its charts, pricing and product visuals are presentation examples. Authentication, databases, backend APIs, Stripe billing and email delivery are not included.",
+      "NA-AI Landing is a complete marketing site with a working contact form. Its charts, pricing and product visuals are presentation examples. Authentication, databases, Stripe billing and a user dashboard are not included.",
     links: [{ href: "/starters", label: "Compare SaaS starters" }],
   },
   {
@@ -294,373 +164,444 @@ export default function TemplatesPage() {
     <main
       id="content"
       tabIndex={-1}
-      className={cn(
-        "bg-background text-foreground focus:outline-none",
-        styles.page,
-      )}
+      className={cn("focus:outline-none", frame.page, frame.medium)}
+      data-mono-accent="template"
     >
-      <Container className="marketing-page-intro pb-16 pt-24 sm:pt-28">
-        <MarketingBreadcrumb route="/templates" />
-        <PageHero
-          variant="compact"
-          align="left"
-          contentClassName="mx-0 max-w-3xl"
-          badges={[{ label: "Templates", variant: "outline" }]}
-          title={tSite("Give your next launch a head start.")}
-          description={tSite(
-            "Next.js marketing templates with considered layouts, editable source code and the sections your product story needs. Preview the design, explore what's included, then make it yours.",
-          )}
-          actions={
-            <>
-              <Button
-                size="lg"
-                asChild
-                className="site-primary-action rounded-[5px] shadow-none"
-              >
-                <Link href="#templates">
-                  {tSite("Explore the template")}
-                  {tSite(" ")}
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                asChild
-                variant="outline"
-                className="rounded-[5px] shadow-none"
-              >
-                <a
-                  href={template.demoUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  {tSite("Open NA-AI live demo")}
-                  {tSite(" ")}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only">
-                    {" "}
-                    {tSite(" (opens in a new tab)")}
-                  </span>
-                </a>
-              </Button>
-            </>
-          }
-          extra={
-            <MarketingPillList aria-label={tSite("Template foundations")}>
-              {["Next.js", "TypeScript", "Tailwind CSS", "PyColors UI"].map(
-                (technology) => (
-                  <MarketingPill key={technology} className="bg-background">
-                    {tSite(technology)}
-                  </MarketingPill>
-                ),
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={frame.breadcrumb}>
+              <MarketingBreadcrumb route="/templates" />
+            </div>
+            <p className={frame.eyebrow}>{tSite("Templates")}</p>
+            <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
+              {tSite("PyColors website templates")}
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
+                "Preview the light and dark designs, try the demo and adapt the Next.js source to your SaaS product.",
               )}
-            </MarketingPillList>
-          }
-        />
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton variant="outline">
+                <a href="#templates">
+                  {tSite("Explore the template")}
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+              </MarketingLinkButton>
+            </div>
+          </header>
 
-        <MarketingSectionShell
-          id="templates"
-          aria-labelledby="templates-title"
-          width="full"
-          className={`scroll-mt-24 ${chapterStyles.diagonalChapter} ${chapterStyles.diagonalWarm} ${chapterStyles.diagonalPanel}`}
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="templates-title"
-            title={tSite("Explore the design. Inspect the details.")}
-            description={tSite(
-              "A focused landing page for AI, analytics and SaaS products.",
-            )}
-            action={
-              <span className="text-xs text-muted-foreground">
-                {tSite("1 template available")}
-              </span>
-            }
-          />
-          <article
-            aria-labelledby="na-ai-template-title"
-            className={cn(
-              "overflow-hidden border border-border-subtle bg-background",
-              styles.templateCard,
-            )}
+          <section
+            id="templates"
+            tabIndex={-1}
+            aria-labelledby="template-count"
+            className={cn(frame.band, framed.collection)}
           >
-            <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-              <div
-                className={cn(
-                  "min-w-0 border-b border-border-subtle lg:border-b-0 lg:border-r",
-                  styles.previewStage,
-                )}
-              >
-                <TemplateColorPreview
-                  previews={previews.map((preview) => ({
-                    mode: preview.mode,
-                    label: preview.label,
-                    content: (
-                      <figure className="w-full min-w-0">
-                        <Link
-                          href={template.href}
-                          aria-label={tSite(
-                            "Explore NA-AI Landing from its {value0} preview",
-                            { value0: preview.mode },
-                          )}
-                          className={cn(
-                            "block overflow-hidden rounded-[5px] border border-border-subtle bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-                            styles.previewLink,
-                          )}
-                        >
-                          <Image
-                            src={preview.src}
-                            alt={tSite(
-                              "NA-AI Landing hero and illustrative analytics preview in {value0} mode",
-                              { value0: preview.mode },
-                            )}
-                            width={2880}
-                            height={2000}
-                            sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 90vw"
-                            className={cn("h-auto w-full", styles.previewImage)}
-                          />
-                        </Link>
-                        <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] leading-5 text-muted-foreground">
-                          <span className="font-medium text-foreground">
-                            {tSite(preview.label)} {tSite(" appearance")}
-                          </span>
-                          <span>
-                            {tSite("Template preview · Illustrative content")}
-                          </span>
-                        </figcaption>
-                      </figure>
-                    ),
-                  }))}
-                />
-              </div>
-              <div
-                className={cn(
-                  "flex flex-col p-5 sm:p-7 lg:p-8",
-                  styles.offerCopy,
-                )}
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge
-                    variant="outline"
-                    className="rounded-[5px] text-[11px]"
-                  >
-                    {tSite("Available now")}
-                  </Badge>
-                  <span className="text-xs text-muted-foreground">
-                    {tSite("Frontend template")}
-                  </span>
-                </div>
-                <h3
-                  id="na-ai-template-title"
-                  className="mt-5 font-brand text-[22px] font-semibold leading-snug tracking-subheading sm:text-2xl"
-                >
-                  {tSite(template.name)}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            <span className={frame.cross} aria-hidden="true" />
+            <p
+              id="template-count"
+              className={cn(frame.cellLabel, framed.count)}
+            >
+              {tSite("2 templates available · 1 free")}
+            </p>
+            <article
+              aria-labelledby="na-ai-template-title"
+              className={framed.console}
+            >
+              <div className={framed.productCopy}>
+                <p className={frame.cellLabel}>
+                  {tSite("Next.js landing page")}
+                </p>
+                <h2 id="na-ai-template-title">{tSite(template.name)}</h2>
+                <p className={frame.cellText}>
                   {tSite(
-                    "A complete marketing page with product visuals, flexible sections and a consistent design system. Ready for your own content.",
+                    "A focused landing page for AI, analytics and SaaS products.",
                   )}
                 </p>
-                <ul
-                  aria-label={tSite("NA-AI Landing includes")}
-                  className="mt-6 space-y-3"
-                >
-                  {highlights.map((highlight) => (
-                    <MarketingCheckItem
-                      key={highlight}
-                      className={styles.checkItem}
-                    >
-                      {tSite(highlight)}
-                    </MarketingCheckItem>
-                  ))}
-                </ul>
-                <div className="mt-7 border-t border-border-subtle pt-5">
-                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-3xl font-semibold tracking-[-0.04em]">
-                      {tSite(template.product.priceLabel)}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {tSite("One-time payment")}
-                    </span>
-                  </p>
-                  <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                    {tSite("Full source ZIP and setup documentation.")}
-                  </p>
-                </div>
-                <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-auto rounded-[5px] shadow-none"
-                  >
+                <div className={framed.productActions}>
+                  <MarketingLinkButton>
                     <Link href={template.href}>
-                      {tSite("View template details")}
+                      {tSite("View template details")}{" "}
+                      <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
-                  </Button>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <a
+                      href={template.demoUrl}
+                      data-mono-product-link
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {tSite("Open NA-AI live demo")}{" "}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <span className="sr-only">
+                        {" "}
+                        {tSite(" (opens in a new tab)")}
+                      </span>
+                    </a>
+                  </MarketingLinkButton>
+                </div>
+              </div>
+              <div className={framed.showroom}>
+                <div className={framed.showroomBar}>
+                  <CatalogPreviewPicker
+                    name="template-preview"
+                    label={tSite("Product preview")}
+                    choices={previews.map(({ mode, label }) => ({
+                      value: mode,
+                      label: tSite(label),
+                    }))}
+                    defaultValue="light"
+                  />
+                </div>
+                <div className={framed.previews}>
+                  {previews.map((preview) => (
+                    <figure
+                      key={preview.mode}
+                      id={`template-preview-${preview.mode}`}
+                      data-preview-mode={preview.mode}
+                      className={framed.preview}
+                    >
+                      <Image
+                        src={preview.src}
+                        alt={tSite("NA-AI Landing homepage in {value0} mode", {
+                          value0: tSite(preview.mode),
+                        })}
+                        width={1440}
+                        height={960}
+                        sizes="auto, (min-width: 91.5rem) 580px, (min-width: 64rem) 41vw, (min-width: 40rem) 60vw, calc(100vw - 3.5rem)"
+                      />
+                      <figcaption>
+                        {preview.mode === "dark" ? (
+                          <Moon aria-hidden="true" />
+                        ) : (
+                          <Sun aria-hidden="true" />
+                        )}
+                        {tSite(preview.label)}
+                      </figcaption>
+                    </figure>
+                  ))}
+                  <div className={framed.pricingPreview}>
+                    <TemplatePricingPreview demoUrl={template.demoUrl} />
+                  </div>
+                </div>
+              </div>
+
+              <div className={framed.purchaseRow}>
+                <div className={framed.price}>
+                  <strong>{tSite(template.product.priceLabel)}</strong>
+                  <span>{tSite("One-time payment")}</span>
+                </div>
+                <p>{tSite("Full source ZIP and setup documentation.")}</p>
+                <div className={framed.purchaseActions}>
+                  <Link href="/license" className={frame.textLink}>
+                    {tSite("Read the license")}
+                  </Link>
                   <BuyProductButton
                     productSlug={template.product.slug}
                     label={tSite("Buy NA-AI Landing")}
                     loadingLabel={tSite("Opening checkout…")}
-                    className="shadow-none hover:shadow-none"
+                    fullWidth={false}
+                    size="sm"
+                    variant="outline"
+                    className={framed.buyButton}
                   />
                 </div>
-                <Link
-                  href="/license"
-                  className={cn(
-                    "mt-2 self-start text-muted-foreground",
-                    styles.textLink,
+              </div>
+              <details className={framed.scope}>
+                <summary>
+                  {tSite("Which integrations do I need to add?")}
+                  <ChevronDown
+                    className={cn("size-4 shrink-0", frame.faqIcon)}
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p>
+                  {tSite(
+                    "This template includes the marketing pages and a contact form that sends through a webhook or Resend. Authentication, database and payment processing require your own integrations.",
                   )}
+                </p>
+              </details>
+            </article>
+            <article
+              aria-labelledby="kitebase-template-title"
+              className={framed.console}
+            >
+              <div className={framed.productCopy}>
+                <p className={frame.cellLabel}>
+                  {tSite("Free Next.js template · Developer tools")}
+                </p>
+                <h2 id="kitebase-template-title">{tSite(kitebase.name)}</h2>
+                <p className={frame.cellText}>
+                  {tSite(
+                    "A landing page for developer tools and API platforms, with pricing and changelog pages.",
+                  )}
+                </p>
+                <ul
+                  aria-label={tSite("Kitebase includes")}
+                  className={framed.checklist}
                 >
-                  {tSite("Review the license")}
-                  {tSite(" ")}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
+                  {kitebase.highlights.map((highlight) => (
+                    <MarketingCheckItem key={highlight}>
+                      {tSite(highlight)}
+                    </MarketingCheckItem>
+                  ))}
+                </ul>
+                <div className={framed.productActions}>
+                  <MarketingLinkButton>
+                    <Link href={KITEBASE.href}>
+                      {tSite("View template details")}{" "}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </MarketingLinkButton>
+                  <MarketingLinkButton variant="outline">
+                    <a
+                      href={KITEBASE.demoUrl}
+                      data-mono-product-link
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {tSite("Open Kitebase live demo")}{" "}
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <span className="sr-only">
+                        {" "}
+                        {tSite(" (opens in a new tab)")}
+                      </span>
+                    </a>
+                  </MarketingLinkButton>
+                </div>
+              </div>
+              <div className={framed.showroom}>
+                <div className={framed.showroomBar}>
+                  <CatalogPreviewPicker
+                    name="kitebase-preview"
+                    label={tSite("Kitebase preview")}
+                    choices={kitebase.previews.map(({ mode, label }) => ({
+                      value: mode,
+                      label: tSite(label),
+                    }))}
+                    defaultValue="light"
+                  />
+                </div>
+                <div className={cn(framed.previews, framed.previewsSingle)}>
+                  {kitebase.previews.map((preview) => (
+                    <figure
+                      key={preview.mode}
+                      id={`kitebase-preview-${preview.mode}`}
+                      data-preview-mode={preview.mode}
+                      className={framed.preview}
+                    >
+                      <Image
+                        src={preview.src}
+                        alt={tSite("Kitebase homepage in {value0} mode", {
+                          value0: tSite(preview.mode),
+                        })}
+                        width={1440}
+                        height={960}
+                        sizes="auto, (min-width: 91.5rem) 910px, (min-width: 64rem) 64vw, (min-width: 40rem) calc(100vw - 4.5rem), calc(100vw - 3.5rem)"
+                      />
+                      <figcaption>
+                        {preview.mode === "dark" ? (
+                          <Moon aria-hidden="true" />
+                        ) : (
+                          <Sun aria-hidden="true" />
+                        )}
+                        {tSite(preview.label)}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+              <div className={framed.purchaseRow}>
+                <div className={framed.price}>
+                  <strong>{tSite("Free")}</strong>
+                  <span>{tSite("MIT license")}</span>
+                </div>
+                <p>
+                  {KITEBASE.sourcePublished
+                    ? tSite("Free source on GitHub and setup documentation.")
+                    : tSite(
+                        "Live demo available now. The source repository opens with the public release.",
+                      )}
+                </p>
+                <div className={framed.purchaseActions}>
+                  <Link href={KITEBASE.docsHref} className={frame.textLink}>
+                    {tSite("Read the documentation")}
+                  </Link>
+                  {KITEBASE.sourcePublished ? (
+                    <a
+                      href={KITEBASE.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={frame.textLink}
+                    >
+                      {tSite("View on GitHub")}
+                      <span className="sr-only">
+                        {tSite(" (opens in a new tab)")}
+                      </span>
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section
+            aria-labelledby="template-workflow-title"
+            className={frame.band}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={frame.split}>
+              <div className={frame.splitIntro}>
+                <h2 id="template-workflow-title">
+                  {tSite("From template to launch")}
+                </h2>
+              </div>
+              <ol
+                className={cn(frame.pathList, framed.steps)}
+                aria-label={tSite("Template launch steps")}
+              >
+                {packageSteps.map((step, index) => (
+                  <li key={step.title}>
+                    <span className={framed.stepIndex} aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3>{tSite(step.title)}</h3>
+                      <p className={frame.cellText}>
+                        {tSite(step.description)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className={cn(frame.capabilityGrid, framed.details)}>
+              <aside
+                className={frame.capability}
+                aria-labelledby="template-inclusions"
+              >
+                <h3 id="template-inclusions" className={framed.cellTitle}>
+                  {tSite("What’s included")}
+                </h3>
+                <figure
+                  className={framed.sourceMap}
+                  aria-labelledby="template-source-map"
+                >
+                  <figcaption id="template-source-map">
+                    {tSite("Where to edit each section")}
+                  </figcaption>
+                  <code className={framed.directory}>
+                    <FolderCode size={16} aria-hidden="true" /> src/@data/
+                  </code>
+                  <ul>
+                    {editableSections.map(({ section, file, anchor }) => (
+                      <li key={file}>
+                        <code>{file}</code>
+                        <span
+                          className={framed.fileConnector}
+                          aria-hidden="true"
+                        />
+                        <a href={`${template.demoUrl}#${anchor}`}>
+                          {tSite(section)}{" "}
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </figure>
+                <ul
+                  aria-label={tSite("NA-AI Landing includes")}
+                  className={framed.checklist}
+                >
+                  {highlights.map((highlight) => (
+                    <MarketingCheckItem key={highlight}>
+                      {tSite(highlight)}
+                    </MarketingCheckItem>
+                  ))}
+                </ul>
+                <MarketingPillList
+                  className={framed.stack}
+                  aria-label={tSite("Template foundations")}
+                >
+                  {["Next.js", "TypeScript", "Tailwind CSS", "PyColors UI"].map(
+                    (item) => (
+                      <MarketingPill key={item}>{tSite(item)}</MarketingPill>
+                    ),
+                  )}
+                </MarketingPillList>
+              </aside>
+              <div className={frame.capability}>
+                <h3 className={framed.cellTitle}>
+                  {tSite("Build beyond the landing page.")}
+                </h3>
+                <p className={frame.cellText}>
+                  {tSite(
+                    "Use a template to launch your marketing site. For the application itself, choose a composition or a starter with integrations.",
+                  )}
+                </p>
+                <ul className={framed.relatedLinks}>
+                  {[
+                    ["/blocks", "Blocks"],
+                    ["/starters", "Compare SaaS starters"],
+                    ["/pricing", "Compare all products & pricing"],
+                  ].map(([href, label]) => (
+                    <li key={href}>
+                      <Link href={href} className={framed.relatedLink}>
+                        {tSite(label)}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="flex items-start gap-3 border-t border-border-subtle px-5 py-4 sm:px-7">
-              <LayoutTemplate
-                className="mt-1 size-4 shrink-0 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <p className="text-xs leading-6 text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  {tSite("The marketing layer.")}
-                </span>
-                {tSite(" ")}
-                {tSite(
-                  "This template includes frontend sections. Authentication, database, payment processing and form delivery require your own integrations.",
-                )}
-              </p>
-            </div>
-          </article>
-        </MarketingSectionShell>
+          </section>
 
-        <MarketingSectionShell
-          aria-labelledby="template-workflow-title"
-          width="full"
-          className="border-t border-border-subtle"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="template-workflow-title"
-            title={tSite("From template to your own launch.")}
-            description={tSite(
-              "The design is a starting point. Your product, content and services make it yours.",
-            )}
-          />
-          <ol
-            className={styles.workflowGrid}
-            aria-label={tSite("Template launch steps")}
+          <section
+            aria-labelledby="templates-faq-title"
+            className={cn(frame.band, frame.faq)}
           >
-            {packageSteps.map((step) => (
-              <li key={step.number} className={styles.workflowStep}>
-                <div className="flex items-center justify-between gap-4 px-6 pt-6 sm:px-7 sm:pt-7">
-                  <span className={styles.stepNumber} aria-hidden="true">
-                    {tSite(step.number)}
-                  </span>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {tSite(step.phase)}
-                  </span>
-                </div>
-                <WorkflowPreview step={step} />
-                <MarketingFeatureCard
-                  title={tSite(step.title)}
-                  description={tSite(step.description)}
-                  className="flex-1 rounded-none border-0 bg-transparent px-6 pb-7 pt-0 shadow-none sm:px-7"
-                />
-              </li>
-            ))}
-          </ol>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          aria-labelledby="template-next-steps-title"
-          width="full"
-          className="border-t border-border-subtle"
-        >
-          <div
-            className={cn(
-              "overflow-hidden rounded-[5px] border border-border-subtle",
-              styles.nextSteps,
-            )}
-          >
-            <div className="p-6 sm:p-8 lg:p-10">
-              <p className="mb-4 text-xs font-medium text-muted-foreground">
-                {tSite("Keep building with PyColors")}
-              </p>
-              <MarketingSectionHeader
-                align="left"
-                titleId="template-next-steps-title"
-                title={tSite("Build beyond the landing page.")}
-                className="mb-0"
-                description={tSite(
-                  "Use a template for your product story. Add reusable blocks or start your application when you need the next layer.",
-                )}
-              />
+            <span className={frame.cross} aria-hidden="true" />
+            <div>
+              <p className={frame.eyebrow}>{tSite("FAQ")}</p>
+              <h2
+                id="templates-faq-title"
+                className={cn(frame.faqTitle, framed.faqTitle)}
+              >
+                {tSite("Before you choose.")}
+              </h2>
             </div>
-            <div className="grid border-t border-border-subtle md:grid-cols-2">
-              <MarketingResourceCard
-                href="/blocks"
-                title={tSite("Add a focused UI block")}
-                description={tSite(
-                  "Explore reusable sections for dashboards, settings and product workflows.",
-                )}
-                meta={
-                  <div className="space-y-6">
-                    <ProductPathPreview kind="blocks" />
-                    <span className="block text-xs font-medium text-muted-foreground">
-                      {tSite("UI Blocks · Compose your interface")}
-                    </span>
-                  </div>
-                }
-                className={cn(
-                  "rounded-none border-0 border-b border-border-subtle bg-background shadow-none hover:shadow-none md:border-b-0 md:border-r",
-                  styles.pathCard,
-                )}
-              />
-              <MarketingResourceCard
-                href="/starters"
-                title={tSite("Choose your SaaS starter")}
-                description={tSite(
-                  "Compare Free's mock UI with Pro's auth, billing and database foundations.",
-                )}
-                meta={
-                  <div className="space-y-6">
-                    <ProductPathPreview kind="starters" />
-                    <span className="block text-xs font-medium text-muted-foreground">
-                      {tSite("SaaS Starters · Build your application")}
-                    </span>
-                  </div>
-                }
-                className={cn(
-                  "rounded-none border-0 bg-background shadow-none hover:shadow-none",
-                  styles.pathCard,
-                )}
-              />
+            <div className={frame.faqList}>
+              {templateFaqs.map(({ question, answer, links }) => (
+                <details key={question} className={frame.faqItem}>
+                  <summary>
+                    <span>{tSite(question)}</span>
+                    <ChevronDown
+                      className={cn("size-4 shrink-0", frame.faqIcon)}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p>{tSite(answer)}</p>
+                  <ul className={framed.faqLinks}>
+                    {links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className={frame.textLink}>
+                          {tSite(link.label)}
+                          <ArrowRight
+                            className="size-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border-subtle px-6 py-3 sm:px-8 lg:px-10">
-              <span className="text-xs leading-6 text-muted-foreground">
-                {tSite("Choose by what you need to build next.")}
-              </span>
-              <Link href="/pricing" className={styles.textLink}>
-                {tSite("Compare all products & pricing")}
-                {tSite(" ")}
-                <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingFaqSection aria-labelledby="templates-faq-title" width="full">
-          <MarketingFaq
-            titleId="templates-faq-title"
-            title={tSite("Before you choose.")}
-            description={tSite(
-              "Scope, delivery and usage, with the details close at hand.",
-            )}
-            items={templateFaqs}
-          />
-        </MarketingFaqSection>
+          </section>
+        </div>
       </Container>
     </main>
   );

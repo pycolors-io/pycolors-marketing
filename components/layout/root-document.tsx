@@ -3,10 +3,15 @@ import { NextIntlClientProvider } from "next-intl";
 import clientKeys from "@/messages/client-keys.json";
 import fr from "@/messages/fr.json";
 import { docsUI } from "@/lib/i18n/docs";
-import { RootProvider } from "fumadocs-ui/provider/next";
+import { DEFAULT_SITE_STYLE } from "@/lib/marketing-styles";
+import {
+  PRODUCT_STYLE_NAMES,
+  SITE_STYLE_STORAGE_KEY,
+} from "@/lib/product-style";
 import { Analytics } from "@vercel/analytics/react";
 
 import "@/app/global.css";
+import "@/app/mono.css";
 import { geistSans, geistMono } from "@/app/fonts";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -18,6 +23,7 @@ import {
   SITE_DEFAULT_TWITTER_IMAGE,
 } from "@/lib/seo/website";
 import { PrivacyConsentBanner } from "@/components/privacy/privacy-consent-banner";
+import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
 import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
@@ -39,13 +45,13 @@ export const baseMetadata: Metadata = {
   publisher: SITE_NAME,
   icons: {
     icon: [
-      { url: "/favicon.ico?v=9", sizes: "16x16 32x32 48x48" },
-      { url: "/favicon.svg?v=9", type: "image/svg+xml" },
-      { url: "/favicon.png?v=9", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.ico?v=17", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg?v=17", type: "image/svg+xml" },
+      { url: "/favicon.png?v=17", type: "image/png", sizes: "64x64" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=9", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=17", sizes: "180x180" }],
   },
-  manifest: "/manifest.webmanifest?v=9",
+  manifest: "/manifest.webmanifest?v=17",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -85,7 +91,7 @@ const siteJsonLd = {
       description: SITE_DESCRIPTION,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png?v=9`,
+        url: `${SITE_URL}/logo.png?v=17`,
         width: 512,
         height: 512,
       },
@@ -107,13 +113,17 @@ export function RootDocument({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
       data-scroll-behavior="smooth"
-      data-site-palette="pycolors"
+      data-site-palette="graphite"
+      data-marketing-style={DEFAULT_SITE_STYLE}
+      data-site-style={DEFAULT_SITE_STYLE}
     >
-      {/* eslint-disable-next-line @next/next/no-head-element -- Shared App Router root document; native head preserves pre-hydration palette setup. */}
+      {/* eslint-disable-next-line @next/next/no-head-element -- Resolve the saved appearance before the first paint. */}
       <head>
         <script
           id="site-appearance-init"
           src="/site-appearance.js"
+          data-styles={Object.keys(PRODUCT_STYLE_NAMES).join(" ")}
+          data-storage-key={SITE_STYLE_STORAGE_KEY}
           async
           blocking="render"
         />
@@ -126,22 +136,11 @@ export function RootDocument({
           timeZone="UTC"
           messages={locale === "fr" ? clientFrenchMessages : { site: {} }}
         >
-          <RootProvider
-            i18n={docsUI.provider(locale)}
-            theme={{
-              defaultTheme: "system",
-              enableSystem: true,
-              attribute: "class",
-              storageKey: "theme",
-              // Initialization is a shared render-blocking resource in the head.
-              // Keep next-themes' inline bootstrap inert on client remounts.
-              scriptProps: { type: "text/plain" },
-            }}
-          >
+          <SiteAppearanceProvider i18n={docsUI.provider(locale)}>
             {children}
             <ConsentGatedGtm gtmId={GTM_ID} />
             <PrivacyConsentBanner locale={locale} />
-          </RootProvider>
+          </SiteAppearanceProvider>
           <Analytics />
         </NextIntlClientProvider>
       </body>

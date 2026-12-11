@@ -1,16 +1,20 @@
-// Keep the saved appearance in sync with RootProvider's class/theme configuration.
+// The document supplies the allowed styles and fallback before first paint.
 (() => {
   const root = globalThis.document.documentElement;
+  const settings = globalThis.document.currentScript?.dataset;
   let theme = "system";
-  let palette = "pycolors";
   try {
     theme = globalThis.localStorage.getItem("theme") || "system";
-    palette = globalThis.localStorage.getItem("pycolors:site-palette:v1");
+    if (settings?.storageKey && settings.styles) {
+      const style = globalThis.localStorage.getItem(settings.storageKey);
+      if (settings.styles.split(" ").includes(style)) {
+        root.dataset.siteStyle = style;
+        root.dataset.marketingStyle = style;
+      }
+    }
   } catch {
-    // Storage may be unavailable; the system preference still applies.
+    // Keep the server-rendered style and follow the system color mode.
   }
-  root.dataset.sitePalette =
-    palette === "monochrome" ? "monochrome" : "pycolors";
   const resolved =
     theme === "light" || theme === "dark"
       ? theme

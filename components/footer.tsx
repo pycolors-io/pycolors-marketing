@@ -1,20 +1,14 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Boxes,
-  GitBranch,
-  Layers,
-  LayoutTemplate,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 
 import { Container } from "@/components/container";
 import { MarketingLinkButton } from "@/components/marketing/cta-panel";
-import { FibonacciMark } from "@/components/marketing/fibonacci-background";
 import { UI_VERSION, TOKENS_VERSION } from "@/lib/version";
 import { UI_EXPLORER_URL } from "@/lib/docs/ui-explorer";
+import { SITE_TAGLINE } from "@/lib/seo/website";
 import { FooterAppearance } from "./footer-appearance";
+import { FooterLinkGroup } from "./footer-link-group";
 import { FooterNavigation } from "./footer-navigation";
 import { Logo } from "./logo";
 import styles from "./footer.module.css";
@@ -26,6 +20,7 @@ const GROUPS = [
     links: [
       { label: "UI Library", href: "/ui" },
       { label: "Blocks", href: "/blocks" },
+      { label: "PyColors UI Pro", href: "/ui-pro" },
       { label: "Theme Builder", href: "/tools/theme-builder" },
       { label: "Starter Free", href: "/starters/free" },
       { label: "Starter Pro", href: "/starters/pro" },
@@ -49,7 +44,7 @@ const GROUPS = [
       { label: "Tabs", href: "/docs/ui/tabs" },
       { label: "AI Composer", href: "/docs/ui/ai-composer" },
     ],
-    more: { label: "View all components", href: "/docs/ui" },
+    more: { label: "View all components", href: "/ui/components" },
   },
   {
     title: "Blocks",
@@ -125,15 +120,15 @@ const GROUPS = [
     title: "Templates",
     links: [
       { label: "NA-AI Landing", href: "/templates/na-ai-landing" },
+      { label: "Kitebase", href: "/templates/kitebase" },
       { label: "Overview", href: "/docs/templates" },
       { label: "NA-AI guides", href: "/docs/templates/na-ai-landing" },
-      { label: "Setup", href: "/docs/templates/na-ai-landing/setup" },
+      { label: "NA-AI setup", href: "/docs/templates/na-ai-landing/setup" },
+      { label: "Kitebase guides", href: "/docs/templates/kitebase" },
       {
-        label: "Customization",
-        href: "/docs/templates/na-ai-landing/customization",
+        label: "Deploy Kitebase",
+        href: "/docs/templates/kitebase/deployment",
       },
-      { label: "Deployment", href: "/docs/templates/na-ai-landing/deployment" },
-      { label: "License", href: "/docs/templates/na-ai-landing/license" },
     ],
     more: { label: "View all templates", href: "/templates" },
   },
@@ -213,46 +208,10 @@ const GROUPS = [
 ] as const;
 
 const STARTING_POINTS = [
-  {
-    title: "PyColors UI",
-    description:
-      "Build a consistent interface with accessible React components you can adapt to your brand.",
-    action: "Explore the components",
-    href: "/ui",
-    icon: Boxes,
-    tone: "neutral",
-    label: "For your interface",
-  },
-  {
-    title: "Blocks",
-    description:
-      "Assemble application screens from complete compositions, with source code to copy into your project.",
-    action: "Explore the blocks",
-    href: "/blocks",
-    icon: Layers,
-    tone: "blue",
-    label: "For your screens",
-  },
-  {
-    title: "Templates",
-    description:
-      "Start with a complete marketing page, then adapt its content and visual identity to your product.",
-    action: "Explore the templates",
-    href: "/templates",
-    icon: LayoutTemplate,
-    tone: "violet",
-    label: "For your website",
-  },
-  {
-    title: "SaaS starters",
-    description:
-      "Test your journeys with Starter Free, then connect authentication, billing, and data with Starter Pro.",
-    action: "Compare the starters",
-    href: "/starters",
-    icon: GitBranch,
-    tone: "dark",
-    label: "For your SaaS app",
-  },
+  { title: "PyColors UI", href: "/ui" },
+  { title: "Blocks", href: "/blocks" },
+  { title: "Templates", href: "/templates" },
+  { title: "SaaS starters", href: "/starters" },
 ] as const;
 
 const REPOSITORIES = [
@@ -274,76 +233,47 @@ export function FooterPromotion() {
 
   return (
     <section
-      className={`${styles.publicFooter} ${styles.promotion}`}
+      className={`${styles.publicFooter} ${styles.promotion} ${styles.framedPromotion}`}
       aria-labelledby="footer-invitation-title"
     >
       <Container>
-        <div className={styles.invitation}>
-          <div className={styles.invitationCopy}>
-            <div className={styles.invitationHeading}>
-              <p className={styles.eyebrow}>{tSite("Build with PyColors")}</p>
-              <h2 id="footer-invitation-title">
-                {tSite("Your next product starts here.")}
-              </h2>
-            </div>
-            <div className={styles.invitationDetails}>
-              <p className={styles.description}>
-                {tSite(
-                  "UI components, copyable blocks, templates, or a SaaS starter. Start with what your project needs.",
-                )}
-              </p>
-              <div className={styles.actions}>
-                <MarketingLinkButton>
-                  <Link href="/starters/pro">
-                    {tSite("Explore Starter Pro")}
-                  </Link>
-                </MarketingLinkButton>
-                <MarketingLinkButton variant="outline">
-                  <Link href="/pricing">{tSite("Compare products")}</Link>
-                </MarketingLinkButton>
-              </div>
-            </div>
-          </div>
-          <nav
-            className={styles.startingPoints}
-            aria-label={tSite("Choose your starting point")}
-          >
-            {STARTING_POINTS.map(
-              ({
-                title,
-                description,
-                action,
-                href,
-                icon: Icon,
-                tone,
-                label,
-              }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className={styles.startingPoint}
-                  data-discovery-tone={tone}
-                >
-                  <span className={styles.startingPointIcon}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <div className={styles.startingPointCopy}>
-                    <p className={styles.startingPointLabel}>{tSite(label)}</p>
-                    <h3 className={styles.startingPointTitle}>
-                      {tSite(title)}
-                    </h3>
-                    <p className={styles.startingPointDescription}>
-                      {tSite(description)}
-                    </p>
-                  </div>
-                  <span className={styles.startingPointAction}>
-                    <span className="sr-only">{tSite(action)}</span>
-                    <ArrowRight aria-hidden="true" />
-                  </span>
+        <div className={styles.framedBox}>
+          <span className={styles.framedCross} aria-hidden="true" />
+          <span
+            className={`${styles.framedCross} ${styles.framedCrossEnd}`}
+            aria-hidden="true"
+          />
+          <div className={styles.framedCopy} data-marketing-reveal>
+            <h2 id="footer-invitation-title" className={styles.framedTitle}>
+              {tSite("Your next product starts here.")}
+            </h2>
+            <div className={`${styles.actions} ${styles.framedActions}`}>
+              <MarketingLinkButton>
+                <Link href="/starters/pro">
+                  {tSite("Explore Starter Pro")}
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-              ),
-            )}
-          </nav>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="/pricing">{tSite("Compare products")}</Link>
+              </MarketingLinkButton>
+            </div>
+            <nav
+              className={styles.framedPoints}
+              aria-label={tSite("Choose your starting point")}
+            >
+              <ul>
+                {STARTING_POINTS.map(({ title, href }) => (
+                  <li key={href}>
+                    <Link href={href} className={styles.framedPoint}>
+                      {tSite(title)}
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
       </Container>
     </section>
@@ -357,71 +287,12 @@ export function Footer() {
     <FooterNavigation className={`${styles.footer} ${styles.publicFooter}`}>
       <Container>
         <div className={styles.directory}>
-          <div className={styles.groups}>
-            {GROUPS.map((group) => (
-              <nav
-                key={group.title}
-                aria-label={tSite("Footer {value0}", {
-                  value0: tSite(group.title),
-                })}
-              >
-                <h2>{tSite(group.title)}</h2>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        prefetch={false}
-                        className={styles.directoryLink}
-                        target={
-                          link.href.startsWith("https://")
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          link.href.startsWith("https://")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        aria-description={tSite(
-                          link.href.startsWith("https://")
-                            ? "Opens in a new tab"
-                            : undefined,
-                        )}
-                      >
-                        {tSite(link.label)}
-                        {link.href.startsWith("https://") && (
-                          <ArrowUpRight
-                            className="ml-1.5 size-3"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={group.more.href}
-                  prefetch={false}
-                  className={styles.directoryMore}
-                >
-                  {tSite(group.more.label)}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </nav>
-            ))}
-          </div>
           <div className={styles.brand}>
             <div className={styles.brandCopy}>
               <div className={styles.brandLogo}>
-                <FibonacciMark className={styles.signature} />
                 <Logo />
               </div>
-              <p className={styles.brandDescription}>
-                {tSite(
-                  "Components, templates, and SaaS starters. Built to work together.",
-                )}
-              </p>
+              <p className={styles.brandDescription}>{tSite(SITE_TAGLINE)}</p>
             </div>
             <div className={styles.repositoryArea}>
               <nav
@@ -452,6 +323,61 @@ export function Footer() {
                 </ul>
               </nav>
             </div>
+          </div>
+          <div className={styles.groups}>
+            {GROUPS.map((group) => (
+              <nav
+                key={group.title}
+                aria-label={tSite("Footer {value0}", {
+                  value0: tSite(group.title),
+                })}
+              >
+                <FooterLinkGroup title={tSite(group.title)}>
+                  <ul>
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          prefetch={false}
+                          className={styles.directoryLink}
+                          target={
+                            link.href.startsWith("https://")
+                              ? "_blank"
+                              : undefined
+                          }
+                          rel={
+                            link.href.startsWith("https://")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          aria-description={tSite(
+                            link.href.startsWith("https://")
+                              ? "Opens in a new tab"
+                              : undefined,
+                          )}
+                        >
+                          {tSite(link.label)}
+                          {link.href.startsWith("https://") && (
+                            <ArrowUpRight
+                              className="ml-1.5 size-3"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={group.more.href}
+                    prefetch={false}
+                    className={styles.directoryMore}
+                  >
+                    {tSite(group.more.label)}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </FooterLinkGroup>
+              </nav>
+            ))}
           </div>
         </div>
 

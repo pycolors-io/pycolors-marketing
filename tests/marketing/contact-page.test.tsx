@@ -68,7 +68,7 @@ describe("Contact page", () => {
       within(resources)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
-    ).toEqual(["/pricing", "/license", "/docs"]);
+    ).toEqual(["/pricing", "/license", "/docs", "https://github.com/pycolors"]);
     for (const link of screen.getAllByRole("link")) {
       const href = link.getAttribute("href")!;
       if (href.startsWith("/") && href !== "/docs") {

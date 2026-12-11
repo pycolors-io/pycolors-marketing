@@ -8,6 +8,7 @@ appliesTo: Blocks
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { Preview } from "@/components/docs/preview";
 import { WorkspaceMembersExample } from "@/components/docs/blocks/workspace-members-example";
 
@@ -59,6 +60,8 @@ Configurez le [paquetage public de l'interface utilisateur et tokens](/docs/ui/i
 </Tab>
 
 </Tabs>
+
+<BlockNextStep blockId="account/workspace-members" inDocs />
 
 L'onglet Aperçu rend le canonique réel `WorkspaceMembersPanel` grâce à son équipement local existant. Il n'effectue aucune invitation, autorisation ou opération réseau. L'onglet Source inclut le fichier canonique complet au moment de la construction, pas une implémentation dupliquée.
 

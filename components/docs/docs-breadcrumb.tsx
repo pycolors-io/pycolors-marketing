@@ -2,6 +2,7 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@pycolors/ui";
+import styles from "@/components/seo/breadcrumb.module.css";
 
 type DocsBreadcrumbItem = Readonly<{
   label: string;
@@ -21,51 +22,40 @@ export function DocsBreadcrumb({ items, className }: DocsBreadcrumbProps) {
   return (
     <nav
       aria-label={tSite("Breadcrumb")}
-      className={cn(
-        "flex flex-wrap items-center text-sm text-muted-foreground",
-        className,
-      )}
+      className={cn(styles.root, className)}
     >
-      {items.map((item, index) => {
-        const isLast = index === items.length - 1;
-
-        return (
-          <div
-            key={`${item.label}-${index}`}
-            className="inline-flex items-center "
-          >
-            {index > 0 ? (
-              <ChevronRight
-                className="h-3.5 w-3.5 text-muted-foreground/60"
-                aria-hidden="true"
-              />
-            ) : null}
-
-            {item.href && !isLast ? (
-              <Link
-                href={item.href}
-                className={cn(
-                  "rounded-md py-0.5 transition-colors hover:text-foreground",
-                  index === 0 ? "pl-0 pr-1.5" : "px-1.5",
-                )}
-              >
-                {tSite(item.label)}
-              </Link>
-            ) : (
-              <span
-                className={cn(
-                  "rounded-md py-0.5",
-                  index === 0 ? "pl-0 pr-1.5" : "px-1.5",
-                  isLast ? "font-medium text-foreground" : "",
-                )}
-                aria-current={isLast ? "page" : undefined}
-              >
-                {tSite(item.label)}
-              </span>
-            )}
-          </div>
-        );
-      })}
+      <ol className="flex min-w-0 items-center">
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+          const label = tSite(item.label);
+          return (
+            <li
+              key={`${item.label}-${index}`}
+              className="inline-flex items-center gap-1.5"
+            >
+              {index > 0 ? (
+                <ChevronRight
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+              ) : null}
+              {item.href && !isLast ? (
+                <Link href={item.href} className="min-w-0" title={label}>
+                  <span className="truncate">{label}</span>
+                </Link>
+              ) : (
+                <span
+                  aria-current={isLast ? "page" : undefined}
+                  className="truncate"
+                  title={label}
+                >
+                  {label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 }

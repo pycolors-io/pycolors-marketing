@@ -82,6 +82,7 @@ export default function GuidePwaForSaasPage() {
   return (
     <GuidePageShell
       title={tSite("Why PWA foundations matter for modern SaaS")}
+      titleAccent={tSite("PWA foundations")}
       description={tSite(
         "Learn how installability, standalone mode, offline resilience, and mobile-safe UX improve SaaS credibility without overengineering.",
       )}

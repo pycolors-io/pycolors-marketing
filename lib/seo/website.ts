@@ -1,12 +1,13 @@
 export const SITE_NAME = "PyColors";
 
-export const SITE_TITLE =
-  "React & Next.js UI, Blocks and SaaS Starters · PyColors";
+export const SITE_TAGLINE = "Build your SaaS. Launch sooner.";
+
+export const SITE_TITLE = "PyColors — Build your SaaS. Launch sooner.";
 
 export const SITE_URL = "https://pycolors.io";
 
 export const SITE_DESCRIPTION =
-  "Build React and Next.js products with UI components, reusable blocks, templates and SaaS starters. Explore the public library and choose your starting point.";
+  "Build your SaaS. Launch sooner. React and Next.js components, reusable blocks and application starters built on one shared design system.";
 
 export const SITE_TWITTER_HANDLE = "@pycolors";
 

@@ -16,8 +16,14 @@ cover: /seo/blog/og-blog-saas.png
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
+import { DocsFeatureGrid } from "@/components/docs/docs-feature-grid";
+import { DocsLinks } from "@/components/docs/docs-links";
 
 _Mise à jour du 24 novembre 2026 : ajout du choix d’architecture de PyColors et de ses compromis._
+
+<div className="docs-prose">
+
+<Callout type="info" title="Choisir à partir des usages" role="note">
 
 **Gardez l’application web lorsqu’elle répond déjà au parcours mobile.
 Envisagez Capacitor si son interface reste adaptée et que vous avez besoin
@@ -25,6 +31,10 @@ d’une distribution native ou d’intégrations précises. Choisissez React Nat
 lorsque le produit justifie une interface distincte, conçue autour des
 interactions natives.** Expo est un framework utilisable pour cette application
 React Native.
+
+</Callout>
+
+</div>
 
 La question décisive est ce que les utilisateurs doivent accomplir sur leur
 téléphone, et quelles parties du SaaS existant restent pertinentes. Un tableau
@@ -151,36 +161,72 @@ stratégie de distribution validée. Vérifiez le
 
 ## Pourquoi j’ai choisi React Native pour PyColors [#pycolors-choice]
 
+<div className="docs-prose">
+
+<Callout type="info" title="Mon choix : React Native avec Expo" role="note">
+
 **J’ai choisi React Native avec Expo pour Starter Pro Mobile.** Mon objectif
 est de proposer une interface dédiée à iOS et Android, tout en
 conservant les fondations de Starter Pro Web. Ce choix porte sur la manière de
 construire les parcours mobiles et de les faire évoluer avec le produit.
 
-**Une présentation adaptée au téléphone.** L’application mobile dispose de ses
-propres écrans et d’une navigation avec Expo Router. React Native permet de
-les composer avec des vues natives ; je peux ainsi travailler la
-navigation, les formulaires et les interactions dans leur contexte mobile.
-Les zones sûres, le clavier, le retour Android et l’accessibilité restent des
-comportements à concevoir et à vérifier. Expo fournit le cadre applicatif et
-l’outillage de cette implémentation. La
-[documentation Starter Pro Mobile](/docs/starter-pro/mobile) décrit les parcours
-et les limites du périmètre actuel.
+</Callout>
 
-**Un backend commun pour les données et les autorisations.** Le client mobile
-appelle une API explicite du backend Starter Pro. Le web conserve les
-mécanismes serveur de Next.js qui lui sont utiles. Les comptes, les workspaces
-et les permissions restent sous la même autorité serveur : ajouter un écran
-mobile ne demande pas de recopier les règles d’accès dans une seconde
-implémentation métier. Cette organisation est décrite dans la
-[documentation Web et Mobile avec backend partagé](/docs/starter-pro/fullstack).
+<DocsFeatureGrid
+  columns={2}
+  tone="neutral"
+  className="[&_h3]:mt-0! [&_h3]:mb-0! [&_h3]:text-sm! [&_h3]:leading-normal! [&_h3]:tracking-[-0.02em]!"
+  items={[
+    {
+      title: "Une interface mobile dédiée",
+      description: (
+        <>
+          L’application possède ses propres écrans et une navigation avec Expo
+          Router. Je compose les parcours avec les vues natives de React Native.
+          Les zones sûres, le clavier, le retour Android et l’accessibilité
+          restent à concevoir et à vérifier. Expo fournit le cadre applicatif et
+          l’outillage de cette implémentation.
+        </>
+      ),
+    },
+    {
+      title: "Un backend commun",
+      description: (
+        <>
+          Le client mobile appelle une API explicite du backend Starter Pro. Le
+          web conserve les mécanismes serveur de Next.js qui lui sont utiles.
+          Les comptes, les workspaces et les permissions restent sous la même
+          autorité serveur : ajouter un écran mobile ne demande pas de recopier
+          les règles d’accès dans une seconde implémentation métier.
+        </>
+      ),
+    },
+    {
+      title: "Des contrats et un client API partagés",
+      description: (
+        <>
+          Je réutilise les contrats de données et le client API compatibles avec
+          les deux environnements. Les adaptateurs de session restent propres à
+          leur plateforme. Cette frontière permet de faire évoluer les
+          présentations tout en gardant des échanges cohérents avec le serveur.
+        </>
+      ),
+    },
+    {
+      title: "Des fondations visuelles adaptées",
+      description: (
+        <>
+          Les tokens adaptés au natif prolongent l’identité visuelle de
+          PyColors. Chaque plateforme conserve ses écrans : les composants HTML,
+          CSS et Radix de <code>@pycolors/ui</code> ne deviennent pas des
+          composants React Native.
+        </>
+      ),
+    },
+  ]}
+/>
 
-**Un partage de code ciblé.** Je réutilise les contrats de données et le
-client API compatibles avec les deux environnements. Les tokens adaptés au
-natif prolongent l’identité visuelle de PyColors. Les écrans et les
-adaptateurs de session restent propres à leur plateforme ; les composants
-HTML, CSS et Radix de `@pycolors/ui` ne deviennent pas des composants React
-Native. Cette frontière permet de faire évoluer les présentations tout en
-gardant des échanges cohérents avec le serveur.
+<Callout type="warning" title="Le compromis de maintenance" role="note">
 
 Le compromis est explicite : je maintiens une interface supplémentaire,
 ses dépendances et ses intégrations. Il faut valider les parcours sur iOS et
@@ -189,12 +235,33 @@ et distribuer les applications. Le choix du framework ne prouve ni un gain
 de performance ni la validation d’un produit sur appareil. Je ne présente
 ici aucun benchmark comparatif ou gain de coût mesuré.
 
+</Callout>
+
 Capacitor reste pertinent lorsqu’une interface web existante répond déjà aux
 usages mobiles et que sa réutilisation est prioritaire. Il donne lui aussi
 accès aux capacités natives par ses plugins. Pour PyColors, je privilégie
 une couche de présentation mobile dédiée, reliée au même socle applicatif.
 Le bon arbitrage pour une autre équipe dépendra de ses parcours, de son
 existant et de sa capacité à entretenir chaque interface.
+
+<DocsLinks
+  variant="compact"
+  tone="neutral"
+  items={[
+    {
+      title: "Documentation Starter Pro Mobile",
+      href: "/docs/starter-pro/mobile",
+      description: "Parcours mobiles et limites du périmètre actuel.",
+    },
+    {
+      title: "Web et Mobile avec backend partagé",
+      href: "/docs/starter-pro/fullstack",
+      description: "Organisation des clients autour du backend Starter Pro.",
+    },
+  ]}
+/>
+
+</div>
 
 ## Un petit client commun, deux présentations [#shared-example]
 

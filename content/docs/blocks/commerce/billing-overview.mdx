@@ -7,6 +7,7 @@ appliesTo: Blocks
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { Preview } from "@/components/docs/preview";
 import { BillingOverviewExample } from "@/components/docs/blocks/canonical-examples";
 
@@ -53,6 +54,8 @@ select the code manually.
     </include>
   </Tab>
 </Tabs>
+
+<BlockNextStep blockId="commerce/billing-overview" inDocs />
 
 The Preview tab renders the real canonical `BillingOverviewPanel` with fictional
 deterministic values and inert local controls. It performs no billing or network

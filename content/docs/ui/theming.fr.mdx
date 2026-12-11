@@ -118,7 +118,7 @@ L'exemple utilise des utilitaires sémantiques plutôt que des valeurs de couleu
 
 ## Générer un point de départ sémantique [#generate-a-semantic-starting-point]
 
-[Créateur de thèmes PyColors](/tools/theme-builder) génère un jeu de départ côté client, sensible au contraste, des mêmes variables CSS sémantiques. Utilisez-le lorsque vous voulez commencer à partir d'une couleur de marque sans créer un nouveau contrat de token.
+Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez ses tokens clairs et sombres au format CSS, Tailwind v4 ou JSON.
 
 Maintenez l'ordre d'intégration inchangé :
 
@@ -147,7 +147,7 @@ Les **Fond clair** field contrôle l'arrière-plan de la page en mode lumière. 
 
 Theme Builder inclut les mêmes dix préréglages de couleur que Starter Pro, avec Monochrome et PyColors en premier, et un **Police de caractères** sélecteur pour Geist, System, Geist Mono, Mona Sans et Plus Jakarta Sans. Utilisation **Plein écran** pour inspecter le tableau de bord avec une barre latérale de navigation plus large. La police, le mode lumière/obscurité, la période d’activité et les filtres de projet que vous avez sélectionnés restent sélectionnés lorsque vous fermez l’aperçu. Le contenu du tableau de bord est des données de démonstration.
 
-Le site de **PyColors / Monochrome** sélecteur utilise les mêmes valeurs de couleur que Starter Pro sur les pages marketing, le blog et la documentation. La lumière, l'obscurité et l'apparence du système restent indépendantes de votre choix de palette. Les autres préréglages sont disponibles dans Theme Builder et la démo Starter Pro. Les paramètres d'aperçu restent à l'intérieur de l'aperçu et ne changent pas l'apparence du site.
+Dans l’en-tête du site, le menu **Apparence** permet de choisir entre Signature, Horizon, Azur et Monochrome. Depuis ce menu, ouvrez le créateur de thèmes pour personnaliser votre projet. Vos réglages et les thèmes que vous ouvrez avec un lien partagé s’appliquent uniquement à l’aperçu.
 
 L'onglet d'aperçu sélectionné, la sélection de palettes et les contrôles de démo des composants survivent également à l'ouverture et à la fermeture en plein écran. Les valeurs de formulaire de démonstration sont uniquement pour explorer les composants ; les fichiers de configuration enregistrent les paramètres du thème, pas le contenu de démonstration.
 
@@ -156,6 +156,8 @@ Utilisation **Copier la typographie CSS** ou **Télécharger typographie CSS** d
 ### Télécharger et rouvrir votre thème [#download-and-reopen-your-theme]
 
 En **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**ou **JSON**, puis utiliser **Télécharger** pour enregistrer le format affiché. Les fichiers de couleur incluent à la fois les modes clair et sombre. La typographie reste dans un fichier CSS séparé.
+
+Choisissez **DESIGN.md** pour copier ou télécharger un guide de marque avec les couleurs sémantiques des deux modes, la typographie, le rayon et les mesures de focus et de contraste. Le guide exclut le nom du thème. Conservez-le à côté des fichiers de jetons et vérifiez le focus clavier et la lisibilité sur des écrans réels avant livraison.
 
 Utilisation **Enregistrer la configuration** pour télécharger une `.pycolors-theme.json` fichier contenant vos entrées de couleur, nom du thème, preset, police, radius, mode d'aperçu et paramètres du tableau de bord. Plus tard, utilisez **Configuration ouverte** pour restaurer ces paramètres et régénérer le thème. Les nouveaux fichiers utilisent la version 2 ; les fichiers existants de la version 1 restent lisibles, y compris les anciens identifiants de police System Sans/System Mono. Les fichiers de configuration sont vérifiés avant de les appliquer ; un fichier invalide ou non pris en charge laisse vos paramètres actuels inchangés. L'exportation de tokens de couleur JSON est un format différent et ne peut pas être rouverte en tant que configuration modifiable.
 

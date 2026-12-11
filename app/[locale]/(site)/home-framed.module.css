@@ -1,0 +1,984 @@
+/* Home page composition within the shared content width. */
+.main {
+  --home-ink: var(--foreground);
+  --home-muted: var(--muted-foreground);
+  --home-line: var(--frame-line);
+  --home-surface: color-mix(in srgb, var(--foreground) 2%, var(--background));
+  --home-gap: 1.5rem;
+  --home-section-space: clamp(3.5rem, 8vw, 7rem);
+  position: relative;
+  isolation: isolate;
+}
+
+.main > * {
+  position: relative;
+}
+
+/* Shared sections draw their borders across the viewport; this page has none. */
+.main > :global(.marketing-section) {
+  border: 0;
+  border-image: none;
+}
+
+/* ---------- Shared text pieces ---------- */
+
+.textLink {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 3px;
+  color: var(--home-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.textLink:focus-visible,
+.stripItem:focus-visible,
+.previewBar a:focus-visible,
+.bentoCell > a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pills > *,
+.pillButton {
+  min-height: 2.5rem;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+}
+
+/* Starter links are filled site-wide; the reference pairs one filled and one outline pill. */
+.main .pillOutline.pillOutline[data-slot="button"] {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.main .pillOutline.pillOutline[data-slot="button"]:hover {
+  background: var(--accent);
+}
+
+/* One sentence: a strong opening followed by muted detail. */
+.statement {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 450;
+  line-height: 1.33;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.statement strong,
+.statement h3 {
+  color: var(--home-ink);
+  font: inherit;
+}
+
+.statement h3,
+.statement p {
+  display: inline;
+  margin: 0;
+}
+
+.featureBlock {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.featuresLabel {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.features {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--home-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.625rem;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+}
+
+.price strong {
+  color: var(--home-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.buy {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.inlineAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Opening: hero + proof strip ---------- */
+
+.opening {
+  --home-ink: var(--foreground);
+  --home-muted: var(--muted-foreground);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+  padding-block: calc(
+      var(--site-header-height, 4rem) + clamp(5.5rem, 12vw, 10rem)
+    )
+    clamp(5rem, 10vw, 8.5rem);
+}
+
+.heroCopy {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  justify-items: start;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--home-ink);
+}
+
+.heroTitle > span {
+  display: block;
+}
+
+.heroMark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 11vw, 9.5rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  color: var(--home-ink);
+}
+
+.heroSymbol {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(
+    0 1.25rem 1.75rem color-mix(in srgb, var(--foreground) 14%, transparent)
+  );
+}
+
+/* Two soft rings of light behind the mark. */
+.heroHalo,
+.heroGlow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.heroHalo {
+  inset: -120%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--foreground) 2%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.heroGlow {
+  inset: -55%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--foreground) 4%, transparent),
+    transparent 100%
+  );
+}
+
+:global(html.dark) .heroSymbol {
+  filter: drop-shadow(
+    0 0 1.5rem color-mix(in srgb, var(--foreground) 22%, transparent)
+  );
+}
+
+:global(html.dark) .heroHalo {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--foreground) 5%, transparent) 40%,
+    transparent 100%
+  );
+}
+
+:global(html.dark) .heroGlow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--foreground) 9%, transparent),
+    transparent 100%
+  );
+}
+
+.heroLines {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.strip {
+  display: grid;
+  gap: 0.75rem;
+  padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.stripGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.stripItem {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  color: var(--home-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: opacity 150ms ease;
+}
+
+.stripItem:hover {
+  opacity: 1;
+}
+
+.stripItem strong {
+  font-weight: 700;
+}
+
+.stripItem svg {
+  flex-shrink: 0;
+}
+
+.stripPackage code {
+  font:
+    600 0.9375rem/1 var(--font-mono),
+    ui-monospace,
+    monospace;
+}
+
+.stripPackage span {
+  color: var(--home-muted);
+  font-weight: 500;
+}
+
+/* ---------- Showcases ---------- */
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block-start: var(--home-section-space);
+}
+
+.showcaseTitle {
+  margin: 0;
+  max-width: 16ch;
+  color: var(--home-ink);
+  font-size: clamp(2.125rem, 3.9vw, 3.5rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.showcaseVisual {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Product captures sit whole inside a Safari window: intrinsic ratio, no
+   cropping, no fade and no upscaling transforms. */
+.window {
+  display: block;
+  min-width: 0;
+}
+
+.window [data-device-body] {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+
+:global(html.dark) .window [data-device-body] {
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 80%);
+}
+
+/* Fullstack: the Web window with the native phone in front of it. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  padding-bottom: 1rem;
+}
+
+.pair > .window {
+  grid-area: 1 / 1;
+  width: 86%;
+}
+
+.phone {
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: 22%;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: clamp(0.75rem, 2.2vw, 1.75rem);
+  background: var(--background);
+  box-shadow: 0 1.5rem 3rem -1.25rem
+    color-mix(in srgb, var(--foreground) 28%, transparent);
+  transform: translateY(1rem);
+}
+
+.showcaseAside {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2rem;
+  min-width: 0;
+  max-inline-size: 34ch;
+}
+
+.story {
+  display: grid;
+  justify-items: start;
+  gap: 2rem;
+}
+
+.preview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: 6px;
+  background: var(--background);
+}
+
+.previewBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--home-line);
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.previewBar span,
+.previewBar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.previewBar a {
+  min-height: 2rem;
+  border-radius: 3px;
+  color: var(--home-ink);
+}
+
+.preview [data-saas-showcase] {
+  border-radius: 0;
+}
+
+/* Services: the process itself is the visual. */
+.process {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--home-line);
+}
+
+.process li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem) 0;
+  border-bottom: 1px solid var(--home-line);
+  color: var(--home-ink);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.process span {
+  color: var(--home-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+/* ---------- "Recently shipped" bento ---------- */
+
+.shipped {
+  display: grid;
+  gap: 2rem;
+  padding-block-start: var(--home-section-space);
+}
+
+.shippedHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.shippedHeader [data-home-announcement] {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bentoCell {
+  min-width: 0;
+}
+
+.bentoCell > a {
+  --spot-x: 50%;
+  --spot-y: 40%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 19rem;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  background: var(--home-surface);
+  color: var(--home-ink);
+  outline: none;
+}
+
+/* Spotlight and brighter border: opacity-only layers, shared by hover and focus. */
+.bentoCell > a::before,
+.bentoCell > a::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.bentoCell > a::before {
+  z-index: -1;
+  background: radial-gradient(
+    28rem circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--foreground) 7%, transparent),
+    transparent 65%
+  );
+}
+
+.bentoCell > a::after {
+  border: 1px solid color-mix(in srgb, var(--foreground) 38%, transparent);
+}
+
+.bentoCell > a:is(:hover, :focus-visible)::before,
+.bentoCell > a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.bentoCell > a:focus-visible::after {
+  border: 2px solid var(--ring);
+}
+
+.bentoVisual {
+  position: relative;
+  display: grid;
+  min-height: 11rem;
+  place-items: center;
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.bentoWindow {
+  display: block;
+  width: min(100%, 26rem);
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bentoWindow [data-device-screen] {
+  --device-screen-ratio: 16 / 10;
+  display: block;
+  background: var(--background);
+}
+
+.bentoWindow [data-device-body] {
+  box-shadow: 0 1.25rem 2.5rem -1.5rem
+    color-mix(in srgb, var(--foreground) 24%, transparent);
+}
+
+.bentoCell > a:is(:hover, :focus-visible) .bentoWindow {
+  transform: translate3d(0, -6px, 0);
+}
+
+.bentoText {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.bentoText strong {
+  font-size: 1.5rem;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.bentoText span {
+  max-width: 18rem;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* ----- Sketches: static final state first; motion is layered on top. ----- */
+
+.sketch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: 7%;
+  --ink-soft: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --ink-mid: color-mix(in srgb, var(--foreground) 32%, transparent);
+}
+
+.sketch[data-sketch="dashboard"] {
+  grid-template-columns: 22% minmax(0, 1fr);
+  gap: 6%;
+}
+
+.sketchSidebar {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+.sketchSidebar > span {
+  height: 0.35rem;
+  border-radius: 2px;
+  background: var(--ink-soft);
+}
+
+.sketchSidebar > span:first-child {
+  width: 70%;
+  background: var(--ink-mid);
+}
+
+.sketchMain {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.sketchStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.sketchStats > span {
+  height: 1.6rem;
+  border: 1px solid var(--home-line);
+  border-radius: 3px;
+}
+
+.sketchChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  padding: 0.5rem 0.5rem 0;
+  border: 1px solid var(--home-line);
+  border-radius: 3px;
+}
+
+.sketchChart > span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--ink-mid);
+  transform-origin: bottom;
+}
+
+.sketchChart > span:nth-child(6) {
+  background: var(--foreground);
+}
+
+.sketch[data-sketch="checklist"] {
+  align-content: center;
+  gap: 0.7rem;
+}
+
+.sketchProgress {
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-soft);
+}
+
+.sketchProgress > span {
+  height: 100%;
+  background: var(--foreground);
+  transform-origin: left;
+}
+
+.sketchStep {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 3px;
+}
+
+.sketchTick {
+  position: relative;
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+
+.sketchTick::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  left: 34%;
+  width: 28%;
+  height: 46%;
+  border: solid var(--background);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.sketchLine {
+  flex: 1;
+  height: 0.35rem;
+  border-radius: 2px;
+  background: var(--ink-soft);
+}
+
+.sketch[data-sketch="board"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
+}
+
+.sketchColumn {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.sketchHeading {
+  width: 55%;
+  height: 0.35rem;
+  margin-bottom: 0.15rem;
+  border-radius: 2px;
+  background: var(--ink-mid);
+}
+
+.sketchCard,
+.sketchMoving {
+  height: 1.7rem;
+  border: 1px solid var(--home-line);
+  border-radius: 3px;
+  background: var(--home-surface);
+}
+
+/* The moving card rests in the last column in the static state. */
+.sketchMoving {
+  position: absolute;
+  top: calc(0.5rem + 3 * 2.1rem);
+  left: 0;
+  width: 100%;
+  border-color: var(--ink-mid);
+  background: var(--background);
+  transform: translateX(233.3%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketchChart > span {
+    animation: home-bar 3.6s cubic-bezier(0.3, 0.7, 0.2, 1) infinite both;
+  }
+
+  .sketchProgress > span {
+    animation: home-progress 3.6s ease-in-out infinite both;
+  }
+
+  .sketchTick {
+    animation: home-tick 3.6s ease-out infinite both;
+  }
+
+  .sketchMoving {
+    animation: home-card 6s cubic-bezier(0.6, 0, 0.3, 1) infinite both;
+  }
+
+  /* Staggered reveal on scroll where scroll-driven animation exists. */
+  @supports (animation-timeline: view()) {
+    .bentoCell {
+      animation: home-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .bentoCell:nth-child(2) {
+      animation-range: entry 8% entry 63%;
+    }
+
+    .bentoCell:nth-child(3) {
+      animation-range: entry 16% entry 71%;
+    }
+  }
+}
+
+@keyframes home-bar {
+  0% {
+    transform: scaleY(0.15);
+  }
+  35%,
+  80% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes home-progress {
+  0% {
+    transform: scaleX(0.1);
+  }
+  70%,
+  90% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.1);
+  }
+}
+
+@keyframes home-tick {
+  0%,
+  10% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  25%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes home-card {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  38%,
+  50% {
+    transform: translateX(116.7%);
+  }
+  76%,
+  92% {
+    transform: translateX(233.3%);
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: var(--home-gap);
+    min-height: clamp(29rem, 60svh, 34rem);
+  }
+
+  .heroLines {
+    justify-self: end;
+  }
+
+  /* The inventory and catalogue groups can wrap as units. */
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2.25rem;
+  }
+
+  .stripGroup {
+    flex-wrap: nowrap;
+    gap: 2.25rem;
+  }
+
+  .stripItem {
+    font-size: 0.9375rem;
+  }
+
+  .showcase {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--home-gap);
+  }
+
+  .showcaseTitle {
+    grid-column: 1 / 8;
+  }
+
+  .showcaseVisual {
+    grid-column: 1 / 10;
+    grid-row: 2;
+  }
+
+  .showcaseAside {
+    grid-column: 10 / 13;
+    grid-row: 2;
+  }
+
+  .showcase[data-showcase="reverse"] .showcaseTitle,
+  .showcase[data-showcase="reverse"] .showcaseVisual {
+    grid-column: 4 / 13;
+  }
+
+  .showcase[data-showcase="reverse"] .showcaseAside {
+    grid-column: 1 / 4;
+  }
+
+  .shippedHeader .showcaseTitle {
+    max-width: none;
+  }
+
+  /* Exactly three cells: one full-height cell beside two stacked cells. */
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 19rem);
+  }
+
+  .bentoCell:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .bentoCell:first-child .bentoWindow {
+    width: min(100%, 34rem);
+  }
+
+  .bentoCell:not(:first-child) > a {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .bentoCell:not(:first-child) .bentoText {
+    grid-area: 1 / 1;
+    align-content: end;
+  }
+
+  .bentoCell:not(:first-child) .bentoVisual {
+    grid-area: 1 / 2;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLink,
+  .stripItem,
+  .bentoWindow,
+  .bentoCell > a::before,
+  .bentoCell > a::after {
+    transition: none;
+  }
+
+  .bentoCell > a:is(:hover, :focus-visible) .bentoWindow {
+    transform: none;
+  }
+}

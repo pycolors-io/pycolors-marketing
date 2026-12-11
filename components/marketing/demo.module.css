@@ -1,55 +1,100 @@
-/* Neutral demo surfaces follow the visitor’s palette and appearance. */
 .page {
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --marketing-canvas: var(--surface-muted);
-  --marketing-graphite: var(--surface-muted);
-  --marketing-graphite-ink: var(--foreground);
-  --demo-paper: var(--background);
-  --demo-ink: var(--foreground);
-  --demo-copy: var(--muted-foreground);
   background: var(--background);
   color: var(--foreground);
 }
 .introContainer {
   padding-top: calc(var(--site-header-height, 3.5rem) + clamp(2rem, 4vw, 4rem));
-  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 0;
 }
-.heroLayout {
+.heroBand > div:first-child {
+  display: none;
+}
+.page .heroLayout {
   display: grid;
   min-width: 0;
-  align-items: center;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
 }
 .heroPanel {
   min-width: 0;
   padding-block: 0.5rem;
   background: transparent;
 }
-.heroPanel h1 {
-  max-width: 17ch;
-  font-size: clamp(2.75rem, 5.8vw, 5rem);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+.page .heroPanel[data-hero-composition] h1 {
+  max-width: 15ch;
 }
-.heroPanel p {
-  max-width: 48ch;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: 1.75;
+.page .heroPanel p {
+  max-width: 54ch;
 }
-.heroArt {
-  position: relative;
+.heroTrust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.heroTrust > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+.heroTrust dt {
+  color: var(--muted-foreground);
+}
+.heroTrust dd {
+  font-weight: 500;
+}
+.page .heroPreview {
+  width: 100%;
   min-width: 0;
-  height: clamp(15rem, 30vw, 24rem);
-  overflow: hidden;
+  margin-inline: auto;
+  padding: 0;
   border: 0;
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 0;
   background: transparent;
 }
-.heroArt img {
-  object-fit: contain;
-  padding: 1rem;
+.heroPreview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem) 0.25rem 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+.heroPreview figcaption > span:first-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.demoNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+.demoNav a {
+  display: inline-flex;
+  min-height: 2.125rem;
+  align-items: center;
+  padding: 0.375rem 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 0.375rem;
+}
+.demoNav a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.choicePreview,
+.choiceKind,
+.choiceArrow {
+  display: none;
 }
 .demoSection {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 6vw, 6rem);
@@ -58,69 +103,73 @@
 .demoCard {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--background);
+  scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1.5rem);
+}
+.proHeader {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 .proCopy {
-  --background: var(--marketing-graphite);
-  --foreground: var(--marketing-graphite-ink);
-  --card-foreground: var(--foreground);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 82%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --brand-primary: var(--primary);
-  --brand-primary-hover: color-mix(
-    in srgb,
-    var(--primary) 88%,
-    var(--background)
-  );
-  --surface: var(--background);
-  --surface-muted: color-mix(in srgb, var(--foreground) 8%, var(--background));
-  --accent: color-mix(in srgb, var(--foreground) 10%, var(--background));
-  --accent-foreground: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  padding: clamp(1.5rem, 3vw, 3rem);
-  background: var(--background);
-  color: var(--foreground);
+  min-width: 0;
 }
-.proCopy h2 {
-  font-size: clamp(2.75rem, 4.5vw, 4rem);
-  font-weight: 650;
-  line-height: 1.04;
+.proCopy h2,
+.mobileCopy h2,
+.templateCopy h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
-.proCopy > p:first-of-type {
+.proCopy > p {
+  max-width: 52ch;
   font-size: 0.9375rem;
   line-height: 1.75;
 }
-.proCopy dl {
-  gap: 1rem;
-  padding-block: 1.5rem;
+.proActions {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
 }
-.proCopy dl > div + div {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--border-subtle);
+.offerPrice,
+.templatePrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem 0.75rem;
+  margin-top: 1.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
 }
-.proCopy dl dt {
+.proActions .offerPrice {
+  margin-top: 0;
+}
+.offerPrice span,
+.templatePrice span {
+  color: var(--muted-foreground);
   font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
 }
-.proCopy dl dd {
-  font-size: 0.875rem;
-}
-.proCopy > p:last-child {
-  font-size: 0.8125rem;
-  line-height: 1.7;
+.proActions > p:last-child,
+.mobileNote {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.75;
 }
 .demoCard :global([data-slot="button"]) {
-  min-height: 3rem;
+  min-height: 2.125rem;
   height: auto;
-  padding: 0.75rem 1.25rem;
+  padding: 0.375rem 0.75rem;
   border: 1px solid var(--primary);
   border-radius: 100px;
   background: var(--primary);
@@ -128,62 +177,37 @@
   box-shadow: none;
   white-space: normal;
   line-height: 1.5;
+  font-size: 0.8125rem;
 }
 .demoCard :global([data-slot="button"]):hover {
   background: color-mix(in srgb, var(--primary) 88%, var(--background));
   color: var(--primary-foreground);
 }
-.proCopy .secondaryButton {
+.page .demoCard [data-slot="button"].secondaryButton {
   border-color: var(--border-subtle);
-  background: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  background: transparent;
   color: var(--foreground);
 }
-.proCopy .secondaryButton:hover {
-  background: color-mix(in srgb, var(--foreground) 16%, var(--background));
-  color: var(--foreground);
+.page .demoCard [data-slot="button"].secondaryButton:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--background));
 }
 .page a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
 }
-.proStage,
-.freeStage {
-  background: transparent;
-}
-.proStage {
-  background: transparent;
-}
-.proStage > div[aria-hidden="true"] {
-  font-size: 0.6875rem;
-}
-.capture {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-.proStage figcaption,
-.freeStage figcaption {
-  font-size: 0.75rem;
-  line-height: 1.7;
-  color: var(--muted-foreground);
-}
 .journeySection {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-top: 0;
-}
-.journeyIntro {
-  padding: 0;
+  padding: 0 clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
 }
 .journeyIntro h3 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .journeyIntro p {
   max-width: 60ch;
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 .journeyGrid {
@@ -191,53 +215,32 @@
   padding-top: 1.5rem;
 }
 .journeyGrid > li {
-  padding: 1.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius);
-  background: var(--marketing-canvas);
-}
-.journeyGrid > li:first-child {
-  --background: var(--marketing-cobalt);
-  --foreground: var(--marketing-cobalt-ink);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 90%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --border-subtle: color-mix(in srgb, var(--foreground) 20%, var(--background));
-  --ring: var(--foreground);
-  background: var(--background);
-  color: var(--foreground);
-}
-.journeyGrid > li:nth-child(2) {
-  background: var(--marketing-canvas);
+  padding: clamp(1.25rem, 2vw, 1.75rem);
 }
 .journeyGrid > li > div:first-child > svg {
   box-sizing: content-box;
-  width: 1.25rem;
-  height: 1.25rem;
-  padding: 0.75rem;
-  border-radius: 0.875rem;
-  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.625rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
   color: var(--foreground);
 }
 .journeyGrid h4 {
   margin-top: 1.25rem;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.025em;
 }
 .journeyGrid p {
   margin-block: 0.75rem 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
+  font-size: 0.8125rem;
+  line-height: 1.75;
 }
 .journeyGrid a {
-  min-height: 2.75rem;
-  padding: 0.625rem 1rem;
+  min-height: 1.875rem;
+  padding: 0.375rem 0.75rem;
   border: 1px solid var(--foreground);
   border-radius: 100px;
   background: var(--foreground);
@@ -250,36 +253,91 @@
   background: color-mix(in srgb, var(--foreground) 88%, var(--background));
   color: var(--background);
 }
-.freeCard {
+.mobileCard,
+.freeCard,
+.templateCard {
+  display: grid;
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
-.freeCopy {
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --brand-primary-hover: color-mix(
-    in srgb,
-    var(--primary) 88%,
-    var(--background)
-  );
-  padding: clamp(1.5rem, 3vw, 3rem);
-  background: var(--marketing-canvas);
+.mobileCopy,
+.freeCopy,
+.templateCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 .freeCopy h2 {
   font-size: clamp(2.25rem, 4vw, 3rem);
-  font-weight: 650;
-  line-height: 1.05;
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: -0.04em;
 }
-.freeCopy > p:not(:first-child) {
+.freeCopy > p:not(:first-child),
+.templateDescription {
+  max-width: 52ch;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
   font-size: 0.9375rem;
   line-height: 1.75;
 }
 .freeCopy li {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
-.freeStage {
+.productEyebrow {
+  color: var(--muted-foreground);
+  font: 0.6875rem / 1.7 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.templateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.mobileStage,
+.freeStage,
+.templateStage {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
   background: transparent;
+}
+.mobileStage figcaption,
+.freeStage figcaption,
+.templateStage figcaption {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+}
+.mobileStage figcaption {
+  text-align: center;
+}
+.templateStage :global([data-product-preview]) {
+  aspect-ratio: 36 / 25;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.templateStage :global([data-product-preview]) > div {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.templateStage :global([data-product-preview]) img {
+  object-fit: cover;
+  object-position: top;
+}
+.templateStage :global([data-product-preview]) > span[aria-hidden="true"] {
+  display: none;
 }
 .safetyNote {
   display: flex;
@@ -287,18 +345,15 @@
   gap: 1.5rem;
   margin-top: 2rem;
   padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius);
-  background: var(--marketing-canvas);
 }
 .safetyNote p {
   font-size: 0.8125rem;
   line-height: 1.7;
 }
 .safetyNote > a {
-  min-height: 2.75rem;
+  min-height: 1.875rem;
   align-self: start;
-  padding: 0.625rem 1.125rem;
+  padding: 0.375rem 0.75rem;
   border: 1px solid var(--foreground);
   border-radius: 100px;
   background: var(--foreground);
@@ -316,30 +371,23 @@
   }
 }
 @media (min-width: 64rem) {
-  .heroLayout {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    gap: 4rem;
+  .proHeader {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 5vw, 5rem);
   }
-  .freeCard {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  .mobileCard,
+  .freeCard,
+  .templateCard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
-@media (max-width: 39.999rem) {
-  .heroPanel h1 {
-    max-width: 17ch;
-    font-size: clamp(2rem, 8.5vw, 2.875rem);
-  }
-  .heroArt {
-    height: 14rem;
-  }
-  .proCopy h2 {
-    font-size: 2.75rem;
-  }
-  .proCopy dl {
-    gap: 0.625rem;
-  }
-  .proCopy dl dd {
-    font-size: 0.8125rem;
+@media (pointer: coarse), (max-width: 47.999rem) {
+  .page .heroPanel :global([data-slot="button"]),
+  .demoCard :global([data-slot="button"]),
+  .demoNav a,
+  .journeyGrid a,
+  .safetyNote > a {
+    min-height: 2.75rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -351,36 +399,10 @@
   }
 }
 @media (forced-colors: active) {
-  .heroLayout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .heroArt {
-    display: none;
-  }
-  .proCopy,
-  .proStage,
-  .freeStage,
-  .journeyGrid > li:first-child,
-  .journeyGrid > li:nth-child(2) {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    border-color: CanvasText;
-    background: Canvas;
-    color: CanvasText;
-  }
-  .capture {
-    box-shadow: none;
-  }
   .demoCard :global([data-slot="button"]),
   .demoCard :global([data-slot="button"]):hover,
-  .proCopy .secondaryButton,
-  .proCopy .secondaryButton:hover,
+  .page .demoCard [data-slot="button"].secondaryButton,
+  .page .demoCard [data-slot="button"].secondaryButton:hover,
   .journeyGrid a,
   .journeyGrid a:hover,
   .safetyNote > a,
@@ -394,133 +416,120 @@
   }
 }
 
-/* Neutral reading surfaces keep the product captures in focus. */
-.page .heroBand {
-  --hero-base: var(--background);
-  background: var(--background);
-}
-.heroBand > div:first-child {
-  opacity: 0.14;
-}
-.templateCard {
-  display: grid;
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-}
-.templateCopy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(1.5rem, 3vw, 3rem);
-  background: var(--marketing-canvas);
-}
-.productEyebrow {
-  color: var(--muted-foreground);
-  font: 0.6875rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-.templateCopy h2 {
-  margin-top: 1.25rem;
-  font-size: clamp(2.5rem, 4.5vw, 4rem);
-  font-weight: 650;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-}
-.templateDescription {
-  max-width: 48ch;
-  margin-top: 1rem;
-  color: var(--muted-foreground);
-  font-size: 0.9375rem;
-  line-height: 1.75;
-}
-.templatePrice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.templatePrice span {
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: normal;
-}
-.templateActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-}
-.templateCopy .secondaryButton,
-.templateCopy .secondaryButton:hover {
-  border-color: var(--border-subtle);
-  background: var(--marketing-canvas);
-  color: var(--foreground);
-}
-.templateStage {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: transparent;
-}
-.templateStage figcaption {
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.7;
-}
-@media (min-width: 64rem) {
-  .templateCard {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  }
-}
-@media (forced-colors: active) {
-  .page {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --demo-paper: Canvas;
-    --demo-ink: CanvasText;
-    --marketing-canvas: Canvas;
-    --border-subtle: CanvasText;
-  }
-  .page .heroBand,
-  .templateCopy,
-  .templateStage {
-    background: Canvas;
-  }
-  .heroBand > div:first-child {
+@media screen {
+  :global(html[data-marketing-style="mono"]) .page .heroPanel .mobileShortcut {
     display: none;
   }
-  .templateCopy .secondaryButton,
-  .templateCopy .secondaryButton:hover {
-    border-color: ButtonText;
-    background: ButtonFace;
-    color: ButtonText;
+
+  :global(html[data-marketing-style="mono"]) .page .demoNav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--border);
   }
-}
 
-.templateStage :global([data-product-preview]) {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
+  :global(html[data-marketing-style="mono"]) .demoNav a {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.625rem;
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+  }
 
-.proStage,
-.freeStage {
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  gap: 1rem;
-}
-.heroBand > div:first-child {
-  display: none;
+  :global(html[data-marketing-style="mono"])
+    .demoNav
+    a:is(:hover, :focus-visible) {
+    background: var(--surface-muted);
+  }
+
+  :global(html[data-marketing-style="mono"]) .demoNav a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choicePreview {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 3.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--surface-muted);
+  }
+
+  :global(html[data-marketing-style="mono"]) .choicePreview img {
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceLabel {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceKind {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceName {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  :global(html[data-marketing-style="mono"]) .choiceArrow {
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--muted-foreground);
+  }
+
+  :global(html[data-marketing-style="mono"]) .demoCard:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 63.99rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      grid-row: 2;
+      margin-block-end: 1rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :global(html[data-marketing-style="mono"]) .page .demoNav {
+      margin-block: 0.875rem;
+    }
+    :global(html[data-marketing-style="mono"]) .demoNav a {
+      grid-template-columns: minmax(3.5rem, 0.6fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+    }
+    :global(html[data-marketing-style="mono"]) .choicePreview {
+      height: 4rem;
+    }
+  }
 }

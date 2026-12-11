@@ -1,0 +1,170 @@
+.track {
+  min-width: 0;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.pin {
+  position: sticky;
+  top: calc(var(--site-header-height, 56px) + 1.5rem);
+}
+
+.sequence {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--background);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.controls button {
+  min-width: 0;
+  min-height: 2.75rem;
+  height: auto;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 100px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+.controls button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.controls svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.scene {
+  --sequence-compose: 0;
+  --sequence-expand: 0;
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: stretch;
+  height: clamp(16rem, 40vw, 32rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--surface-muted);
+}
+.scene[data-stage="blocks"] {
+  --sequence-compose: 1;
+}
+.scene[data-stage="application"] {
+  --sequence-compose: 1;
+  --sequence-expand: 1;
+}
+.layer {
+  grid-area: 1 / 1;
+  min-height: 0;
+  width: min(100%, 55rem);
+  justify-self: center;
+  opacity: 1;
+}
+.layer[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.progress {
+  position: absolute;
+  inset: auto 1.5rem 1rem;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--foreground);
+  transform: scaleX(
+    calc((var(--sequence-compose) + var(--sequence-expand)) / 2)
+  );
+  transform-origin: left;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.caption > span:last-child {
+  color: var(--foreground);
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .track {
+    & .pin {
+      position: static;
+    }
+    & .sequence {
+      border-radius: var(--marketing-card-radius);
+    }
+    & .controls {
+      justify-content: flex-start;
+      padding: 0.375rem;
+    }
+    & .controls button {
+      border-radius: var(--site-radius-control);
+    }
+    & .progress {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer {
+    transition: opacity 240ms ease-out;
+  }
+}
+@media (max-width: 39.999rem) {
+  .pin {
+    position: static;
+  }
+  .controls {
+    gap: 0;
+    padding: 0.5rem;
+  }
+  .controls button {
+    flex: 1;
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
+  }
+  .controls svg {
+    display: none;
+  }
+  .caption {
+    padding: 0.875rem 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .controls button[aria-pressed="true"] {
+    border: 1px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

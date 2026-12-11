@@ -910,7 +910,12 @@ export default function TermsPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={styles.page}
+    >
       <Container className="marketing-page-intro pb-16 pt-24 sm:pb-20 sm:pt-28">
         <div className="w-full min-w-0">
           <Breadcrumb
@@ -920,8 +925,9 @@ export default function TermsPage() {
               { label: "Terms", href: "/terms" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               badges={[
@@ -951,6 +957,7 @@ export default function TermsPage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("Terms document information")}
               className={styles.documentInfo}
             >

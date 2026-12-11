@@ -3,16 +3,23 @@ import { Link } from "@/lib/i18n/navigation";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
 
 const products = [
-  { slug: "starter-pro", name: "Starter Pro Web", href: "/starters/pro" },
+  {
+    slug: "starter-pro",
+    name: "Starter Pro Web",
+    href: "/starters/pro",
+    accent: "web",
+  },
   {
     slug: "starter-pro-mobile",
     name: "Starter Pro Mobile",
     href: "/starters/mobile",
+    accent: "mobile",
   },
   {
     slug: "starter-pro-fullstack",
     name: "Starter Pro Fullstack",
     href: "/starters/fullstack",
+    accent: "fullstack",
   },
 ] as const;
 
@@ -48,6 +55,7 @@ export function StarterSourceComparison() {
   return (
     <section
       id="source-licences"
+      tabIndex={-1}
       aria-labelledby="source-licences-heading"
       className="my-10 min-w-0 scroll-mt-20"
     >
@@ -71,8 +79,13 @@ export function StarterSourceComparison() {
         className="mt-6 overflow-x-auto rounded-md border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <table className="w-full min-w-[48rem] border-collapse text-left text-sm">
-          <caption className="sr-only">
-            {tSite("Compare Starter Pro Web, Mobile and Fullstack")}
+          <caption>
+            <span className="sr-only">
+              {tSite("Compare Starter Pro Web, Mobile and Fullstack")}
+            </span>
+            <span data-table-scroll-hint className="hidden" aria-hidden="true">
+              {tSite("Scroll horizontally to compare all three products.")}
+            </span>
           </caption>
           <thead>
             <tr>
@@ -83,6 +96,7 @@ export function StarterSourceComparison() {
                 <th
                   key={product.slug}
                   scope="col"
+                  data-mono-accent={product.accent}
                   className="p-4 align-top font-medium"
                 >
                   <span className="block">{tSite(product.name)}</span>

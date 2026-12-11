@@ -99,6 +99,24 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         .getByRole("heading", { level: 1 })
         .closest("section")!;
       const actions = within(hero);
+      const flowCaption = copy(
+        locale,
+        fullstack
+          ? "The Web and Mobile clients use one oRPC API to access the same accounts and projects."
+          : "Expo and React Native share the same app code across iOS and Android.",
+      );
+      expect(screen.getByText(flowCaption).closest("figure")).toHaveAttribute(
+        "data-product-flow",
+        fullstack ? "fullstack" : "mobile",
+      );
+      expect(actions.getByRole("heading", { level: 1 })).toHaveTextContent(
+        copy(
+          locale,
+          fullstack
+            ? "One foundation for Web and native apps."
+            : "Your product. Native from the start.",
+        ),
+      );
       expect(actions.getAllByRole("button")).toHaveLength(1);
       expect(
         actions.getByRole("button", { name: buyLabel(locale, product) }),
@@ -112,6 +130,21 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
       });
       expect(guide).toHaveAttribute("href", `${prefix}${product.docsHref}`);
       expect(guide).toHaveAttribute("data-slot", "button");
+      const capture = screen
+        .getByRole("img", {
+          name: copy(
+            locale,
+            fullstack
+              ? "Starter Pro Fullstack with the Web project workspace and the native iOS welcome screen."
+              : "Starter Pro Mobile welcome screen on the iOS simulator",
+          ),
+        })
+        .closest("figure")!;
+      expect(
+        within(capture).getByRole("link", {
+          name: copy(locale, "View the mobile preview"),
+        }),
+      ).toHaveAttribute("href", `${prefix}/demo#demo-mobile`);
       const included = actions.getByRole("link", {
         name: copy(locale, "Explore the included source"),
       });
@@ -147,6 +180,29 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
       });
       const region = within(stack);
       const prefix = locale === "fr" ? "/fr" : "";
+      const topology = region.getByRole("navigation", {
+        name: copy(locale, "Your stack, from interface to data."),
+      });
+      const layers = fullstack
+        ? ["web", "native", "backend"]
+        : ["native", "backend"];
+      expect(
+        within(topology)
+          .getAllByRole("link")
+          .map((link) => link.getAttribute("href")),
+      ).toEqual(layers.map((layer) => `#technology-${layer}-title`));
+      expect(topology.hasAttribute("data-shared-backend")).toBe(fullstack);
+      expect(
+        within(topology).getByText(copy(locale, "Authentication")),
+      ).toBeInTheDocument();
+      expect(
+        within(topology).getByText("Prisma · PostgreSQL"),
+      ).toBeInTheDocument();
+      for (const layer of layers) {
+        expect(
+          stack.querySelector(`#technology-${layer}-title`),
+        ).toHaveAttribute("tabindex", "-1");
+      }
       expect(
         region
           .getAllByRole("article")
@@ -280,6 +336,24 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
         );
         expect(stack).toHaveTextContent("React Native + Expo");
         expect(stack).toHaveTextContent("Next.js + PostgreSQL");
+        const captured = server.querySelector(
+          `[data-saas-showcase="${fullstack ? "fullstack" : "mobile"}"]`,
+        )!;
+        expect(
+          captured.querySelector('[data-device="front-phone"]')!.innerHTML,
+        ).toContain("/images/starters/mobile/native-ios.webp");
+        expect(
+          captured.querySelector('[data-product-device="phone"]'),
+        ).toHaveAttribute("data-system-bar", "true");
+        const web = captured.querySelector('[data-device="desktop"]');
+        if (fullstack) {
+          expect(web!.innerHTML).toContain("project-work-coral-2x.png");
+          expect(
+            web!.querySelector('[data-product-device="laptop"] img'),
+          ).toBeTruthy();
+        } else {
+          expect(web).toBeNull();
+        }
         expect(server.querySelector("[data-source-offer]")).toBeNull();
         expect(
           server.querySelectorAll('button[aria-live="polite"]'),
@@ -465,21 +539,27 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
     },
   );
 
-  it.each(["en", "fr"] as const)(
-    "hands the selected SKU and locale to the existing checkout without sending a price in %s",
-    async (locale) => {
+  it.each([
+    ["en", false],
+    ["fr", false],
+    ["en", true],
+    ["fr", true],
+  ] as const)(
+    "hands the selected SKU and locale to the existing checkout without sending a price in %s (Fullstack: %s)",
+    async (locale, fullstack) => {
+      const product = fullstack ? mobile.bundle : mobile;
       vi.mocked(createCheckoutSession).mockResolvedValue(
         "https://checkout.example.com/pay/synthetic",
       );
-      renderPage(locale);
+      renderPage(locale, fullstack);
       const card = document.getElementById("purchase")!;
       await act(async () =>
         fireEvent.click(
-          within(card).getByRole("button", { name: buyLabel(locale, mobile) }),
+          within(card).getByRole("button", { name: buyLabel(locale, product) }),
         ),
       );
       expect(createCheckoutSession).toHaveBeenCalledExactlyOnceWith(
-        { productSlug: "starter-pro-mobile", email: undefined, locale },
+        { productSlug: product.slug, email: undefined, locale },
         { signal: expect.any(AbortSignal) },
       );
     },
@@ -503,21 +583,20 @@ describe("Starter Pro Mobile and Fullstack source offers", () => {
     ).toEqual(["/", "/starters", "/starters/fullstack"]);
   });
 
-  it("keeps concept artwork honest and exposes purchase, upgrade and native boundaries", () => {
+  it("shows the real native welcome screen and exposes purchase, upgrade and native boundaries", () => {
     const { container } = renderPage();
     expect(
-      container.querySelector('img[alt=""]')?.closest('[aria-hidden="true"]'),
-    ).not.toBeNull();
+      screen.getByRole("img", {
+        name: "Starter Pro Mobile welcome screen on the iOS simulator",
+      }),
+    ).toBeVisible();
     const hero = screen
       .getByRole("heading", { level: 1 })
       .closest<HTMLElement>('[data-marketing-hero="cool"]')!;
-    expect(within(hero).getByText("Concept illustration")).toBeVisible();
+    expect(within(hero).getByText("iOS simulator")).toBeVisible();
     expect(
       existsSync(
-        resolve(
-          process.cwd(),
-          "public/images/marketing/concepts/modular-platform-v1.webp",
-        ),
+        resolve(process.cwd(), "public/images/starters/mobile/native-ios.webp"),
       ),
     ).toBe(true);
     expect(container.querySelector("form")).toBeNull();

@@ -3,8 +3,10 @@ import { Link } from "@/lib/i18n/navigation";
 import { ArrowUpRight, Info } from "lucide-react";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { ProductStudioCapture } from "@/components/marketing/product-studio-capture";
+import { ProductDeviceFrame } from "./product-device-frame";
 import { SiteButton } from "@/components/site-button";
 import { productStudio } from "@/lib/showcase/product-studio";
+import { getProductPreviewAddress } from "@/lib/products/product-preview-media";
 import styles from "./presentation.module.css";
 
 /** One owned reference until independently verified customer cases are available. */
@@ -51,7 +53,16 @@ export function ProductStudioReference() {
               )}
               className={styles.referenceVisual}
             >
-              <ProductStudioCapture sizes="(min-width: 1536px) 690px, (min-width: 1024px) 50vw, 90vw" />
+              <ProductDeviceFrame
+                device="browser"
+                appearance="safari"
+                label={getProductPreviewAddress(
+                  productStudio.href,
+                  tSite.locale,
+                )}
+              >
+                <ProductStudioCapture sizes="(min-width: 1536px) 690px, (min-width: 1024px) 50vw, 90vw" />
+              </ProductDeviceFrame>
             </Link>
           </figure>
         </div>

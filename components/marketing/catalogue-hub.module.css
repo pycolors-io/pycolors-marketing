@@ -30,13 +30,6 @@
   max-width: none;
 }
 
-.uiHero {
-  --catalogue-panel: var(--marketing-lilac, var(--surface-muted));
-  --catalogue-panel-ink: var(--marketing-lilac-ink, var(--catalogue-ink));
-  --primary: var(--marketing-cobalt, var(--catalogue-ink));
-  --primary-foreground: var(--marketing-cobalt-ink, var(--catalogue-paper));
-}
-
 .blocksHero {
   --catalogue-panel: var(--marketing-graphite, var(--surface-muted));
   --catalogue-panel-ink: var(--marketing-graphite-ink, var(--catalogue-ink));
@@ -44,7 +37,6 @@
   --primary-foreground: var(--marketing-gold-ink, var(--catalogue-paper));
 }
 
-.uiHero,
 .blocksHero {
   --background: var(--catalogue-panel);
   --foreground: var(--catalogue-panel-ink);
@@ -92,10 +84,6 @@
     grid-template-areas: "copy visual";
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
-}
-
-.proofStrip {
-  padding: 0.5rem clamp(0.25rem, 1vw, 1rem);
 }
 
 .proofCards > div,
@@ -195,7 +183,6 @@
 }
 
 @media (forced-colors: active) {
-  .uiHero,
   .blocksHero,
   .heroArtwork,
   .lilacCard > div:first-child,
@@ -224,66 +211,152 @@
 .uiPage {
   padding-top: var(--site-header-height);
 }
+.uiHeroWorkbench {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 4rem);
+  padding-block: clamp(1.25rem, 4.5vw, 5rem);
+}
+.uiIntroduction {
+  min-width: 0;
+}
+.uiPackageMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  margin-bottom: clamp(0.35rem, 1.4vw, 1.25rem);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.uiPackageMeta a,
+.uiHeroLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-underline-offset: 0.22em;
+}
+.uiPackageMeta a {
+  min-height: 2rem;
+}
+.uiPackageMeta code {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.uiPackageMeta > span {
+  padding-inline: 0.75rem;
+  border-inline: 1px solid var(--border);
+}
+.uiHero h1 {
+  font-size: clamp(3rem, 5.2vw, 5.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+}
+.uiHero p {
+  max-width: 40ch;
+  margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.55;
+}
+.uiHero .uiHeroActions {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.25rem clamp(0.875rem, 1.45vw, 1.5rem);
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+.uiHeroActions :global([data-slot="button"]) {
+  width: auto;
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+}
+.uiHeroLink {
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.uiHeroLink:hover,
+.uiPackageMeta a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.uiHeroLink:focus-visible,
+.uiPackageMeta a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (min-width: 58rem) {
+  .uiHeroWorkbench {
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  }
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .uiHeroWorkbench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: clamp(1.75rem, 4vw, 3.25rem);
+
+    & .uiPackageMeta {
+      margin-block-end: 0.75rem;
+      justify-content: center;
+    }
+
+    & .uiHero > div {
+      max-width: 46rem;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    & .uiHero p {
+      max-width: 50ch;
+      margin-inline: auto;
+    }
+
+    & .uiHeroActions {
+      justify-content: center;
+    }
+
+    @media (min-width: 58rem) {
+      grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+      align-items: start;
+      column-gap: clamp(1rem, 3vw, 2rem);
+      & .uiIntroduction {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  :global(html[data-marketing-style="studio"]) .uiPackageMeta {
+    padding-block: 0.25rem;
+    border-block: 1px solid var(--border-subtle);
+    font-family: var(--font-mono), monospace;
+  }
+}
+
+.uiPreviewWorkspace {
+  display: contents;
+}
+.uiIndexLabel {
+  display: none;
+}
 .uiPage .uiProductBar {
   position: sticky;
   top: var(--site-header-height);
   z-index: 30;
-  width: 100%;
-  min-width: 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-block: 1px solid var(--border-subtle);
   background: var(--background);
-  box-shadow: 0 3px 14px color-mix(in srgb, var(--foreground) 2%, transparent);
 }
-.uiPage .uiProductBarInner {
+.uiProductBarInner {
   display: flex;
+  align-items: center;
   min-width: 0;
-  min-height: 4rem;
-  align-items: center;
-  gap: clamp(0.75rem, 1.2vw, 1.25rem);
-  padding-block: 0.375rem;
 }
-.uiProductIdentity {
-  display: inline-flex;
-  flex-shrink: 0;
-  min-height: 2.25rem;
-  align-items: center;
-  padding-inline-end: clamp(0.75rem, 1.2vw, 1.25rem);
-  border-inline-end: 1px solid var(--border-subtle);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+.uiNavSupplement {
+  display: none;
 }
-.uiHeroContainer {
-  padding-block: clamp(1rem, 2vw, 2rem) clamp(2rem, 4vw, 4rem);
-}
-.uiPage .uiHero {
-  --catalogue-panel: var(--catalogue-paper);
-  --catalogue-panel-ink: var(--catalogue-ink);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(0.75rem, 2vw, 2rem);
-  border-radius: 0;
-}
-.uiPage .uiHero h1 {
-  max-width: 18ch;
-  margin-inline: auto;
-  font-size: clamp(3rem, 6vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-}
-.uiPage .uiHero :global([data-slot="button"]) {
-  min-height: 2.75rem;
-  padding: 0.75rem 1.5rem;
-}
-.uiPage .uiHero p {
-  max-width: 52ch;
-  margin-inline: auto;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: 1.7;
-}
-.uiPage .proofStrip {
-  justify-content: center;
-}
-.uiPage .uiSection {
-  scroll-margin-top: calc(var(--site-header-height) + 5.5rem);
+.uiPage .uiSection,
+.uiPage :global(#conversation-primitives) {
+  scroll-margin-top: calc(var(--site-header-height) + 3.75rem);
 }
 .uiPage .uiContentSection {
   padding-block: clamp(3.5rem, 6vw, 6rem);
@@ -295,110 +368,16 @@
   border: 0;
   background: var(--marketing-canvas);
 }
-.uiPreviewPanel {
-  min-width: 0;
-  padding: clamp(0.5rem, 1.5vw, 1.25rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
-  background: var(--background);
-  box-shadow: 0 18px 50px rgb(24 34 70 / 14%);
-}
-.uiPreviewPanel > div {
-  border-radius: 1rem;
-}
-@media (max-width: 39.999rem) {
-  .uiPage .uiProductBarInner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.375rem;
-    padding-block: 0.75rem 0.5rem;
-  }
-  .uiProductIdentity {
-    min-height: 1.5rem;
-    border: 0;
-    padding-inline: 0.25rem;
-  }
-  .uiPage .uiSection,
-  .uiPage :global(#conversation-primitives) {
-    scroll-margin-top: calc(var(--site-header-height) + 7.5rem);
-  }
-}
 @media (forced-colors: active) {
-  .uiPage .uiPreviewChapter,
-  .uiPreviewPanel {
+  .uiPage .uiPreviewChapter {
     background: Canvas;
-    box-shadow: none;
   }
-  .uiPage .uiProductBar,
-  .uiPreviewPanel {
+  .uiPage .uiProductBar {
     border-color: CanvasText;
   }
 }
 
 /* UI details use quiet reading surfaces and keep colour in the real previews. */
-.uiPage .uiComponentCard {
-  --ui-component-preview: var(--marketing-canvas);
-  background: var(--catalogue-paper);
-}
-.uiPage .uiComponentCard.lilacCard {
-  --ui-component-preview: var(--marketing-lilac);
-}
-.uiPage .uiComponentCard.peachCard {
-  --ui-component-preview: var(--marketing-peach);
-}
-.uiPage .uiComponentCard > div:first-child {
-  --background: var(--catalogue-paper);
-  --foreground: var(--catalogue-ink);
-  --muted-foreground: var(--catalogue-muted);
-  --border-subtle: var(--catalogue-border);
-  min-height: 12.5rem;
-  padding: 1.5rem;
-  background: var(--background);
-  color: var(--foreground);
-}
-.uiPage .uiComponentCard > div:first-child > div {
-  margin-bottom: 1.25rem;
-}
-.uiPage .uiComponentCard > div:first-child > div > div > span:first-child {
-  border: 0;
-  border-radius: 0.75rem;
-  background: var(--marketing-canvas);
-}
-.uiPage .uiComponentCard > div:first-child > div > div > span:last-child {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.uiPage .uiComponentCard h3 {
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
-  line-height: 1.15;
-}
-.uiPage .uiComponentCard > div:first-child > p {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
-}
-.uiPage .uiComponentCard > div:nth-child(2) {
-  margin-inline: 1.5rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background: var(--ui-component-preview);
-}
-.uiPage .uiComponentCard > div:nth-child(2) > div {
-  height: 12.5rem;
-}
-.uiPage .uiComponentCard > div:last-child {
-  padding: 0.625rem 1.5rem;
-  background: var(--catalogue-paper);
-}
-.uiPage .uiComponentCard > div:last-child a {
-  min-height: 2.75rem;
-  border-radius: 0.75rem;
-  font-size: 0.8125rem;
-  color: var(--catalogue-ink);
-}
 .uiPage :is(.uiThemeIntro, .uiInstallIntro) {
   --background: var(--catalogue-paper);
   --foreground: var(--catalogue-ink);
@@ -431,16 +410,8 @@
 .uiThemeCapabilities {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.5rem 1rem;
   margin-top: 1.5rem;
-}
-.uiThemeCapabilities > span {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  background: var(--marketing-canvas);
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 .uiThemeActions {
   display: flex;
@@ -527,8 +498,8 @@
 }
 .uiPage .uiCommand {
   margin: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--marketing-card-radius, 0.625rem);
   background: var(--background);
 }
 .uiCommand > div:first-child {
@@ -555,9 +526,9 @@
   flex: 1;
   flex-direction: column;
   margin: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  box-shadow: 0 8px 24px rgb(24 34 70 / 5%);
+  border: 1px solid var(--border);
+  border-radius: var(--marketing-card-radius, 0.625rem);
+  box-shadow: none;
 }
 .uiCodeFigure > div:first-child {
   min-height: 3.5rem;
@@ -600,7 +571,6 @@
   }
 }
 @media (forced-colors: active) {
-  .uiPage .uiComponentCard > div:first-child,
   .uiPage :is(.uiThemeIntro, .uiInstallIntro) {
     --background: Canvas;
     --foreground: CanvasText;
@@ -629,35 +599,91 @@
 }
 
 /* Product pacing: an open hero, a genuine showcase, then clear feature chapters. */
-.uiProductMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.875rem 2rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-subtle);
-}
-.uiProductMeta > div {
-  justify-content: center;
-  text-align: center;
-}
 .uiPage .uiPreviewChapter {
   padding-block: clamp(2rem, 6vw, 6rem);
-}
-.uiPage .uiPreviewPanel {
-  border-radius: clamp(1.5rem, 3vw, 2.25rem);
-  box-shadow: 0 28px 72px -24px rgb(24 34 70 / 25%);
-}
-.uiPage .uiPreviewPanel > div {
-  border-radius: clamp(1rem, 2vw, 1.5rem);
 }
 .uiPage .uiContentSection {
   padding-block: clamp(4rem, 7vw, 7rem);
 }
 .uiPage .uiLibrarySection {
   background: var(--marketing-canvas);
+}
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .uiPreviewWorkspace {
+    display: block;
+    max-width: var(--site-frame-width);
+    margin-inline: auto;
+
+    & .uiProductBar {
+      position: static;
+    }
+
+    & .uiProductBar nav > div:first-child {
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    & .uiProductBar nav a {
+      min-height: 2.75rem;
+      padding-inline: 0.625rem;
+      border-radius: 0;
+    }
+
+    & .uiProductBar nav a[aria-current] {
+      box-shadow: inset 0 -2px var(--mono-ink);
+    }
+
+    & .uiPreviewChapter {
+      min-width: 0;
+      padding-block: 1.25rem;
+    }
+
+    @media (min-width: 64rem) {
+      display: grid;
+      grid-template-columns: clamp(12rem, 17vw, 15rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 2.5vw, 2.25rem);
+      padding: 1.25rem 2rem;
+      border-block: 1px solid var(--mono-line);
+
+      & .uiProductBar {
+        position: sticky;
+        top: calc(var(--site-header-height) + 1rem);
+        border: 0;
+        border-inline-end: 1px solid var(--mono-line);
+        padding-inline-end: 0.875rem;
+      }
+
+      & .uiProductBarInner {
+        display: block;
+        padding: 0;
+      }
+
+      & .uiIndexLabel {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+
+      & .uiProductBar nav > div:first-child {
+        display: grid;
+      }
+
+      & .uiProductBar nav a {
+        justify-content: start;
+      }
+
+      & .uiProductBar nav a[aria-current] {
+        box-shadow: inset 2px 0 var(--mono-ink);
+      }
+
+      & .uiPreviewChapter,
+      & .uiPreviewChapter > div {
+        padding: 0;
+      }
+    }
+  }
 }
 .uiProductHeading h2 {
   max-width: 26ch;
@@ -668,48 +694,11 @@
 .uiProductHeading p {
   max-width: 56ch;
 }
-.uiPage .uiComponentCard {
-  border-radius: clamp(1.5rem, 2.5vw, 2rem);
-}
-.uiPage .uiComponentCard:focus-within {
-  border-color: var(--border-strong);
-}
 .uiPage :is(.uiThemeFrame, .uiInstallFrame) {
   border-radius: clamp(1.5rem, 3vw, 2rem);
 }
 .uiPage .uiModeSample {
   border-radius: 1.5rem;
-}
-.uiPage .uiProductNext > div {
-  padding: clamp(1.5rem, 3.5vw, 2.75rem);
-  border-radius: clamp(1.5rem, 3vw, 2rem);
-}
-.uiPage .uiProductNext h3 {
-  max-width: 25ch;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-}
-.uiPage .uiProductNext > div > div:first-child > span:first-child {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
-}
-@media (max-width: 39.999rem) {
-  .uiPage .uiHero h1 {
-    font-size: clamp(2.5rem, 11vw, 3rem);
-  }
-  .uiProductMeta {
-    flex-direction: column;
-    gap: 1rem;
-  }
-}
-@media (forced-colors: active) {
-  .uiPage .uiPreviewPanel {
-    box-shadow: none;
-  }
 }
 
 /* Blocks and Theme Builder share the product rhythm, not their demo variables. */
@@ -725,6 +714,7 @@
   padding-inline: 0;
   padding-block: clamp(1.5rem, 3vw, 3rem);
   border-radius: 0;
+  background: transparent;
 }
 .blocksPage .blocksHero h1,
 .themeProductPage .themeProductHero h1 {
@@ -801,11 +791,6 @@
   min-height: 2.75rem;
   padding-inline: 1rem;
   border-radius: 100px;
-}
-.blockCatalogEntries > article > p:last-child {
-  padding-top: 0.5rem;
-  font-size: 0.75rem;
-  line-height: 1.8;
 }
 .blocksClosing {
   --background: var(--marketing-graphite);
@@ -976,14 +961,9 @@
 .themeImmersiveVisual {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--marketing-lilac);
-  box-shadow: 0 24px 64px -32px rgb(24 34 70 / 20%);
+  background: transparent;
 }
 .themeImmersiveVisual > div {
-  --primary: var(--marketing-cobalt);
-  --primary-foreground: var(--marketing-cobalt-ink);
   min-height: clamp(18rem, 30vw, 25rem);
 }
 .themeImmersiveIntro .themeProductProof > span {
@@ -1074,22 +1054,24 @@
   }
 }
 
-/* Blocks reads like a composition studio, with the real catalog below. */
+/* The catalogue opens with a capture of a shipping public Block. */
 .blocksPage {
   --blocks-art-plum: #8759e8;
-  --blocks-art-sun: #f5b85c;
-  --blocks-art-paper: #fffdfa;
-  --blocks-art-ink: #272333;
   --blocks-gallery-surface: #f7f6f3;
 }
 :global(html.dark) .blocksPage {
   --blocks-gallery-surface: #19191e;
 }
-:global(html[data-site-palette="monochrome"]) .blocksPage {
-  --blocks-art-plum: #929292;
-  --blocks-art-sun: #c7c7c7;
-  --blocks-gallery-surface: var(--surface-muted);
+:global(html[data-site-palette="graphite"]) .blocksPage {
+  --blocks-gallery-surface: var(--card);
 }
+:global(html[data-site-palette="graphite"]) .blocksPage .blocksHero {
+  /* The proof cards form one compact row on desktop. */
+  --graphite-overlap: 5rem;
+  --primary: inherit;
+  --primary-foreground: inherit;
+}
+
 .blocksPage .blocksHero {
   --primary: var(--blocks-art-plum);
   --primary-foreground: #ffffff;
@@ -1107,30 +1089,75 @@
 .blocksPage .blocksHero p {
   max-width: 45ch;
 }
-.blocksComposition {
-  grid-area: visual;
-  position: relative;
+.blocksHero > section {
+  grid-area: copy;
   min-width: 0;
-  isolation: isolate;
-  color: var(--catalogue-ink);
 }
-.blocksComposition::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 10%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    color-mix(in srgb, var(--blocks-art-plum) 15%, transparent),
-    transparent 70%
+.blockCapture {
+  grid-area: visual;
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  justify-self: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(
+    --marketing-feature-radius,
+    var(--site-radius-panel, 1rem)
   );
+  background: var(--surface);
+  color: var(--foreground);
 }
-.blocksComposition svg {
+.blockCapture:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.blockCapture figure {
+  display: grid;
+  overflow: clip;
+  margin: 0;
+  border-radius: inherit;
+}
+.blockCapture picture {
+  padding: clamp(0.5rem, 1.1vw, 1rem);
+  background: var(--surface-muted);
+}
+.blockCapture img {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  border: 1px solid var(--border-subtle);
+  border-radius: min(var(--marketing-card-radius, 0.5rem), 0.375rem);
+}
+.blockCapture figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem clamp(0.75rem, 1.2vw, 1.125rem);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.blockCapture figcaption strong {
+  font-weight: 600;
+}
+.blockCapture figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+}
+.blockCapture figcaption svg {
+  width: 1em;
+  height: 1em;
+}
+.blockCapture:is(:hover, :focus-visible) figcaption span {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .blocksPage .blocksProof {
   gap: 0;
@@ -1166,14 +1193,88 @@
   letter-spacing: -0.045em;
 }
 .blocksPage .categoryNav {
-  top: calc(var(--site-header-height) + 0.75rem);
-  margin-block: 2.5rem 4rem;
-  padding: 0.5rem;
-  border: 1px solid var(--catalogue-border);
-  border-radius: 100px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding: 0.35rem;
+  border-radius: 1rem;
+}
+.blocksPage .categoryNav nav {
+  display: flex;
+  flex-wrap: wrap;
 }
 .blocksPage .categoryNav nav > a {
-  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.blocksPage .categoryNav nav > a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.blocksPage .categoryNav nav > a span {
+  min-width: 1.35rem;
+  flex: none;
+  padding: 0.15rem 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--surface-muted);
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.blocksCategory {
+  scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
+}
+.blockTitleLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  text-underline-offset: 0.18em;
+}
+.blockTitleLink:hover,
+.blockTitleLink:focus-visible {
+  text-decoration: underline;
+}
+.blockTitleLink svg {
+  align-self: center;
+  width: 0.7em;
+  height: 0.7em;
+  color: var(--muted-foreground);
+}
+@media (min-width: 80rem) {
+  .blocksPage .categoryNav {
+    position: sticky;
+    top: var(--site-header-height, 3.5rem);
+    z-index: 20;
+  }
+  .blocksCategory {
+    scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 4.75rem);
+  }
+}
+@media (max-width: 79.999rem) {
+  .blocksPage .categoryNav {
+    width: 100%;
+  }
+  .blocksPage .categoryNav nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 39.999rem) {
+  .blocksPage .categoryNav nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blocksPage .categoryNav nav > a {
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+  }
 }
 .blocksCategory > div:first-child {
   align-items: baseline;
@@ -1184,15 +1285,8 @@
   font-weight: 500;
   letter-spacing: -0.04em;
 }
-.categoryNumber {
-  align-self: flex-start;
-  margin-right: 0.75rem;
-  padding-top: 0.25rem;
-  color: var(--catalogue-muted);
-  font: 0.6875rem var(--font-mono);
-}
 .blockCatalogEntries > article > div:nth-child(2) {
-  border-radius: 1rem;
+  border-radius: var(--marketing-card-radius, 1rem);
 }
 .blocksPage .blocksClosing {
   --primary: var(--blocks-art-plum);
@@ -1221,29 +1315,14 @@
   .blocksPage .blocksHero h1 {
     font-size: clamp(2.75rem, 12vw, 4rem);
   }
-  .blocksComposition {
-    max-width: 32rem;
-    margin-inline: auto;
-  }
-  .blocksPage .categoryNav {
-    border-radius: 1.5rem;
-  }
-  .categoryNumber {
-    margin-right: 0.25rem;
-  }
 }
 @media (forced-colors: active) {
   .blocksPage {
     --blocks-gallery-surface: Canvas;
   }
-  .blocksComposition {
-    display: none;
-  }
   .blocksPage .blocksHero {
     --primary: LinkText;
     --primary-foreground: Canvas;
-    grid-template-areas: "copy";
-    grid-template-columns: minmax(0, 1fr);
   }
   .blocksPage .categoryNav {
     border-color: CanvasText;
@@ -1252,9 +1331,54 @@
 }
 
 .uiDiscoveryHeader {
-  padding-top: 1rem;
-  padding-bottom: 0.25rem;
+  padding-top: var(--site-breadcrumb-gap);
 }
-.uiHeroContainer {
-  padding-top: 0.75rem;
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .blocksPage {
+    & .blockCapture picture {
+      background: var(--mono-panel);
+    }
+    & .blocksProof {
+      padding-block: 0;
+      border-color: var(--mono-line);
+    }
+    & .blocksProof > div {
+      background: var(--mono-canvas);
+    }
+  }
+
+  :global(html[data-marketing-style="studio"]) .blocksPage {
+    & .blocksHero {
+      gap: clamp(1.25rem, 3vw, 3rem);
+      padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    & .blocksHero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      line-height: 1.08;
+    }
+
+    & .blockCapture {
+      max-width: 32rem;
+      border-radius: var(--marketing-card-radius);
+    }
+
+    & .blockCapture picture {
+      padding: 0.5rem;
+    }
+
+    & .blocksProof {
+      padding-block: 0;
+    }
+
+    & .blocksProof > div {
+      padding: 0.875rem;
+    }
+
+    & .blocksCatalog {
+      padding-block: clamp(2rem, 4vw, 3.5rem);
+      background: var(--studio-surface);
+    }
+  }
 }

@@ -1,0 +1,44 @@
+---
+title: Setup
+description: Install Kitebase, run it locally and check the production build.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+## Requirements
+
+- Node.js 24
+- pnpm 10 (the version is pinned in `packageManager`)
+- Git
+
+## Get the source
+
+The template is published in the standalone repository [pycolors-io/kitebase-landing](https://github.com/pycolors-io/kitebase-landing).
+
+```bash
+git clone https://github.com/pycolors-io/kitebase-landing.git my-landing
+cd my-landing
+pnpm install
+```
+
+## Run it locally
+
+```bash
+cp .env.example .env.local
+pnpm dev
+```
+
+Open `http://localhost:3000`. The home, `/pricing` and `/changelog` pages should render in both light and dark themes.
+
+## Check before you change anything
+
+Run the same checks you will run before deploying:
+
+```bash
+pnpm lint
+pnpm types:check
+pnpm test
+pnpm build
+```
+
+Next, follow [Customization](/docs/templates/kitebase/customization) to replace the sample product.

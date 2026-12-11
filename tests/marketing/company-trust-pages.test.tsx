@@ -2,7 +2,7 @@ import * as React from "react";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import Link from "next/link";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 
@@ -68,6 +68,18 @@ describe("company and trust pages", () => {
       );
       expect(metadata.alternates?.canonical).toBe(`/${route}`);
       expect(metadata.openGraph?.url).toBe(`/${route}`);
+      if (route === "about") {
+        const index = within(main).getByRole("navigation", {
+          name: /page sections/i,
+        });
+        for (const link of within(index).getAllByRole("link")) {
+          const target = document.getElementById(
+            (link as HTMLAnchorElement).hash.slice(1),
+          );
+          expect(target).toHaveAttribute("tabindex", "-1");
+          expect(target).toHaveAccessibleName();
+        }
+      }
       const breadcrumb = JSON.parse(
         document.getElementById("breadcrumb-jsonld")!.textContent!,
       );
@@ -184,13 +196,13 @@ describe("company and trust pages", () => {
     }
   });
 
-  it("keeps all six repositories, their categories, safe links and license boundary", () => {
+  it("keeps all seven repositories, their categories, safe links and license boundary", () => {
     render(<OpenSourcePage />);
     const repositories = screen.getByRole("region", {
       name: "The code behind the ecosystem.",
     });
     const articles = within(repositories).getAllByRole("article");
-    expect(articles).toHaveLength(6);
+    expect(articles).toHaveLength(7);
     const expected = [
       ["pycolors-ui", "UI components"],
       ["pycolors-tokens", "Design tokens"],
@@ -198,6 +210,7 @@ describe("company and trust pages", () => {
       ["pycolors-typescript-config", "Type checking"],
       ["pycolors-starter-free", "Frontend demo"],
       ["pycolors-marketing", "Marketing & docs"],
+      ["kitebase-landing", "Free template"],
     ];
     expected.forEach(([name, category], i) => {
       const link = within(articles[i]!).getByRole("link", {
@@ -257,7 +270,7 @@ describe("company and trust pages", () => {
     expect(totals).toHaveLength(4);
     ["Now", "Next", "Later", "Shipped"].forEach((status, index) => {
       expect(totals[index]).toHaveTextContent(status);
-      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 100][index]));
+      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 101][index]));
       const href = within(totals[index]!)
         .getByRole("link")
         .getAttribute("href")!;
@@ -266,10 +279,10 @@ describe("company and trust pages", () => {
       expect(target).toHaveAttribute("tabindex", "-1");
     });
     const disclosures = [...container.querySelectorAll("details")];
-    expect(disclosures).toHaveLength(13);
+    expect(disclosures).toHaveLength(14);
     expect(disclosures[0]).toHaveAttribute("open");
     expect(disclosures[0]?.querySelector("summary")).toHaveTextContent(
-      "November 2026",
+      "December 2026",
     );
     disclosures
       .slice(1)
@@ -290,12 +303,13 @@ describe("company and trust pages", () => {
       "September 2026",
       "October 2026",
       "November 2026",
+      "December 2026",
       "H1 2026",
     ];
     const historyRows = groups.flatMap((name) =>
       Array.from(screen.getByRole("list", { name }).children),
     );
-    expect(historyRows).toHaveLength(100);
+    expect(historyRows).toHaveLength(101);
     historyRows.forEach((row) =>
       expect(
         within(row as HTMLElement).getByText("Shipped", { exact: true }),
@@ -307,7 +321,7 @@ describe("company and trust pages", () => {
       ).getAllByRole("listitem"),
     );
     const rows = [...activeRows, ...historyRows];
-    expect(rows).toHaveLength(106);
+    expect(rows).toHaveLength(107);
     expect(
       rows
         .map(
@@ -364,13 +378,53 @@ describe("company and trust pages", () => {
         href,
       );
       const notes = article.querySelector("details")!;
-      expect(notes.open).toBe(i === 0);
+      expect(notes.open).toBe(false);
       expect(notes.querySelector("summary")).toHaveTextContent(
         `Release notes for ${version}`,
       );
       notes.open = true;
       expect(within(article).getAllByRole("list").length).toBeGreaterThan(0);
     });
+  });
+
+  it("finds the Kitebase release by product and links to the free template", () => {
+    render(<ChangelogPage />);
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Product mentioned" }),
+      {
+        target: { value: "kitebase" },
+      },
+    );
+    const history = screen.getByRole("list", { name: "Release history" });
+    const release = within(history).getByRole("article");
+    expect(release).toHaveAttribute("id", "release-v1-36-0");
+    expect(
+      within(release).getByRole("link", { name: "Explore Kitebase" }),
+    ).toHaveAttribute("href", "/templates/kitebase");
+  });
+
+  it("finds the Starter Pro editions release by product and version", () => {
+    render(<ChangelogPage />);
+    expect(
+      screen.getByRole("link", { name: "Versions by product" }),
+    ).toHaveAttribute("href", "/product-releases");
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "Product mentioned" }),
+      {
+        target: { value: "starter-pro" },
+      },
+    );
+    fireEvent.change(
+      screen.getByRole("searchbox", { name: "Search release notes" }),
+      {
+        target: { value: "v1.35.0" },
+      },
+    );
+    const history = screen.getByRole("list", { name: "Release history" });
+    expect(within(history).getByRole("article")).toHaveAttribute(
+      "id",
+      "release-v1-35-0",
+    );
   });
 
   it("links every archive month and release permalink to a unique, focusable entry", () => {
@@ -437,6 +491,7 @@ describe("company and trust pages", () => {
 
 // Public data frozen before the #631 composition migration. Update only with an intentional content change.
 const roadmapTitles = [
+  "PyColors Marketing v1.36.0",
   "PyColors Marketing v1.35.0",
   "Sandbox purchase and download checks",
   "Versioned archive preparation",
@@ -554,6 +609,12 @@ const reviewedRoadmap = [
   ["Measure the path from docs to purchase", "Now"],
 ] as const;
 const releases = [
+  [
+    "v1.36.0",
+    "2026-12-11",
+    "Build a launch site with Kitebase and share your theme",
+    "/templates/kitebase",
+  ],
   [
     "v1.35.0",
     "2026-11-27",

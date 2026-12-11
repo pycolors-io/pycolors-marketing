@@ -213,7 +213,7 @@
   cursor: pointer;
 }
 @media (min-width: 48rem) {
-  .hero {
+  .hero:has(.artwork) {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
   .artwork {

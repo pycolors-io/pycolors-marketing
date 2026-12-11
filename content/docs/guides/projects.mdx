@@ -1,0 +1,62 @@
+---
+title: Evaluate and integrate Projects
+description: Try the Projects interface, inspect a public PyColors Block and understand what an application must provide.
+appliesTo: Guides
+---
+
+[Open the Projects preview](/ui-pro#preview) to try the directory, project details, editor and saved views. Projects is the first PyColors UI Pro pack. Check the [Projects pack page](/ui-pro/projects) for current purchase availability.
+
+## Evaluate the workflow
+
+Use the desktop, tablet and mobile controls to resize the embedded demo. Select **Site style** in the header or preview. Your choice follows you to other product previews. Monochrome supports light and dark. Horizon and Azur show the product in light mode, including on a dark site. Opening Projects in a new tab carries the selected style into a fresh demo. Find **Demo controls** in the workspace to try loading, an empty workspace, a read error or a save failure. Search for a name like Lunar to see an empty result. A failed save keeps the draft so you can retry.
+
+Reloading the demo restores sample projects and resets filters. Saved views stay in this browser when storage is available. **Reset demo** clears them. The [public Data table Block](/docs/blocks/data/data-table) demonstrates the PyColors approach to controlled records, filters and pagination and includes code you can inspect freely.
+
+## From saved views to Kanban [#saved-views-and-kanban]
+
+1. [Open saved views](/ui-pro/components/project-views#preview). In the Projects preview, choose a filter, save a view, then reopen it.
+2. [Open the Kanban board](/ui-pro/components/project-board#preview) and move a sample project to another column.
+
+The previews use sample data. Recreate your view in Projects with the demo’s filters. Filters from the free Block stay in the Block. When the interactive demo is unavailable, the composition pages show a screenshot and explain the controls.
+
+## Start with the licensed archive
+
+1. Extract the complete ZIP. It contains the Projects source, TypeScript contracts, a demo with sample data, `example/application.tsx`, `README.md`, the licence and locked dependencies.
+2. From the extracted directory, run `pnpm install --frozen-lockfile`, `pnpm build` and `pnpm preview`. Open the URL printed by the preview command. The source guide describes the supported toolchain and development commands.
+3. Import `ProjectWorkspace` and its types from the local licensed source entry, `src/index.ts`. Use `example/application.tsx` to see how to feed records to the workspace and update them after saving.
+4. Provide a stable ID, name and status for each project. Owner and description are optional. Attach `onCreate(draft)` and `onUpdate(id, draft)` where editing is allowed. Use `onRetry` to reload after a read error. Provide controlled `pagination` when your application handles filtering, sorting and pagination itself.
+5. Your application handles authentication, authorization, tenant scope and persistence. Projects supplies the interface. Starter Pro supplies application foundations under its own product terms. Use the [Theme Builder](/tools/theme-builder) to explore the public design tokens.
+
+## Reproduce the Azur preview
+
+After starting the extracted archive with `pnpm preview`, open `http://127.0.0.1:4175/?style=azur&theme=light`. Append `&lang=fr` for the French interface. The workspace, editor and project details use the same stylesheet and fixtures as the marketing demo. You can bookmark this URL or reload it to reopen the sample workspace in Azur.
+
+To apply Azur in your own Projects screen:
+
+1. Load `@pycolors/tokens/tokens.css`. In your Tailwind stylesheet, include the licensed Projects sources and the public UI distribution in the scan. Use the `@source` lines in `demo/demo.css` as a reference and adjust their paths to your project.
+2. From the same file, copy both the `:root[data-product-style]` rules and the `:root[data-product-style="azur"]` rules into your stylesheet after the tokens. Keep their media condition for forced colors. Together they define the canvas (`#f2f7fc`), white cards, dark blue text (`#182663`), action color (`#006bad`), focus rings and borders.
+3. Use `<html data-product-style="azur" style="color-scheme: light">` on the light document that renders Projects. Use `bg-background text-foreground antialiased` on its body and keep the `dark` class off this root. Open the editor to check that its dialog inherits the same colors. To keep an enclosing application dark, use a separate document for the embedded preview, as the marketing site does.
+
+## Data, dependencies and the host application
+
+Projects targets React 19 on the web with React DOM, PyColors UI and tokens, Tailwind CSS 4 and Lucide. Load the tokens and include both source trees in Tailwind’s scan as shown in the archive’s demo stylesheet.
+
+With a complete collection, the workspace applies the current query locally. For server results supply the rows for one page and `pagination={{ query, pageSize, totalResults, onQueryChange }}`. The workspace displays those rows in their supplied order. Page numbers start at one. The host supplies the matching total, rejects stale responses and adjusts pages after mutations. A cursor-based API needs an adapter. Use `savedViews={{ value, onChange }}` to persist named queries per user and workspace. Without that adapter they live in component memory.
+
+The standalone demo keeps records and activity in browser memory and coordinates changes across its views. A production host must commit authorized writes, publish the accepted rows and supply current aggregates and events. The Starter Pro **web** pilot illustrates a separate adapter with workspace-scoped services. Current Starter licences and native editions have their own scope. The Projects ZIP runs independently of that backend.
+
+## Recover and update your version
+
+If you purchased Projects, use [purchase recovery](/orders/recover) with the email used at checkout. Open the private link and select an eligible version. Save a clean copy of each version and compare it with your adapted code before you upgrade. The licence is €99 excluding tax, paid once for one developer across multiple projects. It includes 12 months of eligible updates. You keep access to the versions covered by your licence after the update period.
+
+## Connect the Projects views
+
+In the [Projects pack demo](/ui-pro/projects), move **Atlas design system** in Kanban, then open Allocation and inspect its new status under Mira Chen. Open Roadmap to find the project’s scheduled milestones. The local source entry exports five standalone compositions.
+
+- [Kanban](/ui-pro/components/project-board) exports `ProjectBoard` and uses a host status catalogue and asynchronous `onMove(id, status)`. A partial board explicitly marks its scope. The host owns the authoritative total and any additional loading.
+- [Activity](/ui-pro/components/project-activity) exports `ProjectActivity` and presents host-provided events. Filters apply to the loaded entries. Older events may be loaded progressively. Use your own backend for an audit record.
+- [Overview](/ui-pro/components/project-overview) exports `ProjectOverview` and receives a complete scoped collection or aggregate counts from the host. Connect `onOpenList(status)` to a filtered list. Include recent projects only when timestamps are available.
+- [Project allocation](/ui-pro/components/project-allocation) exports `ProjectAllocationMatrix`. Supply projects and your status catalogue. Open a populated owner/status cell to inspect the projects behind its count. Mark paged or incomplete input as partial so the counts describe the loaded records.
+- [Project roadmap](/ui-pro/components/project-roadmap) exports `ProjectRoadmap`. Supply dated milestones associated with projects. The component uses UTC calendar dates, and the host supplies the schedule for the viewer’s authorized scope.
+
+Use `ProjectWorkspace` for the [directory](/ui-pro/components/projects-list), [details](/ui-pro/components/project-details), [editor](/ui-pro/components/project-editor) and [saved views](/ui-pro/components/project-views).

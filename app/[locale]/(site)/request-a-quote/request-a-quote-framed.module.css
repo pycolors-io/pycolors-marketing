@@ -1,0 +1,194 @@
+/* Quote request specifics; the form card and layout live in framed-page.module.css. */
+
+/* Desktop: the form card follows the reader while the supporting column
+   scrolls, only when the viewport can show the whole card (about 61rem plus
+   the header offset). A taller card would hide its submit button and keep
+   keyboard focus out of view. */
+@media (min-width: 64rem) {
+  .formColumn {
+    align-self: stretch;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 68rem) {
+  .formCard {
+    position: sticky;
+    top: calc(var(--site-header-height, 4rem) + 1.5rem);
+  }
+}
+
+.group + .group {
+  margin-top: 3rem;
+}
+
+.groupTitle {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* How it works */
+.steps {
+  display: grid;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.stepIndex {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--frame-line);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+}
+
+.steps h3 {
+  padding-top: 0.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.steps p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* Services */
+.services {
+  display: grid;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--frame-line);
+}
+
+.service {
+  padding-top: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.serviceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.service h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.service strong {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.service p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.inlineLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+.inlineLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Notes: proposal, email and scope stay small and quiet. */
+.notes {
+  margin-top: 3rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.noteTitle {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.noteTitle + p {
+  margin-top: 0.25rem;
+}
+
+.noteLink,
+.scope a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+}
+
+.noteLink:hover,
+.scope a:hover {
+  text-decoration-color: currentColor;
+}
+
+.emailLine {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.emailLine a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.scope {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--frame-line);
+  font-size: 0.75rem;
+}
+
+.inlineLink:focus-visible,
+.noteLink:focus-visible,
+.emailLine a:focus-visible,
+.scope a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

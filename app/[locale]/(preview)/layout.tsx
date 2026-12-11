@@ -6,5 +6,5 @@ export default function PreviewLayout({
 }) {
   const tSite = useCopy();
 
-  return <>{tSite(children)}</>;
+  return tSite(children);
 }

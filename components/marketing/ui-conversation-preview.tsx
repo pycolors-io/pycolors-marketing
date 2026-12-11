@@ -45,6 +45,7 @@ export function UiConversationPreview() {
   const tSite = useCopy();
 
   const [count, setCount] = useState(2);
+  const sampleResponse = tSite(response);
   return (
     <section
       id="conversation-primitives"
@@ -114,19 +115,28 @@ export function UiConversationPreview() {
           </div>
           <AIConversation
             label={tSite("Product assistant demo")}
-            messagesLabel="Product assistant messages"
+            messagesLabel={tSite("Product assistant messages")}
+            jumpLabel={tSite("Jump to latest")}
             viewportClassName="h-80 max-h-80"
             className="rounded-none border-0"
           >
             {Array.from({ length: count }, (_, index) => (
               <AIMessage
                 key={index}
-                author={index % 2 ? "Assistant" : "You"}
+                author={tSite(index % 2 ? "Assistant" : "You")}
                 actions={
                   index % 2 ? (
                     <AIMessageActions
-                      value={response}
-                      copyAriaLabel={`Copy sample response ${Math.ceil(index / 2)}`}
+                      value={sampleResponse}
+                      copyLabel={tSite("Copy")}
+                      copyAriaLabel={tSite("Copy sample response {number}", {
+                        number: Math.ceil(index / 2),
+                      })}
+                      pendingLabel={tSite("Copying…")}
+                      successLabel={tSite("Copied.")}
+                      errorLabel={tSite(
+                        "Could not copy. Select the text to copy it manually.",
+                      )}
                       onCopy={async (value) => {
                         await navigator.clipboard.writeText(value);
                       }}
@@ -134,11 +144,11 @@ export function UiConversationPreview() {
                   ) : undefined
                 }
               >
-                {tSite(
-                  index % 2
-                    ? response
-                    : "How can I make my first assistant interface easier to use?",
-                )}
+                {index % 2
+                  ? sampleResponse
+                  : tSite(
+                      "How can I make my first assistant interface easier to use?",
+                    )}
               </AIMessage>
             ))}
           </AIConversation>

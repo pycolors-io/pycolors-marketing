@@ -163,7 +163,12 @@ export default function LicensePage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={styles.page}
+    >
       <Container className="marketing-page-intro pb-16 pt-24 sm:pb-20 sm:pt-28">
         <div className="w-full min-w-0">
           <Breadcrumb
@@ -173,8 +178,9 @@ export default function LicensePage() {
               { label: "License", href: "/license" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               badges={[
@@ -204,6 +210,7 @@ export default function LicensePage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("License document information")}
               className={styles.documentInfo}
             >

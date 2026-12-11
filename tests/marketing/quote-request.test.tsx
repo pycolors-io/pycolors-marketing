@@ -214,6 +214,24 @@ describe("Project quote requests", () => {
     submit();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.queryByRole("status")).toBeNull();
+    expect(
+      screen
+        .getAllByRole("alert")
+        .some(
+          (alert) => alert.textContent === "Review the highlighted fields.",
+        ),
+    ).toBe(true);
+    const name = screen.getByLabelText("Name");
+    expect(name).toHaveAttribute("aria-invalid", "true");
+    expect(name).toHaveAccessibleDescription(
+      "Enter a name between 2 and 100 characters.",
+    );
+    fireEvent.change(name, { target: { value: "Test Requestor" } });
+    expect(name).toHaveAttribute("aria-invalid", "false");
+    expect(screen.getByLabelText("Email")).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
   });
   it("locks duplicate submissions, shows a loader and focuses the accepted reference", async () => {
     let resolve: (value: Response) => void = () => {};

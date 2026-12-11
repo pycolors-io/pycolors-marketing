@@ -1,5 +1,6 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { useId } from "react";
+import { NativeSelect } from "@pycolors/ui";
 import {
   APPEARANCE_OPTIONS,
   type AppearancePreferences,
@@ -11,8 +12,7 @@ type Props = Readonly<{
   dashboard: boolean;
   onChange: (update: Partial<AppearancePreferences>) => void;
 }>;
-const selectClass =
-  "mt-2 min-h-10 w-full min-w-0 rounded-[4px] border border-border-subtle bg-background px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-sm:min-h-11";
+const selectClass = "h-10 text-xs max-sm:min-h-11";
 
 export function ThemeAppearanceControls({
   value,
@@ -29,10 +29,13 @@ export function ThemeAppearanceControls({
   ) {
     return (
       <div key={key}>
-        <label htmlFor={`${id}-${key}`} className="text-xs font-medium">
+        <label
+          htmlFor={`${id}-${key}`}
+          className="mb-1.5 block text-xs font-medium"
+        >
           {tSite(label)}
         </label>
-        <select
+        <NativeSelect
           id={`${id}-${key}`}
           className={selectClass}
           value={value[key]}
@@ -48,7 +51,7 @@ export function ThemeAppearanceControls({
               {tSite(option.label)}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       </div>
     );
   }
@@ -88,11 +91,11 @@ export function ThemeAppearanceControls({
             <div>
               <label
                 htmlFor={`${id}-sidebar-mode`}
-                className="text-xs font-medium"
+                className="mb-1.5 block text-xs font-medium"
               >
                 {tSite("Sidebar")}
               </label>
-              <select
+              <NativeSelect
                 id={`${id}-sidebar-mode`}
                 className={selectClass}
                 value={sidebarMode}
@@ -106,7 +109,7 @@ export function ThemeAppearanceControls({
                 <option value="expanded">{tSite("Expanded")}</option>
                 <option value="icons">{tSite("Icons")}</option>
                 <option value="hidden">{tSite("Hidden")}</option>
-              </select>
+              </NativeSelect>
             </div>
             {tSite(choice("sidebarVariant", "Sidebar style"))}
             {tSite(

@@ -15,6 +15,7 @@ describe("shared commercial product media", () => {
       });
       expect(preview).toHaveAttribute("data-product-preview", product);
       const images = container.querySelectorAll("img");
+      expect(preview.querySelector("svg")).toBeNull();
       expect(images).toHaveLength(2);
       expect(images[0]?.getAttribute("src")).toContain(
         PRODUCT_PREVIEW_MEDIA[product].light.split("/").at(-1)!,

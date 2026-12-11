@@ -30,6 +30,8 @@ import {
 } from "@/components/marketing/cta-panel";
 import disclosureStyles from "@/components/marketing/faq.module.css";
 import styles from "@/components/marketing/roadmap.module.css";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Next.js SaaS Product Roadmap",
@@ -72,6 +74,7 @@ type Milestone =
   | "Sep 2026"
   | "Oct 2026"
   | "Nov 2026"
+  | "Dec 2026"
   | "H1 2026";
 
 type RoadmapItem = {
@@ -123,6 +126,12 @@ const milestones: Array<{
   title: string;
   subtitle: string;
 }> = [
+  {
+    id: "Dec 2026",
+    title: "December 2026",
+    subtitle:
+      "PyColors Marketing v1.36.0, dated 11 December 2026, introduces Kitebase, a free website template for developer tools and APIs.",
+  },
   {
     id: "Nov 2026",
     title: "November 2026",
@@ -203,6 +212,15 @@ const milestones: Array<{
 ];
 
 const items: RoadmapItem[] = [
+  {
+    title: "PyColors Marketing v1.36.0",
+    description:
+      "Find React components from the menu, copy integration prompts for three Blocks, export DESIGN.md and watch the Projects prototype on Web and Expo.",
+    status: "Shipped",
+    milestone: "Dec 2026",
+    tags: ["Marketing", "Templates", "Blocks"],
+    href: "/changelog",
+  },
   {
     title: "PyColors Marketing v1.35.0",
     description:
@@ -1228,6 +1246,7 @@ function RoadmapCard({
 }
 
 const historyOrder: Milestone[] = [
+  "Dec 2026",
   "Nov 2026",
   "Oct 2026",
   "Sep 2026",
@@ -1259,100 +1278,120 @@ export default function RoadmapPage() {
   });
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className="marketing-page-intro pb-16 pt-6 sm:pb-24 sm:pt-8">
-        <Breadcrumb
-          className={styles.breadcrumb}
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Roadmap", href: "/roadmap" },
-          ]}
-        />
-        <div className={styles.heroLayout}>
-          <PageHero
-            variant="compact"
-            align="left"
-            contentClassName="mx-0"
-            className={styles.hero}
-            badges={[
-              {
-                label: "Public roadmap",
-                icon: <Route className="size-3.5" aria-hidden="true" />,
-              },
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      data-resource-page="roadmap"
+      className={cn(styles.page, resourceStyles.page)}
+    >
+      <Container className="pb-16 sm:pb-24">
+        <div
+          className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+          data-hero-surface="diffuse"
+        >
+          <Breadcrumb
+            className={styles.breadcrumb}
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Roadmap", href: "/roadmap" },
             ]}
-            title={tSite("The work ahead. The progress so far.")}
-            description={tSite(
-              "Follow the evolution of PyColors, from UI foundations to product experiences. See the active work, the planned next steps and what has already shipped.",
-            )}
-            actions={
-              <>
-                <MarketingLinkButton>
-                  <Link href="#roadmap-priorities">
-                    {tSite("Explore the priorities")}
-                    <ArrowDown className="size-4" aria-hidden="true" />
-                  </Link>
-                </MarketingLinkButton>
-                <Link href="/changelog" className={styles.textLink}>
-                  {tSite("View changelog")}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </>
-            }
           />
-          <aside
-            aria-labelledby="roadmap-overview-heading"
-            className={styles.overview}
-          >
-            <div className={styles.overviewHeading}>
-              <GitBranch className="size-4" aria-hidden="true" />
-              <h2 id="roadmap-overview-heading">
-                {tSite("Roadmap at a glance")}
-              </h2>
-            </div>
-            <ul
-              aria-label={tSite("Roadmap status totals")}
-              className={styles.statusTotals}
-            >
-              {(["Now", "Next", "Later", "Shipped"] as const).map((status) => {
-                const {
-                  icon: Icon,
-                  description,
-                  href,
-                  className,
-                } = statusMeta[status];
-                return (
-                  <li key={status}>
-                    <Link
-                      href={href}
-                      className={cn(styles.statusLink, className)}
-                    >
-                      <Icon className={styles.statusIcon} aria-hidden="true" />
-                      <span className={styles.statusCopy}>
-                        <span className={styles.statusLabel}>
-                          {tSite(status)}
-                        </span>
-                        <span className={styles.statusDescription}>
-                          {tSite(description)}
-                        </span>
-                      </span>
-                      <span className={styles.statusCount}>
-                        {tSite(byStatus[status].length)}
-                      </span>
-                      <ArrowDown
-                        className="size-3.5 shrink-0 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className={styles.overviewNote}>
-              {tSite(
-                "Item counts describe the public roadmap, not release versions.",
+          <div className={`${styles.heroLayout} ${resourceStyles.releaseLead}`}>
+            <PageHero
+              data-graphite-intro
+              variant="compact"
+              align="center"
+              className={resourceStyles.hero}
+              badges={[
+                {
+                  label: "Public roadmap",
+                  icon: <Route className="size-3.5" aria-hidden="true" />,
+                },
+              ]}
+              title={tSite("The work ahead. The progress so far.")}
+              titleAccent={tSite("The work ahead")}
+              titleTone="teal"
+              description={tSite(
+                "Follow the evolution of PyColors, from UI foundations to product experiences. See the active work, the planned next steps and what has already shipped.",
               )}
-            </p>
-          </aside>
+              actions={
+                <>
+                  <MarketingLinkButton>
+                    <Link href="#roadmap-priorities">
+                      {tSite("Explore the priorities")}
+                      <ArrowDown className="size-4" aria-hidden="true" />
+                    </Link>
+                  </MarketingLinkButton>
+                  <Link href="/changelog" className={styles.textLink}>
+                    {tSite("View changelog")}
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </>
+              }
+            />
+            <aside
+              data-graphite-panel
+              aria-labelledby="roadmap-overview-heading"
+              className={cn(styles.overview, resourceStyles.panel)}
+              data-resource-tone="plain"
+            >
+              <div className={styles.overviewHeading}>
+                <GitBranch className="size-4" aria-hidden="true" />
+                <h2 id="roadmap-overview-heading">
+                  {tSite("Roadmap at a glance")}
+                </h2>
+              </div>
+              <ul
+                aria-label={tSite("Roadmap status totals")}
+                className={styles.statusTotals}
+              >
+                {(["Now", "Next", "Later", "Shipped"] as const).map(
+                  (status) => {
+                    const {
+                      icon: Icon,
+                      description,
+                      href,
+                      className,
+                    } = statusMeta[status];
+                    return (
+                      <li key={status}>
+                        <Link
+                          href={href}
+                          className={cn(styles.statusLink, className)}
+                        >
+                          <Icon
+                            className={styles.statusIcon}
+                            aria-hidden="true"
+                          />
+                          <span className={styles.statusCopy}>
+                            <span className={styles.statusLabel}>
+                              {tSite(status)}
+                            </span>
+                            <span className={styles.statusDescription}>
+                              {tSite(description)}
+                            </span>
+                          </span>
+                          <span className={styles.statusCount}>
+                            {tSite(byStatus[status].length)}
+                          </span>
+                          <ArrowDown
+                            className="size-3.5 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  },
+                )}
+              </ul>
+              <p className={styles.overviewNote}>
+                {tSite(
+                  "Item counts describe the public roadmap, not release versions.",
+                )}
+              </p>
+            </aside>
+          </div>
         </div>
 
         <div className={styles.directionNote}>
@@ -1372,7 +1411,8 @@ export default function RoadmapPage() {
         >
           <span className={styles.eyebrow}>{tSite("01 / Looking ahead")}</span>
           <MarketingSectionHeader
-            align="left"
+            align="center"
+            className={resourceStyles.heading}
             titleId="roadmap-priorities-heading"
             title={tSite("Active priorities. Clear next steps.")}
             description={tSite(
@@ -1386,11 +1426,8 @@ export default function RoadmapPage() {
                 id={`roadmap-${status.toLowerCase()}`}
                 aria-label={tSite(status)}
                 tabIndex={-1}
-                className={cn(
-                  styles.priorityLane,
-                  status === "Now" && styles.nowLane,
-                  status === "Next" && styles.nextLane,
-                )}
+                className={cn(styles.priorityLane, resourceStyles.panel)}
+                data-resource-tone={status === "Now" ? "blue" : "mint"}
               >
                 <div className={styles.laneHeading}>
                   <StatusBadge status={status} />
@@ -1424,7 +1461,8 @@ export default function RoadmapPage() {
             id="roadmap-later"
             aria-label={tSite("Later")}
             tabIndex={-1}
-            className={styles.laterSection}
+            className={cn(styles.laterSection, resourceStyles.panel)}
+            data-resource-tone="plain"
           >
             <div>
               <StatusBadge status="Later" />
@@ -1464,7 +1502,10 @@ export default function RoadmapPage() {
               <span className={styles.eyebrow}>
                 {tSite("02 / Delivered work")}
               </span>
-              <h2 id="roadmap-history-heading">
+              <h2
+                id="roadmap-history-heading"
+                className={resourceStyles.heading}
+              >
                 {tSite("Progress you can explore.")}
               </h2>
               <p>
@@ -1485,7 +1526,10 @@ export default function RoadmapPage() {
                 )}
               </p>
             </div>
-            <div className={styles.historyGroups}>
+            <div
+              className={cn(styles.historyGroups, resourceStyles.panel)}
+              data-resource-tone="plain"
+            >
               {history.map((milestone, index) => (
                 <details
                   key={milestone.id}
@@ -1530,7 +1574,8 @@ export default function RoadmapPage() {
 
         <section
           aria-labelledby="roadmap-feedback-heading"
-          className={styles.feedbackSection}
+          className={cn(styles.feedbackSection, resourceStyles.panel)}
+          data-resource-tone="ink"
         >
           <MarketingCtaPanel
             titleId="roadmap-feedback-heading"
@@ -1538,9 +1583,10 @@ export default function RoadmapPage() {
             description={tSite(
               "Found a UI bug or a documentation gap? Share the details in the public repository. Clear steps and examples make feedback easier to act on.",
             )}
-            className={styles.feedbackPanel}
+            className={cn(styles.feedbackPanel, resourceStyles.heading)}
+            align="center"
             actions={
-              <MarketingActionGroup>
+              <MarketingActionGroup align="center">
                 <MarketingLinkButton>
                   <a
                     href="https://github.com/pycolors-io/pycolors-ui/issues"

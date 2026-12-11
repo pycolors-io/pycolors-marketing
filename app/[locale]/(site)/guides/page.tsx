@@ -30,6 +30,7 @@ import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { MarketingResourceCard } from "@/components/marketing/resource-card";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 import styles from "@/components/guides/guides-index.module.css";
 
 const metadata: Metadata = {
@@ -172,18 +173,27 @@ export default function GuidesPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={`${styles.page} ${resourceStyles.page}`}
+      data-resource-page="guides"
+    >
       <MarketingHeroBand tone="warm">
         <Container className={`marketing-page-intro ${styles.heroContainer}`}>
           <MarketingBreadcrumb route="/guides" />
-          <div className={styles.heroLayout}>
+          <div className={`${styles.heroLayout} ${resourceStyles.lead}`}>
             <PageHero
-              className={styles.heroCopy}
+              data-graphite-intro
+              className={`${styles.heroCopy} ${resourceStyles.hero}`}
               variant="compact"
-              align="left"
-              contentClassName="mx-0 max-w-2xl"
+              align="center"
+              contentClassName="mx-auto max-w-5xl"
               badges={[{ label: "Guides", variant: "outline" }]}
               title={tSite("SaaS building guides for developers.")}
+              titleAccent={tSite("SaaS")}
+              titleTone="teal"
               description={tSite(
                 "Make the architecture and product decisions behind your SaaS. Explore Web, native Mobile and shared APIs, from product design to setup documentation.",
               )}
@@ -224,19 +234,23 @@ export default function GuidesPage() {
               }
             />
             <Link
+              data-graphite-panel
               href="/guides/production-ready-saas-starter"
               aria-labelledby="recommended-guide-title"
               aria-describedby="recommended-guide-summary"
-              className={`${styles.featuredGuide} group block rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
+              data-resource-tone="plain"
+              className={`${styles.featuredGuide} ${resourceStyles.panel} group block rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}
             >
               <div
                 className={styles.featuredArt}
-                aria-hidden="true"
+
                 data-editorial-art=""
               >
                 <Image
-                  src="/images/starters/pro/concepts/source-stack-test-v1.png"
-                  alt=""
+                  src="/images/starters/pro/demo-dashboard-indigo-light-2x.png"
+                  alt={tSite(
+                    "Starter Pro dashboard with sample projects and workspace metrics",
+                  )}
                   fill
                   quality={75}
                   sizes="(min-width: 1024px) 420px, 90vw"
@@ -299,19 +313,22 @@ export default function GuidesPage() {
           divider="pattern"
           id="browse-guides"
           width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
+          className={`scroll-mt-24 border-t border-border-subtle ${resourceStyles.directory}`}
           aria-labelledby="guides-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-title"
-            align="left"
+            align="center"
             eyebrow={tSite("The guide library")}
             title={tSite("Find the guide for your next decision.")}
             description={tSite(
               "Start with the foundations, or go straight to the product challenge in front of you.",
             )}
           />
-          <div className="grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+          <div
+            className={`${resourceStyles.directoryBody} grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12`}
+          >
             <aside className="lg:sticky lg:top-24">
               <nav aria-label={tSite("Guide topics")}>
                 <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
@@ -389,24 +406,30 @@ export default function GuidesPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <ul
+                    aria-labelledby={`${topic.id}-title`}
+                    className={`${resourceStyles.guideList} grid gap-4 sm:grid-cols-2`}
+                  >
                     {topic.guides.map(({ category, icon: Icon, ...guide }) => (
-                      <MarketingResourceCard
-                        key={guide.href}
-                        {...guide}
-                        headingLevel={4}
-                        className={`${styles.guideCard} bg-background p-6 shadow-none`}
-                        meta={
-                          <div className="mb-5 flex items-center gap-3">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-surface-muted/20 text-foreground">
-                              <Icon className="size-4" aria-hidden="true" />
-                            </span>
-                            <span className="text-xs">{tSite(category)}</span>
-                          </div>
-                        }
-                      />
+                      <li key={guide.href}>
+                        <MarketingResourceCard
+                          {...guide}
+                          headingLevel={4}
+                          className={`${styles.guideCard} ${resourceStyles.panel} p-6 shadow-none`}
+                          meta={
+                            <div
+                              className={`${resourceStyles.guideMeta} mb-5 flex items-center gap-3`}
+                            >
+                              <span className="grid size-9 shrink-0 place-items-center rounded-[5px] border border-border-subtle bg-surface-muted/20 text-foreground">
+                                <Icon className="size-4" aria-hidden="true" />
+                              </span>
+                              <span className="text-xs">{tSite(category)}</span>
+                            </div>
+                          }
+                        />
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </section>
               ))}
             </div>
@@ -414,14 +437,16 @@ export default function GuidesPage() {
         </MarketingSectionShell>
 
         <MarketingSectionShell
+          data-mono-band
           id="starter-pro-docs"
           width="full"
           className={styles.nextChapter}
           aria-labelledby="guides-source-docs-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-source-docs-title"
-            align="left"
+            align="center"
             eyebrow={tSite("Starter Pro documentation")}
             title={tSite("Follow the setup guide for your platform.")}
             description={tSite(
@@ -450,8 +475,9 @@ export default function GuidesPage() {
           aria-labelledby="guides-next-title"
         >
           <MarketingSectionHeader
+            className={resourceStyles.heading}
             titleId="guides-next-title"
-            align="left"
+            align="center"
             eyebrow={tSite("From reading to building")}
             title={tSite("Put the ideas to work.")}
             description={tSite(
@@ -460,7 +486,8 @@ export default function GuidesPage() {
           />
           <div className={styles.nextSteps}>
             <article
-              className={styles.nextStepCard}
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="mint"
               aria-labelledby="guides-next-interface-title"
             >
               <header className={styles.nextStepHeader}>
@@ -514,7 +541,8 @@ export default function GuidesPage() {
               </div>
             </article>
             <article
-              className={styles.nextStepCard}
+              className={`${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="mint"
               aria-labelledby="guides-next-free-title"
             >
               <header className={styles.nextStepHeader}>
@@ -559,7 +587,8 @@ export default function GuidesPage() {
               </div>
             </article>
             <article
-              className={`${styles.nextStep} ${styles.nextStepCard}`}
+              className={`${styles.nextStep} ${styles.nextStepCard} ${resourceStyles.panel}`}
+              data-resource-tone="ink"
               aria-labelledby="guides-next-pro-title"
             >
               <header className={styles.nextStepHeader}>

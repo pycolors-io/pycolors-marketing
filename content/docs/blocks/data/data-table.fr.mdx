@@ -11,6 +11,7 @@ import { Badge } from "@pycolors/ui";
 import { Callout } from "fumadocs-ui/components/callout";
 import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { BlockNextStep } from "@/components/marketing/blocks/block-next-step";
 import { Preview } from "@/components/docs/preview";
 import {
   DataTableEmptyExample,
@@ -132,6 +133,8 @@ Importation `DataTable` et ses types à partir du répertoire `index.tsx` point 
 </Tab>
 
 </Tabs>
+
+<BlockNextStep blockId="data/data-table" inDocs />
 
 L'onglet Aperçu rend le canonique réel `DataTable` à travers son agencement local déterministe. Il n'effectue aucune récupération de données ou demande réseau. L'onglet Source inclut les fichiers canoniques complets au moment de la construction, pas une implémentation dupliquée.
 

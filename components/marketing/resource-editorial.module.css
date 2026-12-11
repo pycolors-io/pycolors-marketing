@@ -1,0 +1,463 @@
+.page .intro {
+  min-width: 0;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.page .hero {
+  min-width: 0;
+  background: transparent;
+  text-align: center;
+}
+
+/* The guide recommendation and the blog's editorial note each occupy the
+   second slot. Their source and keyboard order follow the introduction. */
+@media screen {
+  :global(html[data-marketing-style="studio"]) .page .lead {
+    gap: 1.25rem;
+    & > :last-child {
+      max-width: none;
+      border-block: 1px solid var(--border-subtle);
+    }
+  }
+}
+/* Reading indexes keep one lead story beside the introduction, then open
+   directly onto the list of articles or guides. */
+@media screen {
+  :global(html[data-marketing-style="mono"]) .page .lead {
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+
+    & .hero > div,
+    & .hero h1,
+    & .hero p {
+      max-width: 58ch;
+      margin-inline: 0;
+      text-align: start;
+    }
+
+    & .hero h1 {
+      max-width: 19ch;
+      font-size: clamp(2.25rem, 4vw, 4rem);
+    }
+
+    & .hero [data-marketing-reveal] > div,
+    & .hero [data-marketing-reveal] > div > p {
+      justify-content: flex-start;
+    }
+
+    & > :last-child {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      text-align: start;
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+      & > :last-child {
+        align-self: stretch;
+      }
+    }
+  }
+
+  :global(html[data-marketing-style="mono"])
+    .page:is([data-resource-page="blog"], [data-resource-page="guides"])
+    .heading {
+    max-width: none;
+    text-align: start;
+
+    & h2,
+    & p {
+      margin-inline: 0;
+      text-align: start;
+    }
+  }
+}
+
+.page .hero > div {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  justify-content: center;
+  text-align: center;
+}
+.page .hero h1 {
+  margin-inline: auto;
+  font-size: clamp(2.75rem, 5.8vw, 5.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.page[data-resource-page] .hero h1 {
+  max-width: 15ch;
+}
+.page[data-resource-page="guide"] .hero h1,
+.page[data-resource-page="blog-article"] .hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 4.75vw, 4.25rem);
+  line-height: 1.06;
+}
+.page .hero h1 > [data-hero-subtitle] {
+  max-width: 34ch;
+  margin-inline: auto;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.page .hero p {
+  max-width: 64ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+.page .hero :global([data-slot="button"]) {
+  width: auto;
+  max-width: 100%;
+  min-height: 2.125rem;
+  height: auto;
+  padding: 0.375rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-wrap: balance;
+}
+
+.page .heading {
+  max-width: 64rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.page .heading h2,
+.page h2.heading {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.page .heading p {
+  max-width: 62ch;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+.page :is(.panel, [data-source-doc]) {
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--marketing-panel-radius);
+  background: var(--background);
+  color: var(--foreground);
+}
+.page :is(.panel, [data-resource-tone], [data-source-doc]) {
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --surface: var(--background);
+  --surface-muted: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --muted: var(--surface-muted);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--foreground);
+  --border: var(--border-subtle);
+  --brand-primary: var(--primary);
+  --brand-primary-hover: color-mix(
+    in srgb,
+    var(--primary) 88%,
+    var(--background)
+  );
+  --marketing-action-fill: var(--primary);
+  --marketing-action-ink: var(--primary-foreground);
+  --marketing-action-hover: var(--brand-primary-hover);
+}
+.page :is(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.page a.panel:focus-visible,
+.page .panel summary:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (forced-colors: none) {
+  .page .panel,
+  .page [data-source-doc],
+  .page [data-resource-tone="plain"] {
+    --background: #ffffff;
+    --foreground: #23252d;
+    --muted-foreground: #616675;
+    --border-subtle: #e1e4ea;
+    --primary: #5a32a2;
+    --primary-foreground: #ffffff;
+    --ring: #5a32a2;
+  }
+  .page [data-resource-tone="lilac"] {
+    --background: #f3f0fa;
+    --foreground: #33264a;
+    --muted-foreground: #635274;
+    --border-subtle: #ddd5ea;
+    --primary: #5a32a2;
+    --primary-foreground: #ffffff;
+    --ring: #5a32a2;
+  }
+  .page [data-resource-tone="mint"] {
+    --background: #edf6f1;
+    --foreground: #143c38;
+    --muted-foreground: #41645f;
+    --border-subtle: #cbded5;
+    --primary: #1d695d;
+    --primary-foreground: #ffffff;
+    --ring: #1d695d;
+  }
+  .page [data-resource-tone="blue"] {
+    --background: #edf2fb;
+    --foreground: #293044;
+    --muted-foreground: #586281;
+    --border-subtle: #d8e0f0;
+    --primary: #315c9b;
+    --primary-foreground: #ffffff;
+    --ring: #315c9b;
+  }
+  .page [data-resource-tone="ink"],
+  .page .ink {
+    --background: #293d77;
+    --foreground: #ffffff;
+    --muted-foreground: #eef1ff;
+    --border-subtle: #ffffff38;
+    --primary: #ffffff;
+    --primary-foreground: #293d77;
+    --ring: #ffffff;
+  }
+  :global(html.dark)
+    .page
+    :is(.panel, [data-resource-tone], [data-source-doc]) {
+    --background: #1b1c21;
+    --foreground: #f5f5f7;
+    --muted-foreground: #b3b5c0;
+    --border-subtle: #41434d;
+    --primary: #c4b5fd;
+    --primary-foreground: #211736;
+    --ring: #c4b5fd;
+  }
+  .page :is(.panel, [data-resource-tone], [data-source-doc]) {
+    border-color: var(--border-subtle);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :global(html[data-site-palette="graphite"])
+    .page
+    :is(.panel, [data-resource-tone], [data-source-doc], .ink) {
+    --background: var(--surface-elevated);
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --border-subtle: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+    --ring: inherit;
+  }
+  .page [data-resource-check] {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    padding: 0.125rem;
+    border: 1px solid #dbe6df;
+    border-radius: 0.3125rem;
+    background: #ffffff;
+    color: #15803d;
+  }
+}
+
+@media (pointer: coarse), (max-width: 47.999rem) {
+  .page .hero :global([data-slot="button"]) {
+    min-height: 2.75rem;
+  }
+}
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & [data-topic="foundations"] {
+      --guide-accent: var(--mono-violet);
+    }
+    & [data-topic="product-experience"] {
+      --guide-accent: var(--mono-pink);
+    }
+    & [data-topic="auth-and-billing"] {
+      --guide-accent: var(--mono-blue);
+    }
+    & [data-topic="teams-and-operations"] {
+      --guide-accent: var(--mono-green);
+    }
+
+    & .guideMeta svg {
+      color: var(--guide-accent);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page :is(.panel, [data-source-doc]) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .page :is(.panel, [data-resource-tone], [data-source-doc]) {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: CanvasText;
+    --border-subtle: CanvasText;
+    --primary: LinkText;
+    --primary-foreground: Canvas;
+    --ring: Highlight;
+    --surface-muted: Canvas;
+    --marketing-action-fill: ButtonFace;
+    --marketing-action-ink: ButtonText;
+    --marketing-action-hover: ButtonFace;
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .page [data-resource-check] {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+/* The archive and guide library share a reading rail. On narrow screens the
+   topic links remain in document order in a bounded horizontal list. */
+@media screen {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .directory {
+      scroll-margin-block-start: calc(var(--site-header-height, 3.5rem) + 1rem);
+    }
+
+    & .directory .heading {
+      margin-inline: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    & .directory .heading h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.12;
+    }
+
+    & .directoryBody {
+      min-width: 0;
+    }
+
+    & .guideList {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    & .guideList .panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0.5rem;
+      border: 0;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    & .guideList .panel > span {
+      margin: 0;
+    }
+
+    & .guideMeta {
+      margin-bottom: 0;
+    }
+
+    & .guideMeta > span:first-child {
+      width: auto;
+      height: auto;
+      border: 0;
+      background: transparent;
+    }
+
+    & .guideList .panel:hover {
+      background: var(--surface-muted);
+    }
+  }
+}
+
+@media screen and (max-width: 63.999rem) {
+  :global(html[data-marketing-style="mono"]) .directoryBody > aside > nav ul {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.25rem;
+    border-block: 1px solid var(--border-subtle);
+
+    & li {
+      flex-shrink: 0;
+    }
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .directory > div {
+      display: grid;
+      grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.8fr);
+      grid-template-rows: auto 1fr;
+      gap: 0 clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    & .directoryBody {
+      display: contents;
+    }
+
+    & .directoryBody > aside {
+      grid-area: 2 / 1;
+    }
+
+    & .directoryBody > :last-child {
+      grid-area: 1 / 2 / span 2;
+    }
+
+    & .guideList .panel > div {
+      display: grid;
+      grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+      gap: 0.25rem 1rem;
+
+      & > * {
+        margin: 0;
+      }
+
+      & > div {
+        grid-row: span 2;
+      }
+
+      & > p {
+        grid-column: 2;
+      }
+    }
+
+    & .releaseLead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    & .releaseLead .hero > div,
+    & .releaseLead .hero :is(h1, p) {
+      margin-inline: 0;
+      text-align: start;
+    }
+
+    & .releaseLead .hero [data-marketing-reveal] > div {
+      justify-content: flex-start;
+    }
+
+    & .releaseLead > aside {
+      min-width: 0;
+      margin: 0;
+    }
+  }
+}

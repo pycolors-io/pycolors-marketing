@@ -10,6 +10,12 @@ import {
 import { source } from "@/lib/source";
 
 import { SITE_URL } from "@/lib/seo/website";
+import { projectsPackCompositions } from "@/lib/blocks/discovery";
+import { BLOCK_CATEGORIES } from "@/lib/blocks/catalog";
+import {
+  projectsCompositionHref,
+  projectsPackHref,
+} from "@/lib/products/projects-catalog";
 
 /**
  * Core acquisition + conversion routes.
@@ -41,6 +47,7 @@ const STATIC_ROUTES = [
    * Acquisition
    */
   "/templates",
+  "/templates/kitebase",
   "/guides",
   "/blog",
   "/ui",
@@ -53,11 +60,17 @@ const STATIC_ROUTES = [
   "/starters/mobile",
   "/starters/fullstack",
   "/blocks",
+  ...BLOCK_CATEGORIES.map(({ slug }) => `/blocks/${slug}`),
+  "/blocks/marketing/changelog-page",
+  "/ui-pro",
+  projectsPackHref,
+  ...projectsPackCompositions.map(({ file }) => projectsCompositionHref(file)),
   "/open-source",
 
   /**
    * UI ecosystem
    */
+  "/ui/components",
   "/ui/patterns",
   "/ui/examples",
 
@@ -127,9 +140,14 @@ function getPriority(route: string): number {
    * Core acquisition pages
    */
   if (
-    ["/templates", "/guides", "/blog", "/ui", "/tools/theme-builder"].includes(
-      route,
-    )
+    [
+      "/templates",
+      "/templates/kitebase",
+      "/guides",
+      "/blog",
+      "/ui",
+      "/tools/theme-builder",
+    ].includes(route)
   ) {
     return 0.9;
   }
@@ -162,6 +180,8 @@ function getPriority(route: string): number {
     [
       "/starters",
       "/blocks",
+      "/ui-pro",
+      "/ui/components",
       "/ui/examples",
       "/ui/patterns",
       "/open-source",

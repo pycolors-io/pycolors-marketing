@@ -96,6 +96,8 @@ describe("sitemap date integrity", () => {
     for (const path of [
       "",
       "/pricing",
+      "/ui-pro",
+      "/fr/ui-pro",
       "/showcase/product-studio",
       "/starters/pro/implementation-example",
       "/docs",

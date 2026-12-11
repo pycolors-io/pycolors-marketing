@@ -33,21 +33,10 @@
   width: 100%;
   max-width: 68rem;
   margin-inline: auto;
-  padding: clamp(1rem, 3vw, 2.5rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background: linear-gradient(
-    140deg,
-    var(--background),
-    var(--marketing-canvas)
-  );
-  color: var(--foreground);
-}
-.heroPreview :global([data-product-preview]) {
+  padding: 0;
   border: 0;
-  border-radius: 1rem;
   background: transparent;
-  box-shadow: 0 16px 36px rgb(0 0 0 / 16%);
+  color: var(--foreground);
 }
 
 .heroPreview figcaption {
@@ -86,18 +75,20 @@
   border-radius: var(--marketing-panel-radius, 2rem);
 }
 
-.previewPanel > :global([data-slot="tabs"]) {
+.previewPanel > div {
   border: 0;
   border-radius: 0;
 }
 
 .screenStage {
-  background: var(--marketing-canvas, var(--surface-muted));
+  padding: 0;
+  background: transparent;
 }
 
 .screenStage > div {
-  border-radius: 0.875rem;
-  box-shadow: 0 14px 32px rgb(0 0 0 / 10%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .screenFigure figcaption {
@@ -108,7 +99,7 @@
   border-radius: var(--marketing-card-radius, 1.5rem);
 }
 
-.foundationCard:nth-child(2) {
+:where(:global(html.dark)) .foundationCard:nth-child(2) {
   --background: #17181d;
   --foreground: #fff;
   --muted-foreground: #c8c8d0;
@@ -122,12 +113,37 @@
 .foundationCard:nth-child(3) {
   background: var(--marketing-canvas, var(--surface-muted));
 }
+@media screen and (forced-colors: none) {
+  :global(html.dark[data-marketing-style="mono"]) .foundationCard:nth-child(2) {
+    --background: var(--mono-panel);
+    --foreground: var(--mono-ink);
+    --muted-foreground: var(--mono-muted);
+    --border-subtle: var(--mono-line);
+    --ring: var(--mono-ink);
+  }
+}
 .setupPanel,
-.comparisonGrid > div,
+.comparisonGrid,
 .resourceGrid > a {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-card-radius, 1.5rem);
+  border-radius: var(--marketing-card-radius);
+}
+.comparisonGrid {
+  gap: 0;
+}
+.comparisonGrid > div + div {
+  border-block-start: 1px solid var(--border-subtle);
+}
+.comparisonGrid > div > ul {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+@media (min-width: 48rem) {
+  .comparisonGrid > div + div {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-subtle);
+  }
 }
 
 .proCard {
@@ -233,7 +249,7 @@
   --free-action-edge: var(--marketing-graphite-ink, #ffffff);
 }
 
-:global(html[data-site-palette="monochrome"]) .page {
+:global(html[data-site-palette="graphite"]) .page {
   --free-action-cobalt: var(--primary);
   --free-action-cobalt-ink: var(--primary-foreground);
   --free-action-gold: var(--primary);

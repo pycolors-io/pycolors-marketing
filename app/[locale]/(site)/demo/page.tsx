@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import {
+  ArrowDown,
   ArrowUpRight,
   Check,
   CreditCard,
@@ -16,15 +17,22 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/marketing/page-hero";
+import productLayout from "@/components/marketing/product-layout.module.css";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import { ProductPreviewWindow } from "@/components/marketing/product-preview-window";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
-import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
+import {
+  MOBILE_WELCOME_CAPTURE,
+  PRODUCT_PREVIEW_MEDIA,
+} from "@/lib/products/product-preview-media";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
+import { STARTER_PRO_MOBILE_PREVIEW } from "@/lib/products/starter-pro-mobile-preview";
 import { ProDemoLink } from "@/components/marketing/pro-demo-link";
 import { SiteButton as Button } from "@/components/site-button";
 import { proDemoUrl } from "@/lib/pro-demo-url";
 import styles from "@/components/marketing/demo.module.css";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 
 const metadata: Metadata = {
   title: "SaaS starter demos",
@@ -66,82 +74,161 @@ const journeys = [
   },
 ] as const;
 
-function DemoCapture({
-  product,
-  light,
-  dark,
-  sizes,
-  aspectRatio = "36 / 25",
-}: Readonly<{
-  product: string;
-  light: string;
-  dark: string;
-  sizes: string;
-  aspectRatio?: string;
-}>) {
-  const tSite = useCopy();
-
-  return (
-    <ProductPreviewWindow label={product}>
-      <div
-        className={`${styles.capture} relative overflow-hidden bg-background`}
-        style={{ aspectRatio }}
-      >
-        <Image
-          src={light}
-          alt={tSite("{value0} dashboard with fictional data, light theme", {
-            value0: product,
-          })}
-          fill
-          quality={product === "Starter Pro" ? 100 : 75}
-          sizes={sizes}
-          className="object-contain dark:hidden"
-        />
-        <Image
-          src={dark}
-          alt={tSite("{value0} dashboard with fictional data, dark theme", {
-            value0: product,
-          })}
-          fill
-          quality={product === "Starter Pro" ? 100 : 75}
-          sizes={sizes}
-          className="hidden object-contain dark:block"
-        />
-      </div>
-    </ProductPreviewWindow>
-  );
-}
+const demoChoices = [
+  {
+    id: "demo-pro",
+    accent: "web",
+    label: "Starter Pro",
+    kind: "Interactive demo",
+    capture: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
+  },
+  {
+    id: "demo-mobile",
+    accent: "mobile",
+    label: "Starter Pro Mobile",
+    kind: "iOS simulator",
+    capture: MOBILE_WELCOME_CAPTURE,
+  },
+  {
+    id: "demo-free",
+    accent: "free",
+    label: "Starter Free",
+    kind: "Dashboard",
+    capture: PRODUCT_PREVIEW_MEDIA["starter-free"].light,
+  },
+  {
+    id: "demo-template",
+    accent: "template",
+    label: "NA-AI Landing",
+    kind: "Landing page template",
+    capture: PRODUCT_PREVIEW_MEDIA["na-ai-landing"].light,
+  },
+] as const;
 
 export default function DemoPage() {
   const tSite = useCopy();
 
   const livePro = Boolean(proDemoUrl());
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="wide"
+      id="content"
+      tabIndex={-1}
+      className={`${styles.page} ${resourceStyles.page}`}
+      data-resource-page="demo"
+    >
       <MarketingHeroBand tone="warm" className={styles.heroBand}>
         <Container className={`marketing-page-intro ${styles.introContainer}`}>
           <MarketingBreadcrumb route="/demo" />
-          <div className={styles.heroLayout}>
+          <div className={`${styles.heroLayout} ${productLayout.brief}`}>
             <PageHero
-              className={styles.heroPanel}
+              data-graphite-intro
+              className={`${styles.heroPanel} ${resourceStyles.hero}`}
               variant="compact"
-              align="left"
+              align="center"
               contentClassName="mx-0 max-w-4xl"
               badges={[{ label: "Product demos", variant: "outline" }]}
               title={tSite("See it work. Make it yours.")}
+              titleAccent={tSite("Make it yours")}
+              titleTone="blue"
               description={tSite(
                 "Open the demos, explore the workflows and find the right starting point for your product.",
               )}
+              actions={
+                <>
+                  {livePro ? (
+                    <ProDemoLink variant="default">
+                      {tSite("Open Pro demo")}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </ProDemoLink>
+                  ) : (
+                    <Button asChild size="lg">
+                      <Link href="/starters/pro#product-tour">
+                        <Play className="size-3.5" aria-hidden="true" />
+                        {tSite("Watch Pro tour")}
+                      </Link>
+                    </Button>
+                  )}
+                  <Button asChild size="lg" variant="outline">
+                    <a href="#demo-mobile" className={styles.mobileShortcut}>
+                      {tSite("Explore Starter Pro Mobile")}
+                    </a>
+                  </Button>
+                </>
+              }
+              extra={
+                livePro ? (
+                  <dl className={styles.heroTrust}>
+                    {[
+                      ["Access", "No signup"],
+                      ["Session", "2 hours"],
+                      ["Payments", "Simulated"],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{tSite(label)}</dt>
+                        <dd>{tSite(value)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null
+              }
             />
-            <div className={styles.heroArt} aria-hidden="true">
-              <Image
-                src="/images/starters/pro/concepts/connected-workspace-test-v1.png"
-                alt=""
-                fill
-                sizes="(min-width: 1536px) 440px, (min-width: 1024px) 32vw, 90vw"
-                quality={75}
+            <figure
+              data-graphite-panel
+              className={styles.heroPreview}
+              data-demo-hero
+              data-marketing-reveal
+              aria-labelledby="demo-preview-caption"
+            >
+              <SaasProductShowcase
+                product="demo"
+                priority
+                sizes="(min-width: 91.5rem) 810px, (min-width: 64rem) 57vw, 94vw"
               />
-            </div>
+              <figcaption id="demo-preview-caption">
+                <span>{tSite("Starter Pro")}</span>
+                <span>
+                  {tSite("Desktop")} ·{" "}
+                  {tSite("Indigo Ledger palette · Fictional data")}
+                </span>
+              </figcaption>
+            </figure>
+            <nav
+              className={styles.demoNav}
+              aria-label={tSite("Choose a starter demo")}
+            >
+              {demoChoices.map(({ id, label, kind, capture, accent }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  data-mono-accent={accent}
+                  data-mono-product-link
+                >
+                  <span className={styles.choicePreview} aria-hidden="true">
+                    <Image
+                      src={capture}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 96px, 46vw"
+                    />
+                  </span>
+                  <span className={styles.choiceLabel}>
+                    <span className={styles.choiceName}>
+                      {tSite(label)}
+                      <ArrowDown
+                        className={styles.choiceArrow}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className={styles.choiceKind}>
+                      {tSite(
+                        id === "demo-pro" && !livePro ? "Product tour" : kind,
+                      )}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </nav>
           </div>
         </Container>
       </MarketingHeroBand>
@@ -154,13 +241,14 @@ export default function DemoPage() {
       >
         <Container>
           <article
+            id="demo-pro"
+            tabIndex={-1}
             aria-labelledby="demo-pro-title"
-            className={`${styles.demoCard} overflow-hidden border border-border-subtle bg-surface`}
+            data-resource-tone="ink"
+            className={`${styles.demoCard} ${resourceStyles.panel} overflow-hidden border border-border-subtle bg-surface`}
           >
-            <div className="grid min-w-0 lg:grid-cols-[0.85fr_1.15fr]">
-              <div
-                className={`${styles.proCopy} flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10`}
-              >
+            <div className={styles.proHeader}>
+              <div className={styles.proCopy}>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-muted-foreground">
                   <span className="font-mono uppercase tracking-widest">
                     {tSite("Connected workspace")}
@@ -185,20 +273,12 @@ export default function DemoPage() {
                     "Create projects, explore team permissions and preview an upgrade. Your saved workspace changes stay private for two hours.",
                   )}
                 </p>
-                <dl className="mt-7 grid grid-cols-3 gap-3 border-y border-border-subtle py-4 text-xs">
-                  {[
-                    ["Access", "No signup"],
-                    ["Session", "2 hours"],
-                    ["Payments", "Simulated"],
-                  ].map(([label, value]) => (
-                    <div key={label} className="min-w-0 space-y-2">
-                      <dt className="text-[11px] text-muted-foreground">
-                        {tSite(label)}
-                      </dt>
-                      <dd className="font-medium">{tSite(value)}</dd>
-                    </div>
-                  ))}
-                </dl>
+              </div>
+              <div className={styles.proActions}>
+                <p className={styles.offerPrice}>
+                  {tSite(PRODUCT_DISPLAY["starter-pro"].priceLabel)}
+                  <span>{tSite("One-time payment · VAT included")}</span>
+                </p>
                 <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   {livePro ? (
                     <ProDemoLink variant="default">
@@ -219,8 +299,8 @@ export default function DemoPage() {
                     variant="outline"
                     className={styles.secondaryButton}
                   >
-                    <Link href="/starters/pro">
-                      {tSite("Starter Pro details")}
+                    <Link href="/starters/pro#purchase">
+                      {tSite("Explore the source")}
                     </Link>
                   </Button>
                 </div>
@@ -232,28 +312,6 @@ export default function DemoPage() {
                   )}
                 </p>
               </div>
-              <figure
-                className={`${styles.proStage} flex min-w-0 flex-col justify-center gap-3 border-t border-border-subtle p-4 sm:p-6 lg:border-l lg:border-t-0`}
-              >
-                <div
-                  aria-hidden="true"
-                  className="flex items-center justify-between gap-3 text-[10px] text-muted-foreground"
-                >
-                  <span className="font-mono">
-                    {tSite("WORKSPACE / OVERVIEW")}
-                  </span>
-                  <LayoutDashboard className="size-3.5" />
-                </div>
-                <DemoCapture
-                  product="Starter Pro"
-                  light="/images/starters/pro/demo-dashboard-indigo-light-2x.png"
-                  dark="/images/starters/pro/demo-dashboard-indigo-dark-2x.png"
-                  sizes="(min-width: 1440px) 720px, (min-width: 1024px) 55vw, 100vw"
-                />
-                <figcaption className="text-[11px] leading-5 text-muted-foreground">
-                  {tSite("Indigo Ledger palette · Fictional data")}
-                </figcaption>
-              </figure>
             </div>
 
             <section
@@ -274,7 +332,7 @@ export default function DemoPage() {
                 {journeys.map((journey, index) => (
                   <li
                     key={journey.destination}
-                    className="flex min-w-0 flex-col p-6 sm:p-8 lg:px-10 lg:py-7"
+                    className={`${resourceStyles.panel} flex min-w-0 flex-col p-6 sm:p-8 lg:px-10 lg:py-7`}
                   >
                     <div className="flex items-center justify-between gap-3 text-muted-foreground">
                       <journey.icon className="size-4" aria-hidden="true" />
@@ -309,8 +367,66 @@ export default function DemoPage() {
           </article>
 
           <article
+            id="demo-mobile"
+            tabIndex={-1}
+            aria-labelledby="demo-mobile-title"
+            data-resource-tone="lilac"
+            className={`${styles.demoCard} ${styles.mobileCard} ${resourceStyles.panel}`}
+            data-marketing-reveal
+          >
+            <div className={styles.mobileCopy}>
+              <p className={styles.productEyebrow}>
+                {tSite(STARTER_PRO_MOBILE_PREVIEW.stack)}
+                <span aria-hidden="true"> / </span>
+                {tSite(STARTER_PRO_MOBILE_PREVIEW.status)}
+              </p>
+              <h2 id="demo-mobile-title">{tSite("Starter Pro Mobile")}</h2>
+              <p className={styles.templateDescription}>
+                {tSite(STARTER_PRO_MOBILE_PREVIEW.description)}
+              </p>
+              <p className={styles.offerPrice}>
+                {tSite(STARTER_PRO_MOBILE_PREVIEW.priceLabel)}
+                <span>{tSite(STARTER_PRO_MOBILE_PREVIEW.priceQualifier)}</span>
+              </p>
+              <div className={styles.templateActions}>
+                <Button asChild size="lg">
+                  <Link href={STARTER_PRO_MOBILE_PREVIEW.href}>
+                    {tSite(STARTER_PRO_MOBILE_PREVIEW.action)}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className={styles.secondaryButton}
+                >
+                  <Link href={STARTER_PRO_MOBILE_PREVIEW.docsHref}>
+                    {tSite("Mobile setup guide")}
+                  </Link>
+                </Button>
+              </div>
+              <p className={styles.mobileNote}>
+                {tSite(
+                  "Review the scope and setup guide, then run the native app in your own development environment.",
+                )}
+              </p>
+            </div>
+            <figure className={styles.mobileStage}>
+              <SaasProductShowcase
+                product="mobile"
+                sizes="(min-width: 1024px) 440px, 85vw"
+              />
+              <figcaption>{tSite("iOS simulator")}</figcaption>
+            </figure>
+          </article>
+
+          <article
+            id="demo-free"
+            tabIndex={-1}
             aria-labelledby="demo-free-title"
-            className={`${styles.demoCard} ${styles.freeCard} grid min-w-0 overflow-hidden border border-border-subtle bg-surface lg:grid-cols-[1.15fr_0.85fr]`}
+            data-resource-tone="mint"
+            className={`${styles.demoCard} ${styles.freeCard} ${resourceStyles.panel} grid min-w-0 overflow-hidden border border-border-subtle bg-surface lg:grid-cols-[1.15fr_0.85fr]`}
           >
             <div className={`${styles.freeCopy} p-6 sm:p-8 lg:p-10`}>
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -338,6 +454,7 @@ export default function DemoPage() {
                     className="flex items-start gap-2.5 text-xs leading-6"
                   >
                     <Check
+                      data-resource-check
                       className="mt-1 size-3.5 shrink-0 text-muted-foreground"
                       aria-hidden="true"
                     />
@@ -363,12 +480,9 @@ export default function DemoPage() {
             <figure
               className={`${styles.freeStage} flex min-w-0 flex-col justify-center gap-3 border-t border-border-subtle p-4 sm:p-6 lg:border-l lg:border-t-0`}
             >
-              <DemoCapture
-                product="Starter Free"
-                light="/images/starters/free/product-preview/dashboard-light.png"
-                dark="/images/starters/free/product-preview/dashboard-dark.png"
-                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, 100vw"
-                aspectRatio="8 / 5"
+              <SaasProductShowcase
+                product="free"
+                sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, 90vw"
               />
               <figcaption className="text-[11px] leading-5 text-muted-foreground">
                 {tSite("Frontend demo · Fictional data")}
@@ -377,8 +491,11 @@ export default function DemoPage() {
           </article>
 
           <article
+            id="demo-template"
+            tabIndex={-1}
             aria-labelledby="demo-template-title"
-            className={`${styles.demoCard} ${styles.templateCard}`}
+            data-resource-tone="lilac"
+            className={`${styles.demoCard} ${styles.templateCard} ${resourceStyles.panel}`}
           >
             <div className={styles.templateCopy}>
               <p className={styles.productEyebrow}>
@@ -426,7 +543,7 @@ export default function DemoPage() {
             </figure>
           </article>
 
-          <div className={styles.safetyNote}>
+          <div className={`${styles.safetyNote} ${resourceStyles.panel}`}>
             <div className="flex max-w-2xl items-start gap-3">
               <ShieldCheck
                 className="mt-1 size-4 shrink-0 text-muted-foreground"

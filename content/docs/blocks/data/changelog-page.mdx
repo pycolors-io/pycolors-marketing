@@ -1,0 +1,64 @@
+---
+title: Changelog page
+description: Feature your latest release and present earlier notes in a compact timeline.
+lastUpdated: "2026-12-01"
+appliesTo: Blocks
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Preview } from "@/components/docs/preview";
+import { ChangelogPageExample } from "@/components/docs/blocks/changelog-page-example";
+
+[Blocks catalog](/blocks) · [Changelog showcase](/blocks/marketing/changelog-page)
+
+## Copy source
+
+Install the [public PyColors UI foundation](/docs/ui/installation). Use Copy in the Source tab or select the code manually.
+
+<Tabs groupId="blocks-doc-view" items={["Preview", "Source"]}>
+  <Tab value="Preview">
+    <Preview className="my-0 overflow-hidden">
+      <ChangelogPageExample />
+    </Preview>
+
+</Tab>
+  <Tab value="Source">
+    <include lang="tsx" meta='title="src/components/blocks/changelog-page/index.tsx"'>
+      ../../../blocks/data/changelog-page/index.tsx
+    </include>
+
+</Tab>
+</Tabs>
+
+## Install by copying source
+
+Copy the complete file into your project. Your local copy does not receive automatic updates. After copying the file, validate it in your application.
+
+```tsx title="release-notes.tsx"
+import { ChangelogPage } from "./blocks/changelog-page";
+
+export default function ReleaseNotes() {
+  return (
+    <ChangelogPage
+      heading="What’s new"
+      description="Notes from our workspace"
+      latestLabel="Latest release"
+      historyLabel="Earlier releases"
+      emptyMessage="No releases yet."
+      releases={[
+        {
+          id: "2.0",
+          version: "2.0",
+          date: "2026-03-19",
+          dateLabel: "March 19, 2026",
+          title: "Workspace views",
+          summary: "Pin your preferred views.",
+          category: "New",
+        },
+      ]}
+    />
+  );
+}
+```
+
+Supply releases newest first, with stable IDs, ISO dates and localized labels. The first release is featured. Older releases use native disclosure controls. The block can render on the server or inside a `"use client"` wrapper. Your app owns content, publication and localization.

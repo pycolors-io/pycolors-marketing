@@ -1,0 +1,41 @@
+---
+title: Personnalisation
+description: Remplacer le produit d’exemple Kitebase par votre contenu, vos liens, votre palette et vos pages.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+## Contenu
+
+Tous les textes des pages sont dans des fichiers TypeScript. Aucun CMS n’est nécessaire.
+
+| Fichier                 | Contenu                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `src/data/home.ts`      | Hero, fonctionnement, fonctionnalités, extraits SDK, points développeur et FAQ |
+| `src/data/pricing.ts`   | Offres, libellés mensuels et annuels, et tableau comparatif                    |
+| `src/data/changelog.ts` | Entrées de version affichées sur `/changelog`                                  |
+| `src/data/dashboard.ts` | Chiffres illustratifs du panneau produit du hero (données d’exemple)           |
+
+Remplacez le nom, les chiffres et les affirmations du produit d’exemple par les vôtres avant de publier.
+
+## Nom, navigation et liens
+
+`src/config/site.ts` contient le nom du site, la description, la navigation de l’en-tête et les liens sortants. L’URL publique vient de `NEXT_PUBLIC_APP_URL` ; consultez le [déploiement](/docs/templates/kitebase/deployment).
+
+## Palette et style
+
+Les blocs de tokens en haut de `src/app/globals.css` définissent la palette et les rayons pour les deux thèmes. Le même fichier fournit les utilitaires du style du template :
+
+- `.kb-ink` applique la palette graphite sombre à une section dans les deux thèmes ;
+- `.kb-grid-surface` dessine la grille estompée ;
+- `.kb-display`, `.kb-heading` et `.kb-mark` fournissent la typographie éditoriale.
+
+Le template utilise des polices système : il ne fait aucune requête de police externe.
+
+## Image de partage
+
+`src/app/opengraph-image.tsx` génère l’image affichée lorsqu’une page est partagée sur les réseaux sociaux. Adaptez son titre et sa phrase d’accroche à votre produit.
+
+## Composants
+
+Les éléments d’interface viennent de [PyColors UI](/ui) : boutons, badges, onglets et tableaux. Parcourez les [composants](/ui/components) pour enrichir une page avec le même design system.

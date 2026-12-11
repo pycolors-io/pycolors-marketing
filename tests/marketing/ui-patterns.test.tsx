@@ -36,7 +36,7 @@ describe("UI Patterns page", () => {
     expect(metadata.openGraph?.url).toBe("/ui/patterns");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "The right structure for every SaaS screen.",
+      "SaaS screen patterns",
     );
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
@@ -77,14 +77,55 @@ describe("UI Patterns page", () => {
     }
   });
 
-  it("keeps illustrations decorative and directs real interactions to working resources", () => {
+  it("links the dashboard preview to a recipe using three documented Blocks", () => {
+    render(<PatternsPage />);
+    const recipe = screen.getByRole("region", {
+      name: "Assemble a workspace dashboard",
+    });
+    expect(
+      screen.getByRole("link", { name: "See how to assemble it" }),
+    ).toHaveAttribute("href", `#${recipe.id}`);
+    expect(recipe).toHaveAttribute("tabindex", "-1");
+    const steps = within(within(recipe).getByRole("list")).getAllByRole(
+      "listitem",
+    );
+    const blocks = [
+      ["ResponsiveSidebar", "/docs/blocks/app-shells/responsive-sidebar"],
+      ["StatsOverview", "/docs/blocks/data/stats-overview"],
+      ["DataTable", "/docs/blocks/data/data-table"],
+    ] as const;
+    expect(steps).toHaveLength(blocks.length);
+    for (const [index, [name, path]] of blocks.entries()) {
+      expect(within(steps[index]!).getByRole("link", { name })).toHaveAttribute(
+        "href",
+        path,
+      );
+      expect(existsSync(resolve("content", `${path.slice(1)}.mdx`))).toBe(true);
+    }
+  });
+
+  it("shows captures of the documented public Blocks and links to the working resources", () => {
     const { container } = render(<PatternsPage />);
-    const illustrations = container.querySelectorAll('div[aria-hidden="true"]');
-    expect(illustrations.length).toBeGreaterThanOrEqual(patterns.length);
-    for (const illustration of illustrations) {
-      expect(
-        illustration.querySelector("a,button,input,select,textarea,[tabindex]"),
-      ).toBeNull();
+    for (const [title, , docs] of patterns) {
+      const block = docs.split("/").at(-1);
+      const article = screen.getByRole("article", { name: title });
+      for (const theme of ["light", "dark"]) {
+        const path = `/images/blocks/${block}-en-${theme}.webp`;
+        expect(article.querySelector(`img[src="${path}"]`)).toHaveAttribute(
+          "alt",
+          "",
+        );
+        for (const locale of ["en", "fr"]) {
+          expect(
+            existsSync(
+              resolve(
+                "public/images/blocks",
+                `${block}-${locale}-${theme}.webp`,
+              ),
+            ),
+          ).toBe(true);
+        }
+      }
     }
     for (const link of screen.getAllByRole("link")) {
       expect(link).toHaveAccessibleName();
@@ -106,11 +147,16 @@ describe("UI Patterns page", () => {
     ).toHaveAttribute("href", "/docs/blocks");
   });
 
-  it("makes the boundary between illustrative layouts, runnable demos, and application behavior clear", () => {
+  it("identifies the Starter Pro dashboard capture and the scope of the runnable examples", () => {
     render(<PatternsPage />);
     expect(screen.getByRole("main")).toHaveTextContent(
-      "Illustrative layout · Sample data",
+      "Dashboard preview · Sample data",
     );
+    expect(
+      screen.getByRole("img", {
+        name: /Product studio dashboard with fictional projects/,
+      }),
+    ).toBeVisible();
     expect(
       screen.getByText("Authentication, billing, and product data are mocked."),
     ).toBeVisible();

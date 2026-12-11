@@ -1,6 +1,7 @@
 import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { HeadManagerContext } from "next/dist/shared/lib/head-manager-context.shared-runtime";
 import { RootDocument } from "@/components/layout/root-document";
@@ -21,6 +22,30 @@ vi.mock("@/components/privacy/consent-gated-gtm", () => ({
 }));
 
 describe("locale root document", () => {
+  it.each(["en", "fr"] as const)(
+    "renders the site palette on the %s document before scripts execute",
+    (locale) => {
+      const html = renderToStaticMarkup(
+        <RootDocument locale={locale}>
+          <main>PyColors</main>
+        </RootDocument>,
+      );
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      expect(doc.documentElement.dataset.sitePalette).toBe("graphite");
+      expect(doc.documentElement.dataset.siteStyle).toBe("mono");
+      expect(doc.documentElement.dataset.marketingStyle).toBe(
+        doc.documentElement.dataset.siteStyle,
+      );
+      const init = doc.head.querySelector('script[src="/site-appearance.js"]');
+      expect(init?.getAttribute("blocking")).toBe("render");
+      expect(init?.hasAttribute("data-standalone-preview-path")).toBe(false);
+      expect(init?.getAttribute("data-styles")).toBe("mono");
+      expect(init?.getAttribute("data-storage-key")).toBe(
+        "pycolors:site-style:v1",
+      );
+    },
+  );
+
   it("can remount without an executable native-script React warning", async () => {
     const error = vi
       .spyOn(console, "error")
@@ -39,6 +64,12 @@ describe("locale root document", () => {
         );
       });
       expect(frame.contentDocument!.documentElement.lang).toBe("fr");
+      expect(frame.contentDocument!.documentElement).toHaveClass("font-geist");
+      expect(frame.contentDocument!.documentElement).not.toHaveClass("dark");
+      expect(frame.contentDocument!.documentElement.style.colorScheme).toBe("");
+      expect(frame.contentDocument!.documentElement.dataset.sitePalette).toBe(
+        "graphite",
+      );
       expect(
         frame.contentDocument!.querySelector(
           'script[type="application/ld+json"]',

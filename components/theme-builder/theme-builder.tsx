@@ -9,24 +9,22 @@ import { THEME_BUILDER_PRESETS } from "./theme-presets";
 import { ThemeAppearanceControls } from "./theme-appearance-controls";
 
 import * as React from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowDown,
   Check,
   ChevronDown,
   LockKeyhole,
   Maximize2,
+  Minimize2,
   RotateCcw,
   SlidersHorizontal,
+  Type,
 } from "lucide-react";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
@@ -93,13 +91,10 @@ function FontFamilyControl({
             aria-describedby={`${id}-help`}
             className="group mt-2 min-h-10 w-full justify-start gap-2.5 rounded-[4px] border-border-subtle bg-background px-3 text-sm font-normal data-[state=open]:bg-surface-muted"
           >
-            <span
+            <Type
               aria-hidden="true"
-              style={{ fontFamily: font.previewFamily }}
-              className="flex size-6 shrink-0 items-center justify-center border-r border-border-subtle pr-2 text-base text-muted-foreground"
-            >
-              {tSite("Aa")}
-            </span>
+              className="size-4 shrink-0 text-muted-foreground"
+            />
             <span id={`${id}-value`} className="truncate">
               {tSite(font.label)}
             </span>
@@ -156,6 +151,12 @@ function FontFamilyControl({
   );
 }
 
+const PREVIEW_TAB_LABELS: Record<PreviewTab, string> = {
+  dashboard: "Dashboard",
+  components: "Components",
+  palette: "Palette",
+};
+
 function PreviewTabs() {
   const tSite = useCopy();
 
@@ -168,9 +169,9 @@ function PreviewTabs() {
         <TabsTrigger
           key={tab}
           value={tab}
-          className="min-h-8 rounded-[3px] px-2.5 text-xs capitalize data-[state=active]:bg-surface-muted data-[state=active]:text-foreground data-[state=active]:shadow-none"
+          className="min-h-8 rounded-[3px] px-2.5 text-xs data-[state=active]:bg-surface-muted data-[state=active]:text-foreground data-[state=active]:shadow-none"
         >
-          {tSite(tab.charAt(0).toUpperCase() + tab.slice(1))}
+          {tSite(PREVIEW_TAB_LABELS[tab])}
         </TabsTrigger>
       ))}
     </TabsList>
@@ -240,22 +241,45 @@ export function ThemeBuilder() {
     );
   }
 
+  function changeMode(mode: typeof state.previewMode) {
+    setState((current) => selectThemeBuilderMode(current, mode));
+  }
+
   return (
     <div className="space-y-6">
       <section
+        id="theme-builder-workspace"
+        tabIndex={-1}
         aria-label={tSite("Theme Builder workspace")}
-        className="overflow-hidden rounded-[5px] border border-border-subtle bg-background"
+        className="scroll-mt-[calc(var(--site-header-height,3.5rem)+1rem)] overflow-hidden rounded-xl border border-border-subtle bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3 sm:px-5">
-          <div>
-            <h2 className="text-sm font-semibold">
-              {tSite("Theme workspace")}
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {tSite("Customize, preview, export.")}
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 max-w-full items-center gap-3">
+            <div
+              aria-hidden="true"
+              className="grid h-11 w-10 shrink-0 grid-cols-[1.4fr_1fr] overflow-hidden rounded-lg border border-border-subtle"
+            >
+              <span
+                className="row-span-2"
+                style={{ backgroundColor: preview.semantic.primary.srgbHex }}
+              />
+              <span
+                style={{ backgroundColor: preview.semantic.muted.srgbHex }}
+              />
+              <span
+                style={{ backgroundColor: preview.semantic.background.srgbHex }}
+              />
+            </div>
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-semibold tracking-tight sm:text-lg">
+                {state.draft.name.trim() || tSite("Untitled theme")}
+              </h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {tSite("Theme workspace")}
+              </p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-start gap-2">
+          <div className="flex min-w-0 flex-wrap items-start gap-1.5 sm:gap-2">
             <ThemeConfigurationControls
               state={state}
               font={font}
@@ -268,15 +292,70 @@ export function ThemeBuilder() {
             <Button
               asChild
               size="sm"
-              className="site-primary-action rounded-[5px]"
+              className="site-primary-action rounded-[5px] max-sm:min-h-11 max-sm:px-2.5"
             >
-              <a href="#theme-builder-export">
-                {tSite("Export theme")}
-                <ArrowDown aria-hidden="true" />
+              <a
+                href="#theme-builder-export"
+                aria-label={tSite("Export theme")}
+              >
+                <span className="sm:hidden">{tSite("Export")}</span>
+                <span className="hidden sm:inline">
+                  {tSite("Export theme")}
+                </span>
+                <ArrowDown aria-hidden="true" className="max-sm:hidden" />
               </a>
             </Button>
           </div>
         </div>
+        <fieldset className="min-w-0 border-b border-border-subtle px-4 pb-3 sm:px-6">
+          <legend className="pt-3 text-xs font-medium text-muted-foreground">
+            {tSite("Starting palette")}
+          </legend>
+          <div className="flex snap-x gap-1.5 overflow-x-auto py-1.5 [scrollbar-width:thin] xl:grid xl:grid-cols-10">
+            {THEME_BUILDER_PRESETS.map((preset) => {
+              const selected =
+                !hasFieldErrors &&
+                state.presetId === preset.value &&
+                state.draft.lightBackgroundColor.toLowerCase() ===
+                  preset.draft.lightBackgroundColor;
+              return (
+                <button
+                  key={preset.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() =>
+                    setState((current) =>
+                      selectThemeBuilderPreset(current, preset.value),
+                    )
+                  }
+                  className={cn(
+                    "min-h-12 shrink-0 snap-start rounded-[4px] border px-2.5 py-2 text-start hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    selected
+                      ? "border-foreground bg-surface-muted"
+                      : "border-border-subtle",
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mb-1.5 flex h-2.5 items-center gap-0.5"
+                  >
+                    {preset.swatches.map((color, index) => (
+                      <span
+                        key={index}
+                        className="h-full w-4 rounded-[1px] border border-black/10"
+                        style={{ backgroundColor: color }}
+                      />
+                    ))}
+                    {selected && <Check className="ms-auto size-3" />}
+                  </span>
+                  <span className="block whitespace-nowrap text-xs font-medium">
+                    {tSite(preset.label)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
         <div className="grid min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)]">
           <div className="border-b border-border-subtle px-4 py-3 lg:hidden">
             <Button
@@ -385,67 +464,6 @@ export function ThemeBuilder() {
                 </AlertDescription>
               </Alert>
             ) : null}
-            <section
-              aria-labelledby="theme-builder-presets-heading"
-              className="mt-6 border-t border-border-subtle pt-5"
-            >
-              <h3
-                id="theme-builder-presets-heading"
-                className="text-xs font-medium"
-              >
-                {tSite("Or start with a preset")}
-              </h3>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {THEME_BUILDER_PRESETS.map((preset) => {
-                  const selected =
-                    state.presetId === preset.value &&
-                    state.draft.lightBackgroundColor.toLowerCase() ===
-                      preset.draft.lightBackgroundColor;
-                  return (
-                    <button
-                      key={preset.value}
-                      type="button"
-                      aria-pressed={selected}
-                      title={tSite(preset.label)}
-                      onClick={() =>
-                        setState((current) =>
-                          selectThemeBuilderPreset(current, preset.value),
-                        )
-                      }
-                      className={cn(
-                        "relative rounded-[5px] border p-2.5 text-left transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                        selected
-                          ? "border-foreground bg-surface-muted"
-                          : "border-border-subtle",
-                      )}
-                    >
-                      <span aria-hidden="true" className="mb-2 flex gap-1">
-                        {[
-                          preset.draft.brandColor,
-                          preset.draft.neutralColor,
-                          preset.draft.lightBackgroundColor,
-                        ].map((color, index) => (
-                          <span
-                            key={index}
-                            className="size-3.5 rounded-[2px] border border-black/10"
-                            style={{ backgroundColor: color }}
-                          />
-                        ))}
-                      </span>
-                      <span className="block text-[11px] font-medium leading-4">
-                        {tSite(preset.label)}
-                      </span>
-                      {selected ? (
-                        <Check
-                          className="absolute top-2 right-2 size-3"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
             <p className="mt-5 flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
               <LockKeyhole
                 aria-hidden="true"
@@ -464,7 +482,7 @@ export function ThemeBuilder() {
                   setPreviewTab(value as PreviewTab);
               }}
             >
-              <Dialog
+              <Dialog.Root
                 open={expanded}
                 onOpenChange={(open) => {
                   if (open)
@@ -483,28 +501,21 @@ export function ThemeBuilder() {
                       {tSite("Preview open in full screen")}
                     </span>
                   )}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <ThemeModeControl
-                      value={state.previewMode}
-                      onChange={(mode) =>
-                        setState((current) =>
-                          selectThemeBuilderMode(current, mode),
-                        )
-                      }
-                    />
-                    <DialogTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="rounded-[5px]"
-                        aria-label={tSite("Open full screen preview")}
-                      >
-                        <Maximize2 className="size-3.5" aria-hidden="true" />
-                        <span>{tSite("Full screen")}</span>
-                      </Button>
-                    </DialogTrigger>
-                  </div>
+                  <ThemeModeControl
+                    value={state.previewMode}
+                    onChange={changeMode}
+                    action={
+                      <Dialog.Trigger asChild>
+                        <button
+                          type="button"
+                          aria-label={tSite("Open full screen preview")}
+                        >
+                          <Maximize2 size={14} aria-hidden="true" />
+                          {tSite("Full screen")}
+                        </button>
+                      </Dialog.Trigger>
+                    }
+                  />
                 </div>
                 <div
                   ref={inlinePreviewRef}
@@ -513,37 +524,41 @@ export function ThemeBuilder() {
                 >
                   {tSite(!expanded ? renderPreview() : null)}
                 </div>
-                <DialogContent
-                  style={{ top: 0, borderRadius: 0 }}
-                  className="left-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden border-0 bg-background p-0 motion-reduce:animate-none [&>button]:right-3 [&>button]:top-3 [&>button]:grid [&>button]:size-10 [&>button]:place-items-center"
-                >
-                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border-subtle py-4 pr-16 pl-4 sm:pl-6">
-                    <div>
-                      <DialogTitle className="text-sm">
-                        {tSite("Theme preview")}
-                      </DialogTitle>
-                      <DialogDescription className="mt-1 text-xs">
-                        {tSite("Your colors and typography · Live preview")}
-                      </DialogDescription>
+                <Dialog.Portal>
+                  <Dialog.Overlay className="fixed inset-0 z-50 bg-background" />
+                  <Dialog.Content className="fixed inset-0 z-50 flex h-dvh min-w-0 flex-col overflow-hidden bg-background text-foreground outline-none">
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-4 py-3 sm:px-6">
+                      <div>
+                        <Dialog.Title className="text-sm font-semibold">
+                          {tSite("Theme preview")}
+                        </Dialog.Title>
+                        <Dialog.Description className="mt-1 text-xs text-muted-foreground">
+                          {tSite("Your colors and typography · Live preview")}
+                        </Dialog.Description>
+                      </div>
+                      {expanded ? <PreviewTabs /> : null}
+                      <ThemeModeControl
+                        idPrefix="theme-builder-fullscreen-mode"
+                        value={state.previewMode}
+                        onChange={changeMode}
+                        action={
+                          <Dialog.Close asChild>
+                            <button type="button">
+                              <Minimize2 size={14} aria-hidden="true" />
+                              {tSite("Exit full screen")}
+                            </button>
+                          </Dialog.Close>
+                        }
+                      />
                     </div>
-                    {expanded ? <PreviewTabs /> : null}
-                    <ThemeModeControl
-                      idPrefix="theme-builder-fullscreen-mode"
-                      value={state.previewMode}
-                      onChange={(mode) =>
-                        setState((current) =>
-                          selectThemeBuilderMode(current, mode),
-                        )
-                      }
-                    />
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-surface-muted/30 p-2 sm:p-5">
-                    <div className="mx-auto max-w-400 overflow-hidden rounded-[5px] border border-border-subtle">
-                      {tSite(expanded ? renderPreview(true) : null)}
+                    <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-surface-muted/30 p-2 sm:p-5">
+                      <div className="mx-auto max-w-400 overflow-hidden rounded-[5px] border border-border-subtle">
+                        {tSite(expanded ? renderPreview(true) : null)}
+                      </div>
                     </div>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              </Dialog.Root>
             </Tabs>
           </div>
         </div>

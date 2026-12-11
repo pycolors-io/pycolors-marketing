@@ -1,3 +1,4 @@
+import { demoPaletteFromSearch } from "@/lib/demo-palette";
 import { getCopy } from "@/lib/i18n/server-copy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -8,6 +9,10 @@ import { BLOCKS_CATALOG } from "@/lib/blocks/catalog";
 
 type PreviewPageProps = Readonly<{
   params: Promise<{ category: string; block: string }>;
+  searchParams: Promise<{
+    palette?: string | string[];
+    brand?: string | string[];
+  }>;
 }>;
 
 function findBlock(category: string, block: string) {
@@ -33,16 +38,22 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlockPreviewPage({ params }: PreviewPageProps) {
-  const tSite = await getCopy();
-
-  const { category, block } = await params;
+export default async function BlockPreviewPage({
+  params,
+  searchParams,
+}: PreviewPageProps) {
+  const [tSite, { category, block }, { palette, brand }] = await Promise.all([
+    getCopy(),
+    params,
+    searchParams,
+  ]);
   const entry = findBlock(category, block);
 
   if (!entry) notFound();
 
   return (
     <BlockStandalonePreview
+      initialPalette={demoPaletteFromSearch(palette, brand)}
       preview={<BlockCatalogPreview blockId={block} />}
       title={tSite(entry.title)}
     />

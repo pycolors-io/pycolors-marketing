@@ -24,10 +24,13 @@ describe("Starter page composition contracts", () => {
     ];
 
     for (const page of pages) {
-      expect(page).toContain("MarketingSectionHeader");
+      // Framed pages compose their section headings from the shared framed layout.
+      expect(page).toMatch(/MarketingSectionHeader|framed-page\.module\.css/u);
       expect(page).toContain("MarketingCheckItem");
-      expect(page).toContain("MarketingPillList");
     }
+    // Starter Pro lists its stack as a logo row rather than pills.
+    for (const page of pages.slice(0, 2))
+      expect(page).toContain("MarketingPillList");
   });
 
   it("keeps the public Starter routes and purchase data source intact", () => {

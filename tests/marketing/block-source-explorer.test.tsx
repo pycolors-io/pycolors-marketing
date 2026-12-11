@@ -174,11 +174,16 @@ describe("Block source explorer", () => {
     const download = screen.getByRole("button", {
       name: "Download complete block as ZIP",
     });
+    download.focus();
     fireEvent.click(download);
-    expect(download).toBeDisabled();
+    expect(download).toHaveAttribute("aria-disabled", "true");
     expect(download).toHaveAttribute("aria-busy", "true");
+    expect(download).toHaveFocus();
     fireEvent.click(download);
-    await waitFor(() => expect(download).toBeEnabled());
+    await waitFor(() =>
+      expect(download).toHaveAttribute("aria-disabled", "false"),
+    );
+    expect(download).toHaveFocus();
     expect(downloadBlockSource).toHaveBeenCalledExactlyOnceWith(source);
     expect(screen.getByRole("status")).toHaveTextContent(
       "ZIP download requested.",

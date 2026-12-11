@@ -1,10 +1,20 @@
 "use client";
 
 import { useCopy } from "@/lib/i18n/use-copy";
-import { useSyncExternalStore } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Link } from "@/lib/i18n/navigation";
+import { Monitor, Moon, SlidersHorizontal, Sun, SunMoon } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@pycolors/ui";
 import { useTheme } from "fumadocs-ui/provider/base";
-import { FooterPalette } from "./footer-palette";
+import { useSyncExternalStore } from "react";
 import styles from "./footer.module.css";
 
 const OPTIONS = [
@@ -18,103 +28,110 @@ const OPTIONS = [
   },
 ] as const;
 
-const subscribe = () => () => {};
-const getSnapshot = () => true;
-const getServerSnapshot = () => false;
-
-export function AppearanceControls({
-  locale = "en",
-}: {
-  locale?: "en" | "fr";
-}) {
-  const tSite = useCopy();
-
-  const fr = locale === "fr";
-  const { theme, setTheme } = useTheme();
-  // The server cannot know the saved preference. Keep the same three controls
-  // during hydration, then reveal the selected state without a layout shift.
-  const mounted = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
+export function HeaderAppearanceMenu() {
+  const t = useCopy();
+  const { theme, setTheme, forcedTheme } = useTheme();
 
   return (
-    <div className={styles.preferences}>
-      <FooterPalette locale={locale} />
-      <div
-        role="group"
-        aria-label={tSite(fr ? "Thème de couleur" : "Color theme")}
-        className={styles.appearance}
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          data-slot="header-appearance-trigger"
+          aria-label={t("Appearance")}
+          title={t("Appearance")}
+        >
+          <SunMoon aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        collisionPadding={12}
+        aria-label={t("Appearance")}
+        className="w-48 max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto motion-reduce:animate-none!"
       >
-        {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
-          <button
-            key={value}
-            type="button"
-            aria-label={tSite(
-              fr
-                ? (
-                    {
-                      light: "Thème clair",
-                      dark: "Thème sombre",
-                      system: "Thème système",
-                    } as const
-                  )[value]
-                : label,
-            )}
-            title={tSite(
-              fr
-                ? (
-                    {
-                      light: "Clair",
-                      dark: "Sombre",
-                      system: "Système",
-                    } as const
-                  )[value]
-                : label,
-            )}
-            aria-pressed={mounted && theme === value}
-            disabled={!mounted}
-            onClick={() => setTheme(value)}
-          >
-            <Icon className="size-3.5" aria-hidden="true" />
-            <span className={styles.appearanceLabel} aria-hidden="true">
-              {tSite(
-                fr
-                  ? (
-                      {
-                        light: "Clair",
-                        dark: "Sombre",
-                        system: "Système",
-                      } as const
-                    )[value]
-                  : shortLabel,
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
-    </div>
+        {!forcedTheme && (
+          <>
+            <DropdownMenuLabel className="text-foreground">
+              {t("Color theme")}
+            </DropdownMenuLabel>
+            <DropdownMenuRadioGroup
+              aria-label={t("Color theme")}
+              value={theme}
+              onValueChange={setTheme}
+            >
+              {OPTIONS.map(({ value, shortLabel, icon: Icon }) => (
+                <DropdownMenuRadioItem
+                  key={value}
+                  value={value}
+                  onSelect={(event) => event.preventDefault()}
+                  className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="size-3.5 text-muted-foreground"
+                  />
+                  {t(shortLabel)}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+          </>
+        )}
+        <DropdownMenuItem
+          asChild
+          className="min-h-9 cursor-pointer text-[13px] pointer-coarse:min-h-11"
+        >
+          <Link href="/tools/theme-builder#theme-builder-workspace">
+            <SlidersHorizontal
+              aria-hidden="true"
+              className="size-3.5 text-muted-foreground"
+            />
+            {t("Open Theme Builder")}
+          </Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
-/** Shared settings area for the marketing and documentation mobile sheets. */
-export function MobileMenuAppearance({
-  locale = "en",
-}: {
-  locale?: "en" | "fr";
-}) {
+// Match the server markup until the saved preference can be read on the client.
+const subscribe = () => () => undefined;
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
+export function AppearanceControls() {
   const tSite = useCopy();
+  const { theme, setTheme, forcedTheme } = useTheme();
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    clientSnapshot,
+    serverSnapshot,
+  );
+  if (hydrated && forcedTheme) return null;
 
   return (
-    <section
-      aria-label={tSite(locale === "fr" ? "Apparence" : "Appearance")}
-      className="mb-3 space-y-2"
+    <div
+      role="group"
+      aria-label={tSite("Color theme")}
+      className={styles.appearance}
     >
-      <p className="text-xs font-medium text-muted-foreground">
-        {tSite(locale === "fr" ? "Apparence" : "Appearance")}
-      </p>
-      <AppearanceControls locale={locale} />
-    </section>
+      {OPTIONS.map(({ value, label, shortLabel, icon: Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={tSite(label)}
+          title={tSite(label)}
+          disabled={!hydrated}
+          aria-pressed={hydrated && theme === value}
+          onClick={() => setTheme(value)}
+        >
+          <Icon className="size-3.5" aria-hidden="true" />
+          <span className={styles.appearanceLabel} aria-hidden="true">
+            {tSite(shortLabel)}
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }

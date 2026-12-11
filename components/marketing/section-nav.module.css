@@ -51,7 +51,15 @@
 }
 .sectionNavLink[aria-current="location"] .sectionNavIndex {
   opacity: 1;
-  color: var(--primary);
+  color: var(--graphite-selected-ink, var(--primary));
+}
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .sectionNavLink[aria-current="location"] {
+    border-color: var(--graphite-selected-border);
+    background: var(--graphite-selected-surface);
+    color: var(--graphite-selected-ink);
+  }
 }
 .sectionNavLink:focus-visible {
   outline: 2px solid var(--ring);

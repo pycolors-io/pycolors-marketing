@@ -1,16 +1,27 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
-import { Check, Minus } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Check,
+  Database,
+  FolderCode,
+  KeyRound,
+  Minus,
+  PanelsTopLeft,
+} from "lucide-react";
 import { cn } from "@pycolors/ui";
 import {
   PRODUCT_DISPLAY,
   STARTER_FREE_PRICE_LABEL,
 } from "@/lib/products/public-catalog";
+import styles from "./pricing-comparison-table.module.css";
 
 // Compare shipped source, not a buyer's configured or deployed application.
 const comparisonGroups = [
   {
+    id: "pricing-interface",
     title: "Interface & experience",
+    icon: PanelsTopLeft,
     rows: [
       {
         feature: "Marketing landing page",
@@ -40,7 +51,9 @@ const comparisonGroups = [
     ],
   },
   {
+    id: "pricing-access",
     title: "Authentication & access",
+    icon: KeyRound,
     rows: [
       {
         feature: "Email & password sign-in",
@@ -69,7 +82,9 @@ const comparisonGroups = [
     ],
   },
   {
+    id: "pricing-billing-data",
     title: "Billing & data",
+    icon: Database,
     rows: [
       {
         feature: "Stripe Checkout & portal",
@@ -104,7 +119,9 @@ const comparisonGroups = [
     ],
   },
   {
+    id: "pricing-ownership",
     title: "Source & ownership",
+    icon: FolderCode,
     rows: [
       {
         feature: "Full product source code",
@@ -140,7 +157,10 @@ function ComparisonValue({ value }: { readonly value: string | boolean }) {
   if (typeof value === "string") return tSite(value);
 
   return (
-    <span className="inline-flex items-center justify-center">
+    <span
+      data-pricing-included={value}
+      className="inline-flex items-center justify-center"
+    >
       {value ? (
         <Check className="size-4 text-foreground" aria-hidden="true" />
       ) : (
@@ -157,11 +177,22 @@ export function PricingComparisonTable() {
   const tSite = useCopy();
 
   return (
-    <div className="min-w-0">
+    <div className={cn("min-w-0", styles.comparison)}>
+      <nav className={styles.groupNav} aria-label={tSite("Compare features")}>
+        {comparisonGroups.map((group) => (
+          <a key={group.id} href={`#${group.id}`}>
+            {tSite(group.title)}
+          </a>
+        ))}
+      </nav>
       <p
         id="pricing-scroll-hint"
-        className="mb-3 text-xs text-muted-foreground lg:hidden"
+        className={cn(
+          "mb-3 text-xs text-muted-foreground lg:hidden",
+          styles.hint,
+        )}
       >
+        <ArrowLeftRight className={styles.hintIcon} aria-hidden="true" />
         {tSite("Scroll horizontally to compare all three products.")}
       </p>
       <div
@@ -170,7 +201,10 @@ export function PricingComparisonTable() {
           "Product comparison, scroll horizontally for all columns",
         )}
         tabIndex={0}
-        className="relative scroll-mt-20 overflow-x-auto rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className={cn(
+          "relative scroll-mt-20 overflow-x-auto rounded-[5px] border border-border-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+          styles.viewport,
+        )}
       >
         <table
           className="w-full min-w-[48rem] border-collapse text-left text-sm"
@@ -197,17 +231,25 @@ export function PricingComparisonTable() {
                   "NA-AI Landing",
                   PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
                   "One-time payment",
+                  "template",
                 ],
-                ["Starter Free", STARTER_FREE_PRICE_LABEL, "Public repository"],
+                [
+                  "Starter Free",
+                  STARTER_FREE_PRICE_LABEL,
+                  "Public repository",
+                  "free",
+                ],
                 [
                   "Starter Pro",
                   PRODUCT_DISPLAY["starter-pro"].priceLabel,
                   "One-time payment",
+                  "web",
                 ],
-              ].map(([name, price, payment]) => (
+              ].map(([name, price, payment, accent]) => (
                 <th
                   key={name}
                   scope="col"
+                  data-mono-accent={accent}
                   className={cn(
                     "w-1/4 p-5 text-center font-semibold",
                     name === "Starter Pro" ? "bg-pro-surface" : "bg-surface",
@@ -223,14 +265,22 @@ export function PricingComparisonTable() {
             </tr>
           </thead>
           {comparisonGroups.map((group) => (
-            <tbody key={group.title}>
+            <tbody key={group.id} aria-labelledby={group.id}>
               <tr className="border-y border-border-subtle bg-surface-muted">
                 <th
+                  id={group.id}
+                  tabIndex={-1}
                   colSpan={4}
                   scope="rowgroup"
                   className="px-5 py-3 text-xs font-semibold"
                 >
-                  <span className="sticky left-5">{tSite(group.title)}</span>
+                  <span className="sticky left-5">
+                    <group.icon
+                      className={styles.groupIcon}
+                      aria-hidden="true"
+                    />
+                    {tSite(group.title)}
+                  </span>
                 </th>
               </tr>
               {group.rows.map((row) => (
@@ -260,7 +310,13 @@ export function PricingComparisonTable() {
         </table>
       </div>
       <p className="mt-4 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">✓</span>{" "}
+        <span
+          aria-hidden="true"
+          data-pricing-included="true"
+          className="font-medium text-foreground"
+        >
+          ✓
+        </span>{" "}
         {tSite(" Included")}
         {tSite(" ")}
         <span className="mx-2" aria-hidden="true">

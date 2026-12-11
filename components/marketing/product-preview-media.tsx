@@ -35,35 +35,29 @@ export function ProductPreviewMedia({
       role="img"
       aria-label={tSite(alt ?? media.alt)}
       className={cn(
-        "relative isolate aspect-[16/10] w-full overflow-hidden rounded-[5px] border border-border-subtle bg-surface-muted/60 p-2 sm:p-3",
+        "relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border-subtle bg-surface-muted",
         className,
       )}
     >
-      <span
+      <Image
+        src={media.light}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-12 size-44 rounded-full bg-primary/10 blur-3xl"
+        fill
+        quality={product === "starter-pro" ? 100 : 75}
+        sizes={sizes}
+        priority={priority}
+        className="object-contain object-top dark:hidden"
       />
-      <div className="relative size-full overflow-hidden rounded-[3px] border border-border-subtle bg-background shadow-sm">
-        <Image
-          src={media.light}
-          alt=""
-          aria-hidden="true"
-          fill
-          quality={product === "starter-pro" ? 100 : 75}
-          sizes={sizes}
-          priority={priority}
-          className="object-contain object-top dark:hidden"
-        />
-        <Image
-          src={media.dark}
-          alt=""
-          aria-hidden="true"
-          fill
-          quality={product === "starter-pro" ? 100 : 75}
-          sizes={sizes}
-          className="hidden object-contain object-top dark:block"
-        />
-      </div>
+      <Image
+        src={media.dark}
+        alt=""
+        aria-hidden="true"
+        fill
+        quality={product === "starter-pro" ? 100 : 75}
+        sizes={sizes}
+        className="hidden object-contain object-top dark:block"
+      />
     </div>
   );
 }

@@ -57,6 +57,35 @@ function upload(content: string, read = vi.fn().mockResolvedValue(content)) {
 }
 
 describe("Theme Builder files", () => {
+  it("opens and saves from the compact file menu and disables saving an invalid draft", async () => {
+    render(<ThemeBuilder />);
+    const fileButton = screen.getByRole("button", { name: "File" });
+    const filePicker = vi.spyOn(
+      screen.getByLabelText("Open theme configuration file"),
+      "click",
+    );
+    const openMenu = () => fireEvent.keyDown(fileButton, { key: "ArrowDown" });
+    openMenu();
+    fireEvent.click(
+      await screen.findByRole("menuitem", { name: "Save configuration" }),
+    );
+    expect(downloadThemeFile).toHaveBeenCalledWith(
+      expect.objectContaining({ fileName: "monochrome.pycolors-theme.json" }),
+    );
+    await waitFor(() => expect(document.activeElement).toBe(fileButton));
+    fireEvent.change(screen.getByRole("textbox", { name: /^Brand color/ }), {
+      target: { value: "#12" },
+    });
+    openMenu();
+    expect(
+      await screen.findByRole("menuitem", { name: "Save configuration" }),
+    ).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(
+      screen.getByRole("menuitem", { name: "Open configuration" }),
+    );
+    expect(filePicker).toHaveBeenCalledOnce();
+  });
+
   it("downloads each exact serializer artifact and a separate typography stylesheet", () => {
     render(<ThemeBuilder />);
     for (const [label, format, fileName, mediaType] of [
@@ -93,6 +122,47 @@ describe("Theme Builder files", () => {
         content: expect.stringContaining('--font-sans: "Geist Mono"'),
       }),
     );
+  });
+
+  it("exports the last valid theme as a fixed-name Markdown guide without the theme name", () => {
+    render(<ThemeBuilder />);
+    chooseFormat("DESIGN.md");
+    const download = () => {
+      fireEvent.click(
+        screen.getByRole("button", { name: "Download DESIGN.md" }),
+      );
+      return vi.mocked(downloadThemeFile).mock.lastCall?.[0];
+    };
+    const preset = download();
+    expect(preset).toMatchObject({
+      fileName: "DESIGN.md",
+      mediaType: "text/markdown",
+      content: expect.stringContaining("# DESIGN.md"),
+    });
+    const name = screen.getByRole("textbox", { name: "Theme name" });
+    fireEvent.change(name, { target: { value: "Équipe privée - lancement" } });
+    expect(download()).toEqual(preset);
+    const brand = screen.getByRole("textbox", { name: /^Brand color/ });
+    fireEvent.change(brand, { target: { value: "#0ea5e9" } });
+    const custom = download();
+    expect(custom?.content).not.toEqual(preset?.content);
+    expect(custom?.content).not.toContain("Équipe privée");
+    fireEvent.change(brand, { target: { value: "#0e" } });
+    expect(download()).toEqual(custom);
+    fireEvent.change(brand, { target: { value: "#0ea5e9" } });
+    fireEvent.change(name, {
+      target: { value: "Équipe privée | [Notes] <client>" },
+    });
+    expect(download()).toEqual(custom);
+    fireEvent.click(
+      screen.getByRole("button", { name: "View generated code" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Copy DESIGN.md" }),
+    ).toBeVisible();
+    expect(
+      screen.getByLabelText("DESIGN.md output. Selectable text.").textContent,
+    ).toBe(custom?.content);
   });
 
   it("saves and reopens a theme after a fresh editor mount", async () => {

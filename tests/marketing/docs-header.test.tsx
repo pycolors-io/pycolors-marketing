@@ -18,10 +18,11 @@ import {
 } from "fumadocs-ui/components/sidebar/base";
 
 import { DocsHeader } from "@/components/docs-header";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
 import {
+  PRODUCT_MENU_DEMO,
   PRODUCT_MENU_GROUPS,
-  PRODUCT_MENU_SECONDARY_ITEMS,
+  PRODUCT_MENU_QUICK_LINKS,
+  PYCOLORS_NAV_ITEMS,
   RESOURCE_MENU_ITEMS,
 } from "@/lib/layout.shared";
 
@@ -42,7 +43,11 @@ vi.mock("fumadocs-ui/layouts/shared/slots/search-trigger", () => ({
     </button>
   ),
 }));
-const appearance = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
+const appearance = vi.hoisted(() => ({
+  theme: "system",
+  resolvedTheme: "light",
+  setTheme: vi.fn(),
+}));
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => appearance }));
 
 let viewportWidth = 1440;
@@ -103,7 +108,6 @@ function openMobile() {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "pycolors";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
   route.pathname = "/docs";
@@ -138,7 +142,6 @@ beforeEach(() => {
 afterEach(async () => {
   cleanup();
   vi.useRealTimers();
-  document.documentElement.removeAttribute("data-site-palette");
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
@@ -147,17 +150,39 @@ afterEach(async () => {
 });
 
 describe("Shared navigation in documentation", () => {
-  it("links the brand home and Docs separately while retaining shared navigation and search", () => {
+  it("changes the site theme from the main row without opening docs or site navigation", () => {
+    resize(390);
+    render(<Fixture />);
+    fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
+    const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+    expect(
+      within(menu.getByRole("group", { name: "Color theme" })).getAllByRole(
+        "menuitemradio",
+      ),
+    ).toHaveLength(3);
+    expect(menu.queryByRole("group", { name: "Site style" })).toBeNull();
+    expect(
+      menu.getByRole("menuitemradio", { name: "System", checked: true }),
+    ).toBeVisible();
+    fireEvent.click(menu.getByRole("menuitemradio", { name: "Dark" }));
+    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Browse documentation" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("uses the marketing brand and global navigation with search in the mobile Docs row", () => {
     render(<Fixture />);
     const logo = screen.getByRole("link", { name: "PyColors" });
     expect(logo).toHaveAttribute("href", "/");
     expect(logo).toHaveTextContent("PyColors");
-    const docsHome = within(logo.parentElement!).getByRole("link", {
-      name: "Docs",
-    });
-    expect(docsHome).toHaveAttribute("href", "/docs");
-    expect(docsHome).toHaveTextContent("Docs");
-    expect(logo).not.toContainElement(docsHome);
+    // Vercel-style brand: "PyColors / Docs", the section link leads to /docs.
+    const brand = logo.closest("span")!.parentElement!;
+    expect(within(brand).getByRole("link", { name: "Docs" })).toHaveAttribute(
+      "href",
+      "/docs",
+    );
     expect(
       screen.queryByRole("link", { name: "PyColors Docs" }),
     ).not.toBeInTheDocument();
@@ -166,17 +191,10 @@ describe("Shared navigation in documentation", () => {
       [...primary.children].map(
         (item) => item.querySelector("button")?.textContent ?? item.textContent,
       ),
-    ).toEqual([
-      "Products",
-      "Services",
-      "Docs",
-      "Resources",
-      "Demos",
-      "Pricing",
-    ]);
+    ).toEqual(["Products", "Docs", "Resources", "Pricing"]);
     expect(
-      within(primary).getByRole("link", { name: "Demos" }),
-    ).toHaveAttribute("href", "/demo");
+      within(primary).queryByRole("link", { name: "Demos" }),
+    ).not.toBeInTheDocument();
     expect(within(primary).getByRole("link", { name: "Docs" })).toHaveAttribute(
       "href",
       "/docs",
@@ -187,13 +205,26 @@ describe("Shared navigation in documentation", () => {
     expect(
       screen.queryByRole("button", { name: "Docs" }),
     ).not.toBeInTheDocument();
+    const globalRow = within(primary.parentElement!);
     expect(
-      screen.getAllByRole("button", { name: "Search documentation" }),
-    ).toHaveLength(2);
-    expect(screen.getByRole("link", { name: "Explore Pro" })).toHaveAttribute(
-      "href",
-      "/starters",
-    );
+      globalRow.queryByRole("button", { name: "Search documentation" }),
+    ).not.toBeInTheDocument();
+    expect(
+      globalRow.queryByRole("button", { name: "Use with my AI" }),
+    ).not.toBeInTheDocument();
+    const docsRow = document.querySelector<HTMLElement>("[data-docs-context]")!;
+    expect(screen.getByRole("banner")).not.toContainElement(docsRow);
+    expect(
+      screen.getByRole("link", { name: "Skip to content" }),
+    ).toHaveAttribute("href", "#content");
+    expect(
+      [...docsRow.querySelectorAll("button")].map(
+        (button) => button.textContent,
+      ),
+    ).toEqual(["Documentation", "Search documentation"]);
+    expect(
+      screen.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
   });
 
   it("uses the same product and resource destinations as marketing", () => {
@@ -205,8 +236,20 @@ describe("Shared navigation in documentation", () => {
       ...PRODUCT_MENU_GROUPS.flatMap((group) =>
         group.items.map((item) => item.href),
       ),
-      ...PRODUCT_MENU_SECONDARY_ITEMS.map((item) => item.href),
+      ...PRODUCT_MENU_QUICK_LINKS.map((item) => item.href),
+      PRODUCT_MENU_DEMO.href,
     ]);
+    expect(
+      within(
+        products.getByRole("list", { name: "Build your interface" }),
+      ).getByRole("link", { name: /^Component catalog\b/ }),
+    ).toHaveAttribute("href", "/ui/components");
+    expect(
+      within(products.getByRole("list", { name: "Quick links" })).getByRole(
+        "link",
+        { name: "Theme Builder" },
+      ),
+    ).toHaveAttribute("href", "/tools/theme-builder");
     expect(
       products.queryByRole("link", { name: "Button article" }),
     ).not.toBeInTheDocument();
@@ -216,8 +259,16 @@ describe("Shared navigation in documentation", () => {
       resources.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toEqual([
       ...RESOURCE_MENU_ITEMS.map((item) => item.href),
-      "https://github.com/pycolors",
+      ...PYCOLORS_NAV_ITEMS.map((item) => item.href),
     ]);
+    expect(resources.getByRole("link", { name: /^Demos/ })).toHaveAttribute(
+      "href",
+      "/demo",
+    );
+    expect(resources.getByRole("link", { name: /^Services/ })).toHaveAttribute(
+      "href",
+      "/services",
+    );
   });
 
   it.each(["/docs", "/docs/ui/button", "/docs/starter-pro/billing"])(
@@ -233,8 +284,8 @@ describe("Shared navigation in documentation", () => {
         "href",
         "/docs",
       );
-      expect(trigger()).not.toHaveClass("bg-surface-muted/60");
-      expect(trigger("Resources")).not.toHaveClass("bg-surface-muted/60");
+      expect(trigger()).not.toHaveAttribute("data-active");
+      expect(trigger("Resources")).not.toHaveAttribute("data-active");
     },
   );
 
@@ -246,7 +297,7 @@ describe("Shared navigation in documentation", () => {
       const outside = screen.getByRole("link", { name: "Outside link" });
       act(() => outside.focus());
       fireEvent.pointerEnter(trigger(name), { pointerType: "mouse" });
-      act(() => vi.advanceTimersByTime(49));
+      act(() => vi.advanceTimersByTime(119));
       expect(panel(name)).not.toBeVisible();
       act(() => vi.advanceTimersByTime(1));
       expect(panel(name)).toBeVisible();
@@ -262,19 +313,16 @@ describe("Shared navigation in documentation", () => {
     },
   );
 
-  it("keeps the shared palette available and preserves native navigation", () => {
+  it("keeps the theme picker and native navigation independent", () => {
     render(<Fixture />);
+    fireEvent.keyDown(trigger("Appearance"), { key: "ArrowDown" });
+    const themes = within(screen.getByRole("group", { name: "Color theme" }));
+    const light = themes.getByRole("menuitemradio", { name: "Light" });
+    fireEvent.click(light);
+    expect(appearance.setTheme).toHaveBeenLastCalledWith("light");
+    fireEvent.keyDown(light, { key: "Escape" });
     const products = openDesktop();
-    const palette = within(
-      products.getByRole("group", { name: "Site palette" }),
-    );
-    fireEvent.click(palette.getByRole("button", { name: "Monochrome" }));
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "monochrome",
-    );
-    expect(panel()).toBeVisible();
-    expect(appearance.setTheme).not.toHaveBeenCalled();
-    const link = products.getByRole("link", { name: /^UI Library/ });
+    const link = products.getByRole("link", { name: /^PyColors UI\b/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
     fireEvent.click(link);
@@ -287,6 +335,7 @@ describe("Shared navigation in documentation", () => {
     const nav = within(dialog);
     for (const href of [
       "/ui",
+      "/ui/components",
       "/blocks",
       "/starters/free",
       "/starters/pro",
@@ -306,9 +355,13 @@ describe("Shared navigation in documentation", () => {
       "aria-current",
       "page",
     );
-    const settings = within(nav.getByRole("region", { name: "Appearance" }));
-    fireEvent.click(settings.getByRole("button", { name: "Dark theme" }));
-    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
+    // Products and Resources are collapsed sections in the mobile sheet.
+    fireEvent.click(nav.getByRole("button", { name: "Resources" }));
+    expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
+    expect(nav.queryByRole("link", { name: "SaaS starters" })).toBeNull();
+    expect(
+      nav.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
     fireEvent.click(nav.getByRole("button", { name: "Close" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
@@ -356,7 +409,7 @@ describe("Shared navigation in documentation", () => {
 
   it("uses the same desktop breakpoint and restores focus when layouts change", async () => {
     render(<Fixture />);
-    const link = openDesktop().getByRole("link", { name: /^UI Library/ });
+    const link = openDesktop().getByRole("link", { name: /^PyColors UI\b/ });
     act(() => link.focus());
     resize(1023);
     expect(panel()).not.toBeVisible();

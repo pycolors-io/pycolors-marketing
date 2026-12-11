@@ -15,7 +15,11 @@ import {
   Input,
 } from "@pycolors/ui";
 
-export function RenameProjectDialog() {
+export function RenameProjectDialog({
+  contentClassName,
+}: {
+  contentClassName?: string;
+}) {
   const tSite = useCopy();
 
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -56,7 +60,7 @@ export function RenameProjectDialog() {
             {tSite("Rename project")}
           </Button>
         </DialogTrigger>
-        <DialogContent>
+        <DialogContent className={contentClassName}>
           <DialogHeader>
             <DialogTitle>{tSite("Rename project")}</DialogTitle>
             <DialogDescription>

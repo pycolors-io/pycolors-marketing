@@ -68,6 +68,7 @@ export default function GuideSaaSBillingUxPage() {
   return (
     <GuidePageShell
       title={tSite("SaaS billing UX best practices")}
+      titleAccent={tSite("billing")}
       description={tSite(
         "Learn the core UX patterns behind SaaS billing — from pricing visibility and plan state to usage metrics, invoices, upgrades, portals, and failed payment handling.",
       )}

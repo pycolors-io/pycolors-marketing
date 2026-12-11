@@ -100,13 +100,13 @@ function articleUrls(region: HTMLElement) {
   return within(region)
     .queryAllByRole("heading", { level: 3 })
     .flatMap((heading) => {
-      const link = heading.closest("a");
+      const link = heading.querySelector("a") ?? heading.closest("a");
       return link ? [link.getAttribute("href")] : [];
     });
 }
 
 const pages = [
-  ["blog", BlogPage, blogMetadata, "Technical articles for developers"],
+  ["blog", BlogPage, blogMetadata, "The PyColors Blog"],
   [
     "guides",
     GuidesPage,
@@ -170,6 +170,12 @@ describe("editorial discovery", () => {
       "/blog/featured-earlier",
       "/blog/old-featured",
     ]);
+    const archive = within(latest).getByRole("list", {
+      name: "Latest articles",
+    });
+    expect(within(archive).getAllByRole("listitem")).toHaveLength(
+      articleFixtures.length,
+    );
     for (const fixture of articleFixtures) {
       const title = within(latest).getByRole("link", {
         name: fixture.data.title,
@@ -209,11 +215,42 @@ describe("editorial discovery", () => {
     );
   });
 
+  it("links the feed and gives a featured story a separate hands-on resource when one is provided", () => {
+    const post = articleFixtures[0]!;
+    getPages.mockReturnValue([
+      {
+        ...post,
+        data: {
+          ...post.data,
+          cta: {
+            label: "Explore Data Table",
+            href: "/docs/blocks/data/data-table",
+            variant: "blocks",
+          },
+        },
+      },
+    ]);
+    render(<BlogPage />);
+
+    expect(screen.getByRole("link", { name: "RSS feed" })).toHaveAttribute(
+      "href",
+      "/blog/rss.xml",
+    );
+    const featured = screen.getByRole("region", { name: "Featured articles" });
+    expect(
+      within(featured).getByRole("link", { name: post.data.title }),
+    ).toHaveAttribute("href", post.url);
+    expect(
+      within(featured).getByRole("link", { name: "Explore Data Table" }),
+    ).toHaveAttribute("href", "/docs/blocks/data/data-table");
+  });
+
   it("keeps real category/tag links, accurate category counts and the existing 12-tag limit", () => {
     render(<BlogPage />);
     const sidebar = screen.getByRole("complementary", {
       name: "Explore the blog",
     });
+    fireEvent.click(within(sidebar).getByText("Browse by topic"));
     const categoryLinks = within(sidebar)
       .getAllByRole("link")
       .filter((a) => a.getAttribute("href")?.startsWith("/blog/categories/"));
@@ -363,6 +400,10 @@ describe("editorial discovery", () => {
       );
       expect(target).not.toBeNull();
       expect(target).toHaveAccessibleName();
+      const entries = within(target!).getByRole("list", {
+        name: target!.querySelector("h3")!.textContent!,
+      });
+      expect(within(entries).getAllByRole("listitem")).toHaveLength(2);
       expect(
         within(target!).getAllByRole("heading", { level: 4 }),
       ).toHaveLength(2);

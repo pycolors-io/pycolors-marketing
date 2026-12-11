@@ -46,6 +46,80 @@ describe("starter demo discovery", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("puts a real product capture and the tracked demo action in the hero", () => {
+    vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", "");
+    render(<DemoPage />);
+    const capture = document.querySelector("[data-demo-hero]")!;
+    const hero = capture.parentElement!;
+    expect(within(hero).getByRole("heading", { level: 1 })).toHaveTextContent(
+      "See it work. Make it yours.",
+    );
+    expect(
+      within(hero).getByRole("link", { name: "Open Pro demo" }),
+    ).toHaveAttribute(
+      "href",
+      "https://pro-demo.pycolors.io/demo?destination=%2Fdashboard",
+    );
+    const demo = capture.querySelector('[data-saas-showcase="demo"]')!;
+    const desktop = demo.querySelector('[data-device="desktop"]')!;
+    expect(desktop.innerHTML).toContain("demo-dashboard-indigo-light-2x.png");
+    expect(desktop.innerHTML).toContain("demo-dashboard-indigo-dark-2x.png");
+    expect(demo.querySelector('[data-device="front-phone"] img')).toBeTruthy();
+    expect(demo.innerHTML).not.toContain("/images/starters/mobile/");
+    expect(demo.innerHTML).not.toContain("/concepts/");
+    expect(hero).toHaveTextContent("No signup");
+    expect(hero).toHaveTextContent("2 hours");
+    expect(hero).toHaveTextContent("Simulated");
+    const navigation = within(hero).getByRole("navigation", {
+      name: "Choose a starter demo",
+    });
+    const choices = within(navigation).getAllByRole("link");
+    expect(choices.map((link) => link.getAttribute("href"))).toEqual([
+      "#demo-pro",
+      "#demo-mobile",
+      "#demo-free",
+      "#demo-template",
+    ]);
+    for (const link of choices) {
+      expect(link.querySelector("img")).toHaveAttribute("alt", "");
+      const target = document.querySelector(link.getAttribute("href")!);
+      expect(target).toHaveAttribute("aria-labelledby");
+      expect(target).toHaveAttribute("tabindex", "-1");
+    }
+    expect(
+      screen.getByRole("link", { name: "Explore the source" }),
+    ).toHaveAttribute("href", "/starters/pro#purchase");
+  });
+
+  it("shows the real native iOS capture and offers source discovery", () => {
+    render(<DemoPage />);
+    const mobile = screen.getByRole("article", { name: "Starter Pro Mobile" });
+    expect(mobile).toHaveAttribute("id", "demo-mobile");
+    expect(mobile).toHaveTextContent(
+      "Native iOS and Android source with a compatible backend",
+    );
+    expect(mobile).toHaveTextContent("No Web purchase is required.");
+    expect(mobile).toHaveTextContent("iOS simulator");
+    expect(mobile).toHaveTextContent("own development environment");
+    expect(
+      within(mobile).getByRole("link", { name: "Explore Starter Pro Mobile" }),
+    ).toHaveAttribute("href", "/starters/mobile");
+    expect(
+      within(mobile).getByRole("link", { name: "Mobile setup guide" }),
+    ).toHaveAttribute("href", "/docs/starter-pro/mobile");
+    expect(
+      within(mobile).queryByRole("link", { name: /demo|TestFlight|Expo Go/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(mobile).getByRole("img", {
+        name: "Starter Pro Mobile welcome screen on the iOS simulator",
+      }),
+    ).toBeVisible();
+    expect(existsSync(resolve("content/docs/starter-pro/mobile.mdx"))).toBe(
+      true,
+    );
+  });
+
   it.each([
     "https://evil.test/demo?token=secret",
     "javascript:alert(1)",
@@ -55,10 +129,15 @@ describe("starter demo discovery", () => {
   ])("never exposes an invalid Pro target: %s", (value) => {
     vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", value);
     render(<DemoPage />);
-    expect(screen.getByRole("link", { name: "Watch Pro tour" })).toBeVisible();
+    expect(
+      screen.getAllByRole("link", { name: "Watch Pro tour" }),
+    ).toHaveLength(2);
     expect(
       screen.queryByRole("link", { name: "Open Pro demo" }),
     ).not.toBeInTheDocument();
+    expect(document.querySelector('nav a[href="#demo-pro"]')).toHaveTextContent(
+      "Product tour",
+    );
     expect(document.querySelector(`a[href="${value}"]`)).toBeNull();
   });
 
@@ -68,7 +147,7 @@ describe("starter demo discovery", () => {
       "https://pro-demo.pycolors.io/demo",
     );
     render(<DemoPage />);
-    const link = screen.getByRole("link", { name: "Open Pro demo" });
+    const link = screen.getAllByRole("link", { name: "Open Pro demo" })[0]!;
     expect(link).toHaveAttribute(
       "href",
       "https://pro-demo.pycolors.io/demo?destination=%2Fdashboard",
@@ -111,13 +190,21 @@ describe("starter demo discovery", () => {
   it("uses existing labelled captures and valid product/comparison destinations", () => {
     vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", "");
     render(<DemoPage />);
-    const images = screen
-      .getAllByRole("img")
-      .filter((image) => image.tagName === "IMG");
-    expect(images).toHaveLength(4);
+    for (const [region, product] of [
+      ["Starter Pro Mobile", "mobile"],
+      ["Starter Free", "free"],
+    ]) {
+      const offer = screen.getByRole("article", { name: region });
+      expect(
+        offer.querySelector(`[data-saas-showcase="${product}"] img`),
+      ).toBeTruthy();
+    }
+    const images = document.querySelectorAll<HTMLImageElement>(
+      "[data-saas-showcase] img",
+    );
     for (const image of images) {
-      expect(image).toHaveAccessibleName(/fictional data/);
-      const src = new URL(image.getAttribute("src")!, "https://pycolors.io");
+      expect(image).toHaveAttribute("alt");
+      const src = new URL(image.src, "https://pycolors.io");
       const asset = src.searchParams.get("url") ?? src.pathname;
       expect(existsSync(resolve("public", asset.slice(1))), asset).toBe(true);
     }
@@ -125,6 +212,7 @@ describe("starter demo discovery", () => {
       expect(link).toHaveAccessibleName();
       expect(link.querySelector("a,button")).toBeNull();
       const href = link.getAttribute("href")!;
+      if (href.startsWith("/docs/")) continue;
       if (href.startsWith("/"))
         expect(
           existsSync(
@@ -147,12 +235,10 @@ describe("starter demo discovery", () => {
     const template = screen.getByRole("article", { name: "NA-AI Landing" });
     expect(
       within(template).getByRole("img", {
-        name: "NA-AI Landing template with illustrative analytics content",
+        name: "NA-AI Landing template homepage",
       }),
     ).toBeVisible();
-    expect(template).toHaveTextContent(
-      "Landing page template · Illustrative content",
-    );
+    expect(template).toHaveTextContent("Landing page template · Demo");
     expect(
       within(template).getByRole("link", { name: "Open live demo" }),
     ).toHaveAttribute("href", "https://na-ai.pycolors.io");

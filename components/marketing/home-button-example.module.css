@@ -1,0 +1,191 @@
+.specimen {
+  --code-surface: #121316;
+  --code-ink: #e5e6e9;
+  --code-muted: #b6b9c1;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-radius: var(--marketing-card-radius);
+  background: var(--background);
+  color: var(--foreground);
+  text-align: start;
+}
+
+.toolbar,
+.fileBar,
+.component,
+.fileName,
+.copy,
+.toolbar label {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar,
+.fileBar {
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-inline: clamp(0.75rem, 2vw, 1.125rem);
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  min-height: 3.25rem;
+  padding-block: 0.25rem;
+}
+
+.component,
+.fileName,
+.canvasLabel,
+.source {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.component,
+.fileName {
+  gap: 0.5rem;
+}
+
+.component {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.component svg {
+  box-sizing: content-box;
+  padding: 0.3rem;
+  border-radius: 0.2rem;
+  background: var(--home-cyan, Canvas);
+  color: #141711;
+}
+.fileName svg {
+  color: var(--home-cyan, CanvasText);
+}
+
+.toolbar label {
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.toolbar [data-slot="native-select-wrapper"] {
+  width: auto;
+}
+
+.toolbar select {
+  min-height: 2rem;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+}
+
+.canvas {
+  position: relative;
+  display: grid;
+  min-height: 8.25rem;
+  place-items: center;
+  padding: 2.5rem 1rem 1.5rem;
+  background-color: var(--background);
+  background-image: radial-gradient(var(--border) 0.85px, transparent 0.85px);
+  background-size: 12px 12px;
+}
+
+.canvasLabel {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: clamp(0.75rem, 2vw, 1.125rem);
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.fileBar {
+  min-height: 2.5rem;
+  background: var(--code-surface);
+}
+
+.fileName {
+  color: var(--code-ink);
+  font-size: 0.75rem;
+}
+
+.copy {
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.25rem;
+  color: var(--code-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.copy:hover {
+  color: var(--code-ink);
+  text-decoration: underline;
+}
+
+.specimen :is(a, button, select, code):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.source {
+  margin: 0;
+  background: var(--code-surface);
+  color: var(--code-ink);
+  font-size: clamp(0.71rem, 1vw, 0.8125rem);
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.source code {
+  display: block;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.125rem) 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.specimen .copy:focus-visible,
+.specimen .source code:focus-visible {
+  outline-color: var(--home-cyan, Highlight);
+  outline-offset: -2px;
+}
+
+.keyword {
+  color: var(--home-pink, CanvasText);
+  font-weight: 600;
+}
+
+.literal {
+  color: var(--home-lime, CanvasText);
+}
+
+.tag {
+  color: var(--home-cyan, CanvasText);
+  font-weight: 650;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+}
+
+@media (pointer: coarse) {
+  .toolbar select,
+  .copy,
+  .canvas [data-slot="button"] {
+    min-height: 2.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .specimen {
+    --code-surface: Canvas;
+    --code-ink: CanvasText;
+    --code-muted: CanvasText;
+  }
+  .canvas {
+    background-image: none;
+  }
+}

@@ -1,0 +1,216 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(5px);
+}
+
+:global(html[data-site-palette="graphite"]) .trigger {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:global(html[data-site-palette="graphite"]) .trigger:hover {
+  background: var(--brand-primary-hover);
+}
+
+/* The site applies a mobile top offset to generic dialogs. Center this studio
+   dialog in its viewport, including when the studio is in full screen. */
+.dialog[role="dialog"][data-state] {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: 81;
+  width: min(45rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  outline: none;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 1.75rem 6rem rgb(0 0 0 / 28%);
+}
+
+.close {
+  position: absolute;
+  inset: 0.6rem 0.6rem auto auto;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+}
+
+.cover {
+  --cover-tone: #44454a;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    linear-gradient(0deg, #17181d 3%, transparent 58%),
+    repeating-radial-gradient(
+      ellipse at 120% 0%,
+      transparent 0 1.2rem,
+      rgb(255 255 255 / 15%) 1.24rem,
+      transparent 1.3rem 2.45rem
+    ),
+    linear-gradient(140deg, #1d1e23, var(--cover-tone));
+  color: white;
+}
+
+:global([data-site-palette="graphite"]) .cover {
+  --cover-tone: #382855;
+}
+
+.mark,
+.offerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.81rem;
+  font-weight: 580;
+}
+
+.mark svg,
+.offerLink svg,
+.features svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.pack {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 580;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.description,
+.path {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.details,
+.source {
+  min-width: 0;
+  padding: 2.75rem clamp(1.25rem, 3vw, 2.25rem) 1.7rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 590;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.description,
+.path {
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.path {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.purchase {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+  padding: clamp(0.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--surface-muted);
+}
+
+.features {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1.4rem;
+  font-size: 0.87rem;
+}
+
+.features li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.features svg {
+  align-self: center;
+  color: var(--foreground);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.offerLink {
+  min-height: 2.75rem;
+  width: fit-content;
+  color: var(--muted-foreground);
+}
+
+.offerLink:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.offerLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.dismiss {
+  margin-inline-start: -0.5rem;
+}
+
+@media (max-width: 39rem) {
+  .offer {
+    grid-template-columns: 1fr;
+  }
+  .cover {
+    padding-block: 0.9rem;
+    padding-inline-end: 3.25rem;
+  }
+  .pack {
+    display: none;
+  }
+  .details {
+    padding-block: 1.25rem 0.65rem;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[data-state="open"],
+  .overlay[data-state="open"] {
+    animation: reveal 150ms ease-out;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

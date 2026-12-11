@@ -1,9 +1,25 @@
-/** Simple P with an upright stem, a closed round bowl and softened corners.
- * Compact lowercase lettering uses optically weighted, adapted Geist outlines.
+/** Four-tile mark shared by the marketing site and its generated icons. */
+export const siteMarkTiles = [
+  { x: 2, y: 2, radius: 5, accent: false },
+  { x: 26, y: 2, radius: 10, accent: true },
+  { x: 2, y: 26, radius: 5, accent: false },
+  { x: 26, y: 26, radius: 5, accent: false },
+] as const;
+
+/** Canonical P icon and retained illustration wordmark geometry.
+ * UI wordmarks use locally hosted Plus Jakarta Sans in components/logo.tsx.
+ * Legacy illustration lettering retains optically weighted Geist outlines.
  * Font source and SIL OFL 1.1: public/fonts/geist/README.md and OFL.txt.
  */
 export const MARKETING_BRAND = {
   viewBox: "4 3 157.688 39",
+  symbol: {
+    viewBox: "0 0 24 24",
+    // Dense upright stem, regular counter and a precise 45-degree bowl cut.
+    path: "M3 3H13.5C17.64 3 21 5.69 21 9V10.5L16.5 15H8.5V21H3ZM8.5 6.5V11.5H13.25C14.91 11.5 16 10.5 16 9S14.91 6.5 13.25 6.5Z",
+    transform: "translate(0 0)",
+    fillRule: "evenodd",
+  },
   mark: {
     viewBox: "0 0 26 26",
     path: "M3 24V2.5Q3 2 3.5 2H14A8 8 0 0 1 14 18H7.5V24Q7.5 24.5 7 24.5H3.5Q3 24.5 3 24ZM7.5 6.5V13.5H14A3.5 3.5 0 0 0 14 6.5Z",

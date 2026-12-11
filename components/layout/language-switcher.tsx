@@ -26,6 +26,7 @@ export function LanguageSwitcher({
   const locale = useLocale();
   const pathname = usePathname() ?? "/";
   const current = locale === "fr" ? LANGUAGES[1] : LANGUAGES[0];
+  const languageLabel = tSite("Language: {value0}", { value0: current.label });
   const [open, setOpen] = useState(false);
   const [suffix, setSuffix] = useState("");
 
@@ -60,7 +61,11 @@ export function LanguageSwitcher({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={tSite("Language: {value0}", { value0: current.label })}
+          aria-label={
+            variant === "header"
+              ? `${current.code} · ${languageLabel}`
+              : languageLabel
+          }
           data-variant={variant}
           className={styles.trigger}
         >
@@ -77,6 +82,7 @@ export function LanguageSwitcher({
         sideOffset={8}
         collisionPadding={12}
         className={styles.content}
+        data-variant={variant}
       >
         {LANGUAGES.map((language) => {
           const selected = language.locale === current.locale;

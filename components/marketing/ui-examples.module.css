@@ -1,250 +1,267 @@
 .page {
   background: var(--background);
+  color: var(--foreground);
 }
-.sectionNav a {
-  min-height: 2.75rem;
+
+.heroLayout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 4rem);
+  margin-block: 0 1.5rem;
+  padding-block: clamp(1.25rem, 3vw, 3rem);
 }
-.preview > div {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
+
+.hero,
+.tableDemo,
+.preview {
+  min-width: 0;
+}
+
+.hero .heroActions {
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.tryTable {
+  display: none;
+}
+
+:global(html[data-marketing-style="mono"]) .page {
+  & .heroLayout {
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding-block: 1.5rem;
+  }
+  & .hero [data-marketing-reveal] {
+    display: block;
+    text-align: start;
+  }
+  & .hero [data-marketing-reveal] > h1 {
+    max-width: 20ch;
+    margin-inline: 0;
+  }
+  & .hero [data-marketing-reveal] > p,
+  & .hero .heroActions {
+    margin: 0.875rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+  & .heroActions {
+    justify-content: flex-start;
+  }
+  & .tryTable {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-underline-offset: 0.2em;
+  }
+  & .tryTable:hover {
+    text-decoration: underline;
+  }
+  & .tryTable:focus-visible,
+  & .tableDemo:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  & .tableDemo {
+    scroll-margin-top: calc(var(--site-header-height, 3.5rem) + 1rem);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  & .tableHeader {
+    padding-block: 0.375rem;
+  }
+  & .tableBody {
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: var(--background);
+  }
+}
+
+.tableDemo,
+.gallery,
+.setupPanel,
+.proPanel {
+  border: 1px solid var(--border);
+  border-radius: var(--marketing-card-radius, 1.25rem);
+  background: var(--surface);
+}
+
+.tableHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding: 0.375rem clamp(0.875rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tableHeader h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tableHeader h2 svg {
+  color: var(--primary);
+}
+
+.tableBody {
+  padding: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.tableBody [data-slot="data-table"] {
+  background: transparent;
+}
+
+.tableBody caption {
+  margin-block: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.tableBody [data-slot="data-table-row"] td {
+  padding-block: 0.75rem;
+}
+
+.gallery {
   overflow: hidden;
 }
-.previewStage {
-  background: var(--marketing-canvas, var(--surface-muted));
+
+.preview > div {
+  border: 0;
+  border-block-start: 1px solid var(--border-subtle);
+  border-radius: 0;
 }
+
+.preview [role="tablist"] {
+  background: var(--surface-muted);
+}
+
+.preview [role="tab"][aria-selected="true"] {
+  border-block-end-color: var(--primary);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.previewStage {
+  min-width: 0;
+  padding: clamp(0.625rem, 2vw, 1.75rem);
+  background: var(--surface-muted);
+}
+
+.previewStage > div {
+  width: 100%;
+}
+
+.screenDetails {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.screenLabel {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.screenDetails h4 {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
 .textLink {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 5px;
-  font-size: 0.75rem;
+  border-radius: 0.3rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
+
 .textLink:hover {
-  color: var(--primary);
-}
-.textLink:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
-}
-.checkItem > span:first-child {
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-top: 0.1875rem;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--primary) 9%, transparent);
-}
-.componentCard,
-.resourceCard {
-  background: var(--marketing-canvas, var(--surface-muted));
-  border-radius: var(--marketing-card-radius, 1.5rem);
-}
-.componentCard > div > span[aria-hidden="true"] {
-  color: var(--primary);
-  background: color-mix(in oklab, var(--primary) 6%, var(--background));
-}
-.setupPanel,
-.proPanel {
-  background: var(--marketing-canvas, var(--surface-muted));
-  border-radius: var(--marketing-panel-radius, 2rem);
-}
-.page .componentCard:nth-child(2),
-.page .resourceCard:last-child {
-  --background: var(--marketing-lilac);
-  --foreground: var(--marketing-lilac-ink);
-  --card-foreground: var(--foreground);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 86%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  background: var(--background);
-  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.setupPanel > div:first-child {
-  --background: var(--marketing-gold);
-  --foreground: var(--marketing-gold-ink);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 86%,
-    var(--background)
-  );
-  --primary: var(--foreground);
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  background: var(--background);
-  color: var(--foreground);
+.textLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.checkItem > span:first-child {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.componentCard,
+.resourceCard {
+  border-color: var(--border);
+  border-radius: var(--marketing-card-radius, 1.25rem);
+  background: var(--surface);
+}
+
+.componentCard h3,
+.resourceCard h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.componentCard > div > span[aria-hidden="true"] {
+  color: var(--primary);
+  background: var(--surface-muted);
+}
+
+.setupPanel > div:first-child,
+.proPanel {
+  background: var(--surface-muted);
 }
 
 .stepNumber {
-  display: inline-flex;
+  display: inline-grid;
   width: 1.75rem;
   height: 1.75rem;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid
-    color-mix(in oklab, var(--primary) 15%, var(--border-subtle));
-  border-radius: 50%;
-  background: var(--background);
-  color: var(--primary);
-  font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .resourceCard {
-    transition: none;
-  }
-  .resourceCard:hover svg {
-    translate: none;
-  }
-  .preview [role="tab"] {
-    transition: none;
-  }
-}
-.page .proPanel {
-  --background: var(--marketing-graphite, #17181d);
-  --foreground: var(--marketing-graphite-ink, #ffffff);
-  --card-foreground: var(--foreground);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--foreground) 82%,
-    var(--background)
-  );
-  --primary: var(--marketing-gold);
-  --primary-foreground: var(--marketing-gold-ink);
-  --brand-primary: var(--primary);
-  --brand-primary-hover: color-mix(
-    in srgb,
-    var(--primary) 88%,
-    var(--background)
-  );
-  --border-subtle: color-mix(in srgb, var(--foreground) 18%, var(--background));
-  --ring: var(--foreground);
-  background: var(--background);
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
   color: var(--foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
 }
-@media (forced-colors: active) {
-  .page .componentCard:nth-child(2),
-  .page .resourceCard:last-child,
-  .setupPanel > div:first-child,
-  .page .proPanel {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    border-color: CanvasText;
+
+@media (min-width: 64rem) {
+  .heroLayout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 }
 
-.hero {
-  --background: #092936;
-  --foreground: #fff;
-  --muted-foreground: #d0e2e5;
-  --primary: #fff;
-  --primary-foreground: #092936;
-  --border-subtle: #427078;
-  --ring: #fff;
-  position: relative;
-  isolation: isolate;
-  padding-block: clamp(2rem, 5vw, 4rem);
-  color: #fff;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse at 0 0, #08694f, transparent 65%),
-    radial-gradient(ellipse at 100% 100%, #2059bf, transparent 70%), #092936;
-  pointer-events: none;
-}
-.hero h1 {
-  max-width: 17ch;
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -0.05em;
-}
-.screenDetails {
-  --background: #000;
-  --foreground: #fff;
-  --muted-foreground: #c8c8d0;
-  --primary: #fff;
-  --primary-foreground: #000;
-  --border-subtle: #36363e;
-  --ring: #fff;
-  background: #000;
-  color: #fff;
-}
-.screenDetails h4 {
-  font-size: 1.75rem;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-.page .componentCard:nth-child(2),
-.page .resourceCard:last-child {
-  --background: #17181d;
-  --foreground: #fff;
-  --card-foreground: #fff;
-  --muted-foreground: #c8c8d0;
-  --primary: #fff;
-  --primary-foreground: #17181d;
-  --border-subtle: #36363e;
-  --ring: #fff;
-  background: #17181d;
-  color: #fff;
-}
-.setupPanel > div:first-child {
-  --background: var(--marketing-canvas);
-  background: var(--marketing-canvas);
-}
-.page .proPanel {
-  --primary: var(--marketing-action-fill, #6b2fd4);
-  --primary-foreground: #fff;
-}
-.componentCard h3,
-.resourceCard h3 {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-:global(html[data-site-palette="monochrome"]) .hero::before {
-  background:
-    radial-gradient(ellipse at 100% 0, #41414b, transparent 70%), #11121c;
-}
-@media (forced-colors: active) {
-  .hero,
-  .screenDetails,
-  .page .componentCard:nth-child(2),
-  .page .resourceCard:last-child,
-  .setupPanel > div:first-child,
-  .page .proPanel {
-    --background: Canvas;
-    --foreground: CanvasText;
-    --card-foreground: CanvasText;
-    --muted-foreground: CanvasText;
-    --primary: LinkText;
-    --primary-foreground: Canvas;
-    --border-subtle: CanvasText;
-    --ring: Highlight;
-    background: Canvas;
-    color: CanvasText;
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .page {
+    & .screenLabel,
+    & .tableHeader .textLink svg {
+      color: var(--mono-blue);
+    }
+    & .preview [role="tab"][aria-selected="true"] {
+      border-block-end-color: var(--mono-blue);
+    }
   }
-  .hero::before {
-    background: Canvas;
+}
+
+@media (forced-colors: active) {
+  .preview [role="tab"][aria-selected="true"] {
+    border-block-end-color: Highlight;
   }
 }

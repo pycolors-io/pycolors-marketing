@@ -1,8 +1,16 @@
+import {
+  PRODUCT_PREVIEW_MEDIA,
+  MOBILE_WELCOME_CAPTURE,
+  WEB_PROJECT_CAPTURE,
+} from "@/lib/products/product-preview-media";
 import Image from "next/image";
 import {
   ArrowRight,
   Check,
   Database,
+  FileCode2,
+  FileJson,
+  FileText,
   FolderCode,
   Monitor,
   Smartphone,
@@ -24,7 +32,6 @@ const nativeFeatures = [
   "English and French, with device presentation preferences.",
 ] as const;
 
-/** Product-specific proof, without presenting concept artwork as a running app. */
 export function StarterPlatformOverview({ productSlug }: PlatformProps) {
   const tSite = useCopy();
   const fullstack = productSlug === "starter-pro-fullstack";
@@ -108,11 +115,9 @@ export function StarterPlatformOverview({ productSlug }: PlatformProps) {
               key={id}
               className={styles.scopeCard}
               aria-labelledby={`scope-${id}-title`}
-              data-editorial-accent={
-                id === (fullstack ? "backend" : "native")
-                  ? productSlug
-                  : undefined
-              }
+              data-mobile-feature={!fullstack ? id : undefined}
+              data-platform-feature={id}
+              data-marketing-motion="off"
             >
               <div className={styles.scopeCardHeading}>
                 <span className={styles.scopeIcon} aria-hidden="true">
@@ -152,25 +157,30 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
       ? [
           {
             path: "web/",
+            icon: FolderCode,
             description: "Complete Web application and shared backend.",
           },
         ]
       : [
           {
             path: "backend/",
+            icon: FolderCode,
             description: "Compatible API, authentication and database source.",
           },
         ]),
     {
       path: "mobile/",
+      icon: FileCode2,
       description: "Expo application, retained API client and native tokens.",
     },
     {
       path: "README.md · LICENSE",
+      icon: FileText,
       description: "Release setup instructions and source licence.",
     },
     {
       path: "PYCOLORS_RELEASE.json",
+      icon: FileJson,
       description: "Product, source revision and file hashes.",
     },
   ];
@@ -218,9 +228,8 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
         )}
       />
       <div className={styles.setupLayout}>
-        <div className={styles.archivePanel}>
+        <div className={styles.archivePanel} data-marketing-motion="off">
           <div className={styles.archiveHeading}>
-            <FolderCode aria-hidden="true" />
             <h3>{tSite("Included in your ZIP")}</h3>
           </div>
           <p className={styles.archiveRoot}>
@@ -231,9 +240,10 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
             </code>
           </p>
           <dl className={styles.archiveFiles}>
-            {files.map(({ path, description }) => (
+            {files.map(({ path, description, icon: FileIcon }) => (
               <div key={path}>
                 <dt>
+                  <FileIcon aria-hidden="true" />
                   <code>{path}</code>
                 </dt>
                 <dd>{tSite(description)}</dd>
@@ -250,7 +260,11 @@ export function StarterPlatformSetup({ productSlug }: PlatformProps) {
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
-        <ol className={styles.setupSteps} role="list">
+        <ol
+          className={styles.setupSteps}
+          role="list"
+          data-marketing-motion="off"
+        >
           {steps.map(({ title, description, href, action }, index) => (
             <li key={title}>
               <span className={styles.setupStepNumber} aria-hidden="true">
@@ -278,21 +292,23 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
   const alternatives = [
     {
       ...PRODUCT_DISPLAY["starter-pro"],
-      artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
+      accent: "web",
+      artwork: PRODUCT_PREVIEW_MEDIA["starter-pro"].light,
       label: "Web application",
       description: "The complete Web application and its backend.",
     },
     productSlug === "starter-pro-mobile"
       ? {
           ...PRODUCT_DISPLAY["starter-pro-fullstack"],
-          artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
+          accent: "fullstack",
+          artwork: WEB_PROJECT_CAPTURE,
           label: "Web + Mobile + shared API",
           description: "Web and native Mobile with one shared backend.",
         }
       : {
           ...PRODUCT_DISPLAY["starter-pro-mobile"],
-          artwork:
-            "/images/starters/pro/concepts/connected-workspace-test-v1.png",
+          accent: "mobile",
+          artwork: MOBILE_WELCOME_CAPTURE,
           label: "Native application",
           description: "Native iOS and Android source with its backend.",
         },
@@ -334,10 +350,17 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                 priceLabel,
                 description,
                 artwork,
+                accent,
                 label,
               }) => (
                 <li key={slug}>
-                  <Link href={href} className={styles.alternative}>
+                  <Link
+                    href={href}
+                    className={styles.alternative}
+                    data-source-alternative={slug}
+                    data-mono-accent={accent}
+                    data-mono-product-link
+                  >
                     <span
                       className={styles.alternativeArtwork}
                       aria-hidden="true"
@@ -346,7 +369,7 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
                         src={artwork}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 128px, 80px"
+                        sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 92vw"
                       />
                     </span>
                     <div className={styles.alternativeCopy}>
@@ -368,7 +391,6 @@ export function StarterPlatformAlternatives({ productSlug }: PlatformProps) {
         </nav>
         <p className={styles.alternativesNote}>
           <span>{tSite("One-time payment · VAT included")}</span>
-          <span>{tSite("Concept illustration")}</span>
         </p>
       </div>
     </MarketingSectionShell>

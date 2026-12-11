@@ -37,7 +37,12 @@ test("publishes the Theme Builder SEO contract and launch limitations", () => {
   assert.match(page, /canonical: THEME_BUILDER_PATH/u);
   assert.match(page, /openGraph:/u);
   assert.match(page, /twitter:/u);
-  assert.match(page, /Your brand\. Your theme\./u);
+  assert.match(page, /Build a theme from one color\./u);
+  assert.match(page, /href="#theme-builder-workspace"/u);
+  assert.match(
+    readMarketingFile("components/theme-builder/theme-builder.tsx"),
+    /id="theme-builder-workspace"/u,
+  );
   assert.match(page, /Free, no account needed/u);
   assert.match(page, /Light and dark included/u);
   assert.match(page, /Your colors stay in your browser/u);

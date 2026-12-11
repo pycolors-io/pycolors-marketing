@@ -1,31 +1,30 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
+  ArrowDown,
+  ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Check,
+  ChevronDown,
+  Component,
   FileText,
   Layers3,
   PanelsTopLeft,
   Users,
+  Workflow,
 } from "lucide-react";
 import { Container } from "@/components/container";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { Link } from "@/lib/i18n/navigation";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
-import { PageHero } from "@/components/marketing/page-hero";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import { MarketingFaq, MarketingFaqSection } from "@/components/marketing/faq";
-import {
-  MarketingActionGroup,
-  MarketingLinkButton,
-} from "@/components/marketing/cta-panel";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
 import { productStudio } from "@/lib/showcase/product-studio";
 import { CUSTOM_SOFTWARE_SERVICE } from "@/lib/products/project-services";
 import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { StarterSourceDocs } from "@/components/starters/starter-source-docs";
-import styles from "./services.module.css";
+import frame from "@/components/marketing/framed-page.module.css";
+import styles from "./services-framed.module.css";
 
 const metadata: Metadata = {
   title: "Client portals & custom business software · PyColors",
@@ -42,8 +41,6 @@ const metadata: Metadata = {
 const useCases = [
   {
     id: "client-portals",
-    artwork: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
-    tone: "neutral",
     icon: Users,
     title: "Client portals & activity tracking",
     description:
@@ -56,8 +53,6 @@ const useCases = [
   },
   {
     id: "internal-tools",
-    artwork: "/images/starters/pro/concepts/workflow-path-test-v1.png",
-    tone: "cobalt",
     icon: PanelsTopLeft,
     title: "Internal tools & dashboards",
     description:
@@ -70,8 +65,6 @@ const useCases = [
   },
   {
     id: "documents",
-    artwork: "/images/starters/pro/concepts/delivery-case-test-v1.png",
-    tone: "gold",
     icon: FileText,
     title: "Documents & automation",
     description:
@@ -84,8 +77,6 @@ const useCases = [
   },
   {
     id: "saas",
-    artwork: "/images/starters/pro/concepts/source-stack-test-v1.png",
-    tone: "neutral",
     icon: Layers3,
     title: "Custom SaaS applications",
     description:
@@ -146,16 +137,19 @@ const commitments = [
 
 const foundations = [
   {
+    icon: Component,
     href: "/ui",
     label: "PyColors UI",
     detail: "Explore the components behind the interface.",
   },
   {
+    icon: Layers3,
     href: "/starters/pro",
     label: "Starter Pro",
     detail: "Inspect the SaaS foundation and its documented features.",
   },
   {
+    icon: Workflow,
     href: productStudio.href,
     label: "Product studio",
     detail: "Follow a complete project, task and review workflow.",
@@ -190,382 +184,575 @@ const faq = [
   },
 ] as const;
 
+function PortalIllustration() {
+  return (
+    <div className={frame.illustration} aria-hidden="true">
+      <div className={styles.mockCard}>
+        {[72, 56, 64].map((width, index) => (
+          <span key={width} className={styles.mockRow}>
+            <span className={styles.mockAvatar} />
+            <span className={styles.mockLine} style={{ width: `${width}%` }} />
+            <span
+              className={styles.mockPill}
+              data-state={index === 0 ? "done" : "pending"}
+            />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DashboardIllustration() {
+  return (
+    <div className={frame.illustration} aria-hidden="true">
+      <div className={`${styles.mockCard} ${styles.mockChart}`}>
+        {[40, 64, 52, 80, 68, 92, 74].map((height, index) => (
+          <span key={index} style={{ height: `${height}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DocumentIllustration() {
+  return (
+    <div className={frame.illustration} aria-hidden="true">
+      <div className={styles.mockDocument}>
+        <span className={styles.mockLine} style={{ width: "48%" }} />
+        <span className={styles.mockLine} style={{ width: "88%" }} />
+        <span className={styles.mockLine} style={{ width: "76%" }} />
+        <span className={styles.mockLine} style={{ width: "82%" }} />
+        <span className={styles.mockStamp}>
+          <Check className="size-4" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function WorkspaceIllustration() {
+  return (
+    <div className={frame.illustration} aria-hidden="true">
+      <div className={styles.mockWorkspace}>
+        <span className={styles.mockSidebar} />
+        <span className={styles.mockPanels}>
+          <span />
+          <span />
+          <span />
+          <span />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const illustrations = {
+  "client-portals": PortalIllustration,
+  "internal-tools": DashboardIllustration,
+  documents: DocumentIllustration,
+  saas: WorkspaceIllustration,
+} as const;
+
 export default function ServicesPage() {
   const tSite = useCopy();
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
-      <Container className={`marketing-page-intro ${styles.heroContainer}`}>
-        <MarketingBreadcrumb route="/services" />
-        <div className={styles.hero}>
-          <PageHero
-            className={styles.heroCopy}
-            variant="compact"
-            align="left"
-            contentClassName="mx-0"
-            badges={[{ label: "PyColors Services" }]}
-            title={tSite("Build the software your business needs.")}
-            description={tSite(
-              "PyColors designs and develops client portals, internal tools and SaaS applications around your business workflows. Agree on the scope, review the software, then receive a documented handover.",
-            )}
-            actions={
-              <MarketingActionGroup>
+    <main
+      id="content"
+      tabIndex={-1}
+      className={`${frame.page} ${frame.wide}`}
+      data-resource-page="services"
+    >
+      <Container>
+        <div className={frame.frame}>
+          <header className={frame.hero}>
+            <div className={styles.breadcrumb}>
+              <MarketingBreadcrumb route="/services" />
+            </div>
+            <p className={frame.eyebrow}>{tSite("PyColors Services")}</p>
+            <h1 className={`${frame.heroTitle} ${styles.heroTitle}`}>
+              {tSite("Build the software your business needs.")}
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
+                "PyColors designs and develops client portals, internal tools and SaaS applications around your business workflows. Agree on the scope, review the software, then receive a documented handover.",
+              )}
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
+                <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
+                  {tSite("Describe your project")}
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <Link href="#use-cases">
+                  {tSite("Find your use case")}
+                  <ArrowDown aria-hidden="true" className="size-4" />
+                </Link>
+              </MarketingLinkButton>
+            </div>
+            <p className={styles.heroNote}>
+              {tSite("A short brief is enough to start the conversation.")}
+            </p>
+          </header>
+
+          <aside
+            aria-labelledby="services-brief-title"
+            className={`${frame.band} ${frame.overview} ${styles.overview}`}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <p className={frame.eyebrow}>
+              <Workflow className="size-3.5" aria-hidden="true" />
+              {tSite("From a business need to a useful tool")}
+            </p>
+            <h2 id="services-brief-title" className={frame.sectionTitle}>
+              {tSite("A clear scope. A concrete delivery.")}
+            </h2>
+            <div className={styles.brief}>
+              <div className={styles.briefBar} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <dl className={styles.briefColumns}>
+                <div>
+                  <dt>
+                    <span aria-hidden="true">01</span>
+                    {tSite("Your starting point")}
+                  </dt>
+                  <dd>
+                    {tSite(
+                      "The people, tasks and tools your application needs to bring together.",
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span aria-hidden="true">02</span>
+                    {tSite("The work to agree")}
+                  </dt>
+                  <dd>
+                    {tSite(
+                      "Screens, workflows and integrations, with a budget and acceptance criteria.",
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span aria-hidden="true">03</span>
+                    {tSite("The agreed handover")}
+                  </dt>
+                  <dd>
+                    {tSite(
+                      "Source code, setup notes and validation results, as specified in the proposal.",
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              <ol className={styles.stageTrack} aria-hidden="true">
+                {steps.map((step, index) => (
+                  <li key={step.title} data-active={index === 0 || undefined}>
+                    <span>0{index + 1}</span>
+                    {tSite(step.title)}
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.briefFooter}>
+                <Link href="#delivery" className={frame.textLink}>
+                  {tSite("See the four delivery stages")}
+                  <ArrowDown aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+            <dl
+              className={`${frame.principles} ${styles.principles}`}
+              aria-label={tSite("Working with PyColors")}
+            >
+              {commitments.map(([title, detail]) => (
+                <div key={title}>
+                  <dt>{tSite(title)}</dt>
+                  <dd>{tSite(detail)}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+
+          <section
+            id="use-cases"
+            tabIndex={-1}
+            aria-labelledby="services-use-cases-title"
+            className={frame.band}
+          >
+            <div className={styles.sectionIntro}>
+              <p className={frame.eyebrow}>
+                {tSite("Your business workflows")}
+              </p>
+              <h2
+                id="services-use-cases-title"
+                className={frame.sectionTitleLeft}
+              >
+                {tSite("Different businesses. Purpose-built workflows.")}
+              </h2>
+              <p className={frame.cellText}>
+                {tSite(
+                  "Examples of projects to scope around your activity. Features, integrations and delivery boundaries are agreed in the proposal.",
+                )}
+              </p>
+            </div>
+            <div className={frame.capabilityGrid}>
+              {useCases.map(
+                ({ id, icon: Icon, title, description, features }) => {
+                  const Illustration = illustrations[id];
+                  return (
+                    <article
+                      key={id}
+                      aria-labelledby={`use-case-${id}`}
+                      className={frame.capability}
+                    >
+                      <p className={frame.cellLabel}>
+                        <Icon aria-hidden="true" className="size-4" />
+                      </p>
+                      <h3 id={`use-case-${id}`} className={styles.caseTitle}>
+                        {tSite(title)}
+                      </h3>
+                      <p className={frame.cellText}>{tSite(description)}</p>
+                      <ul className={styles.featureList}>
+                        {features.map((feature) => (
+                          <li key={feature}>
+                            <Check aria-hidden="true" className="size-3.5" />
+                            {tSite(feature)}
+                          </li>
+                        ))}
+                      </ul>
+                      <Illustration />
+                    </article>
+                  );
+                },
+              )}
+            </div>
+            <p className={`${frame.note} ${styles.bandNote}`}>
+              {tSite(
+                "For agencies, service firms, training teams and sports businesses. Websites and template adaptations can be scoped alongside the product when needed.",
+              )}
+            </p>
+          </section>
+
+          <section
+            id="approach"
+            tabIndex={-1}
+            aria-labelledby="services-approach-title"
+            className={`${frame.band} ${frame.padded}`}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={styles.approachHeader}>
+              <div>
+                <p className={frame.eyebrow}>
+                  {tSite("The PyColors approach")}
+                </p>
+                <h2
+                  id="services-approach-title"
+                  className={frame.sectionTitleLeft}
+                >
+                  {tSite("Explore the work behind PyColors.")}
+                </h2>
+              </div>
+              <div>
+                <p className={frame.cellText}>
+                  {tSite(
+                    "PyColors builds and maintains its own interface components, SaaS starter and reference application. Explore them to assess the design, workflows and documentation before discussing your project.",
+                  )}
+                </p>
+                <Link
+                  href={tSite.href("/request-a-quote/template")}
+                  className={frame.textLink}
+                >
+                  {tSite("See what a proposal includes")}
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+            <div className={styles.foundations}>
+              {foundations.map(({ icon: Icon, href, label, detail }) => (
+                <Link href={href} key={href} className={styles.foundation}>
+                  <Icon aria-hidden="true" className="size-6" />
+                  <span className={styles.foundationLabel}>
+                    {tSite(label)}
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </span>
+                  <span className={frame.cellText}>{tSite(detail)}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="source-foundations"
+            tabIndex={-1}
+            aria-labelledby="services-source-foundations-title"
+            className={`${frame.band} ${styles.visualSection}`}
+          >
+            <div className={styles.approachHeader}>
+              <div>
+                <p className={frame.eyebrow}>{tSite("Source licences")}</p>
+                <h2
+                  id="services-source-foundations-title"
+                  className={frame.sectionTitleLeft}
+                >
+                  {tSite("Choose the source for your project.")}
+                </h2>
+              </div>
+              <p className={frame.cellText}>
+                {tSite(
+                  "Explore Web, Mobile and Fullstack source, then follow the setup guide for the foundation you choose.",
+                )}
+              </p>
+            </div>
+            <div className={styles.sourceDocs}>
+              <StarterSourceDocs />
+            </div>
+            <div className={styles.sourceScope}>
+              <p className={frame.note}>
+                {tSite(
+                  "Mobile includes a backend without the Web interface. Fullstack includes Web, Mobile and the shared API. These are source licences; implementation services and provider costs are separate.",
+                )}
+              </p>
+              <Link
+                href="/docs/starter-pro/implementation-support"
+                className={frame.textLink}
+              >
+                {tSite("Review scope and support")}
+                <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
+            </div>
+          </section>
+
+          <section
+            id="delivery"
+            tabIndex={-1}
+            aria-labelledby="services-delivery-title"
+            className={frame.band}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={frame.split}>
+              <div className={frame.splitIntro}>
+                <p className={frame.eyebrow}>
+                  {tSite("A practical delivery process")}
+                </p>
+                <h2 id="services-delivery-title">
+                  {tSite("From your first brief to your team’s next step.")}
+                </h2>
+                <p>
+                  {tSite(
+                    "Four stages with a clear role for you at each step: share the need, approve the proposal, review the software and take over the agreed delivery.",
+                  )}
+                </p>
+              </div>
+              <ol className={frame.pathList}>
+                {steps.map((step, index) => (
+                  <li key={step.title} className={styles.step}>
+                    <span className={styles.stepNumber} aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <div>
+                      <h3 className={frame.leadText}>
+                        <strong>{tSite(step.title)}.</strong>{" "}
+                        {tSite(step.description)}
+                      </h3>
+                      <dl className={styles.stepMeta}>
+                        <div>
+                          <dt>{tSite("Your part")}</dt>
+                          <dd>{tSite(step.task)}</dd>
+                        </div>
+                        <div>
+                          <dt>{tSite("What you receive")}</dt>
+                          <dd>{tSite(step.output)}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className={`${frame.ctaBand} ${styles.evidence}`}>
+              <div>
+                <p className={frame.ctaEyebrow}>
+                  <FileText aria-hidden="true" className="size-3.5" />
+                  {tSite("View example delivery")}
+                </p>
+                <h3 className={frame.leadText}>
+                  <strong>{tSite("Know what will be handed over.")}</strong>{" "}
+                  {tSite(
+                    "Review an example of scope, environment notes, acceptance checks and a documented handover.",
+                  )}
+                </h3>
+              </div>
+              <div className={frame.ctaActions}>
+                <MarketingLinkButton variant="outline">
+                  <Link href="/starters/pro/implementation-example">
+                    {tSite("View example delivery")}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                </MarketingLinkButton>
+              </div>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="services-engagements-title"
+            className={`${frame.band} ${styles.visualSection}`}
+          >
+            <div className={styles.approachHeader}>
+              <div>
+                <p className={frame.eyebrow}>
+                  {tSite("Ways to work together")}
+                </p>
+                <h2
+                  id="services-engagements-title"
+                  className={frame.sectionTitleLeft}
+                >
+                  {tSite("Choose the right scope for your next step.")}
+                </h2>
+              </div>
+              <p className={frame.cellText}>
+                {tSite(
+                  "A custom product starts with its own scope and proposal. Focused engagements are also available for projects built on Starter Pro.",
+                )}
+              </p>
+            </div>
+            <article
+              aria-labelledby="services-custom-title"
+              className={styles.customEngagement}
+            >
+              <div>
+                <p className={frame.cellLabel}>
+                  {tSite("Custom product development")}
+                </p>
+                <h3 id="services-custom-title">
+                  {tSite(CUSTOM_SOFTWARE_SERVICE.title)}
+                </h3>
+                <p className={frame.cellText}>
+                  {tSite(CUSTOM_SOFTWARE_SERVICE.description)}
+                </p>
+              </div>
+              <div className={styles.customAction}>
+                <span>{tSite("Price agreed after scoping")}</span>
+                <MarketingLinkButton>
+                  <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
+                    {tSite(CUSTOM_SOFTWARE_SERVICE.action)}
+                  </Link>
+                </MarketingLinkButton>
+              </div>
+            </article>
+            <p className={`${frame.cellLabel} ${styles.focusedLabel}`}>
+              {tSite("Focused Starter Pro engagements")}
+            </p>
+            <div className={styles.engagements}>
+              {Object.values(STARTER_PRO_SERVICES).map((service) => (
+                <article
+                  key={service.id}
+                  aria-labelledby={`engagement-${service.id}`}
+                  className={styles.engagement}
+                >
+                  <h3 id={`engagement-${service.id}`}>
+                    {tSite(service.title)}
+                  </h3>
+                  <strong className={styles.price}>
+                    {tSite(service.priceLabel)}
+                  </strong>
+                  <p className={frame.cellText}>{tSite(service.description)}</p>
+                  <p className={styles.deliverable}>
+                    {tSite(service.deliverable)}
+                  </p>
+                  <MarketingLinkButton variant="outline">
+                    <Link href={service.href}>{tSite(service.action)}</Link>
+                  </MarketingLinkButton>
+                </article>
+              ))}
+            </div>
+            <p className={`${frame.note} ${styles.engagementNote}`}>
+              <span>
+                {tSite(
+                  "Starting fees apply to the scoped engagements above. Development, any source licence and third-party costs are itemized in your proposal.",
+                )}{" "}
+                <Link
+                  href="/docs/starter-pro/implementation-support"
+                  className={styles.inlineLink}
+                >
+                  {tSite("Review scope and support")}
+                </Link>
+                .
+              </span>
+            </p>
+          </section>
+
+          <section
+            aria-labelledby="services-faq-title"
+            className={`${frame.band} ${frame.faq}`}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <div>
+              <h2 id="services-faq-title" className={frame.faqTitle}>
+                {tSite("Before getting started.")}
+              </h2>
+              <p className={`${frame.cellText} ${styles.faqDescription}`}>
+                {tSite(
+                  "A few useful details about scope, foundations and follow-up.",
+                )}
+              </p>
+            </div>
+            <div className={frame.faqList}>
+              {faq.map(({ question, answer }) => (
+                <details key={question} className={frame.faqItem}>
+                  <summary>
+                    <span>{tSite(question)}</span>
+                    <ChevronDown
+                      className={`size-4 shrink-0 ${frame.faqIcon}`}
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p>{tSite(answer)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="services-next-step-title"
+            className={`${frame.band} ${frame.finalCta}`}
+          >
+            <div className={frame.finalPrimary}>
+              <p className={frame.ctaEyebrow}>{tSite("Your next step")}</p>
+              <h2 id="services-next-step-title" className={frame.leadText}>
+                <strong>
+                  {tSite("Your next project starts with a conversation.")}
+                </strong>{" "}
+                {tSite(
+                  "Describe the future users, the problem and a useful first version. A short brief opens the discussion about the next step.",
+                )}
+              </h2>
+              <div className={frame.heroActions}>
                 <MarketingLinkButton>
                   <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
                     {tSite("Describe your project")}
                   </Link>
                 </MarketingLinkButton>
-                <Link href="#use-cases" className={styles.secondaryAction}>
-                  {tSite("Find your use case")}
-                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </div>
+            </div>
+            <div className={frame.finalSecondary}>
+              <Link href="#delivery" className={frame.textLink}>
+                {tSite("See the four delivery stages")}
+                <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
+              <p className={frame.contactNote}>
+                <BookOpen className="size-4 shrink-0" aria-hidden="true" />
+                {tSite("A question about the right starting point?")}{" "}
+                <Link href="/contact" className={frame.textLink}>
+                  {tSite("Contact PyColors")}
                 </Link>
-              </MarketingActionGroup>
-            }
-            extra={
-              <p className={styles.heroNote}>
-                {tSite("A short brief is enough to start the conversation.")}
               </p>
-            }
-          />
-          <aside
-            className={styles.serviceBrief}
-            aria-labelledby="services-brief-title"
-          >
-            <p className={styles.eyebrow}>
-              {tSite("From a business need to a useful tool")}
-            </p>
-            <h2 id="services-brief-title">
-              {tSite("A clear scope. A concrete delivery.")}
-            </h2>
-            <dl>
-              <div>
-                <dt>{tSite("Your starting point")}</dt>
-                <dd>
-                  {tSite(
-                    "The people, tasks and tools your application needs to bring together.",
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>{tSite("The work to agree")}</dt>
-                <dd>
-                  {tSite(
-                    "Screens, workflows and integrations, with a budget and acceptance criteria.",
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>{tSite("The agreed handover")}</dt>
-                <dd>
-                  {tSite(
-                    "Source code, setup notes and validation results, as specified in the proposal.",
-                  )}
-                </dd>
-              </div>
-            </dl>
-            <Link href="#delivery" className={styles.textLink}>
-              {tSite("See the four delivery stages")}
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
-            </Link>
-          </aside>
+            </div>
+          </section>
         </div>
-        <dl
-          className={styles.commitments}
-          aria-label={tSite("Working with PyColors")}
-        >
-          {commitments.map(([title, detail], index) => (
-            <div key={title}>
-              <dt>
-                <span aria-hidden="true">0{index + 1}</span>
-                {tSite(title)}
-              </dt>
-              <dd>{tSite(detail)}</dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
-
-      <Container>
-        <MarketingSectionShell
-          id="use-cases"
-          width="full"
-          divider="pattern"
-          aria-labelledby="services-use-cases-title"
-        >
-          <MarketingSectionHeader
-            titleId="services-use-cases-title"
-            align="left"
-            eyebrow={tSite("Your business workflows")}
-            title={tSite("Different businesses. Purpose-built workflows.")}
-            description={tSite(
-              "Examples of projects to scope around your activity. Features, integrations and delivery boundaries are agreed in the proposal.",
-            )}
-          />
-          <div className={styles.caseGrid}>
-            {useCases.map(
-              (
-                { id, icon: Icon, title, description, features, artwork, tone },
-                index,
-              ) => (
-                <article key={id} className={styles.caseCard} data-tone={tone}>
-                  <div className={styles.caseTop}>
-                    <Icon aria-hidden="true" className="size-5" />
-                    <span aria-hidden="true">0{index + 1}</span>
-                  </div>
-                  <div className={styles.caseContent}>
-                    <div className={styles.caseIntro}>
-                      <h3>{tSite(title)}</h3>
-                      <p>{tSite(description)}</p>
-                    </div>
-                    <div className={styles.caseArt} aria-hidden="true">
-                      <Image
-                        src={artwork}
-                        alt=""
-                        fill
-                        loading="lazy"
-                        sizes="(min-width: 1024px) 560px, (min-width: 640px) 44vw, 88vw"
-                      />
-                    </div>
-                    <ul>
-                      {features.map((feature) => (
-                        <li key={feature}>
-                          <Check aria-hidden="true" />
-                          {tSite(feature)}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ),
-            )}
-          </div>
-          <p className={styles.scopeNote}>
-            {tSite(
-              "For agencies, service firms, training teams and sports businesses. Websites and template adaptations can be scoped alongside the product when needed.",
-            )}
-          </p>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="approach"
-          width="full"
-          className={styles.approachChapter}
-          aria-labelledby="services-approach-title"
-        >
-          <div className={styles.approach}>
-            <div>
-              <p className={styles.eyebrow}>{tSite("The PyColors approach")}</p>
-              <h2 id="services-approach-title">
-                {tSite("Explore the work behind PyColors.")}
-              </h2>
-              <p>
-                {tSite(
-                  "PyColors builds and maintains its own interface components, SaaS starter and reference application. Explore them to assess the design, workflows and documentation before discussing your project.",
-                )}
-              </p>
-              <Link
-                href={tSite.href("/request-a-quote/template")}
-                className={styles.textLink}
-              >
-                {tSite("See what a proposal includes")}
-                <ArrowUpRight aria-hidden="true" className="size-3.5" />
-              </Link>
-            </div>
-            <div className={styles.foundationLinks}>
-              {foundations.map((foundation) => (
-                <Link href={foundation.href} key={foundation.href}>
-                  <div>
-                    <h3>{tSite(foundation.label)}</h3>
-                    <p>{tSite(foundation.detail)}</p>
-                  </div>
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="source-foundations"
-          width="full"
-          className={styles.sourceChapter}
-          aria-labelledby="services-source-foundations-title"
-        >
-          <MarketingSectionHeader
-            titleId="services-source-foundations-title"
-            align="left"
-            eyebrow={tSite("Source licences")}
-            title={tSite("Choose the source for your project.")}
-            description={tSite(
-              "Explore Web, Mobile and Fullstack source, then follow the setup guide for the foundation you choose.",
-            )}
-          />
-          <StarterSourceDocs />
-          <div className={styles.sourceScope}>
-            <p className={styles.scopeNote}>
-              {tSite(
-                "Mobile includes a backend without the Web interface. Fullstack includes Web, Mobile and the shared API. These are source licences; implementation services and provider costs are separate.",
-              )}
-            </p>
-            <Link
-              href="/docs/starter-pro/implementation-support"
-              className={styles.textLink}
-            >
-              {tSite("Review scope and support")}
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
-            </Link>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="delivery"
-          className={styles.deliveryChapter}
-          width="full"
-          aria-labelledby="services-delivery-title"
-        >
-          <MarketingSectionHeader
-            titleId="services-delivery-title"
-            align="left"
-            eyebrow={tSite("A practical delivery process")}
-            title={tSite("From your first brief to your team’s next step.")}
-            description={tSite(
-              "Four stages with a clear role for you at each step: share the need, approve the proposal, review the software and take over the agreed delivery.",
-            )}
-          />
-          <ol className={styles.steps}>
-            {steps.map((step, index) => (
-              <li key={step.title}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  0{index + 1}
-                </span>
-                <h3>{tSite(step.title)}</h3>
-                <p>{tSite(step.description)}</p>
-                <div className={styles.stepRole}>
-                  <span>{tSite("Your part")}</span>
-                  <p>{tSite(step.task)}</p>
-                </div>
-                <div className={styles.stepOutput}>
-                  <span>{tSite("What you receive")}</span>
-                  <strong>{tSite(step.output)}</strong>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className={styles.deliveryEvidence}>
-            <FileText aria-hidden="true" className="size-5" />
-            <div>
-              <h3>{tSite("Know what will be handed over.")}</h3>
-              <p>
-                {tSite(
-                  "Review an example of scope, environment notes, acceptance checks and a documented handover.",
-                )}
-              </p>
-            </div>
-            <Link
-              href="/starters/pro/implementation-example"
-              className={`${styles.textLink} ${styles.evidenceAction}`}
-            >
-              {tSite("View example delivery")}
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
-            </Link>
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          width="full"
-          aria-labelledby="services-engagements-title"
-        >
-          <MarketingSectionHeader
-            titleId="services-engagements-title"
-            align="left"
-            eyebrow={tSite("Ways to work together")}
-            title={tSite("Choose the right scope for your next step.")}
-            description={tSite(
-              "A custom product starts with its own scope and proposal. Focused engagements are also available for projects built on Starter Pro.",
-            )}
-          />
-          <article className={styles.customEngagement}>
-            <div className={styles.customIntro}>
-              <p className={styles.eyebrow}>
-                {tSite("Custom product development")}
-              </p>
-              <h3>{tSite(CUSTOM_SOFTWARE_SERVICE.title)}</h3>
-              <p>{tSite(CUSTOM_SOFTWARE_SERVICE.description)}</p>
-            </div>
-            <div className={styles.customAction}>
-              <span>{tSite("Price agreed after scoping")}</span>
-              <MarketingLinkButton>
-                <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
-                  {tSite(CUSTOM_SOFTWARE_SERVICE.action)}
-                </Link>
-              </MarketingLinkButton>
-            </div>
-          </article>
-          <p className={styles.focusedLabel}>
-            {tSite("Focused Starter Pro engagements")}
-          </p>
-          <div className={styles.engagements}>
-            {Object.values(STARTER_PRO_SERVICES).map((service) => (
-              <article key={service.id} className={styles.engagement}>
-                <h3>{tSite(service.title)}</h3>
-                <strong>{tSite(service.priceLabel)}</strong>
-                <p>{tSite(service.description)}</p>
-                <p className={styles.deliverable}>
-                  {tSite(service.deliverable)}
-                </p>
-                <MarketingLinkButton variant="outline">
-                  <Link href={service.href}>{tSite(service.action)}</Link>
-                </MarketingLinkButton>
-              </article>
-            ))}
-          </div>
-          <p className={styles.scopeNote}>
-            {tSite(
-              "Starting fees apply to the scoped engagements above. Development, any source licence and third-party costs are itemized in your proposal.",
-            )}{" "}
-            <Link href="/docs/starter-pro/implementation-support">
-              {tSite("Review scope and support")}
-            </Link>
-            .
-          </p>
-        </MarketingSectionShell>
-
-        <MarketingFaqSection width="full" aria-labelledby="services-faq-title">
-          <MarketingFaq
-            titleId="services-faq-title"
-            title={tSite("Before getting started.")}
-            description={tSite(
-              "A few useful details about scope, foundations and follow-up.",
-            )}
-            items={faq.map((item) => ({
-              question: tSite(item.question),
-              answer: tSite(item.answer),
-            }))}
-          />
-        </MarketingFaqSection>
-
-        <MarketingSectionShell
-          width="full"
-          aria-labelledby="services-next-step-title"
-        >
-          <div className={styles.closing}>
-            <div>
-              <p className={styles.eyebrow}>{tSite("Your next step")}</p>
-              <h2 id="services-next-step-title">
-                {tSite("Your next project starts with a conversation.")}
-              </h2>
-              <p>
-                {tSite(
-                  "Describe the future users, the problem and a useful first version. A short brief opens the discussion about the next step.",
-                )}
-              </p>
-            </div>
-            <MarketingLinkButton>
-              <Link href={CUSTOM_SOFTWARE_SERVICE.href}>
-                {tSite("Describe your project")}
-              </Link>
-            </MarketingLinkButton>
-          </div>
-        </MarketingSectionShell>
       </Container>
     </main>
   );

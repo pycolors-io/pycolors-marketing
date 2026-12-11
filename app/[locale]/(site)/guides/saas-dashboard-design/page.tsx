@@ -65,6 +65,7 @@ export default function GuideSaaSDashboardDesignPage() {
   return (
     <GuidePageShell
       title={tSite("SaaS dashboard design patterns")}
+      titleAccent={tSite("dashboard")}
       description={tSite(
         "Learn the core patterns behind a modern SaaS dashboard — from layout and information hierarchy to KPI cards, tables, activity feeds, filters, and empty states.",
       )}

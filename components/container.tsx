@@ -1,7 +1,7 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import { cn } from "@pycolors/ui";
 
-/** Shares the global Docs frame with marketing, blog and site chrome. */
+/** Aligns page content and navigation to the frame set by the current layout. */
 export const containerClassName =
   "mx-auto w-full max-w-(--site-frame-width) px-4 sm:px-6 lg:px-8";
 

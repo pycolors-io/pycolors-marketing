@@ -11,7 +11,7 @@ import {
 import { createStarterProAppearanceFile } from "./starter-pro-appearance-file";
 import { useState } from "react";
 import { ArrowRight, Code2 } from "lucide-react";
-import { useTheme } from "fumadocs-ui/provider/base";
+import { useEffectiveTheme } from "@/lib/use-effective-theme";
 
 import {
   serializeTheme,
@@ -31,6 +31,7 @@ import { SiteButton as Button } from "@/components/site-button";
 
 import { CopyButton } from "./copy-button";
 import { DownloadButton } from "./download-button";
+import { createThemeDesignFile } from "./theme-design-file";
 import { HighlightedThemeCode } from "./theme-code-highlighter";
 import type {
   ThemeCodeColorScheme,
@@ -81,7 +82,7 @@ function outputArtifact(
 type CodePanelProps = Readonly<{
   title: string;
   content: string;
-  language: ThemeCodeLanguage;
+  language?: ThemeCodeLanguage;
   active: boolean;
   colorScheme: ThemeCodeColorScheme;
 }>;
@@ -95,24 +96,15 @@ function CodePanel({
 }: CodePanelProps) {
   const tSite = useCopy();
 
-  const isDark = colorScheme === "dark";
-  const surfaceClassName = isDark
-    ? "border-white/15 bg-black text-white"
-    : "border-border-subtle bg-white text-black";
-  const headerClassName = isDark ? "border-white/15" : "border-border-subtle";
-  const mutedTextClassName = isDark ? "text-white/65" : "text-muted-foreground";
-
   return (
     <div
       data-theme-builder-code-panel
-      className={`min-w-0 overflow-hidden rounded-[5px] border ${surfaceClassName}`}
+      className="min-w-0 overflow-hidden rounded-[5px] border border-border-subtle bg-white text-black dark:border-white/15 dark:bg-black dark:text-white"
     >
-      <div
-        className={`flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${headerClassName}`}
-      >
+      <div className="flex flex-col gap-3 border-b border-border-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/15">
         <div className="space-y-0.5">
           <p className="text-sm font-medium">{tSite(title)}</p>
-          <p className={`text-xs ${mutedTextClassName}`}>
+          <p className="text-xs text-muted-foreground dark:text-white/65">
             {tSite("Complete output for light and dark modes.")}
           </p>
         </div>
@@ -120,27 +112,36 @@ function CodePanel({
       <pre
         data-theme-builder-code
         tabIndex={0}
-        aria-label={`${title} output. Selectable code.`}
+        aria-label={
+          language
+            ? `${title} output. Selectable code.`
+            : tSite("{value0} output. Selectable text.", { value0: title })
+        }
         className="max-h-105 max-w-full overflow-auto p-4 font-mono text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        <HighlightedThemeCode
-          content={content}
-          language={language}
-          active={active}
-          colorScheme={colorScheme}
-        />
+        {language ? (
+          <HighlightedThemeCode
+            content={content}
+            language={language}
+            active={active}
+            colorScheme={colorScheme}
+          />
+        ) : (
+          <code>{content}</code>
+        )}
       </pre>
     </div>
   );
 }
 
-const exportTabs = ["css", "tailwind-v4", "json"] as const;
+const exportTabs = ["css", "tailwind-v4", "json", "design-md"] as const;
 type ExportTab = (typeof exportTabs)[number];
 
 const EXPORT_FORMAT_LABELS: Record<ExportTab, string> = {
   css: "CSS",
   "tailwind-v4": "Tailwind v4",
   json: "JSON",
+  "design-md": "DESIGN.md",
 };
 
 const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
@@ -159,6 +160,11 @@ const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
     "Consume the serialized modes and semantic roles without rebuilding values.",
     "Keep the contrast records available for design review and regression checks.",
   ],
+  "design-md": [
+    "Keep DESIGN.md beside your theme files.",
+    "Use the semantic colors and typography from the guide.",
+    "Review the focus and contrast checks in your finished interface.",
+  ],
 };
 
 function isExportTab(value: string): value is ExportTab {
@@ -175,13 +181,24 @@ export function ThemeOutput({
 }: ThemeOutputProps) {
   const tSite = useCopy();
 
-  const { resolvedTheme } = useTheme();
+  const resolvedTheme = useEffectiveTheme();
   const [activeFormat, setActiveFormat] = useState<ExportTab>("css");
   const [codeVisible, setCodeVisible] = useState(false);
   const css = outputArtifact(theme, "css");
   const tailwind = outputArtifact(theme, "tailwind-v4");
   const json = outputArtifact(theme, "json");
-  const artifacts = { css, "tailwind-v4": tailwind, json };
+  const design = createThemeDesignFile(
+    theme,
+    font.id,
+    appearance.radius,
+    tSite,
+  );
+  const artifacts = {
+    css,
+    "tailwind-v4": tailwind,
+    json,
+    "design-md": { ...design, extension: ".md", error: undefined },
+  };
   const activeArtifact = artifacts[activeFormat];
   const error = activeArtifact.error;
   const codeColorScheme: ThemeCodeColorScheme =
@@ -211,6 +228,7 @@ export function ThemeOutput({
   return (
     <section
       id="theme-builder-export"
+      tabIndex={-1}
       aria-labelledby="theme-builder-output-heading"
       className="min-w-0 scroll-mt-24 overflow-hidden rounded-[5px] border border-border-subtle bg-background"
     >
@@ -235,7 +253,10 @@ export function ThemeOutput({
               file={{
                 content: activeArtifact.content,
                 mediaType: activeArtifact.mediaType,
-                fileName: `${fileBase}${fileSuffix}${activeArtifact.extension}`,
+                fileName:
+                  activeFormat === "design-md"
+                    ? design.fileName
+                    : `${fileBase}${fileSuffix}${activeArtifact.extension}`,
               }}
               label={tSite("Download {value0}", { value0: activeFormatLabel })}
             />
@@ -277,6 +298,9 @@ export function ThemeOutput({
               <TabsTrigger value="json" size="sm">
                 {tSite("JSON")}
               </TabsTrigger>
+              <TabsTrigger value="design-md" size="sm">
+                DESIGN.md
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="css">
               <p className="text-sm leading-6 text-muted-foreground">
@@ -298,6 +322,13 @@ export function ThemeOutput({
               <p className="text-sm leading-6 text-muted-foreground">
                 {tSite(
                   "Both modes, color scales, semantic roles, contrast checks, and generation notes in one file.",
+                )}
+              </p>
+            </TabsContent>
+            <TabsContent value="design-md">
+              <p className="text-sm leading-6 text-muted-foreground">
+                {tSite(
+                  "A Markdown guide to your colors, typography, focus and contrast checks.",
                 )}
               </p>
             </TabsContent>
@@ -350,7 +381,13 @@ export function ThemeOutput({
               <CodePanel
                 title={tSite(activeFormatLabel)}
                 content={activeArtifact.content}
-                language={activeFormat === "json" ? "json" : "css"}
+                language={
+                  activeFormat === "design-md"
+                    ? undefined
+                    : activeFormat === "json"
+                      ? "json"
+                      : "css"
+                }
                 active={codeVisible}
                 colorScheme={codeColorScheme}
               />

@@ -68,6 +68,7 @@ export default function GuideBuildSaaSNextjsPage() {
   return (
     <GuidePageShell
       title={tSite("How to build a SaaS with Next.js")}
+      titleAccent={tSite("Next.js")}
       description={tSite(
         "Learn the core product surfaces and architectural decisions behind a modern SaaS built with Next.js — from authentication and billing to dashboards, settings, and team systems.",
       )}

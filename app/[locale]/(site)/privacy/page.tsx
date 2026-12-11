@@ -852,6 +852,7 @@ export default function PrivacyPage() {
 
   return (
     <main
+      data-page-width="starters"
       id="content"
       tabIndex={-1}
       className={`${styles.page} ${privacyStyles.page}`}
@@ -865,8 +866,9 @@ export default function PrivacyPage() {
               { label: "Privacy", href: "/privacy" },
             ]}
           />
-          <div className={styles.heroLayout}>
+          <div className={styles.heroLayout} data-graphite-split>
             <PageHero
+              data-graphite-ink
               variant="compact"
               align="left"
               className={styles.hero}
@@ -896,6 +898,7 @@ export default function PrivacyPage() {
               }
             />
             <aside
+              data-graphite-panel
               aria-label={tSite("Privacy document information")}
               className={`${styles.documentInfo} ${privacyStyles.documentInfo}`}
             >

@@ -1,0 +1,41 @@
+---
+title: Customization
+description: Replace the Kitebase sample product with your own content, links, palette and pages.
+lastUpdated: "2026-12-09"
+appliesTo: Kitebase
+---
+
+## Content
+
+All page copy lives in TypeScript files. No CMS is required.
+
+| File                    | Content                                                              |
+| ----------------------- | -------------------------------------------------------------------- |
+| `src/data/home.ts`      | Hero, how it works, features, SDK snippets, developer points and FAQ |
+| `src/data/pricing.ts`   | Plans, monthly and yearly labels, and the comparison table           |
+| `src/data/changelog.ts` | Release entries shown on `/changelog`                                |
+| `src/data/dashboard.ts` | Illustrative figures for the hero product panel (sample data)        |
+
+Replace the sample product name, numbers and claims with your own before you publish.
+
+## Name, navigation and links
+
+`src/config/site.ts` holds the site name, the description, the header navigation and outbound links. The public URL comes from `NEXT_PUBLIC_APP_URL`; see [Deployment](/docs/templates/kitebase/deployment).
+
+## Palette and style
+
+The token blocks at the top of `src/app/globals.css` define the palette and radii for both themes. The same file provides the template's signature helpers:
+
+- `.kb-ink` applies the dark graphite palette to a section in both themes;
+- `.kb-grid-surface` paints the fading grid;
+- `.kb-display`, `.kb-heading` and `.kb-mark` provide the editorial type.
+
+The template uses system font stacks, so it makes no external font requests.
+
+## Share image
+
+`src/app/opengraph-image.tsx` generates the image shown when a page is shared on social networks. Update its title and tagline to match your product.
+
+## Components
+
+Interface elements come from [PyColors UI](/ui): buttons, badges, tabs and tables. Browse the [components](/ui/components) to extend a page with the same design system.

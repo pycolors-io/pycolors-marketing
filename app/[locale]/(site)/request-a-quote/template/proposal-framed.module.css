@@ -1,0 +1,67 @@
+/* Proposal preview shell; document and print styles live in proposal.module.css. */
+.heroNote {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.layout.layout {
+  gap: 0;
+  align-items: stretch;
+}
+
+.sidebar.sidebar {
+  padding: clamp(2rem, 5vw, 3rem) var(--frame-pad);
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.sidebar.sidebar nav {
+  position: sticky;
+  top: 6rem;
+}
+
+.document.document {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--frame-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.document.document > section {
+  max-width: 52rem;
+}
+
+.document.document :is(table, [tabindex="0"]) {
+  border-radius: 5px;
+}
+
+@media (min-width: 64rem) {
+  .layout.layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .sidebar.sidebar {
+    position: static;
+    border-bottom: 0;
+    border-right: 1px solid var(--frame-line);
+  }
+}
+
+@media print {
+  .shell.shell {
+    max-width: none;
+    border: 0;
+  }
+
+  .shell.shell > :not(header) {
+    border-top: 0;
+  }
+
+  .shell.shell > div > span[aria-hidden="true"]:first-child {
+    display: none;
+  }
+
+  .document.document {
+    padding: 0;
+  }
+}

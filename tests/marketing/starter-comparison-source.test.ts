@@ -65,7 +65,7 @@ describe("Starter comparison source contracts", () => {
       "utf8",
     );
 
-    expect(page).toContain("<StarterComparisonTable />");
+    expect(page).toContain('<StarterComparisonTable appearance="plans" />');
     expect(page).toContain('id="free-vs-pro"');
     expect(page).not.toContain("const comparisonRows =");
     expect(page).toContain("BuyStarterProButton");

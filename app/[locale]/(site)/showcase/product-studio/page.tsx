@@ -16,11 +16,13 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingSectionShell } from "@/components/marketing/section-shell";
 import { MarketingSectionHeader } from "@/components/marketing/section-header";
 import { ProductStudioCapture } from "@/components/marketing/product-studio-capture";
+import { ProductStudioProjectsTour } from "@/components/marketing/product-studio-projects-tour";
 import { ProDemoLink } from "@/components/marketing/pro-demo-link";
 import { SiteButton } from "@/components/site-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbJsonLd } from "@/lib/seo/breadcrumb";
 import { productStudio } from "@/lib/showcase/product-studio";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const title = "Product studio — a Starter Pro reference by PyColors";
 const description =
@@ -57,7 +59,12 @@ export default function ProductStudioPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className="bg-background text-foreground">
+    <main
+      data-page-width="wide"
+      id="content"
+      tabIndex={-1}
+      className="bg-background text-foreground"
+    >
       <JsonLd
         id="product-studio-breadcrumb"
         data={generateBreadcrumbJsonLd([
@@ -66,7 +73,10 @@ export default function ProductStudioPage() {
           { label: productStudio.name, href: productStudio.href },
         ])}
       />
-      <Container className="marketing-page-intro pb-10 pt-20 sm:pb-14 sm:pt-24">
+      <Container
+        data-hero-surface="diffuse"
+        className={`marketing-page-intro pb-10 pt-20 sm:pb-14 sm:pt-24 ${heroSurface.surface}`}
+      >
         <MarketingBreadcrumb route="/showcase/product-studio" />
         <Link
           href="/starters/pro#built-with-pycolors"
@@ -75,45 +85,49 @@ export default function ProductStudioPage() {
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           {tSite("Back to Starter Pro")}
         </Link>
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_0.7fr] lg:items-end lg:gap-16">
-          <PageHero
-            variant="compact"
-            align="left"
-            contentClassName="mx-0"
-            badges={[{ label: productStudio.label, variant: "outline" }]}
-            title={tSite("From a release plan to shared delivery.")}
-            description={tSite(productStudio.summary)}
-            actions={
-              <>
-                <ProDemoLink destination="/projects">
-                  {tSite("Try the project workflow")}
-                </ProDemoLink>
-                <SiteButton asChild variant="ghost" size="lg">
-                  <Link href="/docs/starter-pro/recipes/client-tracking">
-                    {tSite("Read the adaptation recipe")}
-                  </Link>
-                </SiteButton>
-              </>
-            }
-          />
-          <dl className="divide-y divide-border-subtle border-y border-border-subtle text-xs">
-            {[
-              ["Example", productStudio.name],
-              ["Built by", "PyColors"],
-              ["Foundation", "Starter Pro"],
-              ["Data", "Fictional demo fixtures"],
-            ].map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-4 py-4">
-                <dt className="text-muted-foreground">{tSite(label)}</dt>
-                <dd className="text-right font-medium">{tSite(value)}</dd>
-              </div>
-            ))}
-          </dl>
+        <div data-graphite-intro>
+          <div className="grid gap-8 lg:grid-cols-[1.5fr_0.7fr] lg:items-end lg:gap-16">
+            <PageHero
+              variant="compact"
+              align="left"
+              contentClassName="mx-0"
+              badges={[{ label: productStudio.label, variant: "outline" }]}
+              title={tSite("From a release plan to shared delivery.")}
+              titleAccent={tSite("shared delivery")}
+              titleTone="blue"
+              description={tSite(productStudio.summary)}
+              actions={
+                <>
+                  <ProDemoLink destination="/projects">
+                    {tSite("Try the project workflow")}
+                  </ProDemoLink>
+                  <SiteButton asChild variant="ghost" size="lg">
+                    <Link href="/docs/starter-pro/recipes/client-tracking">
+                      {tSite("Read the adaptation recipe")}
+                    </Link>
+                  </SiteButton>
+                </>
+              }
+            />
+            <dl className="divide-y divide-border-subtle border-y border-border-subtle text-xs">
+              {[
+                ["Example", productStudio.name],
+                ["Built by", "PyColors"],
+                ["Foundation", "Starter Pro"],
+                ["Data", "Fictional demo fixtures"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4 py-4">
+                  <dt className="text-muted-foreground">{tSite(label)}</dt>
+                  <dd className="text-right font-medium">{tSite(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p className="mt-8 max-w-3xl text-xs leading-6 text-muted-foreground">
+            {tSite(productStudio.disclosure)}
+          </p>
         </div>
-        <p className="mt-8 max-w-3xl text-xs leading-6 text-muted-foreground">
-          {tSite(productStudio.disclosure)}
-        </p>
-        <figure className="mt-8">
+        <figure data-graphite-panel className="mt-8">
           <ProductStudioCapture priority />
           <figcaption className="mt-3 text-xs leading-6 text-muted-foreground">
             {tSite(
@@ -169,6 +183,7 @@ export default function ProductStudioPage() {
             </figcaption>
           </figure>
         </MarketingSectionShell>
+        <ProductStudioProjectsTour />
         <MarketingSectionShell
           width="full"
           aria-labelledby="studio-foundation-heading"

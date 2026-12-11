@@ -12,10 +12,6 @@
   user-select: none;
 }
 
-:global(html[data-site-palette="monochrome"]) .illustration {
-  --product-light-accent: var(--primary);
-}
-
 .illustration svg {
   display: block;
   width: 100%;

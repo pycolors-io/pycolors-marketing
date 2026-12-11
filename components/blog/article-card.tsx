@@ -6,6 +6,7 @@ import { Badge, Card, cn } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
 import { formatDate } from "@/lib/blog/utils";
 import { BlogPost } from "@/types/blog";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
 
 type ArticleCardProps = {
   readonly post: BlogPost;
@@ -18,12 +19,15 @@ export function ArticleCard({ post }: ArticleCardProps) {
   const tSite = useCopy();
 
   return (
-    <Card className="group flex h-full flex-col justify-between rounded-lg border border-border-subtle bg-surface p-5 shadow-soft transition-colors hover:border-border hover:bg-surface-elevated">
+    <Card
+      data-resource-tone="plain"
+      className={`${resourceStyles.panel} group flex h-full flex-col justify-between rounded-lg border border-border-subtle p-6 shadow-none transition-colors hover:border-border`}
+    >
       <div className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant="outline"
-            className="rounded-md border-platform-border-subtle bg-platform-muted text-[11px]"
+            className="rounded-md border-border-subtle bg-transparent text-[11px]"
           >
             {tSite(post.category)}
           </Badge>
@@ -65,7 +69,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
           size="sm"
           variant="outline"
           className={cn(
-            "w-full rounded-md font-medium transition-colors group-hover:border-primary/40",
+            "rounded-full font-medium transition-colors group-hover:border-primary/40",
             focusRing,
           )}
         >

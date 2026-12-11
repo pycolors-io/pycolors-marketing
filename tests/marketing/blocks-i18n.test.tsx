@@ -29,7 +29,10 @@ function preview(blockId: string) {
 describe("French block demonstrations", () => {
   it("covers every catalogue title, category and description in French", () => {
     const copy = [
-      ...BLOCK_CATEGORIES.map((category) => category.label),
+      ...BLOCK_CATEGORIES.flatMap((category) => [
+        category.label,
+        category.description,
+      ]),
       ...BLOCKS_CATALOG.flatMap((block) => [block.title, block.description]),
     ];
     for (const text of copy) {

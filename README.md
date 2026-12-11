@@ -4,6 +4,10 @@
 
 Official marketing website for **PyColors**.
 
+Build your SaaS. Launch sooner.
+
+Components and starters for React and Next.js, built on one shared design system.
+
 👉 https://pycolors.io
 
 Built with **Next.js + Fumadocs**, this site is the public entry point
@@ -46,17 +50,74 @@ ecosystem:
 
 ---
 
+## Secondary marketing pages
+
+Products, Resources and the secondary company pages use the opt-in
+`hero-surface.module.css` atmosphere: one subtle violet/blue wash spans each
+complete intro and disappears in forced colors. `MarketingHeroBand` applies it automatically; custom intros add
+its `surface` class and `data-hero-surface="diffuse"` to their full-width wrapper.
+Keep content panels transparent and preserve each illustration's own colors.
+
+Product captures remain straight, with one window frame and no nested padding.
+Match their intrinsic aspect ratio so the image fills the preview without losing
+content. Decorative phones and objects retain their original drawn perspective.
+
+The homepage, shared `PageHero`, product-media defaults and global design tokens
+remain independent. The Home uses `composition="original"`; it does not opt into
+the secondary-page atmosphere. Check its source dependencies and compare the
+same viewport, color mode and motion state before changing shared styles.
+
+## Global navigation
+
+Marketing and Docs share a 60px header that grows to 64px at the desktop
+navigation breakpoint (64rem).
+All four marketing styles use a 96rem outer frame. The header, open menus,
+product grids and footer share its edges. Gutters are 1rem on mobile, 1.5rem
+from 40rem and 2rem from 64rem, giving product previews up to 92rem of usable
+width. Blog articles and guides retain their 72ch reading measure. Docs use
+their own outer frame and article width.
+Desktop panels meet the bottom of the bar and use text columns, with Starter Pro
+as the primary product group and quieter supporting links. Keep native links,
+descriptions, prices, keyboard dismissal and the existing hover intent. Mobile
+navigation uses the accessible sheet with 44px touch targets. Reduced motion
+removes decorative transitions.
+
+Docs use the same global logo and actions as Marketing. Search and the assistant
+belong to the documentation sidebar; on small screens, search shares the existing
+44px Documentation row. The PyColors resource column provides Open source, About,
+Contact and GitHub. The Templates catalogue appears once under Other starting
+points, alongside Starter Free and NA-AI.
+
+The shared Marketing/Docs footer follows the reader’s color mode in Monochrome,
+Horizon and Azur. Signature uses its fixed appearance.
+Local roles keep text, controls and the footer language popup readable without
+changing page preferences. The separate gradient invitation retains its colors;
+forced colors uses the system canvas. Native directory groups remain open in
+server-rendered markup; below 48rem they progressively collapse after hydration
+and can be opened individually. All links remain available without JavaScript.
+
 ## Starter demo entry points
 
-`/demo` is the marketing discovery page for the two starters. The global header,
-mobile navigation and footer link to it. Starter Free keeps its existing
+`/demo` is the marketing discovery page for Web demos and the Mobile source. The
+global header, mobile navigation and footer link to it. Starter Free keeps its existing
 `https://starter-demo.pycolors.io/` deployment; its screens use mock data and
 client-side interactions.
 
 Marketing links to the public Pro demo at
-`https://pro-demo.pycolors.io/demo`. `/demo` leads with Pro, its actual workspace captures and three direct
-journey entry points: Dashboard, Members and the Free → Pro plan preview. Free
-has a separate frontend demo section. Captures follow the site's light/dark mode.
+`https://pro-demo.pycolors.io/demo`. `/demo` leads with an actual Pro workspace
+capture and a tracked action to try it. In Signature the hero pairs a laptop
+with a phone showing the responsive Web interface. Both use product screenshots
+at their captured proportions. Three direct journeys cover Dashboard,
+Members and the Free → Pro plan preview; the source action leads to the existing
+Pro licence offer. Page anchors provide access to Pro, Mobile, Free and NA-AI.
+Free and NA-AI retain their separate frontend demos. Captures follow the site's
+light/dark mode and retain their colors.
+
+The Mobile entry describes the canonical source licence and links to its product
+page and setup guide. Its phone displays the native iOS simulator capture.
+No public native demo or installation link is configured; the responsive Pro Web
+demo must not be presented as a native iOS/Android demo.
+
 The Pro workspace captures use fictitious data. They illustrate the product
 interface and do not represent a customer account or a completed payment.
 
@@ -81,16 +142,75 @@ or demonstrate production readiness.
 Below the desktop breakpoint, project details start collapsed to keep the product
 entry points within easier reach. The labelled disclosure toggles the panel;
 selecting a project also opens its details. Desktop keeps the detail panel visible.
-The homepage uses the active palette for primary actions and a tighter mobile
+The homepage uses the brand violet for primary actions and a tighter mobile
 spacing scale while preserving touch targets and keyboard access.
+
+The foundation composition progresses from components to reusable blocks and an
+application as visitors scroll. This enhancement runs only on desktop when the
+complete preview fits below the header. Its three labelled buttons remain
+available and take priority while focused. Smaller screens, short viewports and
+reduced-motion preferences retain manual selection without an extended scroll
+track. The original hero keeps its separate gradient and geometric composition.
 
 ---
 
+## Starter Pro Mobile and Fullstack presentation
+
+Both product pages use centered compositions and editorial product panels. Mobile
+presents the native app and included backend; Fullstack combines a Web browser,
+native application and shared API, with a wide Web panel and paired Mobile/backend
+panels on desktop. Signature presents the captured screens in decorative
+device frames. The native capture includes its original status bar and camera
+cutout. Compact Web previews use a Safari-style window, while the large
+Web and Fullstack presentations use a front-facing laptop. The frames use
+CSS and require no additional images or client-side scripting.
+
+The technology cards pair decorative source-layer diagrams with their architecture
+links. The ZIP panel pairs an illustrated archive with the delivered file list;
+three connected steps explain configuration and native validation. The decorative
+source layers assemble on entry when scroll timelines are supported, with a static
+reduced-motion fallback. Alternative licences use large concept illustrations and
+a single card link per product. Hover movement is limited to fine pointers with
+no reduced-motion preference. Images and decorative source illustrations keep
+their colours in both modes. Surrounding panels follow the reading surface.
+Forced colors uses the system accessibility colors.
+
+The Web product page at `/starters/pro` shares this editorial hierarchy while
+retaining its real Dashboard captures, product tour, preview carousel and
+scroll-driven foundation cards. Its page-scoped editorial module controls the
+hero, purchase, delivery, setup and documentation panels. Implementation-service
+cards share their scoped styling with the pricing page.
+
+Pricing uses the same typography, compact actions and scoped service-card styles.
+Web, Mobile and Fullstack keep their catalogue prices, checkout SKUs and feature
+boundaries. Concept illustrations and real product captures keep their colours.
+Comparisons and media previews use coordinated panel colours. Comparison tables
+keep opaque, fixed feature columns on larger screens and native horizontal
+keyboard scrolling. On phones the complete table scrolls so each cell remains
+readable. Screen captures retain their full-size links and separate captions.
+Pricing uses one coordinated colour per panel. Comparison and preview surfaces
+follow the appearance: light surfaces in light mode and deep neutral or tinted
+surfaces in dark mode. Small inclusion checks stay green on white in both modes.
+Forced colours uses system colours.
+
+The Resources pages (Demos, Guides, Services, Blog, Product releases, Changelog and
+Roadmap) share `components/marketing/resource-editorial.module.css`. Its scoped
+hero, heading and panel classes coordinate typography, compact actions and solid
+panel colours. Dark appearance keeps reading panels and invitations dark.
+Images and decorative artwork retain their original colours. Articles
+keep their reading width, while native tables of contents, archives, filters and
+disclosures retain their navigation behaviour.
+
 ## Brand icons
 
-Favicons and mobile icons use the header's upward-facing, two-facet symbol in
-white on violet (`#6A30D4`), independently of the selected site palette. Regenerate
-the SVG, PNG, ICO and Explorer assets from `components/logo.tsx` with:
+The site combines the four-tile mark with the compact `Pycolors` wordmark in
+local Plus Jakarta Sans. The wordmark family, weight and spacing are independent
+of application font preferences; wordmark-only placements retain the same
+accessible name and 44px-tall link target. Favicons and installed-app icons use
+three white tiles and one violet tile on an opaque dark canvas.
+The site tiles and the Explorer's P monogram both use the geometry in
+`lib/brand-identity.ts`. Run this command to regenerate the marketing SVG, PNG
+and ICO assets and the Explorer SVG assets.
 
 ```bash
 node apps/marketing/scripts/generate-brand-icons.mjs
@@ -98,9 +218,11 @@ node apps/marketing/scripts/generate-brand-icons.mjs
 
 Run from the monorepo root after installing dependencies. The script uses Next.js's
 installed Sharp renderer. The separate maskable icon keeps the complete symbol
-inside the central safe zone; Apple and mobile icons use an opaque square canvas
-so the operating system can apply its own mask. When replacing assets, update the
-version query in `app/layout.tsx` and `public/manifest.webmanifest` to refresh caches.
+inside the central safe zone. The Apple touch icon and the maskable icon use an
+opaque square canvas so the operating system can apply its own mask. When
+replacing assets, update the version query in
+`components/layout/root-document.tsx` and `public/manifest.webmanifest` to
+refresh caches.
 These assets do not change the published UI package API or require a Changeset.
 
 ---
@@ -129,20 +251,24 @@ These code changes do not submit URLs, guarantee indexing or claim ranking gains
 
 ## Navigation and appearance
 
-The marketing header groups navigation into Products, Docs, Resources, and Pricing.
-Products opens beneath its trigger in a compact two-column panel: **Build your
-interface** (UI Library, Blocks, Theme Builder) and **Launch your product** (Starter
-Free, Starter Pro, NA-AI Landing). Compare Starters and All templates sit beside the
-palette picker at the bottom. Mobile navigation also retains UI examples and Pricing
-as direct links. Documentation uses the same header and global destinations, with
-the PyColors Docs logo and documentation search. A shared desktop brand width keeps
-the logo and primary navigation aligned between contexts. Article navigation stays
-in the Fumadocs sidebar, including its dated New badges. On small screens, the
-separate **Documentation** row opens that sidebar; the global menu stays focused on
-products and resources. Resources links to Guides, Blog, Changelog, and Roadmap,
-with GitHub as a secondary link.
+Marketing and Docs lead with **SaaS starters** in all four styles. It links
+directly to the Web, Mobile, Fullstack and Free comparison at `/starters`.
+The link stays visible on mobile and reads **SaaS** on the narrowest screens.
+Products, Pricing, Docs and Resources follow on desktop, with **Explore the demos**
+linking to `/demo`. On mobile the sheet opens with the starter comparison and
+ends with the demo action. The header, its menus and the page use the selected style’s
+frame width and responsive gutters. Normal Docs articles retain their separate
+52rem page cap. Full examples can use the central column.
+Products presents Starter Pro, interface tools and other starting points in three
+columns, with Templates appearing once and Compare Starters below. Resources
+separates discovery, product updates and the PyColors company/source links.
+Mobile navigation also retains UI examples and Pricing as direct links.
+Article navigation, search and the assistant stay in the Fumadocs sidebar,
+including its dated New badges. On small screens, the separate **Documentation**
+row opens that sidebar and provides search; the global menu stays focused on
+products and resources.
 On devices with a mouse, the Products and Resources desktop menus share
-the same interaction: they open after a 50 ms hover, reveal over 100 ms, and close
+the same interaction: they open after a 50 ms hover, reveal over 200 ms, and close
 200 ms after the pointer leaves. Entering the panel cancels that dismissal; focused
 panel controls remain available to keyboard users. Click and keyboard activation
 also work, and only one panel can be open at a time. Escape dismisses the panel,
@@ -150,19 +276,111 @@ returning focus to the trigger only when focus was inside the menu. Hover never
 moves focus. Opening motion respects reduced-motion preferences. Touch navigation
 uses taps, and mobile navigation exposes the same destinations in a scrollable sheet.
 
-The footer, mobile navigation menus, and shared desktop Products menu offer two
-site palettes: **PyColors** (violet, the default) and **Monochrome** (black, white, and
-neutral grays). This choice is separate from the Light, Dark, and System
-appearance controls.
+The Appearance menu sets the composition of the marketing pages and the style
+of compatible product previews together. The same choice follows visitors
+into Docs and localized error pages. On the home page:
 
-Preferences are saved in the browser and shared across marketing pages, the
-blog, and documentation. If browser storage is unavailable, palette changes
-still apply for the current visit. Theme Builder previews and exports keep
-their own configured colors.
+- **Monochrome** (default) opens with a centred introduction and a catalogue of six products. Visitors can browse the whole list or filter by Starters, Templates or UI Pro. On wide screens, every row places the product description and links on the left and product screenshots on the right. Mobile shows the native iOS capture. The other five products each have two selectable screens. On mobile, they stack in a single column. Both the family filter and the screenshot selectors support the arrow keys before hydration. The catalogue links to each product page and its demo or preview. A short directory covers components, Blocks and the Theme Builder. A FAQ explains the Free, Projects and Mobile starting points. Links to chapters from the longer home composition still open the targeted chapter.
+- **Signature** opens with a serif headline, gradient and Fibonacci geometry. Its light reading canvas alternates with full-width black chapters. Mark the section itself with `data-signature-band` to keep its content aligned to the page and its product captures in their original colours.
+- **Horizon** places the product index alongside a wide dashboard preview.
+- **Azur** leads with a full-width product cover, followed by a product index and news.
+
+Monochrome uses a pure white page background in light mode and pure black in
+dark mode. In light mode, white introductions alternate with light gray
+chapters (`data-mono-band`). The home catalogue and pricing comparisons use
+the same gray on alternate rows. The home mosaic follows the page background,
+with product labels below the captures. The mosaic and product catalogue show
+the screenshots in Safari-style windows with a localized address. Native iOS
+previews keep their full portrait proportions.
+
+The Monochrome product pages place the edition title, description and actions
+above the product preview. The header supplies the top rule of the marketing
+frame. Desktop side rules join a single bottom rule before the footer. Narrow
+screens keep the side margins open. Where
+space allows, the shared FAQ places its heading beside the questions and the
+closing call to action places its links beside the copy. Both stack in reading
+order on narrower screens.
+
+Small green, pink and yellow graphics accompany the product labels, usage groups and licence
+platforms. On screens at least 75rem wide, the header links directly to the
+component, Block and template catalogues. The Products menu contains the same
+destinations on smaller screens and in Docs. On the home page, the component
+and Block counts come from their public inventories. Each resource shows a
+localised capture of the actual interface.
+
+The Blocks index shows examples from the selected access filter. UI Pro groups
+its previews by use, with previous and next links following the catalogue order.
+Templates pair the product details with a live demo. Guides, blog articles and
+Docs keep their own reading layouts and table of contents.
+
+Monochrome pricing places Web, Mobile and Fullstack side by side in one ruled
+grid on desktop. Each licence takes a row on tablets and stacks its price,
+inclusions and actions on phones. The detailed product comparison links directly
+to each feature group. Signature uses wide product rows, Horizon uses staggered
+cards and Azur uses adjoining comparison columns. Horizon’s editorial introductions align the summary
+with the title. In an introduction at least 52rem wide, actions sit alongside
+the copy. In narrower introductions they follow it in reading order.
+The browser restores the composition before the
+first paint from `pycolors:site-style:v1` and keeps it across pages and languages.
+Signature has a fixed composition, including the shared Docs shell. The other
+styles offer Light, Dark and System in the header and footer. Switching to
+Signature preserves this preference and restores it on exit. Standalone Block
+previews and the Theme Builder retain their own appearance controls.
+
+Product screenshots retain their captured colors in both modes. On the Monochrome
+home page each catalogue entry pairs its product page with a demo or preview.
+The catalogue, starter comparison and product pages share the same accents.
+Web uses lime, Mobile pink, Fullstack amber and NA-AI Landing violet.
+Their product diagrams trace the connections once on entry. With reduced
+motion or forced colors, the labelled connections stay visible as a static diagram.
+The Products menu links to the component and block catalogues from every page.
+
+### Product preview styles
+
+The interactive project playground on `/ui`, public Block previews on
+`/blocks` and compatible live Projects demos on `/ui-pro` offer four styles.
+Monochrome follows the site appearance. Signature pairs light content with
+dark panels. Horizon uses indigo and Azur uses blue, both on light surfaces.
+Changing the style in an embedded preview also updates the site and the
+other live previews. Switching styles keeps the mounted example, its edits
+and its selection. Standalone demo links carry the style shown when the
+link was opened, so a shared link can reproduce a specific preview.
+The Theme Builder retains its own editable presets and export controls.
+
+The standalone Projects demo includes its preview palettes in `demo/demo.css`.
+To reproduce the Azur example, open the demo with `?style=azur&theme=light`.
+An application integrating `ProjectWorkspace` supplies its own design tokens.
+The Projects source licence costs €118.80 including VAT in France. Its Stripe
+price is €99 excluding tax, with tax calculated at checkout from the billing
+address. Pricing, the Projects pack and the purchase dialog share the price
+display. Availability comes from the public checkout API.
+
+For Projects engagement, the existing consent-gated `projects_engagement`
+events record explicit demo and code-access actions. Compare these actions
+as indicators of interest. A code-access click or a checkout return page
+does not confirm a purchase. Use confirmed paid orders to measure purchases.
 
 ---
 
 ## Local development
+
+Run `pnpm dev` from the monorepo root to start the marketing site and the
+interactive Projects demo together. The preview serves the compiled demo at
+`http://127.0.0.1:4194`. Restart the demo after editing it to rebuild its assets.
+
+For a production build, set `UI_PRO_PROJECTS_PREVIEW_ORIGIN` to a separate HTTPS
+origin serving the compiled demo's `index.html` and assets. Keep TypeScript,
+source maps and licensed archives outside that directory. Loopback previews
+work only from a local marketing page. A production build without a configured
+origin uses the preview fallback.
+
+On `/ui-pro`, the Projects workspace opens on the Kanban board. Its localized
+poster appears in the initial HTML while the separate demo connects. The page
+replaces the poster when that frame confirms it is ready. Composition previews
+further down the page load as visitors approach them. Each Projects entry in
+the catalogue links to its own localized demo and integration details.
+
+For the standalone marketing mirror:
 
 ```bash
 pnpm install
@@ -226,7 +444,7 @@ commands and code examples remain unchanged by translation.
 
 The shared document initializes appearance through `public/site-appearance.js`
 before the first paint, including localized 404s. Keep its `theme` storage key,
-class-based light/dark modes and palette key aligned with `RootProvider`.
+class-based light/dark modes aligned with `RootProvider`.
 The provider retains theme state and system-preference updates; its inline
 bootstrap is inert so client remounts do not render executable scripts.
 
@@ -260,7 +478,7 @@ Run Marketing lint, types, tests and a production build. `i18n:check` is include
 in the existing test command and rejects missing messages, changed placeholders
 and a stale client catalogue. It also checks field hints and requires placeholders
 for interpolated copy. Regression tests cover shared layouts, translated FAQ
-search, MDX/code preservation, documentation tabs, locale links and the root palette script.
+search, MDX/code preservation, documentation tabs, locale links and the color-mode bootstrap.
 Check desktop/mobile rendering and the browser console before public delivery.
 
 The Next.js `skipProxyUrlNormalize` flag preserves the incoming URL for locale

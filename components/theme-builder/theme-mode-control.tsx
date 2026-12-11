@@ -1,8 +1,11 @@
 import { useCopy } from "@/lib/i18n/use-copy";
+import type { ReactNode } from "react";
+import styles from "./theme-mode-control.module.css";
 import type { ThemeMode } from "@pycolors/color-engine";
 
 type ThemeModeControlProps = Readonly<{
   idPrefix?: string;
+  action?: ReactNode;
   value: ThemeMode;
   onChange: (mode: ThemeMode) => void;
 }>;
@@ -13,42 +16,36 @@ export function ThemeModeControl({
   idPrefix = "theme-builder-mode",
   value,
   onChange,
+  action,
 }: ThemeModeControlProps) {
   const tSite = useCopy();
 
   return (
-    <fieldset className="shrink-0">
-      <legend className="sr-only">{tSite("Preview mode")}</legend>
-      <div
-        className="grid h-10 grid-cols-2 gap-0.5 rounded-[5px] border border-border-subtle bg-surface-muted p-0.5"
-        role="radiogroup"
-        aria-label={tSite("Preview mode")}
-      >
-        {MODE_OPTIONS.map((mode) => {
-          const inputId = `${idPrefix}-${mode}`;
-          const selected = value === mode;
-
-          return (
-            <div key={mode} className="relative">
+    <div className={styles.controls}>
+      <fieldset className={styles.fieldset}>
+        <legend className="sr-only">{tSite("Preview mode")}</legend>
+        <div
+          className={styles.modes}
+          role="radiogroup"
+          aria-label={tSite("Preview mode")}
+        >
+          {MODE_OPTIONS.map((mode) => (
+            <label key={mode} className={styles.option}>
               <input
-                id={inputId}
+                id={`${idPrefix}-${mode}`}
                 name={idPrefix}
                 type="radio"
                 value={mode}
-                checked={selected}
+                checked={value === mode}
                 onChange={() => onChange(mode)}
-                className="peer sr-only"
+                className="sr-only"
               />
-              <label
-                htmlFor={inputId}
-                className="flex h-full min-h-8 cursor-pointer items-center justify-center rounded-[3px] border border-transparent px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-background hover:text-foreground peer-checked:border-border/60 peer-checked:bg-background peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 motion-reduce:transition-none"
-              >
-                {tSite(mode === "light" ? "Light" : "Dark")}
-              </label>
-            </div>
-          );
-        })}
-      </div>
-    </fieldset>
+              <span>{tSite(mode === "light" ? "Light" : "Dark")}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {action && <div className={styles.action}>{action}</div>}
+    </div>
   );
 }

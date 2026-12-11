@@ -1,0 +1,175 @@
+.story {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.card + .card {
+  border-block-start: 1px solid var(--border);
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.grid .card .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.eyebrow > svg {
+  flex: none;
+  color: var(--foreground);
+}
+
+.grid .card .title {
+  margin-block-start: 0.875rem;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.grid .card .description {
+  max-inline-size: 46ch;
+  margin-block-start: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-block-start: 1rem;
+}
+
+.link {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 5px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.visual {
+  display: grid;
+  min-block-size: 16rem;
+  margin-block-start: auto;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle, var(--border));
+  border-radius: 5px;
+  background-color: var(--mono-panel, var(--muted));
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.screen {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+}
+
+.screen img {
+  object-fit: cover;
+  object-position: top left;
+}
+
+.inventory {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--background);
+}
+
+.inventory li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.inventory li + li {
+  border-block-start: 1px solid var(--border);
+}
+
+.inventory svg {
+  flex: none;
+  margin-block-start: 0.15em;
+  color: var(--mono-green, var(--foreground));
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card + .card {
+    border-block-start: 0;
+  }
+
+  .card:nth-child(even) {
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .card:nth-child(n + 3) {
+    border-block-start: 1px solid var(--border);
+  }
+}

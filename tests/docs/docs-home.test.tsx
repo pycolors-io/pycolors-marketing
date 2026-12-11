@@ -103,7 +103,7 @@ describe("documentation home", () => {
         LATEST_MARKETING_RELEASE.dateISO,
       );
       expect(release.querySelector("time")).toHaveTextContent(
-        locale === "fr" ? "27 nov. 2026" : "Nov 27, 2026",
+        locale === "fr" ? "11 déc. 2026" : "Dec 11, 2026",
       );
       expect(links.map((link) => link.getAttribute("href"))).toEqual([
         "/changelog",
@@ -179,6 +179,9 @@ describe("documentation home", () => {
     const setup = within(hero).getByRole("region", {
       name: "Choose your quick start",
     });
+    expect(hero).toHaveAttribute("data-graphite-grid", "dark");
+    expect(hero).not.toHaveAttribute("data-graphite-split");
+    expect(setup).not.toHaveAttribute("data-graphite-panel");
     expect(within(setup).getByRole("tabpanel")).toHaveTextContent(
       "pnpm add @pycolors/ui",
     );

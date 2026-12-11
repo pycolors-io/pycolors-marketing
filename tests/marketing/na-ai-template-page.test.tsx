@@ -84,6 +84,13 @@ describe("NA-AI Landing product page", () => {
 
   it("provides a single main heading, skip target and five correctly labelled section anchors", () => {
     render(<NaAiTemplatePage />);
+    expect(
+      screen
+        .getByText(
+          "Set the site identity in config/site.ts and edit the features, pricing and FAQ sections in React.",
+        )
+        .closest("figure"),
+    ).toHaveAttribute("data-product-flow", "template");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
@@ -190,7 +197,7 @@ describe("NA-AI Landing product page", () => {
       const panel = screen.getByRole("tabpanel", { name: label });
       const image = within(panel).getByRole("img");
       expect(image).toHaveAccessibleName(
-        `NA-AI Landing hero and illustrative analytics preview in ${label.toLowerCase()} mode`,
+        `NA-AI Landing homepage in ${label.toLowerCase()} mode`,
       );
       const src = new URL(image.getAttribute("src")!, "http://localhost");
       expect(
@@ -238,14 +245,11 @@ describe("NA-AI Landing product page", () => {
     ).toEqual([
       "Authentication",
       "Database",
-      "Backend API",
       "Stripe billing",
-      "Email delivery",
+      "Hosted CMS",
       "User dashboard",
     ]);
-    expect(included).toHaveTextContent(
-      "connect real services for your product",
-    );
+    expect(included).toHaveTextContent("connect your own services");
     expect(
       within(included).getByRole("link", {
         name: "Need auth and billing? Explore Starter Pro",
@@ -287,6 +291,24 @@ describe("NA-AI Landing product page", () => {
           ]
         : [resolve("app/[locale]/(site)", href.slice(1), "page.tsx")];
       expect(candidates.some(existsSync), href).toBe(true);
+    }
+  });
+
+  it("tours the shipped pages with links into the live demo", () => {
+    render(<NaAiTemplatePage />);
+    const tour = screen.getByRole("list", {
+      name: "More than a single landing page.",
+    });
+    const links = within(tour).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://na-ai.pycolors.io/#ask-ai",
+      "https://na-ai.pycolors.io/pricing",
+      "https://na-ai.pycolors.io/blog",
+      "https://na-ai.pycolors.io/changelog",
+    ]);
+    for (const link of links) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAccessibleName(/opens in a new tab/);
     }
   });
 

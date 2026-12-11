@@ -58,7 +58,8 @@ export const UPGRADE_DISPLAY = {
 export const STARTER_FREE_PRICE_LABEL = "Free" as const;
 
 export const PRODUCT_COMPONENT_VERSIONS = {
-  web: "1.5.0",
+  web: "1.5.1",
   mobile: "0.0.0",
-  naAi: "1.1.22",
+  naAi: "1.2.0",
+  projectsPreview: "0.1.0-preview.6",
 } as const;

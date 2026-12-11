@@ -8,6 +8,7 @@
 | `workflow-path-test-v1.png`       | Connected product workflows              |
 | `recovery-loop-test-v1.png`       | An operations recovery path              |
 | `connected-workspace-test-v1.png` | Connected workspaces                     |
+| `interface-blocks-test-v1.png`    | Reusable interface sections              |
 
 These are decorative visual metaphors. They are not application or customer
 screenshots, physical products, interface designs, or proof of an integration.

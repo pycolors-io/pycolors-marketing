@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import { getPublicProduct } from "@/lib/products/public-catalog";
 import { getCopy } from "@/lib/i18n/server-copy";
 import { Link } from "@/lib/i18n/navigation";
@@ -34,6 +34,8 @@ const checkoutSessionSchema = z.object({
     productSlug: z.string().nullable(),
     productName: z.string().min(1),
     // Zod strips unknown fields, including emails from older API versions.
+    amountSubtotal: z.number().int().nonnegative().nullable().optional(),
+    amountTax: z.number().int().nonnegative().nullable().optional(),
     amountTotal: z.number().int().nonnegative(),
     currency: z.string().regex(/^[a-z]{3}$/i),
   }),
@@ -91,11 +93,20 @@ function formatAmount(amountTotal: number, currency: string, locale = "en") {
 function getProductDocsHref(productSlug: string | null) {
   if (productSlug === "na-ai-landing")
     return "/docs/templates/na-ai-landing/setup";
+  if (productSlug === "ui-pro-projects") return "/ui-pro";
   return getPublicProduct(productSlug)?.docsHref ?? "/docs";
 }
 
 function getProductGuidance(productSlug: string | null) {
   switch (productSlug) {
+    case "ui-pro-projects":
+      return {
+        title: "Access your Projects pack",
+        description:
+          "Use the access link from your order to view the integration guide, read files and download your eligible version.",
+        href: "/ui-pro",
+        cta: "Explore Projects",
+      };
     case "starter-pro-mobile":
       return {
         title: "Set up Starter Pro Mobile",
@@ -136,21 +147,6 @@ function getProductGuidance(productSlug: string | null) {
         href: "/docs",
         cta: "Open documentation",
       };
-  }
-}
-
-function getProductArtwork(productSlug: string | null) {
-  switch (productSlug) {
-    case "starter-pro":
-      return "/images/starters/pro/concepts/delivery-case-test-v1.png";
-    case "starter-pro-mobile":
-      return "/images/starters/pro/concepts/connected-workspace-test-v1.png";
-    case "starter-pro-fullstack":
-      return "/images/starters/pro/concepts/source-stack-test-v1.png";
-    case "na-ai-landing":
-      return "/images/starters/pro/concepts/workflow-path-test-v1.png";
-    default:
-      return null;
   }
 }
 
@@ -231,6 +227,7 @@ export default async function CheckoutSuccessPage({
 
     return (
       <main
+        data-page-width="starters"
         id="content"
         tabIndex={-1}
         className={`${containerClassName} ${styles.page}`}
@@ -238,7 +235,11 @@ export default async function CheckoutSuccessPage({
         {tSite(pageEvent)}
         <Card className={styles.unconfirmed}>
           <CircleHelp className={styles.unconfirmedIcon} aria-hidden="true" />
-          <CardHeader className="space-y-4 p-6 sm:p-8">
+          <CardHeader
+            className="space-y-4 p-6 sm:p-8"
+            data-graphite-grid
+            data-graphite-intro="inset"
+          >
             <Badge variant="outline" className="w-fit">
               {tSite("Payment not confirmed")}
             </Badge>
@@ -249,7 +250,10 @@ export default async function CheckoutSuccessPage({
               {tSite(message.description)}
             </p>
           </CardHeader>
-          <CardContent className="space-y-6 px-6 pb-6 sm:px-8 sm:pb-8">
+          <CardContent
+            data-graphite-panel="inset"
+            className="space-y-6 px-6 pb-6 sm:px-8 sm:pb-8"
+          >
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {sessionId ? (
                 <Button className="site-primary-action" asChild>
@@ -289,7 +293,7 @@ export default async function CheckoutSuccessPage({
   const shortReference = formatSessionReference(result.session.id);
   const { productName, productSlug, amountTotal, currency } = result.session;
   const amountLabel = formatAmount(amountTotal, currency, tSite.locale);
-  const artwork = getProductArtwork(productSlug);
+  const product = getPublicProduct(productSlug);
 
   const docsHref = getProductDocsHref(productSlug);
   const guidance = getProductGuidance(productSlug);
@@ -302,8 +306,8 @@ export default async function CheckoutSuccessPage({
       className={`${containerClassName} ${styles.page}`}
     >
       {tSite(pageEvent)}
-      <div className={styles.hero}>
-        <header className={styles.intro}>
+      <div className={styles.hero} data-graphite-split>
+        <header className={styles.intro} data-graphite-grid data-graphite-ink>
           <span className={styles.confirmationMark}>
             <Check aria-hidden="true" />
           </span>
@@ -347,6 +351,7 @@ export default async function CheckoutSuccessPage({
         </header>
 
         <section
+          data-graphite-panel
           className={styles.receipt}
           aria-labelledby="checkout-details-heading"
         >
@@ -357,20 +362,43 @@ export default async function CheckoutSuccessPage({
               {tSite("Payment received")}
             </span>
           </div>
-          {artwork ? (
+          {product ? (
             <div className={styles.artwork}>
-              <Image
-                src={artwork}
-                alt=""
-                width={320}
-                height={320}
-                sizes="(max-width: 639px) 200px, 240px"
+              <ProductOfferCapture
+                product={product.slug}
+                sizes="(min-width: 640px) 460px, 84vw"
               />
             </div>
           ) : null}
           <p className={styles.productLabel}>{tSite("Product")}</p>
           <p className={styles.productName}>{tSite(productName)}</p>
           <dl className={styles.receiptDetails}>
+            {productSlug === "ui-pro-projects" &&
+              typeof result.session.amountSubtotal === "number" &&
+              typeof result.session.amountTax === "number" && (
+                <>
+                  <div>
+                    <dt>{tSite("Subtotal excluding tax")}</dt>
+                    <dd>
+                      {formatAmount(
+                        result.session.amountSubtotal,
+                        currency,
+                        tSite.locale,
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{tSite("Tax")}</dt>
+                    <dd>
+                      {formatAmount(
+                        result.session.amountTax,
+                        currency,
+                        tSite.locale,
+                      )}
+                    </dd>
+                  </div>
+                </>
+              )}
             <div className={styles.amountRow}>
               <dt>{tSite("Amount")}</dt>
               <dd>{amountLabel}</dd>

@@ -68,6 +68,7 @@ export default function GuideSaaSAdminPanelsPage() {
   return (
     <GuidePageShell
       title={tSite("Admin panels for SaaS products")}
+      titleAccent={tSite("Admin panels")}
       description={tSite(
         "Learn the core UX and product patterns behind admin panels in SaaS — from moderation tools and operational queues to roles, permissions, audit logs, and destructive actions.",
       )}

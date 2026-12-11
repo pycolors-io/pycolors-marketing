@@ -149,35 +149,45 @@ pnpm start
 
 ## Scripts [#scripts]
 
-| Commande       | Objet                                      |
-| -------------- | ------------------------------------------ |
-| `pnpm install` | Installer les dépendances de projet        |
-| `pnpm dev`     | Exécutez le serveur de développement local |
-| `pnpm build`   | Construire pour la production              |
-| `pnpm start`   | Démarrer le serveur de production          |
+| Commande           | Objet                                                                   |
+| ------------------ | ----------------------------------------------------------------------- |
+| `pnpm install`     | Installer les dépendances du projet                                     |
+| `pnpm dev`         | Lancer le serveur de développement local                                |
+| `pnpm build`       | Construire pour la production                                           |
+| `pnpm start`       | Démarrer le serveur de production                                       |
+| `pnpm lint`        | Analyser le code source                                                 |
+| `pnpm types:check` | Vérifier les types TypeScript                                           |
+| `pnpm test`        | Lancer les tests unitaires du formulaire de contact et de l'URL du site |
 
 ## Variables d'environnement [#environment-variables]
 
-NA-AI Landing est frontend uniquement par conception.
+Le template fonctionne en local sans aucune variable. Copiez `.env.example`
+vers `.env.local` lorsque vous préparez un vrai déploiement.
 
-Il ne nécessite pas de variables d'environnement pour :
+| Variable              | Requise       | Rôle                                                                                  |
+| --------------------- | ------------- | ------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL` | En production | Origine publique pour les URL canoniques, les images de partage, le sitemap et robots |
+| `CONTACT_WEBHOOK_URL` | Facultative   | Envoie chaque demande en POST JSON vers votre webhook                                 |
+| `RESEND_API_KEY`      | Facultative   | Envoie chaque demande par e-mail via Resend                                           |
+| `CONTACT_TO_EMAIL`    | Avec Resend   | Boîte qui reçoit les demandes                                                         |
 
-- Authentification
-- base de données
-- Stripe
-- email
-- CMS
+```bash title=".env.local"
+NEXT_PUBLIC_APP_URL=https://www.example.com
 
-Vous pouvez ajouter vos propres variables plus tard si vous vous connectez :
+# Contact form: choose one option
+CONTACT_WEBHOOK_URL=https://hooks.example.com/contact
+# RESEND_API_KEY=re_...
+# CONTACT_TO_EMAIL=sales@example.com
+```
 
-- API
-- formulaires
-- Analyses
-- services backend
+Sans option d'envoi, le formulaire de contact reste en mode démo et n'envoie
+rien. Les variables de contact sont lues uniquement côté serveur. Le
+[guide de déploiement](/docs/templates/na-ai-landing/deployment) détaille
+chaque option.
 
-<Callout type="info" title="Frontend uniquement">
-  Aucune configuration backend n'est requise pour exécuter le modèle de base.
-
+<Callout type="info" title="Aucun backend à provisionner">
+  Le template n'a besoin ni d'authentification, ni de base de données, ni de
+  Stripe, ni de CMS.
 </Callout>
 
 ### Vérifier les paquets PyColors [#verify-pycolors-packages]

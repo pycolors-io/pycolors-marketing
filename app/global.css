@@ -5,7 +5,7 @@
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
 @import "./appearance-fonts.css";
-@import "./site-palettes.css";
+@import "../components/marketing/product-style-tokens.css";
 
 /* ==========================================================================
    Fonts
@@ -18,6 +18,9 @@
 :root {
   /* Shared outer frame for marketing, blog, Docs, headers and footers. */
   --site-frame-width: 90rem;
+  --marketing-grid:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
   --site-frame-line: var(--border);
   --site-pattern-ink: color-mix(in oklab, var(--foreground) 5%, transparent);
   --site-pattern-wash: color-mix(
@@ -60,8 +63,12 @@
       center / 7px 1px no-repeat,
     linear-gradient(var(--site-frame-marker), var(--site-frame-marker)) right
       3px center / 1px 7px no-repeat;
-  --site-header-height: 3.5rem;
+  --site-header-height: 3.75rem;
   --site-header-row-height: calc(var(--site-header-height) - 1px);
+  --site-breadcrumb-height: 2.5rem;
+  --site-breadcrumb-gap: 0.5rem;
+  /* Distance between the fixed header and the breadcrumb, on every page. */
+  --site-breadcrumb-top: clamp(1rem, 3vw, 2rem);
   --fd-nav-height: var(--site-header-height) !important;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -78,6 +85,33 @@
   --site-radius-control: 0.375rem;
   --site-radius-panel: 0.5rem;
   --site-radius-dialog: 0.75rem;
+}
+
+/* Marketing frames share a fixed scale at every viewport. Embedded products
+   own their control, device and component radii. */
+:root {
+  --marketing-card-radius: 0.5rem;
+  --marketing-panel-radius: 0.625rem;
+  --marketing-hero-figure-radius: 0.375rem;
+  --marketing-feature-radius: var(--marketing-panel-radius);
+}
+
+:root[data-marketing-style="studio"] {
+  --marketing-card-radius: 0.1875rem;
+  --marketing-panel-radius: 0.25rem;
+  --marketing-hero-figure-radius: 0.1875rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --site-header-height: 4rem;
+  }
+}
+
+@media (pointer: coarse), (max-width: 39.999rem) {
+  :root {
+    --site-breadcrumb-height: 2.75rem;
+  }
 }
 
 /* App-owned brand vocabulary follows the shared semantic palette. */
@@ -118,24 +152,160 @@
   --shadow-strong: 0 24px 64px oklch(0 0 0 / 40%);
 }
 
-/* Neutralize decorative product tones when the visitor chooses Monochrome. */
-:root[data-site-palette="monochrome"] {
-  --brand-platform: var(--foreground);
-  --brand-platform-hover: var(--brand-primary-hover);
-  --brand-accent: var(--foreground);
-  --brand-accent-hover: var(--brand-primary-hover);
-  --brand-platform-muted: var(--surface-muted);
-  --brand-accent-muted: var(--surface-muted);
+/* Light chrome uses neutral surfaces. Product artwork and status colors are independent. */
+:root[data-site-palette="graphite"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #626262;
+  --primary: var(--foreground);
+  --primary-foreground: #ffffff;
+  --graphite-action-hover: #383838;
+  --accent: #ebebeb;
+  --border: #dedede;
+  --border-subtle: #e8e8e8;
+  --border-strong: #808080;
+  --ring: var(--foreground);
+  --graphite-selected-surface: var(--accent);
+  --graphite-selected-ink: var(--foreground);
+  --graphite-selected-border: var(--border-strong);
+  --graphite-mark-violet: var(--border);
+  --graphite-mark-blue: var(--border);
+  --graphite-mark-teal: var(--border);
+  --graphite-grid-glow: transparent;
+}
+
+@utility graphite-dark-palette {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #171717;
+  --muted: #262626;
+  --muted-foreground: #b3b3b3;
+  --surface: color-mix(in srgb, var(--muted) 40%, var(--background));
+  --primary: #9d7cff;
+  --primary-foreground: #111117;
+  --graphite-action-hover: #b69aff;
+  --accent: var(--muted);
+  --border: #2e2e2e;
+  --border-subtle: #242424;
+  --border-strong: #888888;
+  --ring: #b69af7;
+  --graphite-selected-surface: #312a45;
+  --graphite-selected-ink: #e2d9ff;
+  --graphite-selected-border: #8e7ab9;
+  --graphite-mark-violet: #4b278b;
+  --graphite-mark-blue: #214782;
+  --graphite-mark-teal: #175751;
+  --graphite-grid-glow: #9363e8;
+}
+
+:root[data-site-palette="graphite"].dark {
+  @apply graphite-dark-palette;
+}
+
+@media screen and (forced-colors: none) {
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is(
+      [data-home-hero],
+      [data-graphite-dark-hero],
+      [data-graphite-intro],
+      [data-graphite-ink]
+    ):not(
+      :where(
+        :is([data-marketing-style="studio"], [data-marketing-style="mono"])
+          [data-marketing-design]
+          *,
+        [data-marketing-style="mono"] [data-site-shell="not-found"] > main *
+      )
+    ) {
+    @apply graphite-dark-palette;
+    --brand-primary-hover: var(--graphite-action-hover);
+    --graphite-action-fill: var(--primary);
+    --graphite-action-ink: var(--primary-foreground);
+    --surface-muted: var(--muted);
+  }
+  :root[data-site-palette="graphite"]:not(.dark)
+    :is([data-graphite-intro], [data-graphite-ink]):not(
+      :where(
+        :is([data-marketing-style="studio"], [data-marketing-style="mono"])
+          [data-marketing-design]
+          *,
+        [data-marketing-style="mono"] [data-site-shell="not-found"] > main *
+      )
+    ) {
+    --brand-primary: var(--primary);
+    --card-foreground: var(--foreground);
+    --surface-foreground: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --color-fd-foreground: var(--foreground);
+    --color-fd-muted-foreground: var(--muted-foreground);
+  }
+}
+
+/* Rebind aliases where a surface introduces its own palette. */
+@utility graphite-surface-roles {
+  --graphite-action-fill: var(--primary);
+  --graphite-action-ink: var(--primary-foreground);
+  --brand-primary-hover: var(--graphite-action-hover);
+  --card-foreground: var(--foreground);
+  --surface: var(--card);
+  --surface-elevated: var(--card);
+  --surface-muted: var(--muted);
+  --surface-foreground: var(--foreground);
+  --surface-inverted: var(--foreground);
+  --surface-inverted-foreground: var(--background);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --input: var(--border-strong);
   --pro-border: var(--border-strong);
   --pro-border-subtle: var(--border);
-  --pro-surface: var(--surface);
-  --pro-surface-muted: var(--surface-muted);
+  --pro-surface: var(--card);
+  --pro-surface-muted: var(--muted);
+  --brand-platform: var(--foreground);
+  --brand-platform-muted: var(--muted);
+  --brand-platform-hover: var(--brand-primary-hover);
+  --brand-accent: var(--ring);
+  --brand-accent-muted: var(--muted);
+  --brand-accent-hover: var(--ring);
   --platform-border: var(--border-strong);
   --platform-border-subtle: var(--border);
-  --platform-surface-muted: var(--surface-muted);
+  --platform-surface-muted: var(--muted);
   --accent-border: var(--border-strong);
   --accent-border-subtle: var(--border);
-  --accent-surface-muted: var(--surface-muted);
+  --accent-surface-muted: var(--muted);
+}
+
+:root[data-site-palette="graphite"] {
+  @apply graphite-surface-roles;
+}
+
+/* Keep one flat highlight per line when an accented phrase wraps. */
+@media screen and (forced-colors: none) {
+  :root[data-site-palette="graphite"] [data-graphite-mark] {
+    --graphite-mark: var(--graphite-mark-violet);
+    padding-inline: 0.055em;
+    color: var(--foreground);
+    background-image: linear-gradient(
+      to bottom,
+      transparent 60%,
+      var(--graphite-mark) 60% 88%,
+      transparent 88%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  :root[data-site-palette="graphite"] [data-graphite-mark="blue"] {
+    --graphite-mark: var(--graphite-mark-blue);
+  }
+  :root[data-site-palette="graphite"] [data-graphite-mark="teal"] {
+    --graphite-mark: var(--graphite-mark-teal);
+  }
 }
 
 /* Fumadocs' sidebar declares local neutrals; keep it on the shared palette. */
@@ -184,18 +354,8 @@ samp {
 }
 
 /* Keep Pro content surfaces neutral while retaining the shared tone vocabulary. */
-:root[data-site-palette="monochrome"] .site-pro-surface {
-  --pro-border: var(--border-strong);
-  --pro-border-subtle: var(--border);
-  --pro-surface: var(--surface);
-  --pro-surface-muted: var(--surface-muted);
-}
 
 /* Decorative marketing tones stay separate from functional success feedback. */
-:root[data-site-palette="monochrome"] .site-success-surface {
-  --brand-success-muted: var(--surface-muted);
-  --success-border-subtle: var(--border-subtle);
-}
 
 span[data-slot="badge"] {
   border-radius: 20px;
@@ -244,19 +404,6 @@ span[data-slot="badge"] {
   }
 }
 
-@media (min-width: 768px) {
-  .site-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    width: min(100%, var(--site-frame-width));
-    margin-inline: auto;
-    border-inline: 1px solid var(--site-frame-line);
-    pointer-events: none;
-  }
-}
-
 /* Small registration marks only where the frame has generous outer gutters. */
 @media (min-width: 1536px) {
   .marketing-section-pattern::after {
@@ -294,6 +441,11 @@ span[data-slot="badge"] {
 
 #nd-page[data-full="true"] {
   max-width: none;
+}
+
+/* Leave the linked heading below the global header and the mobile contents bar. */
+#nd-page .docs-prose :is(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: max(7rem, calc(var(--fd-docs-row-3) + 1rem));
 }
 
 /* The mobile Docs header adds a separate entry point to the article sidebar. */
@@ -969,6 +1121,19 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
    Code blocks
    ========================================================================== */
 
+.marketing-code-example pre.shiki {
+  --padding-left: 0px;
+  --padding-right: 0px;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.marketing-code-example pre:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
 [data-rehype-pretty-code-fragment] {
   @apply my-8 overflow-hidden border border-border/60 bg-muted/30 shadow-sm;
 }
@@ -1272,7 +1437,7 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
 .docs-prose
   > [data-orientation="horizontal"]:not(.not-prose)
   > [role="tabpanel"]
-  > .docs-preview:only-child {
+  > :is(.docs-preview, .docs-code-block):only-child {
   border: 0;
   border-radius: 0;
 }
@@ -1525,4 +1690,64 @@ div[role="dialog"]:not([data-slot="responsive-sidebar-mobile"]) {
   width: 0%;
   animation: carousel-progress 25s infinite linear;
   will-change: width, opacity;
+}
+
+/* Wide layouts share the same header, content and footer width. */
+.site-frame:has(
+  main:is([data-page-width="starters"], [data-page-width="wide"])
+) {
+  --site-frame-width: 91.5rem;
+  --page-frame-max: 87.5rem;
+}
+
+.site-frame:has(main[data-page-width="starters"]) {
+  --starters-page-gutter: 1rem;
+
+  @media (min-width: 40rem) {
+    --starters-page-gutter: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    --starters-page-gutter: 2rem;
+  }
+}
+
+[class*="max-w-(--site-frame-width)"]:has(> main[data-page-width="starters"]),
+main[data-page-width="starters"]
+  [class*="max-w-(--site-frame-width)"]:not(
+    [class*="max-w-(--site-frame-width)"] *
+  ) {
+  /* Include both the outer gutter and the shared framed-page padding. */
+  padding-inline: calc(
+    var(--starters-page-gutter, 1rem) + clamp(1.25rem, 4vw, 3rem)
+  );
+}
+
+/* Breadcrumbs sit on the header logo line (as on /starters/pro), outside the
+   shared framed-page padding added above. */
+main[data-page-width="starters"] [data-marketing-breadcrumb] {
+  inline-size: max-content;
+  max-inline-size: calc(100% + clamp(1.25rem, 4vw, 3rem));
+  margin-inline-start: calc(clamp(1.25rem, 4vw, 3rem) * -1);
+}
+
+/* One hero title style on every marketing page: the Horizon display face
+   (Plus Jakarta Sans 700, -0.035em) at a single size, 64px / 40px.
+   !important is deliberate: page modules and site styles each set their own
+   h1 sizes, and this single rule keeps every hero consistent. */
+[data-marketing-body] main h1 {
+  font-family:
+    "Plus Jakarta Sans", var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif !important;
+  font-size: clamp(2.5rem, 0.5rem + 5vw, 4rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.15 !important;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  [data-marketing-body] main h1 {
+    line-height: 1.1 !important;
+  }
 }

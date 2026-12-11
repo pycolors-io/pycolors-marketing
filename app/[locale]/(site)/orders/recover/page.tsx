@@ -50,13 +50,19 @@ export default function RecoverOrderPage() {
   const tSite = useCopy();
 
   return (
-    <main id="content" tabIndex={-1} className={styles.page}>
+    <main
+      data-page-width="starters"
+      id="content"
+      tabIndex={-1}
+      className={styles.page}
+    >
       <Container className="marketing-page-intro pb-16 pt-24 sm:pb-24 sm:pt-28">
         <Link href="/orders/support" className={styles.backLink}>
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           {tSite("Purchase support")}
         </Link>
         <PageHero
+          data-graphite-intro
           variant="compact"
           align="left"
           className={styles.hero}
@@ -68,6 +74,8 @@ export default function RecoverOrderPage() {
             },
           ]}
           title={tSite("Recover your purchase access.")}
+          titleAccent={tSite("purchase access")}
+          titleTone="blue"
           description={tSite(
             "Missing your claim email or using an expired access link? Request a fresh link with the email used at checkout and select your product.",
           )}
@@ -79,7 +87,7 @@ export default function RecoverOrderPage() {
           }
         />
 
-        <div className={styles.workspace}>
+        <div className={styles.workspace} data-graphite-panel="surface">
           <PurchaseRecoveryForm />
 
           <div className={styles.guidance}>
@@ -114,6 +122,11 @@ export default function RecoverOrderPage() {
                   </li>
                 ))}
               </ol>
+              <p className={styles.description}>
+                {tSite(
+                  "For Projects, select PyColors UI Pro — Projects. Open the new link, choose an eligible version, and start with README.md in the download.",
+                )}
+              </p>
             </section>
 
             <section

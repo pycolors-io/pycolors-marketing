@@ -6,4 +6,6 @@ Unmodified variable WOFF2 fonts from [vercel/geist-font](https://github.com/verc
 - `GeistMono-Variable.woff2`: `fonts/GeistMono/webfonts/GeistMono[wght].woff2`
 - License: SIL Open Font License 1.1, included in `OFL.txt`.
 
-The marketing app loads these files through `next/font/local`. Sans is preloaded; Mono loads when code or monospace UI is rendered. No external font request is required at build or runtime. The PyColors wordmark adapts optically weighted static outlines from Geist Regular for its compact lowercase lettering, including oblique cuts on the l and r. The integrated p and standalone P use a simple upright stem, a closed round bowl and subtly softened corners, with optical adjustments for each size. Its rendering does not depend on loading the web font.
+The marketing app loads these files through `next/font/local`. Sans is preloaded; Mono loads when code or monospace UI is rendered. No external font request is required at build or runtime.
+
+Legacy product illustrations retain optically weighted static wordmark outlines from Geist Regular. The shared site logo uses the local [Plus Jakarta Sans](../plus-jakarta-sans/README.md) font for its complete wordmark. The separate geometric P remains a vector for favicons and app icons.

@@ -10,6 +10,69 @@
   letter-spacing: -0.05em;
 }
 
+/* Shared product pacing is scoped to marketing; the original home opts out. */
+:global([data-marketing-design="editorial"]) .editorialHero .heroTitle {
+  max-width: 18ch;
+  font-size: clamp(2.75rem, 5.8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+:global([data-marketing-design="editorial"])
+  .editorialHero
+  .heroContent:global(.text-center)
+  .heroTitle {
+  margin-inline: auto;
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroContent > p {
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.75;
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroActions {
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .editorialHero
+    .heroTitle
+    [data-graphite-mark] {
+    padding: 0;
+    background: none;
+    color: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  }
+
+  :global(html[data-site-palette="graphite"]) .editorialHero .heroActions {
+    --graphite-action-fill: var(--foreground);
+    --graphite-action-ink: var(--background);
+    --graphite-action-hover: color-mix(
+      in srgb,
+      var(--foreground) 86%,
+      var(--background)
+    );
+    --marketing-action-fill: var(--graphite-action-fill);
+    --marketing-action-ink: var(--graphite-action-ink);
+    --marketing-action-hover: var(--graphite-action-hover);
+  }
+}
+
+:global([data-marketing-design="editorial"]) .editorialHero .heroBadges > span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 39.999rem) {
+  :global([data-marketing-design="editorial"]) .editorialHero .heroTitle {
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    letter-spacing: -0.045em;
+  }
+}
+
 .heroBadges > span {
   border: 0;
   padding-inline: 0;
@@ -19,9 +82,206 @@
   font-weight: 600;
 }
 
-.heroActions :global([data-slot="button"]),
-.cta :global([data-slot="button"]) {
+/* A hero can occupy an entire page or one column beside a live product.
+   Only split its content when the introduction itself has enough room. */
+@media screen {
+  .editorialHero {
+    container: page-heading / inline-size;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  :global(html[data-marketing-style="mono"] [data-marketing-design])
+    .editorialHero
+    .heroContent {
+    text-align: start;
+    & > .heroTitle {
+      max-width: 21ch;
+      margin-inline: 0;
+      font-size: clamp(2.25rem, 6cqi, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+    & > .heroDescription {
+      max-width: 62ch;
+      margin-inline: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    & > :is(.heroBadges, .heroActions, .heroPills) {
+      justify-content: start;
+    }
+    & .heroActions :global([data-slot="button"]) {
+      border-radius: var(--site-radius-control);
+    }
+  }
+
+  :global(html:is([data-marketing-style="studio"]) [data-marketing-design])
+    .editorialHero
+    .heroContent {
+    text-align: start;
+    & > :is(.heroBadges, .heroActions) {
+      justify-content: start;
+    }
+    & > :is(.heroTitle, .heroDescription) {
+      margin-inline: 0;
+    }
+  }
+
+  :global(html[data-marketing-style="studio"]) .editorialHero .heroBadges {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@container page-heading (min-width: 52rem) {
+  :global(html[data-marketing-style="mono"] [data-marketing-design] main)
+    .editorialHero[data-heading-align="center"]
+    .heroContent {
+    max-width: 54rem;
+    margin-inline: auto;
+    text-align: center;
+
+    & > :is(.heroTitle, .heroDescription) {
+      margin-inline: auto;
+    }
+
+    & > :is(.heroBadges, .heroActions, .heroPills) {
+      justify-content: center;
+    }
+  }
+
+  :global(html[data-marketing-style="studio"]) .editorialHero .heroContent {
+    display: grid;
+    width: 100%;
+    max-width: 76rem;
+    column-gap: clamp(2rem, 6cqi, 6rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    & > * {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+  }
+
+  /* Studio sets the summary and controls on one ruled specification row. */
+  :global(html[data-marketing-style="studio"])
+    .editorialHero
+    .heroContent:has(> .heroActions) {
+    & > .heroDescription {
+      grid-column: 1;
+    }
+    & > .heroActions {
+      grid-column: 2;
+      flex-wrap: wrap;
+      align-self: end;
+      justify-content: end;
+    }
+  }
+
+  /* The action column echoes the Horizon home. Narrow product introductions
+     keep the same title {
+    max-width: none;
+    & > .heroTitle {
+      max-width: 21ch;
+    }
+    &:has(> .heroActions) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(36%);
+      grid-template-areas: "badges badges" "title actions" "summary actions";
+      column-gap: clamp(2rem, 5cqi, 5rem);
+      & > * {
+        min-width: 0;
+        grid-column: 1 / -1;
+      }
+      & > .heroBadges {
+        grid-area: badges;
+      }
+      & > .heroTitle {
+        grid-area: title;
+      }
+      & > .heroDescription {
+        grid-area: summary;
+      }
+      & > .heroActions {
+        grid-area: actions;
+        align-self: end;
+        justify-self: end;
+        flex-wrap: wrap;
+        margin: 0;
+      }
+    }
+  }
+}
+
+.proBadge[data-slot="badge"] {
+  height: auto;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--foreground);
+  border-radius: 0.35rem;
+  background: var(--foreground);
+  color: var(--background);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-site-palette="graphite"])
+    .heroBadges
+    > [data-slot="badge"]:not(.proBadge) {
+    height: auto;
+    max-width: 100%;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  /* The metadata sits on the drawing's top rule. The short hatched end
+     is decorative and does not encode a product state. */
+  :global(html[data-marketing-style="mono"] [data-marketing-design])
+    .editorialHero
+    .heroBadges {
+    & > [data-slot="badge"]:not(.proBadge) {
+      padding-inline: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    &::after {
+      content: "";
+      flex: 1;
+      block-size: 0.5rem;
+      margin-inline-start: 0.25rem;
+      background:
+        repeating-linear-gradient(
+            -55deg,
+            transparent 0 2px,
+            var(--mono-accent, var(--mono-control)) 2px 3.5px
+          )
+          right center / 1.125rem 100% no-repeat,
+        linear-gradient(var(--border), var(--border)) left center /
+          calc(100% - 1.45rem) 1px no-repeat;
+    }
+  }
+}
+
+.heroActions :global([data-slot="button"]) {
   border-radius: 100px;
+}
+:global(html[data-site-palette="graphite"])
+  .heroActions
+  :global([data-slot="button"]) {
+  border-radius: 100px;
+}
+.cta :global([data-slot="button"]) {
+  border-radius: var(--site-radius-control);
 }
 
 .sectionHeading {
@@ -29,6 +289,68 @@
   font-weight: 650;
   line-height: 1.08;
   letter-spacing: -0.04em;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .editorialSection {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+
+    & .sectionHeading {
+      font-size: clamp(1.75rem, 3.25vw, 2.875rem);
+      line-height: 1.075;
+      letter-spacing: -0.045em;
+    }
+
+    & .eyebrow {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      font: 500 0.75rem/1.5 var(--font-mono);
+    }
+  }
+}
+
+@media screen {
+  :global(html[data-marketing-style="studio"] [data-marketing-design])
+    .editorialSection
+    .sectionHeading,
+  :global(html[data-marketing-style="studio"] [data-marketing-design])
+    .cta[data-gradient]
+    > .sectionHeading {
+    max-width: 28ch;
+    font-size: clamp(1.625rem, 3vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+}
+
+:where(:global([data-marketing-design="editorial"]) .editorialSection)
+  .sectionHeading {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.3vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+:where(
+    :global([data-marketing-design="editorial"])
+      .editorialSection:global(.text-center)
+  )
+  .sectionHeading {
+  margin-inline: auto;
+}
+
+:where(:global([data-marketing-design="editorial"]))
+  .editorialSection
+  > :where(div:first-child)
+  > :where(p) {
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.75;
 }
 
 .eyebrow {
@@ -42,11 +364,89 @@
   letter-spacing: 0;
 }
 
+@media screen {
+  :global(html:is([data-marketing-style="studio"]) [data-marketing-design])
+    .editorialSection:global(.text-center) {
+    max-width: none;
+    text-align: start;
+    & :is(.sectionHeading, p) {
+      margin-inline: 0;
+    }
+    & > div:nth-child(2) {
+      justify-content: start;
+    }
+  }
+  :global(html[data-marketing-style="studio"])
+    .editorialSection:global(.text-center) {
+    container: section-heading / inline-size;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  :global(html[data-marketing-style="mono"])
+    .editorialSection:global(.text-center) {
+    container: mono-section / inline-size;
+    max-width: none;
+    text-align: start;
+
+    & :is(.sectionHeading, p) {
+      margin-inline: 0;
+    }
+
+    & > div:nth-child(2) {
+      justify-content: start;
+    }
+  }
+}
+
+/* On a wide sheet the existing section label acts as the index column.
+   Reading order stays label, heading, summary at every size. */
+@container mono-section (min-width: 54rem) {
+  .editorialSection > div:first-child:has(> .eyebrow):has(> p) {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.45fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4cqi, 3rem);
+    align-items: start;
+
+    & > * {
+      min-width: 0;
+      margin-block: 0;
+    }
+
+    & > .eyebrow {
+      justify-self: start;
+      padding-block-start: 0.25rem;
+      white-space: normal;
+    }
+  }
+}
+
+@container section-heading (min-width: 46rem) {
+  .editorialSection > div:first-child:has(> p) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 0.75rem clamp(2rem, 6cqi, 5rem);
+    align-items: end;
+    & > * {
+      margin-block: 0;
+    }
+    & > .eyebrow {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}
+
 .feature,
 .resource {
-  border-radius: var(--marketing-card-radius, 1.5rem);
+  border-radius: var(--marketing-card-radius);
   border-color: var(--border-subtle);
   box-shadow: none;
+}
+
+.feature > div:nth-child(2) {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .feature h3,
@@ -58,9 +458,217 @@
 }
 
 .cta {
-  border-radius: var(--marketing-panel-radius, 2rem);
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: var(--marketing-panel-radius);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
   box-shadow: none;
+}
+
+/* Opt-in invitation surfaces share the footer's typography and action rhythm. */
+.cta[data-gradient] {
+  --cta-canvas: #171717;
+  --cta-ink: #ffffff;
+  --cta-muted: #c4c4c4;
+  --cta-line: #404040;
+  --cta-gradient: var(--cta-canvas);
+  --background: var(--cta-canvas);
+  --foreground: var(--cta-ink);
+  --muted-foreground: var(--cta-muted);
+  --primary: var(--cta-ink);
+  --primary-foreground: var(--cta-canvas);
+  --border: var(--cta-line);
+  --border-subtle: var(--cta-line);
+  --ring: var(--cta-ink);
+  --marketing-action-fill: var(--cta-ink);
+  --marketing-action-ink: var(--cta-canvas);
+  --marketing-action-hover: color-mix(
+    in srgb,
+    var(--cta-ink) 88%,
+    var(--cta-canvas)
+  );
+  min-width: 0;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-color: var(--border);
+  border-radius: var(--marketing-feature-radius);
+  background: var(--cta-gradient);
+  color: var(--foreground);
+}
+
+.cta[data-gradient] > .sectionHeading {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(2.5rem, 5.8vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.cta[data-gradient] > p {
+  max-width: 50ch;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.cta[data-gradient] > div {
+  width: 100%;
+  min-width: 0;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+}
+
+.cta[data-gradient] :global(.site-primary-action) {
+  border-color: var(--marketing-action-fill);
+  background: var(--marketing-action-fill);
+  color: var(--marketing-action-ink);
+  box-shadow: none;
+}
+
+.cta[data-gradient] :global(.site-primary-action):hover {
+  border-color: var(--marketing-action-hover);
+  background: var(--marketing-action-hover);
+}
+
+.cta[data-gradient]
+  :global([data-slot="button"]):not(:global(.site-primary-action)) {
+  border-color: color-mix(in srgb, var(--foreground) 65%, var(--background));
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: none;
+}
+
+.cta[data-gradient]
+  :global([data-slot="button"]):not(:global(.site-primary-action)):hover {
+  border-color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.cta[data-gradient] :global([data-slot="button"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"]) .cta {
+    text-align: start;
+    & > .sectionHeading {
+      max-width: 30ch;
+      margin-inline: 0;
+      font-size: clamp(1.625rem, 2.7vw, 2.5rem);
+      line-height: 1.12;
+    }
+    & > p {
+      margin: 0.75rem 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    & > .ctaActions > div {
+      justify-content: start;
+    }
+  }
+}
+
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .cta[data-gradient] {
+    --cta-gradient: var(--mono-canvas);
+    border-block: 1px solid var(--mono-line);
+    border-inline: 0;
+    border-radius: 0;
+    & > p {
+      max-inline-size: 58ch;
+      font-size: clamp(1.05rem, 1.65vw, 1.4rem);
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+    & p [data-mono-accent] {
+      color: var(--mono-accent);
+      font-weight: 600;
+    }
+    & > .ctaActions {
+      border: 0;
+      padding: 0;
+      margin-block-start: 1.25rem;
+    }
+  }
+}
+
+@media screen {
+  :global(html[data-marketing-style="mono"] [data-marketing-body])
+    .cta:has(> .ctaActions) {
+    container: marketing-invitation / inline-size;
+    --cta-inset: clamp(1.25rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    & > * {
+      grid-column: 1 / -1;
+    }
+    & > .sectionHeading {
+      margin: var(--cta-inset) var(--cta-inset) 0;
+    }
+    & > p {
+      margin: 0.65rem var(--cta-inset) 0;
+    }
+    & > .ctaActions {
+      align-content: center;
+      margin: 1.25rem 0 0;
+      padding: 0 var(--cta-inset) var(--cta-inset);
+      border: 0;
+    }
+    @container marketing-invitation (min-width: 54rem) {
+      & > :is(.sectionHeading, p) {
+        grid-column: 1;
+      }
+      & > :is(.sectionHeading, p):has(+ .ctaActions) {
+        margin-block-end: var(--cta-inset);
+      }
+      & > .ctaActions {
+        grid-area: 1 / 2 / span 2;
+        margin: 0;
+        padding: var(--cta-inset);
+        border-inline-start: 1px solid var(--mono-line, ButtonBorder);
+      }
+    }
+  }
+}
+
+@media not all and (forced-colors: active) {
+  :global(html[data-site-palette="graphite"]) .cta[data-gradient] {
+    --cta-canvas: var(--card);
+    --border: inherit;
+    --border-subtle: inherit;
+    --ring: inherit;
+    --marketing-action-fill: var(--graphite-action-fill);
+    --marketing-action-ink: var(--graphite-action-ink);
+    --marketing-action-hover: var(--graphite-action-hover);
+  }
+  :global(html[data-site-palette="graphite"]:not(.dark)) .cta[data-gradient] {
+    --foreground: inherit;
+    --muted-foreground: inherit;
+    --primary: inherit;
+    --primary-foreground: inherit;
+  }
+}
+
+@media (forced-colors: active) {
+  .cta[data-gradient] {
+    --cta-canvas: Canvas;
+    --cta-ink: CanvasText;
+    --cta-muted: CanvasText;
+    --cta-line: CanvasText;
+    --marketing-action-fill: ButtonFace;
+    --marketing-action-ink: ButtonText;
+    --marketing-action-hover: ButtonFace;
+    --ring: Highlight;
+  }
+
+  .cta[data-gradient] :global([data-slot="button"]) {
+    border-color: ButtonText;
+  }
 }
 
 .reference {
@@ -125,7 +733,7 @@
 .referencePreview {
   min-width: 0;
   margin: 0;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(0.875rem, 1.5vw, 1.25rem);
   border-top: 1px solid var(--border-subtle);
   background: var(--marketing-canvas, var(--surface-muted));
 }
@@ -135,13 +743,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border-subtle);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 .referenceCaption > :last-child {
   color: var(--muted-foreground);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -149,11 +760,11 @@
 .referenceVisual {
   display: block;
   min-width: 0;
-  border-radius: 0.75rem;
+  border-radius: var(--marketing-hero-figure-radius);
 }
-.referenceVisual > [role="img"] {
-  border-radius: inherit;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 8%);
+.referenceVisual [data-device-screen] > [role="img"] {
+  border: 0;
+  border-radius: 0;
 }
 .referenceFacts {
   display: grid;
@@ -240,9 +851,6 @@
     background: Canvas;
     color: CanvasText;
   }
-  .referenceVisual > [role="img"] {
-    box-shadow: none;
-  }
   .referenceAction,
   .referenceAction:hover {
     border-color: ButtonText;
@@ -324,9 +932,8 @@
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--marketing-panel-radius, 2rem);
+  border-radius: var(--marketing-panel-radius);
   background: var(--background);
-  box-shadow: 0 20px 64px rgb(24 34 70 / 10%);
 }
 :global(html.dark) .diagonalWarm {
   --chapter-start: #9e792e;
@@ -340,11 +947,28 @@
   --chapter-middle: #615086;
   --chapter-end: #294f99;
 }
-:global(html[data-site-palette="monochrome"]) .diagonalChapter {
-  --chapter-start: var(--surface-muted);
-  --chapter-warm: var(--surface-muted);
-  --chapter-middle: var(--surface);
-  --chapter-end: var(--surface-muted);
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .diagonalChapter::before {
+    inset-block: 0;
+    transform: translateX(-50%);
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-muted);
+  }
+  :global(html[data-site-palette="graphite"]) .diagonalChapter::after {
+    display: none;
+  }
+  :global(html[data-site-palette="graphite"]) .diagonalPanel > div {
+    background: var(--card);
+    box-shadow: none;
+  }
+}
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]:not(.dark))
+    .diagonalChapter[data-mono-band]::before,
+  :global(html[data-marketing-style="mono"]:not(.dark))
+    .diagonalChapter[data-mono-band]::after {
+    content: none;
+  }
 }
 @media (forced-colors: active) {
   .diagonalChapter::before,

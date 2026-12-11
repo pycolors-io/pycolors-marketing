@@ -15,6 +15,18 @@
   pointer-events: none;
 }
 
+@media (forced-colors: none) {
+  .stage {
+    --primary: var(--color-violet-600);
+    --primary-foreground: #ffffff;
+  }
+
+  :global(html.dark) .stage {
+    --primary: var(--color-violet-400);
+    --primary-foreground: #111117;
+  }
+}
+
 .stage svg {
   width: 0.875rem;
   height: 0.875rem;

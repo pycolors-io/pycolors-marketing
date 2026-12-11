@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000
+Créez Launch checklist dans le pilote Web Product studio.
+Toutes les données sont fictives.
+
+00:00:12.000 --> 00:00:24.000
+Sur le tableau Web, déplacez le projet
+de Prévu à Terminé.
+
+00:00:24.000 --> 00:00:36.000
+Rechargez la page.
+Le même projet est toujours dans Terminé.
+
+00:00:36.000 --> 00:00:48.000
+Le serveur refuse la modification d’un membre
+après la révocation de son accès à l’espace.
+
+00:00:48.000 --> 00:00:56.000 --> 00:01:00.000
+La fiche du projet et ses tâches sont en lecture seule.
+
+00:01:00.000 --> 00:01:12.000
+Avec les droits requis, choisissez le statut initial d’un projet dans Expo.
+Déplacez les projets existants sur le tableau Web.

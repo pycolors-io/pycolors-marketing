@@ -67,6 +67,7 @@ export default function GuideSaaSOrganizationsPage() {
   return (
     <GuidePageShell
       title={tSite("Team & organization systems for SaaS")}
+      titleAccent={tSite("Team & organization systems")}
       description={tSite(
         "Learn the core UX and product patterns behind team and organization systems in SaaS — from members, roles, and invitations to org switching, permissions, and seat billing.",
       )}

@@ -17,6 +17,7 @@ export const uiExplorerStories: Readonly<Record<string, string>> = {
   "dropdown-menu": "components-dropdown-menu--default",
   "empty-state": "components-empty-state--default",
   input: "components-input--default",
+  "native-select": "components-native-select--default",
   pagination: "components-pagination--default",
   "password-input": "components-password-input--default",
   separator: "components-separator--default",

@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000
+Create Launch checklist in the Product studio Web pilot.
+All records are fictional.
+
+00:00:12.000 --> 00:00:24.000
+Move the project on the Web board
+from Planned to Completed.
+
+00:00:24.000 --> 00:00:36.000
+Reload the page.
+The same project is still in Completed.
+
+00:00:36.000 --> 00:00:48.000
+The server refuses a teammate’s edit
+after their workspace access is revoked.
+
+00:00:48.000 --> 00:00:56.000 --> 00:01:00.000
+Project details and tasks are read-only.
+
+00:01:00.000 --> 00:01:12.000
+Authorized users can choose the initial status of a new project in Expo.
+Move existing projects on the Web board.

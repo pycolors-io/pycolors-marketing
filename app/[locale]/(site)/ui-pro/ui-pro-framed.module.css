@@ -1,0 +1,314 @@
+/* PyColors UI Pro family (overview, Projects pack, composition): framed shell around the live Projects demo. */
+.page {
+  overflow-x: clip;
+}
+
+/* Hero */
+.heroRegion {
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.pageHero.pageHero {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+.pageHero.pageHero > div {
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+  text-align: center;
+}
+
+.pageHero.pageHero > div > :first-child {
+  justify-content: center;
+}
+
+.pageHero.pageHero h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.pageHero.pageHero h1 + p {
+  max-width: 38rem;
+  margin: 1.5rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.pageHero.pageHero [data-hero-actions] {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.heroMeta {
+  margin-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+/* Live demo band: the Projects experience keeps its own controls. */
+.demo {
+  min-width: 0;
+  padding-block: clamp(0.75rem, 2.4vw, 1.75rem);
+  background: var(--card);
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.demo > * {
+  margin-bottom: 0;
+}
+
+.demo > details {
+  margin-top: 0.75rem;
+  border-radius: 5px;
+}
+
+/* In-page navigation: four cells with internal dividers. */
+.productNav.productNav.productNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--frame-line);
+  background: var(--frame-line);
+}
+
+.productNav.productNav.productNav a {
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0;
+  background: var(--background);
+  text-align: center;
+}
+
+.productNav.productNav.productNav a:hover {
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.productNav.productNav.productNav a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Bands */
+.section {
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+}
+
+.visualSection {
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+
+.sectionHeader.sectionHeader {
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+}
+
+.sectionHeader.sectionHeader h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sectionHeader.sectionHeader p {
+  max-width: 40rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.integration.integration {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.faqLinks {
+  display: grid;
+  margin: -0.5rem 0 1rem;
+}
+
+/* Closing band */
+.ctaTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Pack and composition pages */
+.flushBand {
+  padding: 0;
+}
+
+.bandIntro {
+  padding: clamp(3rem, 8vw, 5.5rem) var(--frame-pad) 0;
+}
+
+.contract.contract {
+  gap: 0;
+  border-top: 1px solid var(--frame-line);
+}
+
+.contract.contract > div {
+  padding: clamp(2rem, 5vw, 3rem) var(--frame-pad);
+  border-top: 0;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.contract.contract > div:last-child {
+  border-bottom: 0;
+}
+
+.linkRow.linkRow {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 1.25rem var(--frame-pad);
+  border-top: 1px solid var(--frame-line);
+}
+
+.linkRow > li {
+  display: flex;
+}
+
+.availability.availability {
+  padding: 1.25rem var(--frame-pad) 0;
+  border-top: 1px solid var(--frame-line);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.availability + .linkRow.linkRow {
+  border-top: 0;
+}
+
+.packCards.packCards {
+  gap: 0;
+  margin: 0 calc(var(--frame-pad) * -1) calc(clamp(3rem, 8vw, 5.5rem) * -1);
+  border-top: 1px solid var(--frame-line);
+}
+
+.packCards.packCards > li {
+  min-width: 0;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.packCards.packCards > li:last-child {
+  border-bottom: 0;
+}
+
+.packCards.packCards > li > a {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+
+.packCards.packCards > li > a:hover {
+  background: var(--card);
+}
+
+.packCards.packCards > li > a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.packCards.packCards > li > a > div:last-child {
+  padding: 1.25rem var(--frame-pad) 1.75rem;
+  border-top-color: var(--frame-line);
+}
+
+.pager.pager.pager {
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--frame-line);
+}
+
+.pager.pager.pager a {
+  padding: 1.5rem var(--frame-pad);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+
+.pager.pager.pager a:hover {
+  background: var(--card);
+}
+
+.pager.pager.pager a[rel="next"] {
+  grid-column: 2;
+  justify-items: end;
+  border-left: 1px solid var(--frame-line);
+  text-align: right;
+}
+
+.pager.pager.pager a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+@media (min-width: 40rem) {
+  .productNav.productNav.productNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .contract.contract {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contract.contract > div {
+    border-bottom: 0;
+  }
+
+  .contract.contract > div:nth-child(odd):not(:last-child) {
+    border-right: 1px solid var(--frame-line);
+  }
+
+  .contract.contract > div:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--frame-line);
+  }
+
+  .packCards.packCards > li {
+    border-bottom: 1px solid var(--frame-line);
+  }
+
+  .packCards.packCards > li:not(:nth-child(3n)) {
+    border-right: 1px solid var(--frame-line);
+  }
+
+  .packCards.packCards > li:nth-last-child(-n + 3):nth-child(3n + 1),
+  .packCards.packCards > li:nth-last-child(-n + 3):nth-child(3n + 1) ~ li {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packCards.packCards > li > a,
+  .pager.pager.pager a {
+    transition: none;
+  }
+}

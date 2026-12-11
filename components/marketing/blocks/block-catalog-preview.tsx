@@ -1,3 +1,4 @@
+import { ChangelogPageExample } from "@/components/docs/blocks/changelog-page-example";
 import { AIChatExample } from "@/components/docs/blocks/ai-chat-example";
 import {
   PasswordRecoveryExample,
@@ -25,6 +26,8 @@ export function BlockCatalogPreview({
   headingLevel = 2,
 }: Readonly<{ blockId: string; headingLevel?: 2 | 3 | 4 | 5 | 6 }>) {
   switch (blockId) {
+    case "changelog-page":
+      return <ChangelogPageExample headingLevel={headingLevel} />;
     case "ai-chat":
       return <AIChatExample />;
     case "responsive-sidebar":

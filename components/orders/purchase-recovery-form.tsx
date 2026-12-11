@@ -27,12 +27,15 @@ import {
 import { trackMoneyPathEvent } from "@/lib/analytics";
 import styles from "./purchase-recovery.module.css";
 
+import { PROJECTS_SLUG, PROJECTS_NAME } from "@/lib/products/projects-preview";
+
 export function PurchaseRecoveryForm() {
   const tSite = useCopy();
 
-  const [productSlug, setProductSlug] = React.useState<PublicProductSlug | "">(
-    "",
-  );
+  const [productSlug, setProductSlug] = React.useState<
+    PublicProductSlug | typeof PROJECTS_SLUG | ""
+  >("");
+
   const submitting = React.useRef(false);
   const confirmationRef = React.useRef<HTMLDivElement>(null);
   const [orderReference, setOrderReference] = React.useState("");
@@ -153,9 +156,11 @@ export function PurchaseRecoveryForm() {
                       onChange={(event) => {
                         const value = event.target.value;
                         setProductSlug(
-                          Object.hasOwn(PRODUCT_DISPLAY, value)
-                            ? (value as PublicProductSlug)
-                            : "",
+                          value === PROJECTS_SLUG
+                            ? PROJECTS_SLUG
+                            : Object.hasOwn(PRODUCT_DISPLAY, value)
+                              ? (value as PublicProductSlug)
+                              : "",
                         );
                       }}
                       className={styles.productSelect}
@@ -163,6 +168,7 @@ export function PurchaseRecoveryForm() {
                       <option value="" disabled>
                         {tSite("Select your product")}
                       </option>
+                      <option value={PROJECTS_SLUG}>{PROJECTS_NAME}</option>
                       {Object.values(PRODUCT_DISPLAY).map((product) => (
                         <option key={product.slug} value={product.slug}>
                           {tSite(product.name)}

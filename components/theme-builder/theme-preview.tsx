@@ -31,6 +31,7 @@ import {
   Button,
   Card,
   Input,
+  NativeSelect,
   Table,
   TableBody,
   TableCell,
@@ -44,13 +45,22 @@ import {
 } from "@pycolors/ui";
 import { createThemePreviewVariables } from "./theme-preview-variables";
 import styles from "./theme-preview.module.css";
+import {
+  ThemePartnerDashboard,
+  INITIAL_PARTNER_VIEW,
+  type PartnerView,
+} from "./theme-partner-dashboard";
 
 export type ThemePreviewView = Readonly<{
+  workspace: "partners" | "projects";
+  partners: PartnerView;
   query: string;
   projectTab: "active" | "planned";
   period: "week" | "month";
 }>;
 export const INITIAL_THEME_PREVIEW_VIEW: ThemePreviewView = {
+  workspace: "partners",
+  partners: INITIAL_PARTNER_VIEW,
   query: "",
   projectTab: "active",
   period: "week",
@@ -212,6 +222,7 @@ export function ThemePreview({
     () =>
       ({
         ...createThemePreviewVariables(theme),
+        colorScheme: mode,
         ...appearancePreviewVariables(appearance),
         "--preview-sidebar-primary":
           theme.semantic.primary.srgbHex === theme.semantic.foreground.srgbHex
@@ -219,8 +230,85 @@ export function ThemePreview({
             : `color-mix(in srgb, ${theme.semantic.primary.srgbHex} 60%, white)`,
         ...(fontFamily ? { fontFamily, "--font-sans": fontFamily } : {}),
       }) as React.CSSProperties,
-    [theme, fontFamily, appearance],
+    [theme, fontFamily, appearance, mode],
   );
+  const workspaceControl = (
+    <label className={styles.dashboardSelect}>
+      <span className="sr-only">{tSite("Preview workspace")}</span>
+      <NativeSelect
+        value={view.workspace}
+        onChange={(event) =>
+          onViewChange({
+            ...view,
+            workspace:
+              event.target.value === "projects" ? "projects" : "partners",
+          })
+        }
+      >
+        <option value="partners">{tSite("Partner program")}</option>
+        <option value="projects">{tSite("Project management")}</option>
+      </NativeSelect>
+    </label>
+  );
+  return (
+    <section
+      aria-label={tSite("Dashboard")}
+      aria-describedby={`${id}-description`}
+      data-theme-builder-preview={mode}
+      tabIndex={0}
+      data-preview-sidebar={
+        appearance.sidebar === "expanded"
+          ? "expanded"
+          : appearance.sidebarCollapse
+      }
+      data-preview-sidebar-style={appearance.sidebarVariant}
+      data-preview-density={appearance.density}
+      data-preview-width={appearance.width}
+      data-preview-header={appearance.header}
+      data-preview-canvas={appearance.canvas}
+      data-preview-motion={appearance.motion}
+      style={style}
+      className={`${styles.preview} ${fullScreen ? styles.expanded : ""} relative min-w-0 overflow-hidden bg-background text-foreground ${embedded ? "" : "rounded-[5px] border border-border/50"}`}
+    >
+      {view.workspace === "partners" ? (
+        <ThemePartnerDashboard
+          id={id}
+          mode={mode}
+          appearance={appearance}
+          workspaceControl={workspaceControl}
+          view={view.partners}
+          onChange={(partners) => onViewChange({ ...view, partners })}
+        />
+      ) : (
+        <ProjectDashboard
+          id={id}
+          mode={mode}
+          appearance={appearance}
+          view={view}
+          onViewChange={onViewChange}
+          workspaceControl={workspaceControl}
+        />
+      )}
+    </section>
+  );
+}
+
+function ProjectDashboard({
+  id,
+  mode,
+  appearance,
+  view,
+  onViewChange,
+  workspaceControl,
+}: {
+  id: string;
+  mode: ThemeMode;
+  appearance: AppearancePreferences;
+  view: ThemePreviewView;
+  onViewChange: ThemePreviewProps["onViewChange"];
+  workspaceControl: React.ReactNode;
+}) {
+  const tSite = useCopy();
   const period = periods[view.period];
   const completed = period.values.reduce((total, value) => total + value, 0);
   const growth = ((completed / period.previous - 1) * 100).toFixed(1);
@@ -239,25 +327,7 @@ export function ThemePreview({
   );
 
   return (
-    <section
-      aria-labelledby={`${id}-heading`}
-      aria-describedby={`${id}-description`}
-      data-theme-builder-preview={mode}
-      tabIndex={0}
-      data-preview-sidebar={
-        appearance.sidebar === "expanded"
-          ? "expanded"
-          : appearance.sidebarCollapse
-      }
-      data-preview-sidebar-style={appearance.sidebarVariant}
-      data-preview-density={appearance.density}
-      data-preview-width={appearance.width}
-      data-preview-header={appearance.header}
-      data-preview-canvas={appearance.canvas}
-      data-preview-motion={appearance.motion}
-      style={style}
-      className={`${styles.preview} ${fullScreen ? styles.expanded : ""} relative min-w-0 overflow-hidden bg-background text-foreground ${embedded ? "" : "rounded-[5px] border border-border/50"}`}
-    >
+    <>
       <header
         className={`${styles.header} flex min-h-16 flex-wrap items-center gap-3 border-b border-border/50 px-4 py-3`}
       >
@@ -277,6 +347,7 @@ export function ThemePreview({
             </p>
           </div>
         </div>
+        {workspaceControl}
         <div className="ml-auto flex items-center gap-3">
           <span className="rounded border border-border/50 px-1.5 py-0.5 text-[10px] text-muted-foreground">
             {tSite("Demo data")}
@@ -383,13 +454,14 @@ export function ThemePreview({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex min-h-9 items-center gap-1.5 rounded-[4px] border border-border bg-background pl-2.5 text-xs">
+              <label className={styles.dashboardSelect}>
                 <CalendarDays
-                  className="size-3.5 text-muted-foreground"
+                  className={styles.selectIcon}
+                  size={14}
                   aria-hidden="true"
                 />
                 <span className="sr-only">{tSite("Activity period")}</span>
-                <select
+                <NativeSelect
                   value={view.period}
                   onChange={(event) =>
                     onViewChange({
@@ -397,11 +469,10 @@ export function ThemePreview({
                       period: event.target.value === "month" ? "month" : "week",
                     })
                   }
-                  className="min-h-9 max-w-full rounded-[4px] bg-background pr-2 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <option value="week">{tSite("Last 7 days")}</option>
                   <option value="month">{tSite("Last 30 days")}</option>
-                </select>
+                </NativeSelect>
               </label>
               <Button type="button" size="sm" className="min-h-9 rounded-[4px]">
                 <Plus aria-hidden="true" />
@@ -997,6 +1068,6 @@ export function ThemePreview({
           </Alert>
         </div>
       </div>
-    </section>
+    </>
   );
 }

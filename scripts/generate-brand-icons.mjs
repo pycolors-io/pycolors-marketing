@@ -2,69 +2,54 @@ import { Buffer } from "node:buffer";
 import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { MARKETING_BRAND } from "../lib/brand-identity.ts";
+import { siteMarkTiles } from "../lib/brand-identity.ts";
+import {
+  explorerFavicon,
+  explorerSymbol,
+} from "../../../scripts/ui-explorer/brand.mjs";
 
 // Use the renderer already installed by Next.js; no separate image dependency.
 const require = createRequire(new URL("../package.json", import.meta.url));
 const sharp = createRequire(require.resolve("next/package.json"))("sharp");
 const publicFile = (name) => new URL(`../public/${name}`, import.meta.url);
 
-function svg({ rounded = false, maskable = false } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="${rounded ? 14 : 0}" fill="#6A30D4"/>
-  <g transform="translate(32 32) scale(${maskable ? 1.25 : 1.6}) translate(-13 -13)">
-    <path d="${MARKETING_BRAND.mark.path}" fill="#FFFFFF"/>
-  </g>
-</svg>
-`;
+function tiles(color) {
+  return siteMarkTiles
+    .map(
+      ({ x, y, radius, accent }) =>
+        `<rect x="${x}" y="${y}" width="20" height="20" rx="${radius}" fill="${accent ? "#8B5CF6" : color}"/>`,
+    )
+    .join("");
 }
 
-const favicon = svg({ rounded: true });
+function siteIcon({ size, fraction, rounded }) {
+  const edge = size * fraction;
+  const offset = (size - edge) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><title>PyColors</title><rect width="${size}" height="${size}" rx="${rounded ? size * 0.22 : 0}" fill="#0B0B10"/><g transform="translate(${offset} ${offset}) scale(${edge / 48})">${tiles("#FFFFFF")}</g></svg>\n`;
+}
+
+const favicon = siteIcon({ size: 64, fraction: 0.6, rounded: true });
 await writeFile(publicFile("favicon.svg"), favicon);
 await writeFile(
-  new URL(
-    "../../../packages/ui/.storybook/public/pycolors-mark.svg",
-    import.meta.url,
-  ),
-  favicon,
-);
-
-// A transparent, monochrome SVG for using the symbol independently of the wordmark.
-await writeFile(
   publicFile("pycolors-symbol.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="${MARKETING_BRAND.mark.viewBox}">
-  <title>PyColors</title>
-  <path d="${MARKETING_BRAND.mark.path}" fill="currentColor"/>
-</svg>
-`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 48 48"><title>PyColors</title>${tiles("currentColor")}</svg>\n`,
 );
 
-// The Explorer's transparent manager/preview mark shares the canonical path.
-await writeFile(
-  new URL(
-    "../../../packages/ui/.storybook/public/pycolors-symbol.svg",
-    import.meta.url,
-  ),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARKETING_BRAND.mark.viewBox}" width="17" height="17" fill="none">
-  <style>
-    path { fill: #6a30d4; }
-    @media (prefers-color-scheme: dark) { path { fill: #a78bfa; } }
-  </style>
-  <path d="${MARKETING_BRAND.mark.path}"/>
-</svg>
-`,
-);
+const explorerFile = (name) =>
+  new URL(`../../../packages/ui/.storybook/public/${name}`, import.meta.url);
+await writeFile(explorerFile("pycolors-mark.svg"), explorerFavicon);
+await writeFile(explorerFile("pycolors-symbol.svg"), explorerSymbol);
 
-for (const [name, size, source] of [
-  ["favicon.png", 64, favicon],
-  ["apple-touch-icon.png", 180, svg()],
-  ["icons/192x192.png", 192, svg()],
-  ["icons/512x512.png", 512, svg()],
-  ["icons/maskable-512x512.png", 512, svg({ maskable: true })],
-  ["logo.png", 512, svg()],
+for (const [name, size, fraction, rounded] of [
+  ["favicon.png", 64, 0.6, true],
+  ["apple-touch-icon.png", 180, 0.56, false],
+  ["icons/192x192.png", 192, 0.56, true],
+  ["icons/512x512.png", 512, 0.56, true],
+  ["icons/maskable-512x512.png", 512, 0.48, false],
+  ["logo.png", 512, 0.56, true],
 ]) {
+  const source = siteIcon({ size, fraction, rounded });
   await sharp(Buffer.from(source))
-    .resize(size, size)
     .png()
     .toFile(fileURLToPath(publicFile(name)));
 }

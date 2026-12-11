@@ -174,6 +174,7 @@ src/@data
 | ---------------- | ---------------------------- |
 | Hero             | `src/@data/hero.ts`          |
 | Caractéristiques | `src/@data/features.ts`      |
+| Fonctionnement   | `src/@data/ask-ai.ts`        |
 | Intégrations     | `src/@data/integrations.ts`  |
 | Tarifs           | `src/@data/pricing.ts`       |
 | Tableau des prix | `src/@data/pricing-table.ts` |
@@ -273,28 +274,32 @@ Les animations d'entrée s'exécutent une fois et respectent la préférence de 
 
 ### Connectez le formulaire de contact [#connect-the-contact-form]
 
-La forme en `components/sections/contact.tsx` est une démonstration locale : elle valide les champs obligatoires, puis confirme qu'aucun message n'a été envoyé. Les entrées ne sont ni envoyées ni enregistrées. La soumission est désactivée sans JavaScript.
+Le formulaire de `components/sections/contact.tsx` a deux modes :
+
+- **Démo (par défaut) :** il valide les champs obligatoires dans le navigateur, puis confirme qu’aucun message n’a été envoyé.
+- **Production :** avec `CONTACT_WEBHOOK_URL`, ou `RESEND_API_KEY` et `CONTACT_TO_EMAIL`, il envoie les données à la Server Action de `src/app/actions/contact.ts`.
 
 <Steps>
   <Step>
-    ### Ajoutez votre propre gestionnaire de soumission [#add-your-own-submission-handler]
+    ### Choisissez une option d’envoi [#choose-a-delivery-option]
 
-    Connectez votre backend, validez l'entrée sur le serveur et gérez les erreurs avant d'afficher une confirmation de livraison. Aucun service de messagerie n'est inclus.
+    Définissez une URL de webhook pour Zapier, Make, Slack ou votre propre API, ou une clé Resend avec un destinataire. Consultez le [déploiement](/docs/templates/na-ai-landing/deployment).
 
-</Step>
+  </Step>
   <Step>
-    ### Adapter la copie [#adapt-the-copy]
+    ### Adaptez les champs et les règles [#adapt-fields-and-rules]
 
-    Mise à jour `src/@data/contact.ts`, l'avis de démonstration et le message de confirmation pour décrire ce que votre gestionnaire fait réellement. Les paramètres de contact de vente hérités ne sont pas utilisés par la démo locale.
+    Modifiez les libellés et les objectifs dans `src/@data/contact.ts` et les règles de validation dans `src/lib/contact-schema.ts`. Un champ piège masqué écarte la plupart des robots.
 
-</Step>
+  </Step>
   <Step>
-    ### Vérifiez l'interaction complète [#check-the-complete-interaction]
+    ### Vérifiez l’interaction complète [#check-the-complete-interaction]
 
-    Testez les états d'entrée non valides, de focus clavier, de succès et d'échec sur mobile et bureau. Vérifiez le service de réception avant de déclarer qu'un message a été livré.
+    Testez les saisies invalides, le focus clavier, les états de succès et
+    d’échec sur mobile et ordinateur, et vérifiez qu’une vraie demande arrive
+    avant le lancement. Faites relire `src/@data/legal.ts` par votre conseil.
 
-</Step>
-
+  </Step>
 </Steps>
 
 ### Personnaliser les prix [#customize-pricing]

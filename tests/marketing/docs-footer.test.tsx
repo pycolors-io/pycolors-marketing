@@ -44,6 +44,16 @@ beforeEach(() => {
   preference.setTheme.mockClear();
   navigation.push.mockClear();
   window.history.replaceState(null, "", "/docs");
+  vi.spyOn(window, "matchMedia").mockImplementation((media) => ({
+    media,
+    matches: media === "(min-width: 48rem)",
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => true,
+  }));
 });
 
 afterEach(() => {
@@ -93,9 +103,7 @@ describe("documentation footer", () => {
       }),
     ).not.toBeInTheDocument();
     expect(
-      within(footer).getByText(
-        "Components, templates, and SaaS starters. Built to work together.",
-      ),
+      within(footer).getByText("Build your SaaS. Launch sooner."),
     ).toBeVisible();
     expect(
       within(footer).getByRole("link", { name: "Contact" }),
@@ -149,7 +157,7 @@ describe("documentation footer", () => {
     const ui = screen.getByRole("navigation", { name: "Pied de page : UI" });
     expect(
       within(ui).getByRole("link", { name: "Voir tous les composants" }),
-    ).toHaveAttribute("href", "/docs/ui");
+    ).toHaveAttribute("href", "/ui/components");
     const pro = screen.getByRole("navigation", {
       name: "Pied de page : Starter Pro",
     });
@@ -173,14 +181,8 @@ describe("documentation footer", () => {
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     vi.stubGlobal("scrollY", 1400);
     render(<DocsFooter />);
+    expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
     const themes = screen.getByRole("group", { name: "Color theme" });
-    const palettes = screen.getByRole("group", { name: "Site palette" });
-    expect(
-      within(palettes).getByRole("button", { name: "PyColors" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    expect(
-      within(palettes).getByRole("button", { name: "Monochrome" }),
-    ).toBeEnabled();
     expect(within(themes).getAllByRole("button")).toHaveLength(3);
     fireEvent.click(
       within(themes).getByRole("button", { name: "Light theme" }),

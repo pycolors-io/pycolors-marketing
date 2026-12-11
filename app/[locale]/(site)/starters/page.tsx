@@ -1,7 +1,7 @@
 import { StarterSourceComparison } from "@/components/starters/starter-source-comparison";
 import { StarterSourceOffers } from "@/components/starters/starter-source-offers";
 import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
-import { MarketingHeroBand } from "@/components/marketing/hero-band";
+import { CatalogPreviewPicker } from "@/components/marketing/catalog-preview-picker";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Link } from "@/lib/i18n/navigation";
@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 
 import { Badge, cn } from "@pycolors/ui";
-import Image from "next/image";
+import { PRODUCT_PREVIEW_MEDIA } from "@/lib/products/product-preview-media";
+import { SaasProductShowcase } from "@/components/marketing/saas-product-showcase";
 import { SiteButton as Button } from "@/components/site-button";
 import {
   PRODUCT_DISPLAY,
@@ -27,18 +28,17 @@ import {
 } from "@/lib/products/public-catalog";
 import { Container } from "@/components/container";
 import { BuyProductButton } from "@/components/pricing/buy-product-button";
-import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingCheckItem } from "@/components/marketing/check-item";
 import { ProductPreviewMedia } from "@/components/marketing/product-preview-media";
 import {
   MarketingPill,
   MarketingPillList,
 } from "@/components/marketing/pill-list";
-import { MarketingSectionHeader } from "@/components/marketing/section-header";
-import { MarketingSectionShell } from "@/components/marketing/section-shell";
-import { MarketingResourceCard } from "@/components/marketing/resource-card";
 import { StarterComparisonTable } from "@/components/starters/starter-comparison-table";
 import styles from "@/components/starters/starters-index.module.css";
+import { MarketingLinkButton } from "@/components/marketing/cta-panel";
+import frame from "@/components/marketing/framed-page.module.css";
+import framed from "./starters-framed.module.css";
 
 const metadata: Metadata = {
   title: "SaaS Starters for Next.js",
@@ -75,26 +75,35 @@ const repositoryUrl = "https://github.com/pycolors-io/pycolors-starter-free";
 const sourceOverview = [
   {
     slug: "starter-pro",
+    preview: "web",
+    previewLabel: "Web",
+    previewAction: "Explore the Web demo",
+    previewHref: "/demo#demo-pro",
     name: "Starter Pro Web",
     scope: "Web and installable PWA",
     guide: "Open Getting Started",
-    image: "/images/starters/pro/concepts/workflow-path-test-v1.png",
     icon: Monitor,
   },
   {
     slug: "starter-pro-mobile",
+    preview: "mobile",
+    previewLabel: "Mobile",
+    previewAction: "View the mobile preview",
+    previewHref: "/demo#demo-mobile",
     name: "Starter Pro Mobile",
     scope: "Native iOS and Android source",
     guide: "Mobile setup guide",
-    image: "/images/starters/pro/concepts/connected-workspace-test-v1.png",
     icon: Smartphone,
   },
   {
     slug: "starter-pro-fullstack",
+    preview: "fullstack",
+    previewLabel: "Fullstack",
+    previewAction: "Explore Starter Pro Fullstack",
+    previewHref: PRODUCT_DISPLAY["starter-pro-fullstack"].href,
     name: "Starter Pro Fullstack",
     scope: "Web and native iOS/Android",
     guide: "Fullstack setup guide",
-    image: "/images/starters/pro/concepts/source-stack-test-v1.png",
     icon: Layers3,
   },
 ] as const;
@@ -200,6 +209,8 @@ function StarterOfferCard({ offer }: Readonly<{ offer: StarterOffer }>) {
       >
         <Link
           href={href}
+          data-mono-accent={isFree ? "free" : "template"}
+          data-mono-product-link
           className={cn(
             "group relative block overflow-hidden rounded-t-[4px] border border-b-0 border-border-subtle bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
             styles.previewLink,
@@ -228,7 +239,7 @@ function StarterOfferCard({ offer }: Readonly<{ offer: StarterOffer }>) {
             {tSite(
               isFree
                 ? "Dashboard preview · Sample data"
-                : "Illustrative content",
+                : PRODUCT_PREVIEW_MEDIA["na-ai-landing"].caption,
             )}
           </span>
         </figcaption>
@@ -297,6 +308,55 @@ function StarterOfferCard({ offer }: Readonly<{ offer: StarterOffer }>) {
   );
 }
 
+const nextSteps = [
+  {
+    href: "/docs/starter",
+    icon: BookOpen,
+    meta: "Getting started",
+    title: "Start with the docs",
+    description: "Get oriented in the starter structure and local setup.",
+  },
+  {
+    href: "/docs/starter/upgrade",
+    icon: FileCode2,
+    meta: "Free → Pro",
+    title: "Plan your move to Pro",
+    description:
+      "Understand which UI work carries over and which integrations to configure.",
+  },
+  {
+    href: "/tools/theme-builder",
+    icon: Code2,
+    meta: "Theme Builder",
+    title: "Make it your brand",
+    description: "Explore colors and typography, then copy your theme tokens.",
+  },
+] as const;
+
+function BandHeader({
+  titleId,
+  title,
+  description,
+  action,
+}: Readonly<{
+  titleId: string;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+}>) {
+  return (
+    <div className={framed.bandHeader}>
+      <h2 id={titleId} className={frame.sectionTitleLeft}>
+        {title}
+      </h2>
+      <div className={framed.bandHeaderAside}>
+        <p className={frame.cellText}>{description}</p>
+        {action}
+      </div>
+    </div>
+  );
+}
+
 export default function StartersPage() {
   const tSite = useCopy();
 
@@ -305,262 +365,265 @@ export default function StartersPage() {
       id="content"
       tabIndex={-1}
       className={cn(
-        "bg-background text-foreground focus:outline-none",
+        "focus:outline-none",
+        frame.page,
+        frame.medium,
         styles.page,
       )}
     >
-      <MarketingHeroBand tone="cool">
-        <Container className={`marketing-page-intro ${styles.heroContainer}`}>
-          <MarketingBreadcrumb route="/starters" />
-          <div className={styles.heroLayout}>
-            <PageHero
-              variant="compact"
-              align="left"
-              contentClassName="mx-0 max-w-3xl"
-              actionsClassName={styles.heroActions}
-              badges={[{ label: "SaaS starters", variant: "outline" }]}
-              title={tSite("The foundation for your next product.")}
-              description={tSite(
+      <Container>
+        <div className={frame.frame}>
+          <header
+            data-marketing-hero="cool"
+            className={cn(frame.hero, framed.hero)}
+          >
+            <div className={framed.breadcrumb}>
+              <MarketingBreadcrumb route="/starters" />
+            </div>
+            <p className={frame.eyebrow}>{tSite("SaaS starters")}</p>
+            <h1 className={cn(frame.heroTitle, framed.heroTitle)}>
+              {tSite("The foundation for your next product.")}
+            </h1>
+            <p className={frame.heroDescription}>
+              {tSite(
                 "Build for the Web, iOS or Android. Choose your source, inspect the guides and make it your product.",
               )}
-              actions={
-                <>
-                  <Button
-                    size="lg"
-                    asChild
-                    className="site-primary-action rounded-[5px] shadow-none"
+            </p>
+            <div className={frame.heroActions}>
+              <MarketingLinkButton>
+                <Link href="#choose-starter">
+                  {tSite("Find your starting point")}
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </Link>
+              </MarketingLinkButton>
+              <MarketingLinkButton variant="outline">
+                <a href={demoUrl} target="_blank" rel="noreferrer noopener">
+                  {tSite("Try the Starter Free demo")}
+                  {tSite("  ")}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <span className="sr-only">
+                    {" "}
+                    {tSite(" (opens in a new tab)")}
+                  </span>
+                </a>
+              </MarketingLinkButton>
+            </div>
+            <MarketingPillList
+              aria-label={tSite("Target platforms")}
+              className={framed.platforms}
+            >
+              {["Web", "iOS", "Android"].map((technology) => (
+                <MarketingPill key={technology} className="bg-background">
+                  {technology}
+                </MarketingPill>
+              ))}
+            </MarketingPillList>
+          </header>
+
+          <div className={cn(frame.band, framed.productBand)}>
+            <span className={frame.cross} aria-hidden="true" />
+            <div className={framed.console}>
+              <div className={framed.showroom}>
+                <div className={framed.showroomBar}>
+                  <CatalogPreviewPicker
+                    name="starter-preview"
+                    label={tSite("Product preview")}
+                    choices={sourceOverview.map(
+                      ({ preview, previewLabel }) => ({
+                        value: preview,
+                        label: tSite(previewLabel),
+                      }),
+                    )}
+                    defaultValue="fullstack"
+                  />
+                </div>
+                {sourceOverview.map((option) => (
+                  <div
+                    key={option.slug}
+                    id={`starter-preview-${option.preview}`}
+                    data-preview-platform={option.preview}
+                    data-mono-accent={option.preview}
+                    className={framed.showroomPanel}
                   >
-                    <Link href="#choose-starter">
-                      {tSite("Find your starting point")}
-                      {tSite("  ")}
-                      <ArrowDown className="size-4" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                  <Button
-                    size="lg"
-                    asChild
-                    variant="outline"
-                    className={styles.heroSecondary}
-                  >
-                    <a href={demoUrl} target="_blank" rel="noreferrer noopener">
-                      {tSite("Try the Starter Free demo")}
-                      {tSite("  ")}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                      <span className="sr-only">
-                        {" "}
-                        {tSite(" (opens in a new tab)")}
-                      </span>
-                    </a>
-                  </Button>
-                </>
-              }
-              extra={
-                <MarketingPillList
-                  aria-label={tSite("Target platforms")}
-                  className={styles.heroPlatforms}
-                >
-                  {["Web", "iOS", "Android"].map((technology) => (
-                    <MarketingPill key={technology} className="bg-background">
-                      {technology}
-                    </MarketingPill>
-                  ))}
-                </MarketingPillList>
+                    <SaasProductShowcase
+                      product={option.preview}
+                      priority={option.preview === "fullstack"}
+                      sizes="(min-width: 91.5rem) 890px, (min-width: 64rem) 64vw, 94vw"
+                    />
+                    <div className={framed.showroomCaption}>
+                      <strong>{tSite(option.name)}</strong>
+                      <Link href={option.previewHref}>
+                        {tSite(option.previewAction)}{" "}
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <section
+                aria-labelledby="starter-source-overview-title"
+                className={framed.sourceOverview}
+              >
+                <p className={frame.cellLabel}>{tSite("Source licences")}</p>
+                <h2 id="starter-source-overview-title">
+                  {tSite("Web, Mobile, or both.")}
+                </h2>
+                <ul className={framed.sourceList}>
+                  {sourceOverview.map((option) => {
+                    const product = PRODUCT_DISPLAY[option.slug];
+                    const Icon = option.icon;
+                    return (
+                      <li key={option.slug}>
+                        <Link
+                          href={product.href}
+                          data-mono-accent={option.preview}
+                          className={framed.sourceProduct}
+                        >
+                          <span>
+                            <h3>{tSite(option.name)}</h3>
+                            <span className={framed.sourceScope}>
+                              <Icon aria-hidden="true" className="size-3.5" />
+                              {tSite(option.scope)}
+                            </span>
+                          </span>
+                          <span className={framed.sourcePrice}>
+                            {product.priceLabel}
+                          </span>
+                        </Link>
+                        <Link
+                          href={product.docsHref}
+                          className={frame.textLink}
+                        >
+                          {tSite(option.guide)}
+                          <ArrowRight className="size-3" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className={framed.sourceNote}>
+                  {tSite("One-time payment · VAT included")}
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <section
+            id="choose-starter"
+            tabIndex={-1}
+            aria-labelledby="choose-starter-title"
+            className={cn(frame.band, framed.productBand, "scroll-mt-24")}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <BandHeader
+              titleId="choose-starter-title"
+              title={tSite("Choose the source your product needs.")}
+              description={tSite("Choose by what you need to build next.")}
+              action={
+                <Link href="#source-licences" className={frame.textLink}>
+                  {tSite("Compare source licences")}
+                  <ArrowDown className="size-3.5" aria-hidden="true" />
+                </Link>
               }
             />
-            <section
-              aria-labelledby="starter-source-overview-title"
-              className={styles.sourceOverview}
+            <div className={framed.bandBody}>
+              <StarterSourceOffers />
+            </div>
+          </section>
+
+          <div
+            className={cn(frame.band, framed.productBand, framed.comparison)}
+          >
+            <StarterSourceComparison />
+            <Link href="#compare-starters" className={frame.textLink}>
+              {tSite("Compare Free with the Web foundation.")}
+              <ArrowDown className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <section
+            id="explore-starters"
+            tabIndex={-1}
+            aria-labelledby="explore-starters-title"
+            className={cn(frame.band, framed.productBand)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <BandHeader
+              titleId="explore-starters-title"
+              title={tSite("Explore lighter starting points.")}
+              description={tSite(
+                "Starter Free to validate your screens. NA-AI Landing to present your product.",
+              )}
+            />
+            <div
+              className={cn(
+                framed.bandBody,
+                "grid items-stretch gap-5 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-y-0",
+              )}
             >
-              <p className={styles.sourceOverviewEyebrow}>
-                {tSite("Source licences")}
-              </p>
-              <h2 id="starter-source-overview-title">
-                {tSite("Web, Mobile, or both.")}
-              </h2>
-              <ul className={styles.sourceOverviewList}>
-                {sourceOverview.map((option) => {
-                  const product = PRODUCT_DISPLAY[option.slug];
-                  const Icon = option.icon;
-                  return (
-                    <li key={option.slug}>
-                      <Link
-                        href={product.href}
-                        className={styles.sourceOverviewProduct}
-                      >
-                        <span
-                          className={styles.sourceOverviewArt}
-                          aria-hidden="true"
-                        >
-                          <Image
-                            src={option.image}
-                            alt=""
-                            fill
-                            sizes="(min-width: 640px) 80px, 56px"
-                          />
-                        </span>
-                        <div>
-                          <h3>{tSite(option.name)}</h3>
-                          <p className={styles.sourceOverviewScope}>
-                            <Icon aria-hidden="true" />
-                            {tSite(option.scope)}
-                          </p>
-                        </div>
-                        <span className={styles.sourceOverviewPrice}>
-                          {product.priceLabel}
-                        </span>
-                      </Link>
-                      <Link
-                        href={product.docsHref}
-                        className={styles.sourceOverviewGuide}
-                      >
-                        {tSite(option.guide)}
-                        <ArrowRight className="size-3" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className={styles.sourceOverviewNote}>
-                <p>{tSite("One-time payment · VAT included")}</p>
-                <p>{tSite("Concept illustrations")}</p>
-              </div>
-            </section>
-          </div>
-        </Container>
-      </MarketingHeroBand>
-      <Container className="pb-16">
-        <MarketingSectionShell
-          id="choose-starter"
-          aria-labelledby="choose-starter-title"
-          width="full"
-          className="scroll-mt-24"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="choose-starter-title"
-            title={tSite("Choose the source your product needs.")}
-            description={tSite("Choose by what you need to build next.")}
-            action={
-              <Link href="#source-licences" className={styles.textLink}>
-                {tSite("Compare source licences")}{" "}
-                <ArrowDown className="size-3.5" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <StarterSourceOffers />
-        </MarketingSectionShell>
+              {offers.map((offer) => (
+                <StarterOfferCard key={offer.slug} offer={offer} />
+              ))}
+            </div>
+          </section>
 
-        <div className={styles.sourceComparison}>
-          <StarterSourceComparison />
-          <Link href="#compare-starters" className={styles.textLink}>
-            {tSite("Compare Free with the Web foundation.")}
-            <ArrowDown className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+          <section
+            id="compare-starters"
+            tabIndex={-1}
+            aria-labelledby="compare-starters-title"
+            className={cn(frame.band, framed.productBand, "scroll-mt-24")}
+          >
+            <BandHeader
+              titleId="compare-starters-title"
+              title={tSite("Compare Free with the Web foundation.")}
+              description={tSite(
+                "Free frontend and Web integration foundations, side by side.",
+              )}
+              action={
+                <Link href="/pricing" className={frame.textLink}>
+                  {tSite("All products & pricing")}
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              }
+            />
+            <div className={framed.bandBody}>
+              <StarterComparisonTable />
+            </div>
+          </section>
 
-        <MarketingSectionShell
-          id="explore-starters"
-          aria-labelledby="explore-starters-title"
-          width="full"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="explore-starters-title"
-            title={tSite("Explore lighter starting points.")}
-            description={tSite(
-              "Starter Free to validate your screens. NA-AI Landing to present your product.",
-            )}
-          />
-          <div className="grid items-stretch gap-5 md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-y-0">
-            {offers.map((offer) => (
-              <StarterOfferCard key={offer.slug} offer={offer} />
-            ))}
-          </div>
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          id="compare-starters"
-          aria-labelledby="compare-starters-title"
-          width="full"
-          className="scroll-mt-24 border-t border-border-subtle"
-        >
-          <MarketingSectionHeader
-            align="left"
-            titleId="compare-starters-title"
-            title={tSite("Compare Free with the Web foundation.")}
-            description={tSite(
-              "Free frontend and Web integration foundations, side by side.",
-            )}
-            action={
-              <Link href="/pricing" className={styles.textLink}>
-                {tSite("All products & pricing")}{" "}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            }
-          />
-          <StarterComparisonTable />
-        </MarketingSectionShell>
-
-        <MarketingSectionShell
-          aria-labelledby="starter-next-steps-title"
-          width="full"
-          className="border-t border-border-subtle pb-0"
-        >
-          <div className={styles.resources}>
-            <MarketingSectionHeader
-              align="left"
+          <section
+            aria-labelledby="starter-next-steps-title"
+            className={cn(frame.band, frame.padded)}
+          >
+            <span className={frame.cross} aria-hidden="true" />
+            <BandHeader
               titleId="starter-next-steps-title"
               title={tSite("Your next step, documented.")}
               description={tSite(
                 "Inspect the setup, plan the transition and make the interface your own.",
               )}
             />
-            <div className="grid gap-3 md:grid-cols-3">
-              <MarketingResourceCard
-                href="/docs/starter"
-                title={tSite("Start with the docs")}
-                description={tSite(
-                  "Get oriented in the starter structure and local setup.",
-                )}
-                meta={
-                  <span className="inline-flex items-center gap-2">
-                    <BookOpen className="size-3.5" aria-hidden="true" />
-                    {tSite("Getting started")}
-                  </span>
-                }
-                className={styles.resourceCard}
-              />
-              <MarketingResourceCard
-                href="/docs/starter/upgrade"
-                title={tSite("Plan your move to Pro")}
-                description={tSite(
-                  "Understand which UI work carries over and which integrations to configure.",
-                )}
-                meta={
-                  <span className="inline-flex items-center gap-2">
-                    <FileCode2 className="size-3.5" aria-hidden="true" />
-                    {tSite("Free → Pro")}
-                  </span>
-                }
-                className={styles.resourceCard}
-              />
-              <MarketingResourceCard
-                href="/tools/theme-builder"
-                title={tSite("Make it your brand")}
-                description={tSite(
-                  "Explore colors and typography, then copy your theme tokens.",
-                )}
-                meta={
-                  <span className="inline-flex items-center gap-2">
-                    <Code2 className="size-3.5" aria-hidden="true" />
-                    {tSite("Theme Builder")}
-                  </span>
-                }
-                className={styles.resourceCard}
-              />
-            </div>
-          </div>
-        </MarketingSectionShell>
+            <ul className={cn(frame.pillars, framed.nextSteps)}>
+              {nextSteps.map(
+                ({ href, icon: Icon, meta, title, description }) => (
+                  <li key={href}>
+                    <Link href={href} className={framed.nextStep}>
+                      <Icon className="size-6" aria-hidden="true" />
+                      <span className={frame.cellLabel}>{tSite(meta)}</span>
+                      <span className={framed.nextStepTitle}>
+                        {tSite(title)}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </span>
+                      <span className={frame.cellText}>
+                        {tSite(description)}
+                      </span>
+                    </Link>
+                  </li>
+                ),
+              )}
+            </ul>
+          </section>
+        </div>
       </Container>
     </main>
   );

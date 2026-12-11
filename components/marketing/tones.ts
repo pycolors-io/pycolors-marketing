@@ -2,7 +2,7 @@
  * Shared tone vocabulary for the Marketing composition layer.
  *
  * Tones map to the existing PyColors product-ladder semantics and reuse the
- * semantic `@pycolors/tokens` surfaces with the selected site palette. They
+ * semantic `@pycolors/tokens` surfaces in both site color modes. They
  * never introduce a second token taxonomy or carry meaning on their own: every
  * toned component still communicates its meaning through text.
  */

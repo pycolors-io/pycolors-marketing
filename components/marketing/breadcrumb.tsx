@@ -17,6 +17,9 @@ const trails = {
   "/demo": [{ label: "Demos", href: "/demo" }],
   "/guides": [{ label: "Guides", href: "/guides" }],
   "/pricing": [{ label: "Pricing", href: "/pricing" }],
+  "/product-releases": [
+    { label: "Product releases", href: "/product-releases" },
+  ],
   "/request-a-quote": [
     { label: "Services", href: "/services" },
     { label: "Request a quote", href: "/request-a-quote" },
@@ -51,10 +54,16 @@ const trails = {
     { label: "Example delivery", href: "/starters/pro/implementation-example" },
   ],
   "/templates": [{ label: "Templates", href: "/templates" }],
+  "/templates/kitebase": [
+    { label: "Templates", href: "/templates" },
+    { label: "Kitebase", href: "/templates/kitebase" },
+  ],
   "/tools/theme-builder": [
     { label: "Theme Builder", href: "/tools/theme-builder" },
   ],
   "/ui": [ui],
+  "/ui/components": [ui, { label: "UI Components", href: "/ui/components" }],
+  "/ui-pro": [{ label: "PyColors UI Pro", href: "/ui-pro" }],
   "/ui/examples": [ui, { label: "UI examples", href: "/ui/examples" }],
   "/ui/patterns": [ui, { label: "UI patterns", href: "/ui/patterns" }],
   "/upgrade": [starters, { label: "Upgrade to Pro", href: "/upgrade" }],
@@ -89,7 +98,7 @@ export function MarketingBreadcrumb({
         href: localizedHref(item.href, locale),
       }))}
       renderJsonLd={!pagesWithBreadcrumbJsonLd.has(route)}
-      className={cn("mb-6 sm:mb-8", className)}
+      className={cn("mb-(--site-breadcrumb-gap)", className)}
     />
   );
 }

@@ -20,7 +20,11 @@ import {
  * Keep hooks + event handlers out of the MDX file to avoid Server Component errors.
  */
 
-export function CheckboxMenuPreview() {
+export function CheckboxMenuPreview({
+  contentClassName,
+}: {
+  contentClassName?: string;
+} = {}) {
   const tSite = useCopy();
 
   const [enabled, setEnabled] = React.useState(true);
@@ -34,7 +38,7 @@ export function CheckboxMenuPreview() {
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent align="start" className={contentClassName}>
         <DropdownMenuCheckboxItem
           checked={enabled}
           onCheckedChange={(v) => setEnabled(Boolean(v))}

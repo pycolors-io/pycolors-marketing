@@ -1,8 +1,9 @@
-import Image from "next/image";
+import { ProductOfferCapture } from "@/components/marketing/product-offer-capture";
 import type { Metadata } from "next";
 import { BookOpen, FileText, PackageOpen, RefreshCw } from "lucide-react";
 
 import { Container } from "@/components/container";
+import { MarketingBreadcrumb } from "@/components/marketing/breadcrumb";
 import { PageHero } from "@/components/marketing/page-hero";
 import { SiteButton as Button } from "@/components/site-button";
 import { Link } from "@/lib/i18n/navigation";
@@ -10,6 +11,8 @@ import { getCopy } from "@/lib/i18n/server-copy";
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { DOCUMENTED_PRODUCT_RELEASES } from "@/lib/products/product-releases";
 import styles from "@/components/marketing/product-releases.module.css";
+import resourceStyles from "@/components/marketing/resource-editorial.module.css";
+import heroSurface from "@/components/marketing/hero-surface.module.css";
 
 const metadata: Metadata = {
   title: "Product releases and update guides",
@@ -23,29 +26,50 @@ export default async function ProductReleasesPage() {
 
   return (
     <Container className={styles.page}>
-      <main id="content" tabIndex={-1}>
-        <PageHero
-          variant="compact"
-          align="left"
-          maxWidth="5xl"
-          badges={[{ label: tSite("Product releases"), variant: "outline" }]}
-          title={tSite("Know your version. Plan your update.")}
-          description={tSite(
-            "Find the documented versions, release notes and guides for the PyColors products you own.",
-          )}
-          className={styles.hero}
-        />
+      <main
+        data-page-width="starters"
+        id="content"
+        tabIndex={-1}
+        data-resource-page="product-releases"
+        className={resourceStyles.page}
+      >
+        <div
+          className={`marketing-page-intro ${resourceStyles.intro} ${heroSurface.surface}`}
+          data-graphite-intro
+          data-hero-surface="diffuse"
+        >
+          <MarketingBreadcrumb route="/product-releases" />
+          <PageHero
+            variant="compact"
+            align="center"
+            maxWidth="5xl"
+            badges={[{ label: tSite("Product releases"), variant: "outline" }]}
+            title={tSite("Know your version. Plan your update.")}
+            titleAccent={tSite("your version")}
+            titleTone="teal"
+            description={tSite(
+              "Find the documented versions, release notes and guides for the PyColors products you own.",
+            )}
+            className={`${styles.hero} ${resourceStyles.hero}`}
+          />
+        </div>
 
         <section
+          data-graphite-panel="surface"
           aria-labelledby="product-versions-heading"
           className={styles.versions}
         >
-          <header className={styles.sectionHeading}>
+          <header
+            className={`${styles.sectionHeading} ${resourceStyles.heading}`}
+          >
             <div>
               <p className={styles.eyebrow}>
                 {tSite("Your product reference")}
               </p>
-              <h2 id="product-versions-heading">
+              <h2
+                id="product-versions-heading"
+                className={resourceStyles.heading}
+              >
                 {tSite("Versions to compare")}
               </h2>
             </div>
@@ -60,19 +84,23 @@ export default async function ProductReleasesPage() {
               <article
                 key={release.slug}
                 data-product-release={release.slug}
-                className={styles.productCard}
+                className={`${styles.productCard} ${resourceStyles.panel}`}
+                data-resource-tone={
+                  release.slug === "starter-pro"
+                    ? "lilac"
+                    : release.slug === "starter-pro-mobile"
+                      ? "mint"
+                      : release.slug === "starter-pro-fullstack"
+                        ? "blue"
+                        : "plain"
+                }
                 aria-labelledby={`release-${release.slug}`}
               >
                 <div className={styles.productIntro}>
-                  <div className={styles.artwork}>
-                    <Image
-                      src={release.artwork}
-                      alt=""
-                      width={96}
-                      height={96}
-                      sizes="96px"
-                    />
-                  </div>
+                  <ProductOfferCapture
+                    product={release.slug}
+                    sizes="(min-width: 768px) 40vw, 84vw"
+                  />
                   <div>
                     <h3 id={`release-${release.slug}`}>
                       {tSite(release.name)}
@@ -111,12 +139,17 @@ export default async function ProductReleasesPage() {
           className={styles.updateSection}
           aria-labelledby="product-update-heading"
         >
-          <header className={styles.sectionHeading}>
+          <header
+            className={`${styles.sectionHeading} ${resourceStyles.heading}`}
+          >
             <div>
               <p className={styles.eyebrow}>
                 {tSite("Keep building on your purchase")}
               </p>
-              <h2 id="product-update-heading">
+              <h2
+                id="product-update-heading"
+                className={resourceStyles.heading}
+              >
                 {tSite("A clear path to your next update.")}
               </h2>
             </div>
@@ -127,7 +160,7 @@ export default async function ProductReleasesPage() {
             </p>
           </header>
           <ol className={styles.updateSteps}>
-            <li>
+            <li className={resourceStyles.panel} data-resource-tone="plain">
               <FileText aria-hidden="true" />
               <h3>{tSite("Read the changes")}</h3>
               <p>
@@ -136,7 +169,7 @@ export default async function ProductReleasesPage() {
                 )}
               </p>
             </li>
-            <li>
+            <li className={resourceStyles.panel} data-resource-tone="plain">
               <PackageOpen aria-hidden="true" />
               <h3>{tSite("Get your eligible download")}</h3>
               <p>
@@ -145,7 +178,7 @@ export default async function ProductReleasesPage() {
                 )}
               </p>
             </li>
-            <li>
+            <li className={resourceStyles.panel} data-resource-tone="plain">
               <RefreshCw aria-hidden="true" />
               <h3>{tSite("Apply the update in a copy")}</h3>
               <p>
@@ -158,12 +191,16 @@ export default async function ProductReleasesPage() {
         </section>
 
         <section
-          className={styles.accessPanel}
+          className={`${styles.accessPanel} ${resourceStyles.panel}`}
+          data-resource-tone="ink"
           aria-labelledby="existing-purchase-heading"
         >
           <div>
             <p className={styles.eyebrow}>{tSite("Already a customer?")}</p>
-            <h2 id="existing-purchase-heading">
+            <h2
+              id="existing-purchase-heading"
+              className={resourceStyles.heading}
+            >
               {tSite("Start from your existing purchase.")}
             </h2>
             <p>

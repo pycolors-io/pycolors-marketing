@@ -1,0 +1,121 @@
+/* The product brief, evidence and section links follow the same reading order
+   at every width. Only the Monochrome appearance uses the divided frame. */
+@media screen {
+  :global(html[data-marketing-style="mono"] #content) .brief {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: none;
+    padding: 0;
+    border-block: 1px solid var(--border);
+    background: var(--background);
+
+    & > [data-hero-composition] {
+      align-self: center;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      padding: clamp(1.25rem, 3vw, 2.5rem) 0;
+    }
+
+    & > [data-hero-composition] [data-marketing-reveal],
+    & h1,
+    & [data-marketing-reveal] > p {
+      margin-inline: 0;
+      text-align: start;
+    }
+
+    & > [data-hero-composition] h1 {
+      max-width: 18ch;
+      font-size: clamp(2.125rem, 4vw, 3.75rem);
+      line-height: 1.05;
+    }
+
+    & > [data-hero-composition] [data-marketing-reveal] :is(div, ul, dl) {
+      justify-content: flex-start;
+    }
+
+    & [data-slot="button"] {
+      border-radius: 0.375rem;
+    }
+
+    & > [data-graphite-panel] {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      align-self: center;
+    }
+
+    & > [data-graphite-panel] figcaption {
+      margin: 0;
+      padding: 0.65rem 0;
+      color: var(--muted-foreground);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      text-align: start;
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      column-gap: clamp(2rem, 4vw, 4rem);
+
+      & > [data-graphite-panel] {
+        padding-block: 1rem;
+      }
+    }
+  }
+
+  :global(html[data-marketing-style="mono"]) main .sectionIndex {
+    height: fit-content;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-block: 1rem 0;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-block: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--background);
+
+    & > a {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      padding-inline: 0.75rem;
+      border-radius: 0;
+    }
+  }
+}
+
+@media screen and (min-width: 75rem) {
+  :global(html[data-marketing-style="mono"]) .manual {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.22fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 3vw, 3rem);
+
+    & > * {
+      min-width: 0;
+      grid-column: 1 / -1;
+    }
+
+    & > .sectionIndex {
+      grid-column: 1;
+      flex-direction: column;
+      align-self: start;
+      margin-block: 2rem 0;
+      border-block-end: 0;
+    }
+
+    & > .sectionIndex > a {
+      border-block-end: 1px solid var(--border);
+    }
+
+    & > .sectionIndex + section {
+      grid-column: 2;
+      padding-block-start: 2rem;
+    }
+  }
+}

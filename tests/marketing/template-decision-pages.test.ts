@@ -24,8 +24,11 @@ describe("template and product-decision page composition contracts", () => {
     ];
 
     for (const page of pages) {
-      expect(page).toContain("MarketingSectionHeader");
-      expect(page).toContain("MarketingFeatureCard");
+      // Framed pages compose sections from the shared framed layout instead.
+      if (!page.includes("framed-page.module.css")) {
+        expect(page).toContain("MarketingSectionHeader");
+        expect(page).toContain("MarketingFeatureCard");
+      }
       expect(page).not.toMatch(
         /function (SectionHeading|SectionHeader|Pill|CheckItem|FeatureCard|ValueCard)\b/u,
       );

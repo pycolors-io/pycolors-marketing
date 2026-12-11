@@ -322,3 +322,33 @@
     scroll-behavior: auto !important;
   }
 }
+
+.dashboardSelect {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.dashboardSelect select {
+  height: 2.35rem;
+  border-color: var(--border);
+  border-radius: var(--preview-radius);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.selectIcon {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0.625rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.dashboardSelect:has(.selectIcon) select {
+  padding-inline-start: 1.95rem;
+}
+@media (pointer: coarse) {
+  .dashboardSelect select {
+    min-height: 2.75rem;
+  }
+}

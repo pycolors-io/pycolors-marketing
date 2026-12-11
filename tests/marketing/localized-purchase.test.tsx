@@ -1,10 +1,18 @@
 import * as React from "react";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BuyStarterProButton } from "@/components/pricing/buy-starter-pro-button";
 import { PricingComparisonTable } from "@/components/pricing/pricing-comparison-table";
+import { ProjectsCodeDialog } from "@/components/ui-pro/projects-code-dialog";
 import { createCheckoutSession } from "@/lib/api/client";
 import { navigateToCheckout } from "@/lib/api/checkout-navigation";
 import { PRODUCT_DISPLAY } from "@/lib/products/public-catalog";
@@ -61,6 +69,28 @@ function renderLocalized(ui: React.ReactNode, locale: "en" | "fr") {
 
 beforeEach(() => {
   vi.resetAllMocks();
+});
+
+it("offers the localized Projects price and starts French checkout in the code dialog", async () => {
+  const destination =
+    "https://checkout.stripe.com/c/pay/cs_test_projects_fixture";
+  vi.mocked(createCheckoutSession).mockResolvedValueOnce(destination);
+  renderLocalized(<ProjectsCodeDialog />, "fr");
+
+  fireEvent.click(screen.getByRole("button", { name: "Obtenir le code" }));
+  const dialog = screen.getByRole("dialog");
+  expect(dialog).toHaveTextContent("118,80 € TTC en France");
+  expect(dialog).toHaveTextContent("99 € HT");
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: "Acheter Projects" }),
+  );
+  expect(createCheckoutSession).toHaveBeenCalledExactlyOnceWith(
+    { productSlug: "ui-pro-projects", email: undefined, locale: "fr" },
+    { signal: expect.any(AbortSignal) },
+  );
+  await waitFor(() =>
+    expect(navigateToCheckout).toHaveBeenCalledExactlyOnceWith(destination),
+  );
 });
 
 describe.each(cases)("$locale purchase copy", (copy) => {
@@ -135,6 +165,32 @@ describe.each(cases)("$locale purchase copy", (copy) => {
           name: `${name} ${PRODUCT_DISPLAY[slug].priceLabel} ${copy.payment}`,
         }),
       ).toBeVisible();
+    }
+  });
+
+  it("links each comparison category to its named table row group", () => {
+    renderLocalized(<PricingComparisonTable />, copy.locale);
+    const navigation = screen.getByRole("navigation", {
+      name:
+        copy.locale === "fr"
+          ? "Comparer les fonctionnalités"
+          : "Compare features",
+    });
+    const links = within(navigation).getAllByRole("link");
+    expect(links).toHaveLength(4);
+    const table = within(screen.getByRole("table"));
+    for (const link of links) {
+      const group = table.getByRole("rowgroup", { name: link.textContent });
+      const heading = group.querySelector('th[scope="rowgroup"]');
+      expect(link).toHaveAttribute(
+        "href",
+        `#${group.getAttribute("aria-labelledby")}`,
+      );
+      expect(heading).toHaveAttribute(
+        "id",
+        group.getAttribute("aria-labelledby"),
+      );
+      expect(heading).toHaveAttribute("tabindex", "-1");
     }
   });
 });

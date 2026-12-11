@@ -1,0 +1,63 @@
+.picker {
+  display: none;
+}
+:global(html[data-marketing-style="mono"]) .picker {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--foreground);
+}
+.caption {
+  align-self: center;
+  padding-inline: clamp(0.625rem, 2vw, 1.125rem);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.choices {
+  display: flex;
+  flex-shrink: 0;
+}
+.choice {
+  position: relative;
+  border-inline-start: 1px solid var(--border);
+  cursor: pointer;
+}
+.choice span {
+  display: grid;
+  min-height: 2.5rem;
+  place-items: center;
+  padding-inline: clamp(0.625rem, 1.4vw, 1.125rem);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.choice:hover span {
+  background: var(--background);
+  color: var(--foreground);
+}
+.choice input:checked + span {
+  background: var(--background);
+  box-shadow: inset 0 -2px var(--mono-accent, currentColor);
+  color: var(--foreground);
+}
+.choice input:focus-visible + span {
+  outline: 2px solid var(--ring);
+  outline-offset: -4px;
+}
+@media (pointer: coarse), (max-width: 39.999rem) {
+  .choice span {
+    min-height: 2.75rem;
+  }
+}
+@media (forced-colors: active) {
+  .choice input:checked + span {
+    border: 2px solid Highlight;
+  }
+}

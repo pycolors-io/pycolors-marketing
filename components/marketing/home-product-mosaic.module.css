@@ -1,0 +1,220 @@
+.mosaic {
+  --gap: clamp(0.55rem, 0.9vw, 1rem);
+  --height: clamp(18rem, 32vw, 32rem);
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  scroll-margin-top: var(--site-header-height);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.bar {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+.control {
+  position: relative;
+  display: none;
+  min-height: 2.75rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.control input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.control span {
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+
+.control svg,
+.caption svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+.pause,
+.control:has(input:checked) .play {
+  display: inline-flex;
+}
+
+.play,
+.control:has(input:checked) .pause {
+  display: none;
+}
+
+.control:has(input:focus-visible) span {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.viewport {
+  display: grid;
+  grid-auto-columns: 64vw;
+  grid-auto-flow: column;
+  gap: var(--gap);
+  padding-inline: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gap);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--background);
+}
+
+.column {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  height: var(--height);
+  color: inherit;
+  scroll-snap-align: start;
+}
+
+.film {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.column:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.track,
+.group {
+  display: grid;
+}
+
+.group {
+  min-height: var(--height);
+  align-content: start;
+  gap: var(--gap);
+  padding-bottom: var(--gap);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.75rem 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.column:is(:hover, :focus-visible) .caption {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.column:nth-child(2) {
+  --delay: -8s;
+}
+
+.column:nth-child(3) {
+  --delay: -30s;
+}
+
+.column:nth-child(4) {
+  --delay: -12s;
+}
+
+.column[data-still] :is(.track, .group, .frame) {
+  height: 100%;
+  min-height: 0;
+}
+
+.column[data-still] .group {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+}
+
+.column[data-still] img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 40rem) {
+  .viewport {
+    grid-auto-columns: 32vw;
+  }
+}
+
+@media (min-width: 64rem) {
+  .viewport {
+    grid-template-columns: 1.08fr 1fr 1.15fr 1.06fr 0.71fr;
+    overflow: clip;
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .control {
+    display: inline-flex;
+  }
+
+  .column:not([data-still]) .track {
+    animation: rise 56s linear var(--delay, -2s) infinite;
+  }
+
+  .column:nth-child(even) .track {
+    animation-direction: reverse;
+  }
+
+  .mosaic:has(.control input:checked) .track,
+  .viewport:focus-within .track {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .column:hover .track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .group + .group {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .caption {
+    background: Canvas;
+    color: LinkText;
+  }
+}

@@ -190,52 +190,53 @@ na-ai.pycolors.io
 
 ## Validation SEO [#seo-validation]
 
-Mise à jour :
+Définissez votre origine publique avant le build :
 
-```txt title="path"
-src/config/site.ts
+```txt title=".env"
+NEXT_PUBLIC_APP_URL=https://www.example.com
 ```
 
-Mettre à jour les actifs sociaux :
+La valeur est lue au moment du build : redéployez après l’avoir modifiée. Un domaine seul est traité comme `https://`. Sur Vercel, le domaine de production du projet est utilisé si la variable est vide ; sans l’un ni l’autre, le build se rabat sur `http://localhost:3000` et affiche un avertissement `[na-ai]`.
+
+Les pages internes génèrent leur propre image de partage. Remplacez les images de la page d’accueil :
 
 ```txt title="seo-assets"
 public/seo/og-main.jpg
 public/seo/twitter-main.jpg
 ```
 
-Avant le lancement, valider :
+Avant le lancement, vérifiez :
 
-- URL canonique
-- Ouvrir l'image graphique
-- Image de carte Twitter
-- Titre SEO
-- Description SEO
-- URL du sitemap
-- configuration des robots
+- l’URL canonique et le `og:url` de chaque page
+- les images Open Graph et Twitter
+- le titre et la description SEO
+- que `/sitemap.xml` liste chaque page et article
+- que `/robots.txt` pointe vers votre sitemap
 
 <Callout title="Principe SEO">
   Le premier déploiement public est souvent la première version indexée. Validez
   les métadonnées avant de partager le produit publiquement.
-
 </Callout>
 
 ### Formulaire de contact [#contact-form-note]
 
-Le formulaire de contact est frontend uniquement par défaut.
+Sans configuration, le formulaire de contact reste en mode démo local et n’envoie rien. Pour recevoir les demandes, configurez une option d’envoi chez votre hébergeur :
 
-Avant de promettre la capture de plomb, connectez-le à:
+```txt title=".env"
+# Option A: webhook (receives a JSON POST)
+CONTACT_WEBHOOK_URL=https://hooks.example.com/contact
 
-- Routes API
-- endpoints backend
-- Intégrations CRM
-- services de courrier électronique
-- Fournisseurs de formulaires
-- Actions du serveur
+# Option B: email through Resend
+RESEND_API_KEY=re_...
+CONTACT_TO_EMAIL=sales@example.com
+CONTACT_FROM_EMAIL="Your Product <hello@example.com>"
+```
+
+Ces variables sont lues côté serveur au moment de la requête et n’atteignent jamais le navigateur.
 
 <Callout title="Ne pas trop promettre">
-  Si le formulaire n'est pas encore connecté, rendez le comportement CTA
-  explicite ou connectez le formulaire avant le lancement.
-
+  Envoyez une demande de test après le déploiement et vérifiez qu’elle arrive
+  dans votre boîte ou votre outil avant d’annoncer la page.
 </Callout>
 
 ### Validation de la production [#production-validation]

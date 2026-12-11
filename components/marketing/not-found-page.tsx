@@ -39,11 +39,16 @@ export default function NotFound() {
   const tSite = useCopy();
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-site-shell="not-found">
       <SiteHeader />
       <main id="content" tabIndex={-1} className={styles.main}>
         <Container className={styles.frame}>
-          <section className={styles.hero} aria-labelledby="not-found-heading">
+          <section
+            className={styles.hero}
+            aria-labelledby="not-found-heading"
+            data-graphite-intro
+            data-graphite-grid
+          >
             <div className={styles.intro}>
               <p className={styles.eyebrow}>{tSite("404 · Page not found")}</p>
               <h1 id="not-found-heading">{tSite("This page isn’t here.")}</h1>
@@ -76,6 +81,7 @@ export default function NotFound() {
           </section>
 
           <nav
+            data-graphite-panel="surface"
             className={styles.destinations}
             aria-labelledby="not-found-destinations"
           >

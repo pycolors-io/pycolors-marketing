@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  ProductStyleControls,
+  ProductStylePreview,
+  ProductStyleSurface,
+} from "@/components/marketing/product-style-preview";
+import type { DemoPalette } from "@/lib/demo-palette";
 import { useCopy } from "@/lib/i18n/use-copy";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -10,7 +16,9 @@ const iconButtonClassName =
 export function BlockStandalonePreview({
   preview,
   title,
+  initialPalette,
 }: Readonly<{
+  initialPalette?: DemoPalette;
   preview: ReactNode;
   title: string;
 }>) {
@@ -42,7 +50,11 @@ export function BlockStandalonePreview({
   }
 
   return (
-    <div className="min-h-dvh bg-background p-3 sm:p-5" ref={surfaceRef}>
+    <div
+      data-site-shell="preview"
+      className="min-h-dvh bg-background p-3 sm:p-5"
+      ref={surfaceRef}
+    >
       <div className="mx-auto flex min-h-[calc(100dvh-1.5rem)] max-w-[1440px] flex-col overflow-hidden rounded-xl border border-border-subtle bg-background sm:min-h-[calc(100dvh-2.5rem)]">
         <header className="flex min-h-14 items-center justify-between gap-4 border-b border-border-subtle px-4 sm:px-6">
           <div className="min-w-0">
@@ -85,14 +97,21 @@ export function BlockStandalonePreview({
             </button>
           </div>
         </header>
-        <div className="flex flex-1 items-start justify-center overflow-auto bg-surface-muted/20 p-3 sm:p-6 lg:p-8">
-          <div
-            className="w-full rounded-lg bg-background p-3 shadow-sm sm:p-6 lg:p-8"
-            key={previewKey}
-          >
-            {tSite(preview)}
-          </div>
-        </div>
+        <ProductStylePreview initialPalette={initialPalette}>
+          <ProductStyleSurface className="flex flex-1 flex-col">
+            <div className="flex flex-wrap border-b border-border-subtle px-4 py-1.5 sm:px-6">
+              <ProductStyleControls />
+            </div>
+            <div className="flex flex-1 items-start justify-center overflow-auto bg-surface-muted/20 p-3 sm:p-6 lg:p-8">
+              <div
+                className="w-full rounded-lg bg-background p-3 text-foreground shadow-sm sm:p-6 lg:p-8"
+                key={previewKey}
+              >
+                {tSite(preview)}
+              </div>
+            </div>
+          </ProductStyleSurface>
+        </ProductStylePreview>
       </div>
     </div>
   );

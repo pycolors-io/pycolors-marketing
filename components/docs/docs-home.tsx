@@ -28,6 +28,7 @@ import { DocsLinks } from "./docs-links";
 import { DocsContextCopy } from "./docs-context-copy";
 import { DocsAssistant } from "./docs-assistant";
 import { DocsFeedback } from "./docs-feedback";
+import { GraphiteTitle } from "@/components/marketing/graphite-title";
 import styles from "./docs-home.module.css";
 
 export function DocsHome({ children }: Readonly<{ children: ReactNode }>) {
@@ -37,10 +38,14 @@ export function DocsHome({ children }: Readonly<{ children: ReactNode }>) {
 export function DocsHomeHero({ children }: Readonly<{ children?: ReactNode }>) {
   const tSite = useCopy();
   return (
-    <header className={styles.hero}>
+    <header className={styles.hero} data-graphite-grid="dark">
       <div className={styles.intro}>
         <p className={styles.eyebrow}>{tSite("PyColors Documentation")}</p>
-        <h1>{tSite("Build with PyColors.")}</h1>
+        <h1>
+          <GraphiteTitle phrase="PyColors" tone="teal">
+            {tSite("Build with PyColors.")}
+          </GraphiteTitle>
+        </h1>
         <p className={styles.description}>
           {tSite(
             "Install the UI library, explore a starter, and follow the guides to build your product.",

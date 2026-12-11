@@ -12,6 +12,7 @@
     "accessibility",
     "button",
     "input",
+    "native-select",
     "textarea",
     "ai-composer",
     "ai-conversation",

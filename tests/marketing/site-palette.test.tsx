@@ -1,166 +1,115 @@
-import * as React from "react";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 import { FooterAppearance } from "@/components/footer-appearance";
-import { FooterPalette } from "@/components/footer-palette";
-import {
-  SITE_PALETTE_INIT_SCRIPT,
-  SITE_PALETTE_STORAGE_KEY,
-} from "@/lib/site-palette";
+import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
+import type { RootProviderProps } from "fumadocs-ui/provider/next";
 
-const theme = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
-vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => theme }));
+vi.mock("fumadocs-ui/provider/next", async (importOriginal) => {
+  const { RootProvider } =
+    await importOriginal<typeof import("fumadocs-ui/provider/next")>();
+  return {
+    RootProvider: (props: RootProviderProps) => (
+      <RootProvider {...props} search={{ enabled: false }} />
+    ),
+  };
+});
 
-function initializePalette() {
-  // Exercise the same static script that runs before the first browser paint.
-  new Function("document", "localStorage", SITE_PALETTE_INIT_SCRIPT)(
-    document,
-    window.localStorage,
+function page() {
+  return render(
+    <SiteAppearanceProvider>
+      <HeaderAppearanceMenu />
+      <FooterAppearance />
+    </SiteAppearanceProvider>,
   );
 }
 
-beforeEach(() => {
-  window.localStorage.clear();
-  document.documentElement.dataset.sitePalette = "pycolors";
-  theme.setTheme.mockClear();
-});
-
 afterEach(() => {
   vi.restoreAllMocks();
-  document.documentElement.removeAttribute("data-site-palette");
+  localStorage.clear();
+  delete document.documentElement.dataset.marketingStyle;
+  delete document.documentElement.dataset.siteStyle;
+  document.documentElement.classList.remove("dark", "light");
+  document.documentElement.style.colorScheme = "";
 });
 
-describe("site palette preference", () => {
-  it("defaults to PyColors and switches palette independently of light/dark/system", () => {
-    render(<FooterAppearance />);
-    const palette = screen.getByRole("group", { name: "Site palette" });
-    const violet = within(palette).getByRole("button", { name: "PyColors" });
-    const monochrome = within(palette).getByRole("button", {
-      name: "Monochrome",
-    });
-    expect(violet).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(monochrome);
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
-    expect(violet).toHaveAttribute("aria-pressed", "false");
-    expect(document.documentElement).toHaveAttribute(
-      "data-site-palette",
-      "monochrome",
-    );
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "monochrome",
-    );
-    expect(theme.setTheme).not.toHaveBeenCalled();
+it("shares the saved mode between header and footer even with an older palette preference", () => {
+  localStorage.setItem("pycolors:site-palette:v1", "monochrome");
+  localStorage.setItem("theme", "light");
+  const first = page();
+  const footer = within(screen.getByRole("group", { name: "Color theme" }));
+  expect(
+    footer.getByRole("button", { name: "Light theme", pressed: true }),
+  ).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
-    expect(theme.setTheme).toHaveBeenCalledWith("dark");
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(violet);
-    expect(violet).toHaveAttribute("aria-pressed", "true");
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "pycolors",
-    );
+  const trigger = screen.getByRole("button", { name: "Appearance" });
+  fireEvent.keyDown(trigger, { key: "ArrowDown" });
+  const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+  expect(
+    within(menu.getByRole("group", { name: "Color theme" })).getAllByRole(
+      "menuitemradio",
+    ),
+  ).toHaveLength(3);
+  const dark = menu.getByRole("menuitemradio", { name: "Dark" });
+  fireEvent.click(dark);
+  expect(
+    footer.getByRole("button", { name: "Dark theme", pressed: true }),
+  ).toBeVisible();
+  expect(localStorage.getItem("theme")).toBe("dark");
+  fireEvent.keyDown(dark, { key: "Escape" });
+
+  fireEvent.click(footer.getByRole("button", { name: "System theme" }));
+  expect(localStorage.getItem("theme")).toBe("system");
+  first.unmount();
+  page();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
   });
+  expect(
+    screen.getByRole("menuitemradio", { name: "System", checked: true }),
+  ).toBeVisible();
+  expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
+});
 
-  it("restores the saved palette before hydration and preserves the appearance preference", () => {
-    window.localStorage.setItem(SITE_PALETTE_STORAGE_KEY, "monochrome");
-    window.localStorage.setItem("theme", "system");
-    initializePalette();
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
-    expect(window.localStorage.getItem("theme")).toBe("system");
-
-    render(<FooterPalette />);
-    expect(screen.getByRole("button", { name: "Monochrome" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+it("falls back to Monochrome for a removed site style and offers no style choice", () => {
+  // Removed styles (Signature, Horizon, Azur) fall back to Monochrome.
+  document.documentElement.dataset.marketingStyle = "signature";
+  localStorage.setItem("pycolors:site-style:v1", "signature");
+  localStorage.setItem("theme", "dark");
+  page();
+  expect(document.documentElement.dataset.siteStyle).toBe("mono");
+  expect(document.documentElement.dataset.marketingStyle).toBe("mono");
+  expect(document.documentElement).toHaveClass("dark");
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
   });
+  expect(screen.queryByRole("group", { name: "Site style" })).toBeNull();
+  expect(
+    screen.getByRole("menuitemradio", { name: "Dark", checked: true }),
+  ).toBeVisible();
+});
 
-  it.each([null, "pycolors", "invalid-palette"])(
-    "uses the PyColors default for stored value %s",
-    (stored) => {
-      if (stored !== null) {
-        window.localStorage.setItem(SITE_PALETTE_STORAGE_KEY, stored);
-      }
-      initializePalette();
-      expect(document.documentElement.dataset.sitePalette).toBe("pycolors");
-    },
+it("exposes accessible header and footer controls", async () => {
+  const { container } = page();
+  expect(await axe(container)).toHaveNoViolations();
+});
+
+it("opens the Theme Builder workspace from the appearance menu with the keyboard", () => {
+  page();
+  fireEvent.keyDown(screen.getByRole("button", { name: "Appearance" }), {
+    key: "ArrowDown",
+  });
+  const action = screen.getByRole("menuitem", { name: "Open Theme Builder" });
+  expect(action).toHaveAttribute(
+    "href",
+    "/tools/theme-builder#theme-builder-workspace",
   );
-
-  it("keeps controls stable during server rendering without accessing storage", () => {
-    const read = vi.spyOn(Storage.prototype, "getItem");
-    const html = renderToString(<FooterPalette />);
-    const container = document.createElement("div");
-    container.innerHTML = html;
-    const buttons = container.querySelectorAll("button");
-    expect(buttons).toHaveLength(2);
-    for (const button of buttons) {
-      expect(button).toHaveAttribute("disabled");
-      expect(button).toHaveAttribute("aria-pressed", "false");
-    }
-    expect(read).not.toHaveBeenCalled();
-  });
-
-  it("keeps the default and allows switching when browser storage is blocked", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new DOMException("Storage blocked", "SecurityError");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new DOMException("Storage blocked", "SecurityError");
-    });
-    expect(initializePalette).not.toThrow();
-    expect(document.documentElement.dataset.sitePalette).toBe("pycolors");
-    render(<FooterPalette />);
-    fireEvent.click(screen.getByRole("button", { name: "Monochrome" }));
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
-    expect(screen.getByRole("button", { name: "Monochrome" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-  });
-
-  it("synchronizes other tabs, ignores unrelated preferences, and handles clearing storage", () => {
-    render(<FooterPalette />);
-    for (const [key, newValue, expected] of [
-      [SITE_PALETTE_STORAGE_KEY, "monochrome", "monochrome"],
-      ["theme", "light", "monochrome"],
-      [SITE_PALETTE_STORAGE_KEY, "invalid", "pycolors"],
-      [SITE_PALETTE_STORAGE_KEY, "monochrome", "monochrome"],
-      [null, null, "pycolors"],
-    ]) {
-      act(() => {
-        window.dispatchEvent(new StorageEvent("storage", { key, newValue }));
-      });
-      expect(document.documentElement.dataset.sitePalette).toBe(expected);
-      expect(
-        screen.getByRole("button", {
-          name: expected === "monochrome" ? "Monochrome" : "PyColors",
-        }),
-      ).toHaveAttribute("aria-pressed", "true");
-    }
-  });
-
-  it("keeps multiple controls and newly mounted footers in sync", () => {
-    const first = render(<FooterPalette />);
-    const second = render(<FooterPalette />);
-    fireEvent.click(
-      within(first.container).getByRole("button", { name: "Monochrome" }),
-    );
-    expect(
-      within(second.container).getByRole("button", { name: "Monochrome" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    first.unmount();
-    second.unmount();
-    render(<FooterPalette />);
-    expect(screen.getByRole("button", { name: "Monochrome" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-  });
-
-  it("has no automated accessibility violations", async () => {
-    const { container } = render(<FooterPalette />);
-    expect(await axe(container)).toHaveNoViolations();
-  });
+  // Keep the test document in place after the link's native activation.
+  const navigate = vi.fn((event: Event) => event.preventDefault());
+  document.addEventListener("click", navigate, { once: true });
+  action.focus();
+  fireEvent.keyDown(action, { key: "Enter" });
+  expect(navigate).toHaveBeenCalledOnce();
+  expect(screen.queryByRole("menu", { name: "Appearance" })).toBeNull();
 });

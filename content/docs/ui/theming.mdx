@@ -123,9 +123,10 @@ component remains valid in both themes.
 
 ## Generate a semantic starting point
 
-[PyColors Theme Builder](/tools/theme-builder) generates a client-side,
-contrast-aware starting set of the same semantic CSS variables. Use it when
-you want to begin from a brand color without creating a new token contract.
+Open [PyColors Theme Builder](/tools/theme-builder) to choose one of ten palettes
+and adjust it to your brand. Share a link to reopen the same colors, typography,
+layout and preview mode in another browser. To use the theme in your project,
+export its light and dark tokens as CSS, Tailwind v4 or JSON.
 
 Keep the integration order unchanged:
 
@@ -175,11 +176,10 @@ to inspect the dashboard with a wider navigation sidebar. Your selected font,
 light/dark mode, activity period, and project filters remain selected when you
 close the preview. Dashboard content is demo data.
 
-The site's **PyColors / Monochrome** selector uses the same color values as
-Starter Pro across marketing pages, the blog and documentation. Light, dark and
-system appearance remain independent of your palette choice. The other presets
-are available in Theme Builder and the Starter Pro demo. Preview settings stay
-inside the preview and do not change the site's appearance.
+Use **Appearance** in the site header to choose Signature, Horizon, Azur or
+Monochrome for the site. From the same menu, open Theme Builder to design a
+theme for your own project. Editing or opening a shared theme changes only the
+builder preview.
 
 The selected preview tab, palette selection, and component demo controls also
 survive opening and closing full screen. Demo form values are only for exploring
@@ -197,6 +197,8 @@ a font does not change the color tokens or their contrast results.
 In **Export your theme**, choose **CSS**, **Tailwind v4**, or **JSON**, then use
 **Download** to save the displayed format. Color files include both light and
 dark modes. Typography stays in a separate CSS file.
+
+Choose **DESIGN.md** to copy or download a brand guide with semantic colors in both modes, typography, radius, and the measured focus and contrast checks. The guide omits the theme name. Keep it alongside your token files and verify keyboard focus and readability on actual screens before shipping.
 
 Use **Save configuration** to download a `.pycolors-theme.json` file containing
 your color inputs, theme name, preset, font, radius, preview mode and dashboard settings. Later, use

@@ -3,9 +3,11 @@
 import { useCopy } from "@/lib/i18n/use-copy";
 import * as React from "react";
 import { Button } from "@pycolors/ui";
+import { ChevronDown, FolderOpen, Search } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 
 import { EmptyStatePanel } from "@/content/blocks/feedback/empty-state-panel";
+import styles from "./empty-state-panel-example.module.css";
 
 export function EmptyStatePanelExample() {
   const tSite = useCopy();
@@ -22,13 +24,13 @@ export function EmptyStatePanelExample() {
   }, [showSample]);
 
   return (
-    <div className="w-full min-w-0 space-y-6">
-      <p className="text-sm text-muted-foreground">
+    <div className={`${styles.example} w-full min-w-0 space-y-6`}>
+      <p className={`${styles.note} text-sm text-muted-foreground`}>
         {tSite(
           "Fictional local example. No project is created, request sent or data saved. The controls only change the preview below.",
         )}
       </p>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className={`${styles.controls} flex flex-wrap items-end gap-3`}>
         <div className="space-y-2">
           <label className="block text-sm font-medium" htmlFor={exampleId}>
             {tSite("Example scenario")}
@@ -46,21 +48,10 @@ export function EmptyStatePanelExample() {
               <option value="first-use">{tSite("First use")}</option>
               <option value="no-results">{tSite("No matching results")}</option>
             </select>
-            <svg
+            <ChevronDown
               aria-hidden="true"
-              focusable="false"
-              viewBox="0 0 16 16"
-              fill="none"
               className="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
-            >
-              <path
-                d="m4 6 4 4 4-4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            />
           </span>
         </div>
         <Button
@@ -75,7 +66,7 @@ export function EmptyStatePanelExample() {
       {showSample ? (
         <section
           aria-labelledby={`${exampleId}-results`}
-          className="rounded-xl border border-border bg-card p-6"
+          className={`${styles.results} rounded-xl border border-border bg-card p-6`}
         >
           <h2
             id={`${exampleId}-results`}
@@ -86,13 +77,22 @@ export function EmptyStatePanelExample() {
             {tSite("Example projects")}
           </h2>
           <ul className="mt-4 list-disc pl-5 text-sm">
-            <li>{tSite("Launch checklist — fictional sample")}</li>
+            <li>
+              <FolderOpen aria-hidden="true" className={styles.resultIcon} />
+              {tSite("Launch checklist — fictional sample")}
+            </li>
           </ul>
         </section>
       ) : (
         <EmptyStatePanel
+          className={styles.project}
           id={`${exampleId}-projects`}
           heading={tSite("Example projects")}
+          icon={
+            <span className={styles.illustration}>
+              {noResults ? <Search /> : <FolderOpen />}
+            </span>
+          }
           title={tSite(
             noResults ? "No projects match your filters" : "Start a project",
           )}

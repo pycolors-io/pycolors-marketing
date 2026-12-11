@@ -51,7 +51,8 @@ The deployment flow is intentionally simple so you can move from customization t
 />
 
 <Callout title="Core idea">
-  Deploy after updating the product copy, SEO metadata, social preview assets, and site URL.
+  Deploy after updating the product copy, SEO metadata, social preview assets,
+  and site URL.
 </Callout>
 
 ### Production readiness
@@ -61,28 +62,28 @@ The deployment flow is intentionally simple so you can move from customization t
   tone="platform"
   items={[
     {
-      title: 'Next.js-ready deployment',
+      title: "Next.js-ready deployment",
       icon: Rocket,
       description:
-        'NA-AI Landing ships as a standard App Router project compatible with modern deployment platforms.',
+        "NA-AI Landing ships as a standard App Router project compatible with modern deployment platforms.",
     },
     {
-      title: 'SEO foundations included',
+      title: "SEO foundations included",
       icon: Search,
       description:
-        'Metadata, sitemap, robots configuration, and social preview assets are already structured.',
+        "Metadata, sitemap, robots configuration, and social preview assets are already structured.",
     },
     {
-      title: 'Custom domain support',
+      title: "Custom domain support",
       icon: Globe,
       description:
-        'Deploy behind a branded domain or subdomain for stronger product perception.',
+        "Deploy behind a branded domain or subdomain for stronger product perception.",
     },
     {
-      title: 'Frontend-first architecture',
+      title: "Frontend-first architecture",
       icon: Sparkles,
       description:
-        'The template works without backend configuration or infrastructure setup.',
+        "The template works without backend configuration or infrastructure setup.",
     },
   ]}
 />
@@ -93,20 +94,20 @@ The deployment flow is intentionally simple so you can move from customization t
   preferTitle="Confirm before deploy"
   avoidTitle="Avoid shipping with"
   prefer={[
-    'site URL updated',
-    'SEO title and description updated',
-    'Open Graph image replaced',
-    'Twitter image replaced',
-    'favicon and manifest updated',
-    'production build passes',
+    "site URL updated",
+    "SEO title and description updated",
+    "Open Graph image replaced",
+    "Twitter image replaced",
+    "favicon and manifest updated",
+    "production build passes",
   ]}
   avoid={[
-    'default product copy',
-    'placeholder pricing',
-    'missing social images',
-    'incorrect canonical URL',
-    'broken contact flow expectations',
-    'untested mobile layout',
+    "default product copy",
+    "placeholder pricing",
+    "missing social images",
+    "incorrect canonical URL",
+    "broken contact flow expectations",
+    "untested mobile layout",
   ]}
 />
 
@@ -124,12 +125,14 @@ git branch -M main
 git remote add origin <your-repository-url>
 git push -u origin main
 ```
+
   </Step>
 
   <Step>
     ### Import the project into Vercel
 
     Import the GitHub repository and select the Next.js framework preset.
+
   </Step>
 
   <Step>
@@ -140,18 +143,21 @@ Install Command: pnpm install
 Build Command: pnpm build
 Output: .next
 ```
+
   </Step>
 
   <Step>
     ### Trigger the deployment
 
     Run the first production deployment and validate the page behavior on the generated deployment URL.
+
   </Step>
 
   <Step>
     ### Add a custom domain
 
     Connect your product domain or subdomain from the Vercel project settings.
+
   </Step>
 </Steps>
 
@@ -174,18 +180,21 @@ na-ai.pycolors.io
 ```
 
 <Callout type="info" title="Perception rule">
-  A custom domain makes the product feel intentional. Raw deployment URLs often feel temporary or unfinished.
+  A custom domain makes the product feel intentional. Raw deployment URLs often
+  feel temporary or unfinished.
 </Callout>
 
 ## SEO validation
 
-Update:
+Set your public origin before building:
 
-```txt title="path"
-src/config/site.ts
+```txt title=".env"
+NEXT_PUBLIC_APP_URL=https://www.example.com
 ```
 
-Update social assets:
+The value is read at build time, so redeploy after changing it. A bare domain is treated as `https://`. On Vercel, the project's production domain is used when the variable is empty; without either, the build falls back to `http://localhost:3000` and prints a `[na-ai]` warning.
+
+Inner pages generate their own share image. Replace the home page images:
 
 ```txt title="seo-assets"
 public/seo/og-main.jpg
@@ -194,33 +203,36 @@ public/seo/twitter-main.jpg
 
 Before launch, validate:
 
-- canonical URL
-- Open Graph image
-- Twitter card image
-- SEO title
-- SEO description
-- sitemap URL
-- robots configuration
+- canonical URL and `og:url` on every page
+- Open Graph and Twitter images
+- SEO title and description
+- `/sitemap.xml` lists every page and article
+- `/robots.txt` points to your sitemap
 
 <Callout title="SEO principle">
-  The first public deployment is often the first indexed version. Validate metadata before sharing the product publicly.
+  The first public deployment is often the first indexed version. Validate
+  metadata before sharing the product publicly.
 </Callout>
 
 ### Contact form note
 
-The contact form is frontend-only by default.
+Without configuration, the contact form stays in local demo mode and sends nothing. To receive enquiries, configure one delivery option on your host:
 
-Before promising lead capture, connect it to:
+```txt title=".env"
+# Option A: webhook (receives a JSON POST)
+CONTACT_WEBHOOK_URL=https://hooks.example.com/contact
 
-- API routes
-- backend endpoints
-- CRM integrations
-- email services
-- form providers
-- server actions
+# Option B: email through Resend
+RESEND_API_KEY=re_...
+CONTACT_TO_EMAIL=sales@example.com
+CONTACT_FROM_EMAIL="Your Product <hello@example.com>"
+```
+
+These variables are read on the server at request time and never reach the browser.
 
 <Callout title="Do not overpromise">
-  If the form is not connected yet, make the CTA behavior explicit or connect the form before launch.
+  Send a test enquiry after deploying, and confirm it reaches your inbox or tool
+  before announcing the page.
 </Callout>
 
 ### Production validation
@@ -239,7 +251,8 @@ Before sharing the landing page publicly:
 A landing page feels premium when the experience is consistent across devices, previews, and entry points.
 
 <Callout title="Launch principle">
-  A production deployment is not only about availability. It is about credibility, clarity, and trust.
+  A production deployment is not only about availability. It is about
+  credibility, clarity, and trust.
 </Callout>
 
 ## Common deployment mistakes
@@ -248,18 +261,18 @@ A landing page feels premium when the experience is consistent across devices, p
   preferTitle="Prefer this approach"
   avoidTitle="Avoid this approach"
   prefer={[
-    'deploy from the root Next.js project',
-    'validate metadata before sharing publicly',
-    'use a branded domain',
-    'run a production build locally first',
-    'replace placeholder assets before launch',
+    "deploy from the root Next.js project",
+    "validate metadata before sharing publicly",
+    "use a branded domain",
+    "run a production build locally first",
+    "replace placeholder assets before launch",
   ]}
   avoid={[
-    'deploying unfinished copy',
-    'sharing raw preview URLs as the main product URL',
-    'forgetting social preview images',
-    'publishing without responsive testing',
-    'connecting forms without validation or spam protection',
+    "deploying unfinished copy",
+    "sharing raw preview URLs as the main product URL",
+    "forgetting social preview images",
+    "publishing without responsive testing",
+    "connecting forms without validation or spam protection",
   ]}
 />
 
@@ -269,17 +282,17 @@ A landing page feels premium when the experience is consistent across devices, p
   variant="grid"
   items={[
     {
-      title: 'Customization',
-      href: '/docs/templates/na-ai-landing/customization',
+      title: "Customization",
+      href: "/docs/templates/na-ai-landing/customization",
       description:
-        'Review branding, sections, SEO metadata, pricing, and content customization.',
+        "Review branding, sections, SEO metadata, pricing, and content customization.",
       icon: Palette,
     },
     {
-      title: 'License',
-      href: '/docs/templates/na-ai-landing/license',
+      title: "License",
+      href: "/docs/templates/na-ai-landing/license",
       description:
-        'Understand commercial usage, redistribution limits, and license boundaries.',
+        "Understand commercial usage, redistribution limits, and license boundaries.",
       icon: ShieldCheck,
     },
   ]}

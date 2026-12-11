@@ -1,0 +1,45 @@
+.screen {
+  display: none;
+}
+
+:global(html[data-marketing-style="mono"]) .screen {
+  display: grid;
+  min-width: 0;
+  overflow: clip;
+  align-self: start;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--foreground);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  & span {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  & svg {
+    flex-shrink: 0;
+  }
+  &:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (max-width: 39.999rem) {
+    grid-template-columns: minmax(4rem, 26%) 1fr;
+    align-items: center;
+  }
+}

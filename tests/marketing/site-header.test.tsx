@@ -1,5 +1,4 @@
 import * as React from "react";
-import Link from "next/link";
 import {
   act,
   cleanup,
@@ -11,14 +10,19 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { renderToString } from "react-dom/server";
 
+import { HeaderAppearanceMenu } from "@/components/appearance-controls";
 import { SiteHeader } from "@/components/layout/site-header";
-import { SITE_PALETTE_STORAGE_KEY } from "@/lib/site-palette";
+import { setSiteStyle } from "@/lib/use-site-style";
 import {
   MOBILE_BROWSE_NAV_ITEMS,
+  PRODUCT_MENU_DEMO,
   PRODUCT_MENU_GROUPS,
-  PRODUCT_MENU_SECONDARY_ITEMS,
+  PRODUCT_MENU_QUICK_LINKS,
   PRIMARY_NAV_ITEMS,
+  PYCOLORS_NAV_ITEMS,
+  RESOURCE_MENU_GROUPS,
   RESOURCE_MENU_ITEMS,
   RESOURCE_NAV_ITEMS,
   baseOptions,
@@ -34,10 +38,11 @@ vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("next/link", () => ({
   default: (props: React.ComponentProps<"a">) => <a {...props} />,
 }));
-vi.mock("@/components/logo", () => ({
-  Logo: () => <Link href="/">PyColors</Link>,
+const appearance = vi.hoisted(() => ({
+  theme: "system",
+  resolvedTheme: "light",
+  setTheme: vi.fn(),
 }));
-const appearance = vi.hoisted(() => ({ theme: "system", setTheme: vi.fn() }));
 vi.mock("fumadocs-ui/provider/base", () => ({ useTheme: () => appearance }));
 
 let onBreakpointChange: (() => void) | undefined;
@@ -99,9 +104,10 @@ function resize(desktop: boolean) {
 }
 
 beforeEach(() => {
-  document.documentElement.dataset.sitePalette = "pycolors";
   window.localStorage.clear();
   appearance.setTheme.mockClear();
+  appearance.theme = "system";
+  appearance.resolvedTheme = "light";
   route.pathname = "/";
   media.matches = true;
   media.addEventListener.mockClear();
@@ -115,13 +121,70 @@ beforeEach(() => {
 afterEach(async () => {
   cleanup();
   vi.useRealTimers();
-  document.documentElement.removeAttribute("data-site-palette");
   // Radix restores focus on the next task after the modal unmounts.
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
   vi.unstubAllGlobals();
   document.body.style.overflow = "";
+});
+
+it("uses the scrolled surface only while the page is below the top", () => {
+  vi.stubGlobal("scrollY", 0);
+  render(<Fixture />);
+  const header = screen.getByRole("banner");
+  expect(header).not.toHaveAttribute("data-scrolled");
+
+  vi.stubGlobal("scrollY", 1);
+  fireEvent.scroll(window);
+  expect(header).toHaveAttribute("data-scrolled", "true");
+
+  vi.stubGlobal("scrollY", 0);
+  fireEvent.scroll(window);
+  expect(header).not.toHaveAttribute("data-scrolled");
+});
+
+it("detects the scroll position when it mounts", () => {
+  vi.stubGlobal("scrollY", 128);
+  render(<Fixture />);
+  expect(screen.getByRole("banner")).toHaveAttribute("data-scrolled", "true");
+});
+
+it("keeps four desktop entries and moves catalogue shortcuts into Products", () => {
+  render(<Fixture />);
+  const nav = screen.getByRole("navigation", { name: "Primary" });
+  const products = trigger();
+  try {
+    for (const style of ["mono"] as const) {
+      act(() => setSiteStyle(style));
+      expect(
+        within(nav).queryByRole("group", { name: "Products" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(nav).queryByRole("link", { name: "SaaS starters" }),
+      ).not.toBeInTheDocument();
+      expect(
+        [...nav.children].map(
+          (item) =>
+            item.querySelector("button")?.textContent ?? item.textContent,
+        ),
+      ).toEqual(["Products", "Docs", "Resources", "Pricing"]);
+      expect(trigger()).toBe(products);
+      openProducts();
+      for (const href of [
+        "/starters",
+        "/ui/components",
+        "/blocks",
+        "/templates",
+        "/ui-pro",
+      ]) {
+        expect(panel().querySelector(`a[href="${href}"]`)).toBeVisible();
+      }
+      fireEvent.click(products);
+    }
+  } finally {
+    act(() => setSiteStyle("mono"));
+  }
 });
 
 describe("Desktop navigation hover", () => {
@@ -142,7 +205,7 @@ describe("Desktop navigation hover", () => {
       const outside = screen.getByRole("link", { name: "Outside navigation" });
       act(() => outside.focus());
       fireEvent.pointerEnter(button, { pointerType: "mouse" });
-      advance(49);
+      advance(119);
       expect(content).not.toBeVisible();
       advance(1);
       expect(content).toBeVisible();
@@ -164,6 +227,32 @@ describe("Desktop navigation hover", () => {
     },
   );
 
+  it("switches menus on hover at once and keeps a just-hovered menu open on click", () => {
+    render(<Fixture />);
+    fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
+    advance(120);
+    fireEvent.pointerLeave(trigger(), { pointerType: "mouse" });
+    fireEvent.pointerEnter(resourcesTrigger(), { pointerType: "mouse" });
+    expect(resourcesPanel()).toBeVisible();
+    expect(panel()).not.toBeVisible();
+    fireEvent.click(resourcesTrigger(), { detail: 1 });
+    expect(resourcesPanel()).toBeVisible();
+    advance(400);
+    fireEvent.click(resourcesTrigger(), { detail: 1 });
+    expect(resourcesPanel()).not.toBeVisible();
+  });
+
+  it("opens with ArrowDown and moves focus to the first destination", () => {
+    render(<Fixture />);
+    act(() => trigger().focus());
+    fireEvent.keyDown(trigger(), { key: "ArrowDown" });
+    expect(panel()).toBeVisible();
+    expect(within(panel()).getAllByRole("link")[0]).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(panel()).not.toBeVisible();
+    expect(trigger()).toHaveFocus();
+  });
+
   it("ignores a quick pass over a trigger", () => {
     render(<Fixture />);
     fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
@@ -176,7 +265,7 @@ describe("Desktop navigation hover", () => {
   it("keeps the newly hovered menu open after the previous menu's close delay", () => {
     render(<Fixture />);
     fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
-    advance(50);
+    advance(120);
     fireEvent.pointerLeave(trigger(), { pointerType: "mouse" });
     fireEvent.pointerEnter(resourcesTrigger(), { pointerType: "mouse" });
     advance(50);
@@ -253,7 +342,7 @@ describe("Desktop navigation hover", () => {
     advance(300);
     expect(panel()).toBeVisible();
     const link = within(panel()).getByRole("link", {
-      name: /React primitives/,
+      name: /^PyColors UI\b/,
     });
     act(() => link.focus());
     fireEvent.pointerLeave(panel(), { pointerType: "mouse" });
@@ -286,74 +375,188 @@ describe("Desktop navigation hover", () => {
 });
 
 describe("Marketing product discovery navigation", () => {
-  it("separates three source licences from interface foundations and lighter starting points", () => {
+  it("exposes the saved theme independently of the resolved color at desktop and mobile widths", () => {
+    appearance.resolvedTheme = "dark";
+    const { rerender } = render(<Fixture />);
+    const trigger = screen.getByRole("button", { name: "Appearance" });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    const theme = within(screen.getByRole("group", { name: "Color theme" }));
+    expect(theme.getAllByRole("menuitemradio")).toHaveLength(3);
+    expect(
+      theme.getByRole("menuitemradio", { name: "System", checked: true }),
+    ).toBeVisible();
+    for (const [label, value] of [
+      ["Light", "light"],
+      ["Dark", "dark"],
+      ["System", "system"],
+    ] as const) {
+      fireEvent.click(theme.getByRole("menuitemradio", { name: label }));
+      expect(appearance.setTheme).toHaveBeenLastCalledWith(value);
+      appearance.theme = value;
+      rerender(<Fixture />);
+      expect(
+        theme.getByRole("menuitemradio", { name: label, checked: true }),
+      ).toBeVisible();
+    }
+    resize(false);
+    expect(screen.getByRole("button", { name: "Appearance" })).toBe(trigger);
+    expect(screen.queryByRole("group", { name: "Site palette" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("renders a stable, closed appearance menu before preferences are available", () => {
+    const fragment = document.createElement("div");
+    fragment.innerHTML = renderToString(<HeaderAppearanceMenu />);
+    const trigger = within(fragment).getByRole("button", {
+      name: "Appearance",
+    });
+    expect(trigger).toHaveAttribute("aria-haspopup", "menu");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(fragment.querySelector("[aria-checked]")).toBeNull();
+  });
+
+  it("pairs the decorative mark with the wordmark in the accessible global home link", () => {
+    render(<Fixture />);
+    const brand = screen.getByRole("link", { name: "PyColors" });
+    expect(brand).toHaveAttribute("href", "/");
+    expect(brand.querySelector("[data-brand-symbol]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(brand.querySelector("[data-brand-wordmark]")).toHaveTextContent(
+      "Pycolors",
+    );
+    expect(brand.querySelectorAll("svg")).toHaveLength(1);
+  });
+
+  it("groups products into three columns with quick links and a demo action", () => {
+    route.pathname = "/ui/components";
     render(<Fixture />);
     const products = openProducts();
     expect(PRODUCT_MENU_GROUPS.map((group) => group.title)).toEqual([
       "Starter Pro",
       "Build your interface",
-      "Other starting points",
+      "Starter Free & templates",
     ]);
+    for (const group of PRODUCT_MENU_GROUPS)
+      expect(group.items).toHaveLength(4);
     const items = PRODUCT_MENU_GROUPS.flatMap((group) => group.items);
     expect(items.map((item) => item.href)).toEqual([
       "/starters/pro",
       "/starters/mobile",
       "/starters/fullstack",
+      "/starters",
       "/ui",
+      "/ui/components",
+      "/ui-pro",
       "/blocks",
-      "/tools/theme-builder",
       "/starters/free",
       "/templates/na-ai-landing",
+      "/templates/kitebase",
+      "/templates",
     ]);
-    for (const item of [...items, ...PRODUCT_MENU_SECONDARY_ITEMS]) {
+    for (const item of [
+      ...items,
+      ...PRODUCT_MENU_QUICK_LINKS,
+      PRODUCT_MENU_DEMO,
+    ]) {
       expect(
-        products.getByRole("link", {
-          name: new RegExp(item.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-        }),
-      ).toHaveAttribute("href", item.href);
+        products
+          .getAllByRole("link", {
+            name: new RegExp(item.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+          })
+          .some((link) => link.getAttribute("href") === item.href),
+      ).toBe(true);
     }
     for (const group of PRODUCT_MENU_GROUPS) {
-      const links = within(
+      const rows = within(
         products.getByRole("list", { name: group.title }),
-      ).getAllByRole("link");
-      expect(links.map((link) => link.getAttribute("href"))).toEqual(
-        group.items.map((item) => item.href),
-      );
-      expect(links).toHaveLength(group.items.length);
+      ).getAllByRole("listitem");
+      expect(
+        rows.map((row) => within(row).getByRole("link").getAttribute("href")),
+      ).toEqual(group.items.map((item) => item.href));
     }
-    expect(products.getAllByRole("link")).toHaveLength(10);
+    const interfaceLinks = within(
+      products.getByRole("list", { name: "Build your interface" }),
+    );
+    const library = interfaceLinks.getByRole("link", {
+      name: /^PyColors UI\b/,
+    });
+    const catalog = interfaceLinks.getByRole("link", {
+      name: /^Component catalog\b/,
+    });
+    expect(catalog).toHaveAttribute("href", "/ui/components");
+    expect(catalog).toHaveAttribute("aria-current", "page");
+    expect(library).not.toHaveAttribute("aria-current");
+    expect(
+      interfaceLinks.getByRole("link", { name: /^Projects · UI Pro/ }),
+    ).toHaveAttribute("href", "/ui-pro");
+    expect(
+      products.getByRole("link", {
+        name: "All templates Marketing sites to customize",
+      }),
+    ).toHaveAttribute("href", "/templates");
+    expect(products.getAllByRole("link")).toHaveLength(16);
+    expect(
+      new Set(
+        products.getAllByRole("link").map((link) => link.getAttribute("href")),
+      ).size,
+    ).toBe(16);
+    const quickLinks = within(
+      products.getByRole("list", { name: "Quick links" }),
+    );
+    expect(
+      quickLinks.getAllByRole("link").map((link) => link.getAttribute("href")),
+    ).toEqual(PRODUCT_MENU_QUICK_LINKS.map((item) => item.href));
+    expect(
+      quickLinks.getByRole("link", { name: "Theme Builder" }),
+    ).toHaveAttribute("href", "/tools/theme-builder");
+    expect(
+      products.getByRole("link", { name: PRODUCT_MENU_DEMO.label }),
+    ).toHaveAttribute("href", PRODUCT_MENU_DEMO.href);
     expect(
       products.queryByRole("link", { name: "Pricing" }),
     ).not.toBeInTheDocument();
-    expect(
-      products.queryByRole("link", { name: "UI examples" }),
-    ).not.toBeInTheDocument();
+    expect(products.getByRole("link", { name: "Examples" })).toHaveAttribute(
+      "href",
+      "/ui/examples",
+    );
     expect(items.find((item) => item.href === "/starters/pro")).toMatchObject({
       label: "Starter Pro Web",
-      badge: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+      badge: {
+        kind: "price",
+        label: PRODUCT_DISPLAY["starter-pro"].priceLabel,
+      },
     });
     expect(
       items.find((item) => item.href === "/templates/na-ai-landing"),
     ).toMatchObject({
       label: "NA-AI Landing",
-      badge: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+      badge: {
+        kind: "price",
+        label: PRODUCT_DISPLAY["na-ai-landing"].priceLabel,
+      },
     });
-    expect(items.find((item) => item.href === "/starters/free")?.badge).toBe(
-      STARTER_FREE_PRICE_LABEL,
+    expect(items.find((item) => item.href === "/starters/free")?.badge).toEqual(
+      {
+        kind: "price",
+        label: STARTER_FREE_PRICE_LABEL,
+      },
     );
     expect(products.queryByRole("menu")).not.toBeInTheDocument();
     expect(products.queryByRole("menuitem")).not.toBeInTheDocument();
     expect(trigger()).not.toHaveAttribute("aria-haspopup");
     const primary = within(screen.getByRole("navigation", { name: "Primary" }));
-    expect(PRIMARY_NAV_ITEMS.map((item) => item.label)).toEqual([
-      "Products",
-      "Services",
-      "Docs",
-      "Resources",
-      "Demos",
-      "Pricing",
-    ]);
+    expect(primary.queryByRole("link", { name: "Services" })).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
+    // The starters overview moved from the bar into the open Products menu.
+    expect(
+      products.getByRole("link", { name: /^Compare starters/ }),
+    ).toHaveAttribute("href", "/starters");
     for (const item of PRIMARY_NAV_ITEMS) {
+      if ("href" in item && item.href === "/starters") continue;
       if ("href" in item) {
         expect(
           primary
@@ -372,7 +575,7 @@ describe("Marketing product discovery navigation", () => {
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     expect(panel()).not.toBeVisible();
     expect(
-      screen.queryByRole("link", { name: /React primitives/ }),
+      screen.queryByRole("link", { name: /^PyColors UI\b/ }),
     ).not.toBeInTheDocument();
     fireEvent.click(trigger());
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
@@ -382,37 +585,27 @@ describe("Marketing product discovery navigation", () => {
     expect(panel()).not.toBeVisible();
   });
 
-  it("changes the shared palette without closing Products and preserves the preference on reopen", () => {
+  it("selects a theme from the keyboard and returns focus on Escape", async () => {
     render(<Fixture />);
-    const products = openProducts();
-    const palette = within(
-      products.getByRole("group", { name: "Site palette" }),
-    );
-    const monochrome = palette.getByRole("button", { name: "Monochrome" });
-    expect(palette.getByRole("button", { name: "PyColors" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    act(() => monochrome.focus());
-    fireEvent.click(monochrome);
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
-    expect(window.localStorage.getItem(SITE_PALETTE_STORAGE_KEY)).toBe(
-      "monochrome",
-    );
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
-    expect(panel()).toBeVisible();
-    expect(appearance.setTheme).not.toHaveBeenCalled();
-    fireEvent.keyDown(monochrome, { key: "Escape" });
-    expect(panel()).not.toBeVisible();
-    expect(trigger()).toHaveFocus();
-    openProducts();
-    expect(monochrome).toHaveAttribute("aria-pressed", "true");
+    const appearanceTrigger = screen.getByRole("button", {
+      name: "Appearance",
+    });
+    appearanceTrigger.focus();
+    fireEvent.keyDown(appearanceTrigger, { key: "ArrowDown" });
+    const menu = within(screen.getByRole("menu", { name: "Appearance" }));
+    const dark = menu.getByRole("menuitemradio", { name: "Dark" });
+    act(() => dark.focus());
+    fireEvent.keyDown(dark, { key: "Enter" });
+    expect(appearance.setTheme).toHaveBeenLastCalledWith("dark");
+    fireEvent.keyDown(dark, { key: "Escape" });
+    await waitFor(() => expect(appearanceTrigger).toHaveFocus());
+    expect(screen.queryByRole("menu")).toBeNull();
   });
 
   it("closes on Escape and restores focus to the disclosure trigger", () => {
     render(<Fixture />);
     const products = openProducts();
-    const link = products.getByRole("link", { name: /React primitives/ });
+    const link = products.getByRole("link", { name: /^PyColors UI\b/ });
     act(() => link.focus());
     fireEvent.keyDown(link, { key: "Escape" });
     expect(trigger()).toHaveFocus();
@@ -421,7 +614,7 @@ describe("Marketing product discovery navigation", () => {
 
   it("keeps focus inside the panel on pointer movement and closes when focus leaves without stealing it", () => {
     render(<Fixture />);
-    const link = openProducts().getByRole("link", { name: /React primitives/ });
+    const link = openProducts().getByRole("link", { name: /^PyColors UI\b/ });
     act(() => link.focus());
     fireEvent.mouseLeave(panel());
     expect(panel()).toBeVisible();
@@ -434,10 +627,20 @@ describe("Marketing product discovery navigation", () => {
 
   it("closes on outside pointer interaction and releases the document listener", () => {
     const remove = vi.spyOn(document, "removeEventListener");
-    render(<Fixture />);
+    const { container } = render(<Fixture />);
+    const backdrop = container.querySelector(
+      '[data-slot="navigation-backdrop"]',
+    )!;
+    expect(backdrop).not.toBeVisible();
     openProducts();
+    expect(backdrop).toBeVisible();
     fireEvent.pointerDown(screen.getByRole("heading", { level: 1 }));
     expect(panel()).not.toBeVisible();
+    expect(backdrop).not.toBeVisible();
+    openResources();
+    expect(backdrop).toBeVisible();
+    fireEvent.keyDown(resourcesTrigger(), { key: "Escape" });
+    expect(backdrop).not.toBeVisible();
     expect(remove.mock.calls.some(([name]) => name === "pointerdown")).toBe(
       true,
     );
@@ -445,16 +648,19 @@ describe("Marketing product discovery navigation", () => {
   });
 
   it.each([
-    ["/starters/pro", "/starters/pro"],
-    ["/ui/examples", "/ui"],
+    ["/ui/examples", "/ui/examples"],
+    ["/ui/components", "/ui/components"],
+    ["/blocks", "/blocks"],
+    ["/ui-pro", "/ui-pro"],
     ["/templates/na-ai-landing", "/templates/na-ai-landing"],
     ["/tools/theme-builder", "/tools/theme-builder"],
+    ["/templates", "/templates"],
   ])(
     "keeps only the most-specific product destination current at %s",
     (path, destination) => {
       route.pathname = `${path}/details`;
       render(<Fixture />);
-      expect(trigger()).toHaveClass("bg-surface-muted/60", "text-foreground");
+      expect(trigger()).toHaveAttribute("data-active", "true");
       openProducts();
       const current = panel().querySelectorAll('[aria-current="page"]');
       expect(current).toHaveLength(1);
@@ -463,8 +669,31 @@ describe("Marketing product discovery navigation", () => {
   );
 
   it.each([
+    "/starters",
+    "/starters/pro",
+    "/starters/mobile",
+    "/starters/fullstack",
+    "/starters/free",
+  ])(
+    "highlights Products and identifies the current starter at %s",
+    (pathname) => {
+      route.pathname = pathname;
+      render(<Fixture />);
+      const primary = within(
+        screen.getByRole("navigation", { name: "Primary" }),
+      );
+      expect(trigger()).toHaveAttribute("data-active", "true");
+      expect(primary.queryAllByRole("link", { current: "page" })).toEqual([]);
+      openProducts();
+      expect(primary.getByRole("link", { current: "page" })).toHaveAttribute(
+        "href",
+        pathname,
+      );
+    },
+  );
+
+  it.each([
     { path: "/pricing", label: "Pricing" },
-    { path: "/demo", label: "Demos" },
     { path: "/pricing/details", label: "Pricing" },
     { path: "/docs", label: "Docs" },
     { path: "/docs/ui/button", label: "Docs" },
@@ -474,16 +703,17 @@ describe("Marketing product discovery navigation", () => {
     const primary = within(screen.getByRole("navigation", { name: "Primary" }));
     const current = primary.getByRole("link", { name: label });
     expect(current).toHaveAttribute("aria-current", "page");
-    expect(current).toHaveClass("bg-surface-muted/60", "text-foreground");
-    expect(trigger()).not.toHaveClass("bg-surface-muted/60");
-    expect(trigger()).not.toHaveClass("text-foreground");
+    expect(primary.getAllByRole("link", { current: "page" })).toEqual([
+      current,
+    ]);
+    expect(trigger()).not.toHaveAttribute("data-active");
 
     openProducts();
     expect(trigger()).toHaveAttribute("aria-expanded", "true");
-    expect(trigger()).toHaveClass("bg-surface-muted/60", "text-foreground");
+    expect(trigger()).not.toHaveAttribute("data-active");
     fireEvent.keyDown(trigger(), { key: "Escape" });
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
-    expect(trigger()).not.toHaveClass("bg-surface-muted/60");
+    expect(trigger()).not.toHaveAttribute("data-active");
     expect(current).toHaveAttribute("aria-current", "page");
   });
 
@@ -499,11 +729,13 @@ describe("Marketing product discovery navigation", () => {
     expect(trigger()).toHaveAttribute("aria-expanded", "false");
     expect(resourcesTrigger()).toHaveAttribute("aria-expanded", "true");
     expect(RESOURCE_MENU_ITEMS.map((item) => item.label)).toEqual([
-      "UI Explorer",
+      "Docs",
       "Guides",
+      "UI Explorer",
+      "Demos",
       "Blog",
-      "Product releases",
       "Changelog",
+      "Product releases",
       "Roadmap",
     ]);
     for (const item of RESOURCE_MENU_ITEMS) {
@@ -511,12 +743,26 @@ describe("Marketing product discovery navigation", () => {
         resources.getByRole("link", { name: new RegExp(`^${item.label}`) }),
       ).toHaveAttribute("href", item.href);
     }
-    const explorer = resources.getByRole("link", { name: /^UI Explorer/ });
+    for (const group of RESOURCE_MENU_GROUPS) {
+      const links = within(
+        resources.getByRole("list", { name: group.title }),
+      ).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        group.items.map((item) => item.href),
+      );
+    }
+    const company = within(resources.getByRole("list", { name: "Company" }));
+    expect(
+      company.getAllByRole("link").map((link) => link.getAttribute("href")),
+    ).toEqual(PYCOLORS_NAV_ITEMS.map((item) => item.href));
+    const explorer = resources.getByRole("link", {
+      name: "UI Explorer Try component variants and states",
+    });
     expect(explorer).toHaveAttribute("href", "https://ui.pycolors.io/");
     expect(explorer).toHaveAttribute("target", "_blank");
     expect(explorer).toHaveAttribute("rel", "noopener noreferrer");
     expect(explorer).toHaveAccessibleDescription("Opens in a new tab");
-    const github = resources.getByRole("link", { name: "GitHub" });
+    const github = company.getByRole("link", { name: "GitHub" });
     expect(github).toHaveAttribute("target", "_blank");
     expect(github).toHaveAttribute("rel", "noreferrer noopener");
     expect(resources.queryByRole("menu")).not.toBeInTheDocument();
@@ -550,18 +796,24 @@ describe("Marketing product discovery navigation", () => {
   });
 
   it.each([
+    ["/demo", "/demo"],
+    ["/services", "/services"],
+    ["/services/implementation", "/services"],
     ["/guides/getting-started", "/guides"],
     ["/blog/product-update", "/blog"],
     ["/changelog", "/changelog"],
     ["/product-releases", "/product-releases"],
     ["/roadmap", "/roadmap"],
+    ["/open-source", "/open-source"],
+    ["/about", "/about"],
+    ["/contact", "/contact"],
   ])(
     "marks the Resources destination at %s without highlighting Products",
     (path, href) => {
       route.pathname = path;
       render(<Fixture />);
-      expect(resourcesTrigger()).toHaveClass("text-foreground");
-      expect(trigger()).not.toHaveClass("text-foreground");
+      expect(resourcesTrigger()).toHaveAttribute("data-active", "true");
+      expect(trigger()).not.toHaveAttribute("data-active");
       openResources();
       const current = resourcesPanel().querySelectorAll(
         '[aria-current="page"]',
@@ -595,7 +847,7 @@ describe("Marketing product discovery navigation", () => {
 
   it("closes on route changes and preserves modifier-click and native anchors", () => {
     const { rerender } = render(<Fixture />);
-    const link = openProducts().getByRole("link", { name: /React primitives/ });
+    const link = openProducts().getByRole("link", { name: /^PyColors UI\b/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
     fireEvent.click(link, { metaKey: true });
@@ -606,7 +858,7 @@ describe("Marketing product discovery navigation", () => {
     expect(panel()).not.toBeVisible();
     openProducts();
     fireEvent.click(
-      within(panel()).getByRole("link", { name: /React primitives/ }),
+      within(panel()).getByRole("link", { name: /^PyColors UI\b/ }),
     );
     expect(panel()).not.toBeVisible();
   });
@@ -615,7 +867,13 @@ describe("Marketing product discovery navigation", () => {
     media.matches = false;
     render(
       <Fixture
-        docsLinks={[{ label: "Install UI", href: "/docs/ui/installation" }]}
+        docsLinks={[
+          { label: "Install UI", href: "/docs/ui/installation" },
+          { label: "Components shortcut", href: "/ui/components" },
+          { label: "Theme Builder shortcut", href: "/tools/theme-builder" },
+          { label: "Compare starters", href: "/starters" },
+          { label: "Demos", href: "/demo" },
+        ]}
       />,
     );
     const open = screen.getByRole("button", { name: "Open navigation menu" });
@@ -626,18 +884,14 @@ describe("Marketing product discovery navigation", () => {
     });
     const nav = within(dialog);
     expect(dialog).toHaveAttribute("aria-modal", "true");
-    const settings = within(nav.getByRole("region", { name: "Appearance" }));
-    fireEvent.click(settings.getByRole("button", { name: "Monochrome" }));
-    expect(document.documentElement.dataset.sitePalette).toBe("monochrome");
-    expect(
-      settings.getByRole("button", { name: "Monochrome" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(settings.getByRole("button", { name: "Dark theme" }));
-    expect(appearance.setTheme).toHaveBeenCalledWith("dark");
-    expect(
-      settings.getByRole("button", { name: "System theme" }),
-    ).toBeVisible();
     expect(dialog).toBeVisible();
+    // Products and Resources start collapsed unless they hold the current page.
+    for (const name of ["Products", "Resources"]) {
+      const section = nav.getByRole("button", { name });
+      expect(section).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(section);
+      expect(section).toHaveAttribute("aria-expanded", "true");
+    }
     const destinations = new Set(
       nav.getAllByRole("link").map((link) => link.getAttribute("href")),
     );
@@ -647,6 +901,53 @@ describe("Marketing product discovery navigation", () => {
       ...RESOURCE_NAV_ITEMS,
     ])
       expect(destinations.has(item.href)).toBe(true);
+    expect(nav.queryByRole("link", { name: "SaaS starters" })).toBeNull();
+    expect(nav.getByRole("link", { name: "Compare starters" })).toHaveAttribute(
+      "href",
+      "/starters",
+    );
+    expect(dialog.querySelectorAll('a[href="/starters"]')).toHaveLength(1);
+    expect(dialog.querySelectorAll('a[href="/demo"]')).toHaveLength(1);
+    const productNavigation = within(
+      nav.getByRole("navigation", { name: "Products" }),
+    );
+    const interfaceList = within(
+      productNavigation.getByRole("list", { name: "Build your interface" }),
+    );
+    expect(
+      interfaceList
+        .getAllByRole("listitem")
+        .map((row) => within(row).getByRole("link").getAttribute("href")),
+    ).toEqual(["/ui", "/ui/components", "/ui-pro", "/blocks"]);
+    expect(
+      interfaceList.getByRole("link", { name: "Component catalog" }),
+    ).toHaveAttribute("href", "/ui/components");
+    expect(dialog.querySelectorAll('a[href="/ui/components"]')).toHaveLength(1);
+    const themeBuilder = productNavigation.getByRole("link", {
+      name: "Theme Builder",
+    });
+    expect(themeBuilder).toHaveAttribute("href", "/tools/theme-builder");
+    expect(
+      within(themeBuilder.closest("ul")!)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(PRODUCT_MENU_QUICK_LINKS.map((item) => item.href));
+    expect(
+      dialog.querySelectorAll('a[href="/tools/theme-builder"]'),
+    ).toHaveLength(1);
+    expect(nav.getAllByRole("link", { name: "Services" })).toHaveLength(1);
+    const resourceNavigation = within(
+      nav.getByRole("navigation", { name: "Resources" }),
+    );
+    expect(
+      resourceNavigation.getByRole("link", { name: "Services" }),
+    ).toHaveAttribute("href", "/services");
+    expect(
+      resourceNavigation.queryByRole("link", { name: "Demos" }),
+    ).not.toBeInTheDocument();
+    expect(
+      nav.getByRole("link", { name: "Explore the demos" }),
+    ).toHaveAttribute("href", "/demo");
     expect(nav.getByRole("link", { name: "Install UI" })).toHaveAttribute(
       "href",
       "/docs/ui/installation",
@@ -671,21 +972,31 @@ describe("Marketing product discovery navigation", () => {
     expect(getComputedStyle(document.body).overflow).not.toBe("hidden");
   });
 
-  it("keeps UI examples directly accessible and current in mobile navigation", async () => {
-    media.matches = false;
-    route.pathname = "/ui/examples";
-    render(<Fixture />);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Open navigation menu" }),
-    );
-    const dialog = await screen.findByRole("dialog");
-    expect(
-      within(dialog).getByRole("link", { current: "page" }),
-    ).toHaveAttribute("href", "/ui/examples");
-    expect(
-      within(dialog).getByRole("link", { name: "Pricing" }),
-    ).toHaveAttribute("href", "/pricing");
-  });
+  it.each([
+    "/ui/examples",
+    "/ui/components",
+    "/tools/theme-builder",
+    "/starters",
+    "/starters/pro",
+    "/demo",
+  ])(
+    "keeps %s directly accessible and current in mobile navigation",
+    async (href) => {
+      media.matches = false;
+      route.pathname = href;
+      render(<Fixture />);
+      fireEvent.click(
+        screen.getByRole("button", { name: "Open navigation menu" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      expect(
+        within(dialog).getByRole("link", { current: "page" }),
+      ).toHaveAttribute("href", href);
+      expect(
+        within(dialog).getByRole("link", { name: "Pricing" }),
+      ).toHaveAttribute("href", "/pricing");
+    },
+  );
 
   it("dismisses mobile navigation on an ordinary link or route change, while modifier-click keeps it open", async () => {
     media.matches = false;
@@ -694,7 +1005,8 @@ describe("Marketing product discovery navigation", () => {
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
     const dialog = await screen.findByRole("dialog");
-    const link = within(dialog).getByRole("link", { name: /React primitives/ });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Products" }));
+    const link = within(dialog).getByRole("link", { name: "PyColors UI" });
     fireEvent.click(link, { metaKey: true });
     expect(dialog).toBeVisible();
     fireEvent.click(link);
@@ -724,7 +1036,7 @@ describe("Marketing product discovery navigation", () => {
     );
     await waitFor(() => expect(trigger()).toHaveFocus());
     expect(getComputedStyle(document.body).overflow).not.toBe("hidden");
-    const link = openProducts().getByRole("link", { name: /React primitives/ });
+    const link = openProducts().getByRole("link", { name: /^PyColors UI\b/ });
     act(() => link.focus());
     resize(false);
     expect(panel()).not.toBeVisible();

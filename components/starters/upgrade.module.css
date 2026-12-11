@@ -145,7 +145,10 @@
 .pathArtwork {
   position: relative;
   width: 100%;
-  height: 12rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
   margin-top: 1.25rem;
 }
 .pathArtwork img {
@@ -247,9 +250,46 @@
   background: #17181d;
   color: #fff;
 }
-:global(html[data-site-palette="monochrome"]) .heroLayout {
-  background:
-    radial-gradient(ellipse at 100% 0, #41414b, transparent 70%), #11121c;
+@media (forced-colors: none) {
+  :global(html[data-site-palette="graphite"]) .heroLayout {
+    --background: var(--marketing-graphite);
+    background: var(--background);
+  }
+  :global(html[data-site-palette="graphite"]) .heroLayout .offerPanel {
+    --background: #0a0a0a;
+    background: var(--background);
+  }
+
+  :global(
+      html[data-site-palette="graphite"]:is(
+          :not(.dark),
+          [data-marketing-style="mono"]
+        )
+    )
+    .page
+    :is(.heroLayout, .heroLayout .offerPanel, .deliveryPanel) {
+    --background: var(--card);
+    --foreground: var(--surface-foreground);
+    --card-foreground: var(--foreground);
+    --muted-foreground: inherit;
+    --primary: var(--graphite-action-fill);
+    --primary-foreground: var(--graphite-action-ink);
+    --border-subtle: inherit;
+    --ring: inherit;
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :global(
+      html[data-site-palette="graphite"]:is(
+          :not(.dark),
+          [data-marketing-style="mono"]
+        )
+    )
+    .page
+    .heroLayout {
+    background: var(--surface-muted);
+  }
 }
 @media (max-width: 39.999rem) {
   .heroLayout h1 {

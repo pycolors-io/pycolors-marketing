@@ -1,0 +1,213 @@
+.stage {
+  /* The backdrop takes its hue from the captured product palette. */
+  --showcase-color: #6b2fd4;
+  --shadow: 0 1.8cqw 3.8cqw -1.2cqw rgb(0 0 0 / 48%);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--marketing-hero-figure-radius, 1rem);
+  background:
+    radial-gradient(
+      ellipse at 86% 0%,
+      color-mix(in srgb, var(--showcase-color), white 43%),
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse at 4% 110%,
+      color-mix(in srgb, var(--showcase-color), black 6%),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--showcase-color), #131324 62%),
+      #101017
+    );
+}
+.stage[data-saas-showcase="demo"] {
+  --showcase-color: #4f46e5;
+}
+.stage[data-saas-showcase="fullstack"] {
+  --showcase-color: #741412;
+}
+.stage[data-saas-showcase="free"],
+.stage[data-saas-showcase="mobile"] {
+  --showcase-color: #71717a;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1.66;
+}
+.browser,
+.phone {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.scene .dark,
+:global(html.dark) .scene .light {
+  display: none;
+}
+:global(html.dark) .scene .dark {
+  display: block;
+}
+.browser {
+  top: 50%;
+  left: 4.5%;
+  width: 70%;
+  transform: translateY(-50%);
+  border: 1px solid rgb(0 0 0 / 23%);
+  border-radius: 0.9cqw;
+  background: #f5f5f5;
+}
+.browserBar {
+  position: relative;
+  height: 2.45cqw;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+  background: linear-gradient(#fafafa, #eaeaea);
+}
+.browser[data-safari] {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.browserBar::before,
+.browserBar::after {
+  position: absolute;
+  top: 50%;
+  border-radius: 99px;
+  content: "";
+  transform: translateY(-50%);
+}
+.browserBar::before {
+  left: 1.05cqw;
+  width: 0.52cqw;
+  height: 0.52cqw;
+  background: #c9c9cc;
+  box-shadow:
+    0.97cqw 0 #c9c9cc,
+    1.94cqw 0 #c9c9cc;
+}
+.browserBar::after {
+  left: 35%;
+  width: 30%;
+  height: 44%;
+  background: rgb(0 0 0 / 5%);
+}
+:global(html.dark) .browserBar {
+  border-color: rgb(255 255 255 / 8%);
+  background: linear-gradient(#36363a, #2b2b30);
+}
+:global(html.dark) .browserBar::after {
+  background: rgb(255 255 255 / 8%);
+}
+.phone {
+  width: 17%;
+  border: max(2px, 0.37cqw) solid #242428;
+  border-radius: 2.25cqw;
+  background: #242428;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 17%),
+    var(--shadow);
+}
+.phone[data-device="rear-phone"] {
+  top: 6%;
+  right: 3%;
+}
+.phone[data-device="front-phone"] {
+  right: 12%;
+  bottom: 6%;
+  width: 18.5%;
+}
+.stage[data-saas-showcase="free"] .browser {
+  left: 5%;
+  width: 78%;
+}
+.stage[data-saas-showcase="free"] .phone {
+  right: 5%;
+  width: 20%;
+}
+.stage[data-saas-showcase="mobile"] .scene {
+  aspect-ratio: 1.12;
+  max-height: 36rem;
+}
+.stage[data-saas-showcase="mobile"] .phone {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: min(36%, 14.5rem);
+  border-radius: min(4.5cqw, 1.9rem);
+  transform: translate(-50%, -50%);
+}
+@container (max-width: 28rem) {
+  .scene {
+    aspect-ratio: 1.36;
+  }
+  .browser,
+  .stage[data-saas-showcase="free"] .browser {
+    top: 8%;
+    left: 3%;
+    width: 84%;
+    transform: none;
+    border-radius: 1.5cqw;
+  }
+  .browserBar {
+    height: 3.1cqw;
+  }
+  .phone[data-device="rear-phone"] {
+    display: none;
+  }
+  .phone[data-device="front-phone"] {
+    right: 3%;
+    bottom: 5%;
+    width: 27%;
+    border-radius: 3.6cqw;
+  }
+  .stage[data-saas-showcase="mobile"] .scene {
+    aspect-ratio: 1;
+  }
+  .stage[data-saas-showcase="mobile"] .phone {
+    width: 40%;
+    border-radius: 5.2cqw;
+  }
+}
+@media screen and (forced-colors: none) {
+  :global(html[data-marketing-style="mono"]) .stage {
+    --shadow: 0 1.1cqw 2.4cqw -1cqw rgb(0 0 0 / 30%);
+    border: 1px solid var(--mono-line);
+    background:
+      linear-gradient(var(--mono-accent) 0 0) 4.5% 95% /
+        clamp(1.25rem, 5%, 2.5rem) 2px no-repeat,
+      linear-gradient(145deg, var(--mono-line), var(--mono-panel) 70%);
+
+    & .browserBar {
+      border-color: var(--mono-line);
+      background: var(--mono-canvas);
+    }
+    & .phone {
+      border-color: #242424;
+      background: #242424;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .stage,
+  .browser,
+  .phone {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+}
