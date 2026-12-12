@@ -59,7 +59,8 @@ It is the layer that makes your SaaS capable of generating real revenue.
 />
 
 <Callout title="Core idea">
-  Billing is not UI. Billing is payment state, customer ownership, webhook truth, and product access.
+  Billing is not UI. Billing is payment state, customer ownership, webhook
+  truth, and product access.
 </Callout>
 
 ### What this solves
@@ -87,27 +88,27 @@ Starter Pro gives you a structured foundation for that layer so billing can beco
   tone="platform"
   items={[
     {
-      title: 'Stripe Checkout',
+      title: "Stripe Checkout",
       description:
-        'Server-created checkout sessions, upgrade entry points, and a clean path from pricing intent to payment.',
+        "Server-created checkout sessions, upgrade entry points, and a clean path from pricing intent to payment.",
       icon: CreditCard,
     },
     {
-      title: 'Webhook synchronization',
+      title: "Webhook synchronization",
       description:
-        'Stripe events synchronized into your app state so subscriptions, invoices, and access stay aligned.',
+        "Stripe events synchronized into your app state so subscriptions, invoices, and access stay aligned.",
       icon: RefreshCcw,
     },
     {
-      title: 'Invoices and subscriptions',
+      title: "Invoices and subscriptions",
       description:
-        'Invoice-ready tracking, subscription lifecycle handling, status surfaces, and billing history foundations.',
+        "Invoice-ready tracking, subscription lifecycle handling, status surfaces, and billing history foundations.",
       icon: FileText,
     },
     {
-      title: 'Plan-aware access',
+      title: "Plan-aware access",
       description:
-        'Billing-aware product logic so access can reflect plan, status, subscription, and customer state.',
+        "Billing-aware product logic so access can reflect plan, status, subscription, and customer state.",
       icon: ShieldCheck,
     },
   ]}
@@ -126,6 +127,7 @@ Starter Pro gives you a structured foundation for that layer so billing can beco
 /billing
 /protected-feature
 ```
+
   </Step>
 
   <Step>
@@ -143,6 +145,7 @@ const session = await stripe.checkout.sessions.create({
   cancel_url: `${appUrl}/pricing?canceled=true`,
 });
 ```
+
   </Step>
 
   <Step>
@@ -151,6 +154,7 @@ const session = await stripe.checkout.sessions.create({
     Stripe handles payment, subscription creation, and customer billing operations.
 
     The UI should not assume success only because a redirect happened.
+
   </Step>
 
   <Step>
@@ -161,24 +165,27 @@ const session = await stripe.checkout.sessions.create({
 
 ```txt title="webhook-events.txt"
 checkout.session.completed
+checkout.session.async_payment_succeeded
 customer.subscription.created
 customer.subscription.updated
 customer.subscription.deleted
-invoice.payment_succeeded
+invoice.paid
 invoice.payment_failed
 ```
+
+    [Simulate a failed renewal and test recovery](/docs/starter-pro/billing-testing).
+
   </Step>
 
   <Step>
     ### App reflects billing state
 
     Product access, billing page, invoice history, and plan-aware UI should read from synchronized backend state.
+
   </Step>
 </Steps>
 
-<Callout title="Production rule">
-  Redirects are UX. Webhooks are truth.
-</Callout>
+<Callout title="Production rule">Redirects are UX. Webhooks are truth.</Callout>
 
 ### Billing flows
 
@@ -186,56 +193,56 @@ invoice.payment_failed
   columns={2}
   items={[
     {
-      eyebrow: 'Checkout',
-      title: 'Checkout starts revenue',
+      eyebrow: "Checkout",
+      title: "Checkout starts revenue",
       icon: CreditCard,
       description:
-        'Checkout creates the initial payment or subscription flow between your product and Stripe.',
+        "Checkout creates the initial payment or subscription flow between your product and Stripe.",
       items: [
-        'upgrade CTA triggers backend session creation',
-        'Stripe Checkout handles payment',
-        'success and cancel URLs return users to the app',
-        'webhook confirms the actual state',
+        "upgrade CTA triggers backend session creation",
+        "Stripe Checkout handles payment",
+        "success and cancel URLs return users to the app",
+        "webhook confirms the actual state",
       ],
     },
     {
-      eyebrow: 'Portal',
-      title: 'Portal manages existing customers',
+      eyebrow: "Portal",
+      title: "Portal manages existing customers",
       icon: KeyRound,
       description:
-        'The billing portal handles customer self-service flows without rebuilding billing management UI.',
+        "The billing portal handles customer self-service flows without rebuilding billing management UI.",
       items: [
-        'payment method updates',
-        'invoice access',
-        'subscription management',
-        'cancellation flows',
-        'plan changes',
+        "payment method updates",
+        "invoice access",
+        "subscription management",
+        "cancellation flows",
+        "plan changes",
       ],
     },
     {
-      eyebrow: 'Webhooks',
-      title: 'Webhooks synchronize truth',
+      eyebrow: "Webhooks",
+      title: "Webhooks synchronize truth",
       icon: RefreshCcw,
       description:
-        'Webhooks keep your application aligned with Stripe billing events and subscription state.',
+        "Webhooks keep your application aligned with Stripe billing events and subscription state.",
       items: [
-        'verified Stripe event handling',
-        'subscription status updates',
-        'invoice state updates',
-        'idempotent event handling patterns',
+        "verified Stripe event handling",
+        "subscription status updates",
+        "invoice state updates",
+        "idempotent event handling patterns",
       ],
     },
     {
-      eyebrow: 'Access',
-      title: 'Plan-aware product access',
+      eyebrow: "Access",
+      title: "Plan-aware product access",
       icon: ShieldCheck,
       description:
-        'Billing becomes product infrastructure when subscription state controls feature access.',
+        "Billing becomes product infrastructure when subscription state controls feature access.",
       items: [
-        'feature gates by plan',
-        'subscription status checks',
-        'past due and canceled handling',
-        'billing-aware dashboard surfaces',
+        "feature gates by plan",
+        "subscription status checks",
+        "past due and canceled handling",
+        "billing-aware dashboard surfaces",
       ],
     },
   ]}
@@ -243,22 +250,22 @@ invoice.payment_failed
 
 ## Starter Free vs Starter Pro
 
-| Capability | Starter Free | Starter Pro |
-| --- | --- | --- |
-| Pricing page | Included | Included |
-| Billing UI | Mocked | Real-backed |
-| Stripe Checkout | Not included | Included |
-| Billing portal | UI only | Included |
-| Customer mapping | Not included | Included foundation |
-| Subscription lifecycle | Mocked | Real sync |
-| Webhooks | Not included | Included foundation |
-| Invoice tracking | Mocked | Invoice-ready |
-| Plan-aware access | Conceptual | Included foundation |
-| Revenue readiness | Demo only | Production-oriented |
+| Capability             | Starter Free | Starter Pro         |
+| ---------------------- | ------------ | ------------------- |
+| Pricing page           | Included     | Included            |
+| Billing UI             | Mocked       | Real-backed         |
+| Stripe Checkout        | Not included | Included            |
+| Billing portal         | UI only      | Included            |
+| Customer mapping       | Not included | Included foundation |
+| Subscription lifecycle | Mocked       | Real sync           |
+| Webhooks               | Not included | Included foundation |
+| Invoice tracking       | Mocked       | Invoice-ready       |
+| Plan-aware access      | Conceptual   | Included foundation |
+| Revenue readiness      | Demo only    | Production-oriented |
 
 <Callout title="Simple distinction">
-  Starter Free simulates monetization.
-  Starter Pro gives you the billing layer required to charge customers.
+  Starter Free simulates monetization. Starter Pro gives you the billing layer
+  required to charge customers.
 </Callout>
 
 ## Architecture
@@ -269,18 +276,18 @@ Billing needs enough structure to represent customer and subscription state insi
 
 Typical responsibilities include:
 
-| Area | Purpose |
-| --- | --- |
-| Customer | Maps app users or organizations to Stripe customers |
-| Product | Represents sellable SaaS products |
-| Price | Represents Stripe prices and commercial plans |
-| Subscription | Tracks current subscription state |
-| Invoice | Stores invoice references and payment status |
-| WebhookEvent | Tracks processed Stripe events for reliability |
+| Area         | Purpose                                             |
+| ------------ | --------------------------------------------------- |
+| Customer     | Maps app users or organizations to Stripe customers |
+| Product      | Represents sellable SaaS products                   |
+| Price        | Represents Stripe prices and commercial plans       |
+| Subscription | Tracks current subscription state                   |
+| Invoice      | Stores invoice references and payment status        |
+| WebhookEvent | Tracks processed Stripe events for reliability      |
 
 <Callout type="info" title="Why this matters">
-  Stripe is the payment source.
-  Your app still needs synchronized billing state to protect access and render product UI correctly.
+  Stripe is the payment source. Your app still needs synchronized billing state
+  to protect access and render product UI correctly.
 </Callout>
 
 ### Plan gating
@@ -311,18 +318,18 @@ Use these rules when adapting the billing layer.
 
 <PreferAvoid
   prefer={[
-    'create Stripe sessions on the server',
-    'verify webhook signatures',
-    'use webhooks as the billing source of truth',
-    'store synchronized subscription state',
-    'check access server-side for sensitive features',
+    "create Stripe sessions on the server",
+    "verify webhook signatures",
+    "use webhooks as the billing source of truth",
+    "store synchronized subscription state",
+    "check access server-side for sensitive features",
   ]}
   avoid={[
-    'calling Stripe secret APIs from the browser',
-    'unlocking access only from redirect success',
-    'skipping webhook verification',
-    'scattering plan checks across the UI',
-    'using vague billing error messages',
+    "calling Stripe secret APIs from the browser",
+    "unlocking access only from redirect success",
+    "skipping webhook verification",
+    "scattering plan checks across the UI",
+    "using vague billing error messages",
   ]}
 />
 
@@ -332,42 +339,42 @@ Use these rules when adapting the billing layer.
   columns={2}
   items={[
     {
-      eyebrow: 'Starter Pro',
-      title: 'Use Starter Pro when billing becomes real',
-      href: '/docs/starter-pro/getting-started',
+      eyebrow: "Starter Pro",
+      title: "Use Starter Pro when billing becomes real",
+      href: "/docs/starter-pro/getting-started",
       icon: CreditCard,
-      tone: 'pro',
+      tone: "pro",
       description:
-        'Use Starter Pro when charging users becomes part of your launch plan and billing can no longer stay mocked.',
+        "Use Starter Pro when charging users becomes part of your launch plan and billing can no longer stay mocked.",
       items: [
-        'you want to charge users',
-        'Stripe Checkout must work',
-        'subscription status controls access',
-        'invoice history matters',
-        'webhooks need to sync state',
-        'billing is blocking launch confidence',
+        "you want to charge users",
+        "Stripe Checkout must work",
+        "subscription status controls access",
+        "invoice history matters",
+        "webhooks need to sync state",
+        "billing is blocking launch confidence",
       ],
-      cta: 'Start setup →',
+      cta: "Start setup →",
     },
     {
-      eyebrow: 'Starter Free',
-      title: 'Stay on Free while validating pricing UX',
+      eyebrow: "Starter Free",
+      title: "Stay on Free while validating pricing UX",
       icon: FileText,
       description:
-        'Stay on Starter Free while your monetization flow is still a product surface and not a real payment system.',
+        "Stay on Starter Free while your monetization flow is still a product surface and not a real payment system.",
       items: [
-        'you are validating pricing UX',
-        'billing is still mocked',
-        'you do not accept payments yet',
-        'your product is not ready to monetize',
+        "you are validating pricing UX",
+        "billing is still mocked",
+        "you do not accept payments yet",
+        "your product is not ready to monetize",
       ],
     },
   ]}
 />
 
 <Callout title="Upgrade when billing becomes real">
-  Starter Free helps you shape monetization.
-  Starter Pro gives you the billing layer required to charge customers.
+  Starter Free helps you shape monetization. Starter Pro gives you the billing
+  layer required to charge customers.
 </Callout>
 
 ### Implementation checklist
@@ -390,8 +397,8 @@ Before treating billing as launch-ready, validate:
 - user-facing billing error copy
 
 <Callout type="info" title="Validation principle">
-  Do not trust billing until you validate the full lifecycle:
-  checkout, webhook, database sync, and product access.
+  Do not trust billing until you validate the full lifecycle: checkout, webhook,
+  database sync, and product access.
 </Callout>
 
 ## Common questions
@@ -401,13 +408,16 @@ Before treating billing as launch-ready, validate:
     No. Starter Pro billing is about the revenue layer: Checkout, portal, webhooks, subscription state, invoices, and plan-aware access.
   </Accordion>
 
-  <Accordion title="Can I start with one-time payments instead of subscriptions?">
-    Yes, but the billing model should still keep a clear customer, payment, and access boundary. Keep the product decision separate from the Stripe integration pattern.
-  </Accordion>
+<Accordion title="Can I start with one-time payments instead of subscriptions?">
+  Yes, but the billing model should still keep a clear customer, payment, and
+  access boundary. Keep the product decision separate from the Stripe
+  integration pattern.
+</Accordion>
 
-  <Accordion title="Should the frontend decide if a user has access?">
-    No. The UI can reflect access state, but sensitive access checks should be server-verifiable and based on synchronized billing state.
-  </Accordion>
+<Accordion title="Should the frontend decide if a user has access?">
+  No. The UI can reflect access state, but sensitive access checks should be
+  server-verifiable and based on synchronized billing state.
+</Accordion>
 
   <Accordion title="Why are webhooks required?">
     Redirects are not enough. Webhooks tell your application what actually happened inside Stripe after payment, renewal, cancellation, or failure.
@@ -429,31 +439,31 @@ Before treating billing as launch-ready, validate:
   variant="grid"
   items={[
     {
-      title: 'Backend foundations',
-      href: '/docs/starter-pro/backend',
+      title: "Backend foundations",
+      href: "/docs/starter-pro/backend",
       description:
-        'Understand how billing state connects to your data layer and server-side logic.',
+        "Understand how billing state connects to your data layer and server-side logic.",
       icon: Database,
     },
     {
-      title: 'Secure delivery',
-      href: '/docs/starter-pro/delivery',
+      title: "Secure delivery",
+      href: "/docs/starter-pro/delivery",
       description:
-        'Learn how paid access can unlock protected downloads and post-purchase delivery.',
+        "Learn how paid access can unlock protected downloads and post-purchase delivery.",
       icon: Download,
     },
     {
-      title: 'Authentication system',
-      href: '/docs/starter-pro/auth',
+      title: "Authentication system",
+      href: "/docs/starter-pro/auth",
       description:
-        'Review how users, sessions, and customer ownership connect to billing.',
+        "Review how users, sessions, and customer ownership connect to billing.",
       icon: LockKeyhole,
     },
     {
-      title: 'Production checklist',
-      href: '/docs/starter-pro/production-checklist',
+      title: "Production checklist",
+      href: "/docs/starter-pro/production-checklist",
       description:
-        'Validate authentication, billing, backend, and delivery before launch.',
+        "Validate authentication, billing, backend, and delivery before launch.",
       icon: ShieldCheck,
     },
   ]}

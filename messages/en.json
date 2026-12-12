@@ -9111,6 +9111,13 @@
     "ma8e3a61c": "Mobile app",
     "m94aca830": "Launch campaign",
     "m1a67a321": "{value0} of {value1} tasks",
-    "m325a29b1": "Data Table"
+    "m325a29b1": "Data Table",
+    "m21efedd1": "Preview the Projects Kanban board",
+    "m5bc2cc67": "Explore workspace management in Starter Pro",
+    "m6987170e": "Explore billing in Starter Pro",
+    "m19637a6d": "Test invitations, expiration and role checks in Next.js",
+    "m303d3051": "Simulate a failed renewal and verify recovery in Next.js",
+    "mf07983f3": "Try Next.js examples for Kanban, invitations and billing",
+    "m34b03246": "Workspace Invitations"
   }
 }

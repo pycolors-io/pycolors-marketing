@@ -459,6 +459,12 @@ export default function GuidesPage() {
               {tSite("Explore architecture")}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+            <Link href="/docs/guides#available-guides" className={textLink}>
+              {tSite(
+                "Try Next.js examples for Kanban, invitations and billing",
+              )}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
             <Link
               href="/product-releases"
               className={`${textLink} text-muted-foreground`}

@@ -564,6 +564,16 @@ export default function GuideSaaSBillingUxPage() {
               "Recovery flows should feel operational and helpful, not alarming or punitive.",
             )}
           </p>
+          <p>
+            <Link
+              href="/docs/starter-pro/billing-testing"
+              className="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              {tSite(
+                "Simulate a failed renewal and verify recovery in Next.js",
+              )}
+            </Link>
+          </p>
         </Section>
 
         <Section

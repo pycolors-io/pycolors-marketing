@@ -6,8 +6,27 @@ export interface CatalogIdentity {
   readonly pack: "projects" | null;
 }
 
+function normalizedPath(path: string) {
+  return path.replace(/^\/(?:fr|en)(?=\/|$)/, "").replace(/\/$/, "");
+}
+
+export function integrationGuide(path: string) {
+  switch (normalizedPath(path)) {
+    case "/docs/guides/projects":
+      return "kanban";
+    case "/docs/guides/workspace-invitations":
+      return "invitations";
+    case "/docs/starter-pro/billing-testing":
+      return "billing";
+    default:
+      return null;
+  }
+}
+
+export type IntegrationGuide = NonNullable<ReturnType<typeof integrationGuide>>;
+
 export function catalogSurface(pathname: string) {
-  const path = pathname.replace(/^\/(?:fr|en)(?=\/|$)/, "").replace(/\/$/, "");
+  const path = normalizedPath(pathname);
   if (path.startsWith("/docs/blocks/")) return "block-docs";
   if (path === "/blocks") return "blocks";
   if (path.startsWith("/blocks/")) return "block-detail";
@@ -19,5 +38,6 @@ export function catalogSurface(pathname: string) {
   if (path === "/templates" || path.startsWith("/templates/"))
     return "templates";
   if (path === "/ui") return "ui";
-  return null;
+  const guide = integrationGuide(pathname);
+  return guide ? `guide-${guide}` : null;
 }

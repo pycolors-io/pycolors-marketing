@@ -1,0 +1,329 @@
+---
+title: Gérer les invitations et les rôles dans un SaaS Next.js
+description: Créez un parcours d’invitation dans Next.js. Testez les droits par espace de travail, la révocation et le refus d’une invitation expirée.
+appliesTo: Guides
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Preview } from "@/components/docs/preview";
+import { WorkspaceInvitationsExample } from "@/components/docs/blocks/canonical-examples";
+import { WorkspaceMembersExample } from "@/components/docs/blocks/workspace-members-example";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+
+Max possède l’espace Lab et fait partie de Studio. Peut-il inviter quelqu’un dans Studio ? Une recherche fondée sur le seul identifiant de Max risque de lui accorder ce droit par erreur. Limitez la recherche à l’espace actif avant de vérifier son rôle.
+
+Créez un simulateur local dans lequel Ada invite Sam à rejoindre Studio. L’équipe passe de trois à quatre membres quand Sam accepte. Rejouez la scène à l’instant où l’invitation expire et vérifiez que l’équipe compte toujours trois membres.
+
+## Essayer les deux Blocks gratuits [#example]
+
+Activez une action sur l’invitation. Dans l’onglet Membres, choisissez **Espace de travail vide**. Ces aperçus montrent comment les listes réagissent aux données fictives. Les libellés, dont le rôle d’éditeur, servent d’illustration. Le simulateur ci-dessous définit ses propres rôles et les vérifie côté serveur.
+
+<Tabs items={["Invitations", "Membres"]}>
+  <Tab value="Invitations">
+    <Preview className="my-0 overflow-hidden">
+      <WorkspaceInvitationsExample />
+    </Preview>
+  </Tab>
+  <Tab value="Membres">
+    <Preview className="my-0 overflow-hidden">
+      <WorkspaceMembersExample />
+    </Preview>
+  </Tab>
+</Tabs>
+
+## Définir qui peut inviter qui [#roles]
+
+Une organisation peut regrouper plusieurs espaces de travail. Ici, chaque espace a sa propre équipe. Le rôle d’une personne est associé à son appartenance à un espace donné. L’exemple ne contient que des membres actifs. Le [guide sur l’organisation d’un SaaS](/guides/saas-organizations) traite du changement de compte et de la gestion des places.
+
+L’exemple reprend les trois rôles que Starter Pro prend en charge dans un espace de travail. Le tableau se limite aux invitations.
+
+| Rôle dans Studio | Peut créer ou révoquer des invitations pour |
+| ---------------- | ------------------------------------------- |
+| Lee, `OWNER`     | Les trois rôles                             |
+| Ada, `ADMIN`     | Le rôle de membre uniquement                |
+| Max, `MEMBER`    | Personne                                    |
+
+<Callout title="Simulation locale">
+  Chaque requête repart de la même équipe fictive. Le serveur simule l’envoi et
+  la réponse à une seule invitation à des dates fixes. Il ne conserve rien entre
+  les requêtes. Aucun compte, jeton ou service d’e-mail n’est nécessaire.
+</Callout>
+
+## Préparer l’application Next.js [#setup]
+
+Partez d’une application TypeScript avec l’App Router, `src/app` et Tailwind CSS 4.3.5. L’exemple a été testé avec Node.js 24.18.1, pnpm 10.32.1, Next.js 16.4.5, React et React DOM 19.3.1 et TypeScript 6.0.3.
+
+```bash
+pnpm add @pycolors/ui@1.8.0 @pycolors/tokens@1.3.1 lucide-react@1.84.0
+```
+
+1. Suivez le [guide d’installation de PyColors UI](/docs/ui/installation#add-design-tokens). Dans `src/app/globals.css`, indiquez `@source "../../node_modules/@pycolors/ui/dist";` et importez la feuille de style dans `src/app/layout.tsx`.
+2. Copiez le contenu intégral de l’onglet **Source** de [Workspace Invitations](/docs/blocks/account/workspace-invitations#copy-source) dans `src/components/blocks/workspace-invitations/index.tsx`.
+3. Copiez le contenu de l’onglet **Source** de [Workspace Members](/docs/blocks/account/workspace-members#copy-source) dans `src/components/blocks/workspace-members/index.tsx`.
+
+## Vérifier le rôle côté serveur [#server]
+
+Définissez l’espace et les identités fictives côté serveur. Le navigateur peut demander un rôle pour Sam. Il ne peut pas choisir qui l’invite. La fonction `create` refuse les rôles inconnus et les doublons. La fonction `finish` vérifie d’abord la date d’expiration et contrôle de nouveau les droits de la personne qui invite Sam avant de l’ajouter à l’équipe.
+
+```ts title="src/app/team.ts"
+type Role = "OWNER" | "ADMIN" | "MEMBER";
+type Member = { workspace: string; id: string; role: Role };
+type Invite = {
+  role: Role;
+  by: string;
+  status: "pending" | "accepted" | "revoked" | "expired";
+};
+
+export function studio() {
+  const members: Member[] = [
+    { workspace: "Studio", id: "Lee", role: "OWNER" },
+    { workspace: "Studio", id: "Ada", role: "ADMIN" },
+    { workspace: "Lab", id: "Max", role: "OWNER" },
+    { workspace: "Studio", id: "Max", role: "MEMBER" },
+  ];
+  const team = () => members.filter((m) => m.workspace === "Studio");
+  const guest = "Sam";
+  const sent = Date.UTC(2026, 0, 1);
+  const expiry = sent + 7 * 86_400_000;
+  let invite: Invite | undefined;
+
+  function canManage(id: string, target: Role) {
+    const role = team().find((m) => m.id === id)?.role;
+    return role === "OWNER" || (role === "ADMIN" && target === "MEMBER");
+  }
+
+  function create(by: string, role: unknown) {
+    if (role !== "MEMBER" && role !== "ADMIN" && role !== "OWNER") return false;
+    if (invite || !canManage(by, role)) return false;
+    invite = { by, role, status: "pending" };
+    return true;
+  }
+
+  function finish(id: string, action: "accept" | "revoke", now: number) {
+    if (invite?.status !== "pending") return false;
+    if (now >= expiry) {
+      invite.status = "expired";
+      return false;
+    }
+    if (action === "revoke" && canManage(id, invite.role)) {
+      invite.status = "revoked";
+      return true;
+    }
+    if (
+      action !== "accept" ||
+      id !== guest ||
+      !canManage(invite.by, invite.role)
+    )
+      return false;
+    members.push({ workspace: "Studio", id, role: invite.role });
+    invite.status = "accepted";
+    return true;
+  }
+
+  return {
+    team,
+    create,
+    finish,
+    current: () => invite && { ...invite },
+    guest,
+    sent,
+    expiry,
+  };
+}
+```
+
+Dans cet exemple, les prénoms servent d’identifiants uniques et seule l’invitation de Sam est gérée. Une invitation en attente peut être acceptée, révoquée ou expirer. Le simulateur vérifie l’échéance lors d’une tentative d’acceptation ou de révocation. Révoquer une invitation en attente ne retire aucun membre de l’équipe.
+
+## Afficher l’invitation et l’équipe [#panels]
+
+Utilisez un composant serveur pour rejouer un scénario. Le formulaire `GET` sélectionne les étapes à simuler sans écrire en base de données. Par exemple, **Accept at expiry** crée l’invitation puis simule la réponse de Sam exactement sept jours plus tard.
+
+```tsx title="src/app/page.tsx"
+import { Button } from "@pycolors/ui";
+import { WorkspaceInvitationsPanel } from "../components/blocks/workspace-invitations";
+import { WorkspaceMembersPanel } from "../components/blocks/workspace-members";
+import { studio } from "./team";
+
+export const metadata = { title: "Studio · Invitation simulator" };
+
+type Query = Record<string, string | string[] | undefined>;
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
+  const { step, role } = await searchParams;
+  const s = studio();
+  const steps = {
+    invite: "Invite",
+    accept: "Accept",
+    revoke: "Revoke",
+    late: "Accept at expiry",
+  };
+  let ok = true;
+
+  if (step !== undefined) {
+    ok =
+      typeof step === "string" &&
+      Object.hasOwn(steps, step) &&
+      s.create("Ada", role);
+    if (ok && step === "revoke") ok = s.finish("Ada", "revoke", s.sent + 1);
+    if (ok && (step === "accept" || step === "late")) {
+      ok = s.finish(s.guest, "accept", step === "late" ? s.expiry : s.sent + 1);
+    }
+  }
+
+  const invite = s.current();
+  const sentAt = new Date(s.sent).toISOString();
+  const expiresAt = new Date(s.expiry).toISOString();
+  return (
+    <main className="mx-auto max-w-3xl space-y-4 p-4">
+      <h1 className="text-xl font-semibold">Studio · Invitation simulator</h1>
+      <p>Each run starts with Ada inviting Sam. No email is sent.</p>
+      <form method="get" className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2">
+          Role for Sam
+          <select
+            className="border p-2"
+            name="role"
+            defaultValue={role === "ADMIN" ? "ADMIN" : "MEMBER"}
+          >
+            <option>MEMBER</option>
+            <option>ADMIN</option>
+          </select>
+        </label>
+        {Object.entries(steps).map(([name, label]) => (
+          <Button
+            key={name}
+            type="submit"
+            name="step"
+            value={name}
+            variant={name === "invite" ? "default" : "outline"}
+          >
+            {label}
+          </Button>
+        ))}
+      </form>
+      {!ok && <p role="alert">Request denied. Check the role and expiry.</p>}
+      <WorkspaceInvitationsPanel
+        id="invites"
+        heading="Invitations"
+        invitations={
+          invite
+            ? [
+                {
+                  id: "invite-1",
+                  recipient: s.guest,
+                  role: invite.role,
+                  status: invite.status,
+                  sentAt,
+                  sentAtLabel: sentAt.slice(0, 10),
+                  expiresAt,
+                  expiresAtLabel: expiresAt.slice(0, 10),
+                },
+              ]
+            : []
+        }
+      />
+      <WorkspaceMembersPanel
+        id="team"
+        heading="Members"
+        members={s
+          .team()
+          .map(({ id, role }) => ({ id, name: id, role, status: "Active" }))}
+      />
+    </main>
+  );
+}
+```
+
+Conservez un libellé pour le sélecteur natif et des boutons accessibles avec la touche Tab. Réservez la liste vide aux lectures réussies. Si la page tarde à s’afficher, prévoyez un message de chargement dans Next.js. En cas d’échec de la lecture, affichez une erreur distincte avec une action pour réessayer. L’exemple affiche une alerte en cas de refus.
+
+```tsx title="src/app/loading.tsx"
+export default function Loading() {
+  return <p role="status">Loading the team…</p>;
+}
+```
+
+## Vérifier les droits et l’expiration [#tests]
+
+### Exécuter trois tests locaux [#local-tests]
+
+Placez ce fichier à la racine du projet. Node.js 24 exécute les tests directement sur le module TypeScript. Le rôle de Max dans Lab apparaît en premier dans les données. Une recherche par identifiant seul lui accorderait les droits de propriétaire et ferait échouer le premier test. Les deux autres vérifient l’identité du destinataire, une seconde tentative d’acceptation et la limite exacte de validité.
+
+```js title="team.test.mjs"
+import assert from "node:assert/strict";
+import test from "node:test";
+import { studio } from "./src/app/team.ts";
+
+test("roles stay in their workspace", () => {
+  const s = studio();
+  assert.equal(s.team().length, 3);
+  assert.equal(s.create("Max", "MEMBER"), false);
+  assert.equal(s.create("Ada", "ADMIN"), false);
+  assert.equal(s.create("Lee", "EDITOR"), false);
+  assert.equal(s.create("Lee", "ADMIN"), true);
+  assert.equal(s.finish("Ada", "revoke", s.sent), false);
+});
+
+test("only Sam can join, once", () => {
+  const s = studio();
+  assert.ok(s.create("Ada", "MEMBER"));
+  assert.equal(s.current().status, "pending");
+  assert.equal(s.create("Lee", "ADMIN"), false);
+  assert.equal(s.finish("Max", "accept", s.sent), false);
+  assert.ok(s.finish("Sam", "accept", s.expiry - 1));
+  assert.equal(s.finish("Sam", "accept", s.expiry - 1), false);
+  assert.equal(s.current().status, "accepted");
+  assert.equal(s.team().length, 4);
+  assert.equal(s.team().at(-1).role, "MEMBER");
+});
+
+test("revoked and expired invitations stay closed", () => {
+  for (const status of ["revoked", "expired"]) {
+    const s = studio();
+    assert.ok(s.create("Ada", "MEMBER"));
+    if (status === "revoked") assert.ok(s.finish("Ada", "revoke", s.sent));
+    const now = status === "revoked" ? s.sent + 1 : s.expiry;
+    assert.equal(s.finish("Sam", "accept", now), false);
+    assert.equal(s.current().status, status);
+    assert.equal(s.team().length, 3);
+  }
+});
+```
+
+```bash
+node --test team.test.mjs
+pnpm exec next typegen
+pnpm exec tsc --strict --noEmit
+pnpm exec next build
+pnpm exec next start --hostname 127.0.0.1 --port 3961
+```
+
+### Contrôler le résultat dans le navigateur [#browser]
+
+Ouvrez l’adresse locale indiquée par Next.js. Au départ, la liste des invitations est vide. Gardez le rôle `MEMBER` pour les quatre premiers essais.
+
+| Action                            | Invitation                               | Membres de Studio          |
+| --------------------------------- | ---------------------------------------- | -------------------------- |
+| Invite                            | `pending`                                | 3                          |
+| Accept                            | `accepted`                               | 4, dont Sam une seule fois |
+| Revoke                            | `revoked`                                | 3                          |
+| Accept at expiry                  | `expired` avec une alerte                | 3                          |
+| Sélectionnez `ADMIN`, puis Invite | Refus avec une alerte, aucune invitation | 3                          |
+
+Si Max peut inviter quelqu’un, vérifiez que le filtre sur l’espace intervient avant la recherche du rôle. Si Sam apparaît deux fois, assurez-vous que seules les invitations en attente peuvent être acceptées. Si les styles manquent, vérifiez le chemin de détection de Tailwind à partir de la feuille de style.
+
+## Connecter un service d’invitations réel [#limits]
+
+- Identifiez la personne connectée et l’espace actif à partir d’une session vérifiée. [Contrôlez les droits côté serveur](https://nextjs.org/docs/app/guides/data-security) avant chaque lecture des invitations et chaque écriture. Limitez aussi les choix de rôles dans l’interface.
+- Utilisez des requêtes POST authentifiées pour créer, accepter et révoquer les invitations. Confiez au serveur l’envoi, la gestion des jetons à usage unique, la vérification du destinataire et l’expiration. Gardez les jetons et les adresses hors de l’URL du simulateur.
+- Dans une même transaction, vérifiez l’état de l’invitation, les droits de la personne à l’origine de l’invitation et l’échéance. Marquez l’invitation comme acceptée et ajoutez le membre. Imposez une seule appartenance par personne et par espace. Après confirmation, actualisez les deux listes. Si un bouton disparaît, replacez le focus sur une commande stable et annoncez le résultat.
+
+## Essayer la gestion d’équipe [#next-step]
+
+Dans la démo de Starter Pro, utilisez `sam@example.invalid` pour simuler une invitation. Simulez ensuite l’arrivée de Sam et vérifiez son rôle dans l’équipe. La démo n’envoie aucun e-mail.
+
+<IntegrationDemo guide="invitations" />
