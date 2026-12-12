@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: Load PyColors tokens, understand their Tailwind v4 mappings, and keep UI primitives consistent across light and dark themes.
+description: Use PyColors design tokens in Tailwind v4 and export a Python color palette to create interactive Plotly charts in light and dark mode.
 lastUpdated: "2026-12-12"
 appliesTo: UI
 ---
@@ -10,6 +10,7 @@ import { Badge } from "@pycolors/ui";
 import { BookOpen, Layers3, Palette, Route } from "lucide-react";
 import { DocsLinks } from "@/components/docs/docs-links";
 import { PreferAvoid } from "@/components/docs/prefer-avoid";
+import { PythonDemoLink } from "@/components/marketing/python-demo-link";
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge variant="outline">UI</Badge>
@@ -127,6 +128,7 @@ Open [PyColors Theme Builder](/tools/theme-builder) to choose one of ten palette
 and adjust it to your brand. Share a link to reopen the same colors, typography,
 layout and preview mode in another browser. To use the theme in your project,
 export its light and dark colors as CSS, Tailwind v4, JSON or [Python](#use-your-colors-in-python).
+To try the colors on sample data, [generate a Plotly report](#generate-a-plotly-report).
 
 For CSS and Tailwind v4, follow these steps.
 
@@ -241,14 +243,18 @@ Choose **JSON** if you also need OKLCH values, color scales or contrast checks.
 
 ### Generate a Plotly report
 
-The **Data Quality Report** uses six months of fictional CSV checks to show how
-many rows passed validation and how many were rejected. If you only need the
-colors, keep using `theme.py` on its own.
+Use your palette to chart six months of fictional CSV checks in the interactive
+**Data Quality Report**. You can start here without a PyColors account, a web
+project or your own data.
 
-In [Theme Builder](/tools/theme-builder), choose **Python** → **Plotly example**.
-Select **Download theme.py** and **Download plotly_example.py**. Save both files
-in the same folder and keep their original names. From that folder, run these
-commands in Bash or Zsh.
+1. In [Theme Builder](/tools/theme-builder), choose a **Starting palette**.
+   To personalize it, edit **Brand color**. On a small screen, open **Theme settings** first.
+2. Under **Export your theme**, open **Python** → **Plotly example**.
+3. Select **Download theme.py** for both color modes and **Download plotly_example.py**
+   for the chart and sample data. Save both files in an empty folder without renaming them.
+
+Open a terminal in that folder. In Bash or Zsh, create a virtual environment,
+install Plotly in it and generate both reports.
 
 ```bash
 python3 -m venv .venv
@@ -258,10 +264,31 @@ python plotly_example.py --mode light
 python plotly_example.py --mode dark
 ```
 
-We tested these commands with Python 3.9.6 and Plotly 7.1.0. Once Plotly is
-installed, you can generate and open `report-light.html` and `report-dark.html`
-offline. Each file embeds Plotly.js. To try another palette, replace `theme.py`
-and rerun the last two commands.
+Open `report-light.html` and `report-dark.html` in your browser. Both should show
+**186,000** total rows and **5,200** rejected rows. Each file embeds Plotly.js.
+Enable JavaScript for the interactive chart. Once Plotly is installed, you can
+generate and open the reports offline.
+
+To change the palette, download a new `theme.py`, replace the original and rerun
+the last two commands. Refresh both browser tabs to see the new colors.
+
+We tested Python 3.9.6 with Plotly 7.1.0. The report script uses Python 3.9+
+type hints and needs a compatible Plotly release. The installation command
+requires access to a package index. For [colors alone](#use-your-colors-in-python),
+`theme.py` works without Plotly.
+
+#### Troubleshoot Python imports
+
+- **`ModuleNotFoundError: No module named 'plotly'`** means the active Python
+  interpreter cannot find Plotly. Run `source .venv/bin/activate`, then
+  `python -m pip show plotly`. If the package is missing, run
+  `python -m pip install plotly` in that terminal and retry.
+- **`ModuleNotFoundError: No module named 'theme'`** means Python cannot find
+  your palette. Run `ls theme.py plotly_example.py` in the script folder.
+  Move the downloaded palette there and check its exact name. Rename
+  `theme (1).py` or `theme.py.txt` to `theme.py` if needed.
+
+#### Check your chart colors
 
 Read rejected rows on the lower chart. It shares the monthly timeline but has
 its own scale so you can see small changes in rejections even at high volumes.
@@ -286,10 +313,25 @@ chart colors, the example reuses these roles in both modes.
 Check text, hover labels, lines, markers and patterns against their backgrounds
 in both modes. The template does not guarantee sufficient contrast.
 
-Call `create_plotly_template("dark")` for the template alone or
-`create_figure(data, "dark")` for the chart. Importing the module leaves
-Plotly’s global theme unchanged and writes no report. To generate a report
-with your own counts, save this script beside the downloads and run
+#### Reuse the Plotly template in your project
+
+Keep the two downloads beside your script. To apply the custom theme to one
+figure, save this example as `chart.py` and run `python chart.py` in the active
+environment. Open `chart.html` to see the chart in dark mode. Change `"dark"`
+to `"light"` and run it again to switch modes.
+
+```python title="chart.py"
+import plotly.graph_objects as go
+from plotly_example import create_plotly_template
+
+fig = go.Figure(go.Bar(x=["July", "August"], y=[120, 180]))
+fig.update_layout(template=create_plotly_template("dark"))
+fig.write_html("chart.html")
+```
+
+Importing `plotly_example` leaves Plotly’s global theme unchanged and writes
+no report. Call `create_figure(data, "dark")` for the CSV chart alone. For a full
+report with your own counts, save this script alongside the downloads and run
 `python monthly.py`.
 
 ```python title="monthly.py"
@@ -305,6 +347,8 @@ Give each period a distinct label. Use nonnegative integers for counts and
 rejected rows must add up to the total. The validation
 rate is the total number of valid rows divided by the total row count.
 A dash (—) indicates a zero denominator or a missing count needed for the calculation.
+
+<PythonDemoLink />
 
 ### Shared appearance and Starter Pro
 

@@ -4,13 +4,23 @@ import { useCopy } from "@/lib/i18n/use-copy";
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { SiteButton as Button } from "@/components/site-button";
+import {
+  trackMoneyPathEvent,
+  type PythonDownloadStatus,
+} from "@/lib/analytics";
 import { downloadThemeFile, type ThemeFile } from "./theme-file";
 
 export function DownloadButton({
   file,
   label,
+  pythonDownload,
   errorMessage = "Download could not start. Use Copy or select the code instead.",
-}: Readonly<{ file: ThemeFile; label: string; errorMessage?: string }>) {
+}: Readonly<{
+  file: ThemeFile;
+  label: string;
+  pythonDownload?: PythonDownloadStatus;
+  errorMessage?: string;
+}>) {
   const tSite = useCopy();
 
   const [result, setResult] = useState<{
@@ -27,9 +37,16 @@ export function DownloadButton({
   function handleDownload() {
     try {
       downloadThemeFile(file);
-      setResult({ ...file, message: "Download requested.", error: false });
     } catch {
       setResult({ ...file, message: errorMessage, error: true });
+      return;
+    }
+    setResult({ ...file, message: "Download requested.", error: false });
+    if (pythonDownload) {
+      trackMoneyPathEvent({
+        event: "python_engagement",
+        status: pythonDownload,
+      });
     }
   }
 

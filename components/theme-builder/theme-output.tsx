@@ -33,6 +33,7 @@ import { SiteButton as Button } from "@/components/site-button";
 import { CopyButton } from "./copy-button";
 import { DownloadButton } from "./download-button";
 import { PLOTLY_EXAMPLE } from "./plotly-example";
+import { PythonGuideLink } from "./python-guide-link";
 import { createThemeDesignFile } from "./theme-design-file";
 import type { ThemeFile } from "./theme-file";
 import { HighlightedThemeCode } from "./theme-code-highlighter";
@@ -269,6 +270,9 @@ export function ThemeOutput({
     >
       <DownloadButton
         file={themeArtifact}
+        pythonDownload={
+          activeFormat === "python" ? "theme_download_requested" : undefined
+        }
         errorMessage={
           isPlotly
             ? "Download could not start. To copy theme.py, select Theme colors."
@@ -284,6 +288,7 @@ export function ThemeOutput({
       {isPlotly ? (
         <DownloadButton
           file={PLOTLY_EXAMPLE}
+          pythonDownload="plotly_download_requested"
           label={tSite("Download {value0}", {
             value0: PLOTLY_EXAMPLE.fileName,
           })}
@@ -415,6 +420,7 @@ export function ThemeOutput({
                   )}
                 </p>
                 {file === pythonFile ? actions : null}
+                <PythonGuideLink />
               </TabsContent>
             ))}
           </Tabs>

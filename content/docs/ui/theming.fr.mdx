@@ -1,8 +1,6 @@
 ---
-title: Theming
-description: Chargez les tokens PyColors, comprenez leurs mappages Tailwind v4
-  et gardez les primitives de l'interface utilisateur cohérentes sur les thèmes
-  clairs et sombres.
+title: Personnalisation du thème
+description: Utilisez les tokens PyColors avec Tailwind v4 et exportez votre palette en Python pour créer des graphiques Plotly interactifs en mode clair et sombre.
 lastUpdated: "2026-12-12"
 appliesTo: UI
 ---
@@ -12,10 +10,11 @@ import { Badge } from "@pycolors/ui";
 import { BookOpen, Layers3, Palette, Route } from "lucide-react";
 import { DocsLinks } from "@/components/docs/docs-links";
 import { PreferAvoid } from "@/components/docs/prefer-avoid";
+import { PythonDemoLink } from "@/components/marketing/python-demo-link";
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge variant="outline">UI</Badge>
-  <Badge>Theming</Badge>
+  <Badge>Thèmes</Badge>
 </div>
 
 ## Donnez à chaque primitive le même thème sémantique [#give-every-primitive-the-same-semantic-theme]
@@ -119,6 +118,7 @@ L'exemple utilise des utilitaires sémantiques plutôt que des valeurs de couleu
 ## Générer un point de départ sémantique [#generate-a-semantic-starting-point]
 
 Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez les couleurs des modes clair et sombre au format CSS, Tailwind v4, JSON ou [Python](#use-your-colors-in-python).
+Pour essayer ces couleurs sur des données fictives, [générez un rapport Plotly](#generate-a-plotly-report).
 
 Pour CSS et Tailwind v4, procédez dans cet ordre.
 
@@ -192,14 +192,19 @@ aussi les valeurs OKLCH, les échelles de couleurs et les contrôles de contrast
 
 ### Générer un rapport Plotly [#generate-a-plotly-report]
 
-Le **Data Quality Report** présente six mois de contrôles fictifs de fichiers CSV.
-Vous y trouverez le nombre de lignes valides et rejetées par mois. Si seules les
-couleurs vous intéressent, `theme.py` suffit.
+Appliquez votre palette au rapport interactif **Data Quality Report** pour
+visualiser six mois de contrôles fictifs de fichiers CSV. Vous pouvez commencer
+ici sans compte PyColors, sans projet web et sans fournir de données.
 
-Dans le [créateur de thèmes](/tools/theme-builder), choisissez **Python** → **Exemple Plotly**.
-Cliquez sur **Télécharger theme.py** et **Télécharger plotly_example.py**.
-Enregistrez les deux fichiers dans le même dossier sans les renommer.
-Depuis ce dossier, exécutez ces commandes dans Bash ou Zsh.
+1. Dans le [créateur de thèmes](/tools/theme-builder), choisissez une **Palette de départ**.
+   Pour la personnaliser, modifiez **Couleur de marque**. Sur un petit écran, ouvrez d’abord **Paramètres du thème**.
+2. Sous **Exporter votre thème**, ouvrez **Python** → **Exemple Plotly**.
+3. Sélectionnez **Télécharger theme.py** pour les deux modes de couleur et
+   **Télécharger plotly_example.py** pour le graphique et les données fictives.
+   Enregistrez les deux fichiers dans un dossier vide sans les renommer.
+
+Ouvrez un terminal dans ce dossier. Dans Bash ou Zsh, créez un environnement
+virtuel, installez-y Plotly et générez les deux rapports.
 
 ```bash
 python3 -m venv .venv
@@ -209,10 +214,34 @@ python plotly_example.py --mode light
 python plotly_example.py --mode dark
 ```
 
-Nous avons testé ces commandes avec Python 3.9.6 et Plotly 7.1.0. Une fois
-Plotly installé, vous pouvez générer et ouvrir `report-light.html` et
-`report-dark.html` hors ligne. Chaque fichier intègre Plotly.js. Pour essayer
-une autre palette, remplacez `theme.py` et relancez les deux dernières commandes.
+Ouvrez `report-light.html` et `report-dark.html` dans votre navigateur. Chaque
+rapport doit afficher **186 000** lignes au total, dont **5 200** rejetées.
+Chaque fichier intègre Plotly.js. Activez JavaScript pour interagir avec le
+graphique. Une fois Plotly installé, vous pouvez générer et ouvrir les rapports
+hors ligne.
+
+Pour changer de palette, téléchargez un nouveau fichier `theme.py`, remplacez
+l’original et relancez les deux dernières commandes. Actualisez les deux
+onglets du navigateur pour voir les nouvelles couleurs.
+
+Nous avons testé Python 3.9.6 avec Plotly 7.1.0. Les annotations de type du
+script de rapport nécessitent Python 3.9 ou une version ultérieure. Utilisez
+une version compatible de Plotly. La commande d’installation nécessite un
+accès à un index de paquets. Pour [les couleurs seules](#use-your-colors-in-python),
+`theme.py` fonctionne sans Plotly.
+
+#### Résoudre les erreurs d’importation Python [#troubleshoot-python-imports]
+
+- **`ModuleNotFoundError: No module named 'plotly'`** indique que l’interpréteur
+  Python actif ne trouve pas Plotly. Exécutez `source .venv/bin/activate`, puis
+  `python -m pip show plotly`. Si le paquet manque, exécutez
+  `python -m pip install plotly` dans ce terminal et réessayez.
+- **`ModuleNotFoundError: No module named 'theme'`** indique que Python ne trouve
+  pas votre palette. Exécutez `ls theme.py plotly_example.py` dans le dossier du
+  script. Placez-y la palette téléchargée et vérifiez son nom exact. Si nécessaire,
+  renommez `theme (1).py` ou `theme.py.txt` en `theme.py`.
+
+#### Vérifier les couleurs du graphique [#check-your-chart-colors]
 
 Lisez les rejets dans le graphique du bas. Il couvre les mêmes mois, avec une
 échelle distincte qui rend visibles les petites variations du nombre de rejets,
@@ -239,11 +268,27 @@ Dans les deux modes, vérifiez le contraste du texte, des infobulles, des courbe
 des marqueurs et des motifs sur leur fond. Le modèle ne garantit pas un contraste
 suffisant.
 
-Appelez `create_plotly_template("dark")` pour obtenir le modèle seul ou
-`create_figure(data, "dark")` pour le graphique. Importer le module ne génère
-aucun rapport et laisse le thème global de Plotly intact. Pour générer un rapport
-avec vos propres données, enregistrez ce script à côté des deux fichiers
-téléchargés et exécutez `python monthly.py`.
+#### Réutiliser le modèle Plotly dans votre projet [#reuse-the-plotly-template-in-your-project]
+
+Conservez les deux fichiers téléchargés à côté de votre script. Pour appliquer
+le thème personnalisé à un seul graphique, enregistrez cet exemple dans
+`chart.py` et exécutez `python chart.py` dans l’environnement actif. Ouvrez
+`chart.html` pour voir le graphique en mode sombre. Remplacez `"dark"` par
+`"light"` et relancez le script pour passer au mode clair.
+
+```python title="chart.py"
+import plotly.graph_objects as go
+from plotly_example import create_plotly_template
+
+fig = go.Figure(go.Bar(x=["July", "August"], y=[120, 180]))
+fig.update_layout(template=create_plotly_template("dark"))
+fig.write_html("chart.html")
+```
+
+Importer `plotly_example` ne génère aucun rapport et laisse le thème global de
+Plotly intact. Appelez `create_figure(data, "dark")` pour obtenir le graphique
+des contrôles CSV seul. Pour générer un rapport complet avec vos propres données,
+enregistrez ce script à côté des deux fichiers téléchargés et exécutez `python monthly.py`.
 
 ```python title="monthly.py"
 from plotly_example import Period, generate_report
@@ -259,6 +304,8 @@ Lorsque les trois nombres sont disponibles, la somme des lignes valides et
 rejetées doit correspondre au total. Le taux de validation rapporte la somme des
 lignes valides à celle des lignes contrôlées. Un tiret (—) indique que le
 dénominateur est nul ou qu’une valeur nécessaire au calcul manque.
+
+<PythonDemoLink />
 
 ### Apparence partagée et Starter Pro [#shared-appearance-and-starter-pro]
 

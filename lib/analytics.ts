@@ -12,7 +12,17 @@ type MoneyPathEventName =
   | "claim_page_viewed"
   | "recovery_page_viewed";
 
-type MoneyPathEvent = {
+export type PythonDownloadStatus =
+  "theme_download_requested" | "plotly_download_requested";
+
+type PythonEngagement = {
+  readonly event: "python_engagement";
+  readonly status: PythonDownloadStatus | "guide_requested" | "demo_requested";
+};
+
+type MoneyPathEvent = PythonEngagement | CommercialEvent;
+
+type CommercialEvent = {
   readonly event: MoneyPathEventName;
   readonly catalogSurface?: string | null;
   readonly entryId?: string | null;
