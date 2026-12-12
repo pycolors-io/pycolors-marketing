@@ -215,7 +215,8 @@ save across page reloads: keep the configuration file to continue later.
 ### Use your colors in Python
 
 In [Theme Builder](/tools/theme-builder), select **Python** under **Export your theme**.
-Choose **View generated code** to inspect both modes, then **Download theme.py**.
+In **Theme colors**, choose **View generated code** to inspect both modes,
+then **Download theme.py**.
 You can also use **Copy Python** and save the code as `theme.py` in UTF-8.
 
 Save this example as `example.py` next to `theme.py` and run `python3 example.py`
@@ -237,6 +238,73 @@ contains every semantic token, keyed by its name without the CSS `--` prefix.
 Values are lowercase
 sRGB strings in `#rrggbb` format. The module contains only these colors.
 Choose **JSON** if you also need OKLCH values, color scales or contrast checks.
+
+### Generate a Plotly report
+
+The **Data Quality Report** uses six months of fictional CSV checks to show how
+many rows passed validation and how many were rejected. If you only need the
+colors, keep using `theme.py` on its own.
+
+In [Theme Builder](/tools/theme-builder), choose **Python** → **Plotly example**.
+Select **Download theme.py** and **Download plotly_example.py**. Save both files
+in the same folder and keep their original names. From that folder, run these
+commands in Bash or Zsh.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install plotly
+python plotly_example.py --mode light
+python plotly_example.py --mode dark
+```
+
+We tested these commands with Python 3.9.6 and Plotly 7.1.0. Once Plotly is
+installed, you can generate and open `report-light.html` and `report-dark.html`
+offline. Each file embeds Plotly.js. To try another palette, replace `theme.py`
+and rerun the last two commands.
+
+Read rejected rows on the lower chart. It shares the monthly timeline but has
+its own scale so you can see small changes in rejections even at high volumes.
+The HTML table gives the exact values without requiring hover or color perception.
+
+The template reads `THEMES[mode]` directly. Because the theme has no dedicated
+chart colors, the example reuses these roles in both modes.
+
+| Report element                         | Semantic roles                                     |
+| -------------------------------------- | -------------------------------------------------- |
+| Page and chart paper (`paper_bgcolor`) | `background`                                       |
+| Panels and plot area (`plot_bgcolor`)  | `card`                                             |
+| Text, titles and legend                | `foreground`                                       |
+| Tick labels on both axes               | `muted-foreground`                                 |
+| Axis lines, grid and dividers          | `border`                                           |
+| Hover label background and text        | `secondary` and `secondary-foreground`             |
+| Total rows (bars)                      | `primary`                                          |
+| Valid rows (line with circle markers)  | `success`                                          |
+| Rejected bars                          | `destructive` outlines and hatching on `secondary` |
+| Missing data or undefined rate notice  | `warning`                                          |
+
+Check text, hover labels, lines, markers and patterns against their backgrounds
+in both modes. The template does not guarantee sufficient contrast.
+
+Call `create_plotly_template("dark")` for the template alone or
+`create_figure(data, "dark")` for the chart. Importing the module leaves
+Plotly’s global theme unchanged and writes no report. To generate a report
+with your own counts, save this script beside the downloads and run
+`python monthly.py`.
+
+```python title="monthly.py"
+from plotly_example import Period, generate_report
+
+data = [Period("July", 12000, 11700, 300), Period("August", 0, 0, 0)]
+generate_report(data, "dark", "monthly.html")
+```
+
+`Period` takes a month, total rows, valid rows and rejected rows, in that order.
+Give each period a distinct label. Use nonnegative integers for counts and
+`None` for missing values. When all three counts are available, valid and
+rejected rows must add up to the total. The validation
+rate is the total number of valid rows divided by the total row count.
+A dash (—) indicates a zero denominator or a missing count needed for the calculation.
 
 ### Shared appearance and Starter Pro
 

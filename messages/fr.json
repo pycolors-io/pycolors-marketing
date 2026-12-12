@@ -9072,6 +9072,15 @@
     "m4218446b": "Importez les deux modes.",
     "m7bbe134e": "Lisez une couleur par mode et par rôle.",
     "mc851c8f5": "Vérifiez les couleurs du thème, puis relancez l’export Python.",
-    "m51f64b95": "Utilisez les couleurs sémantiques des modes clair et sombre en hexadécimal sRGB avec Python 3, sans paquet supplémentaire."
+    "m51f64b95": "Utilisez les couleurs sémantiques des modes clair et sombre en hexadécimal sRGB avec Python 3, sans paquet supplémentaire.",
+    "mb091e173": "Fichier Python",
+    "mab818ede": "Couleurs du thème",
+    "m2eadd70b": "Exemple Plotly",
+    "medbcd8da": "Copier l’exemple Plotly",
+    "m6a52a7b9": "Enregistrez les deux fichiers dans le même dossier pour créer un rapport interactif sur la qualité de données CSV fictives.",
+    "mab3ca2bf": "Sous macOS ou Linux, installez Plotly dans ce dossier.",
+    "mcf15a2c0": "Exécutez la commande du mode souhaité.",
+    "m6c3c7c0a": "Ouvrez le rapport correspondant hors ligne dans votre navigateur.",
+    "m11de8660": "Échec du téléchargement. Pour copier theme.py, sélectionnez Couleurs du thème."
   }
 }

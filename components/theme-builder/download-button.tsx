@@ -9,7 +9,8 @@ import { downloadThemeFile, type ThemeFile } from "./theme-file";
 export function DownloadButton({
   file,
   label,
-}: Readonly<{ file: ThemeFile; label: string }>) {
+  errorMessage = "Download could not start. Use Copy or select the code instead.",
+}: Readonly<{ file: ThemeFile; label: string; errorMessage?: string }>) {
   const tSite = useCopy();
 
   const [result, setResult] = useState<{
@@ -28,12 +29,7 @@ export function DownloadButton({
       downloadThemeFile(file);
       setResult({ ...file, message: "Download requested.", error: false });
     } catch {
-      setResult({
-        ...file,
-        message:
-          "Download could not start. Use Copy or select the code instead.",
-        error: true,
-      });
+      setResult({ ...file, message: errorMessage, error: true });
     }
   }
 

@@ -166,7 +166,8 @@ Les fichiers sont traités localement, sans compte ni envoi au serveur. Conserve
 ### Utiliser vos couleurs en Python [#use-your-colors-in-python]
 
 Dans le [créateur de thèmes](/tools/theme-builder), ouvrez l’onglet **Python** sous **Exporter votre thème**.
-Choisissez **Afficher le code généré** pour vérifier les deux modes, puis **Télécharger theme.py**.
+Dans **Couleurs du thème**, choisissez **Afficher le code généré** pour vérifier les deux modes,
+puis **Télécharger theme.py**.
 Vous pouvez aussi utiliser **Copier Python** et enregistrer le code dans un fichier `theme.py` en UTF-8.
 
 Enregistrez cet exemple dans `example.py` à côté de `theme.py`, puis exécutez
@@ -188,6 +189,76 @@ Chacun contient tous les tokens sémantiques. Les clés reprennent leurs noms sa
 Les valeurs sont des chaînes sRGB au format `#rrggbb` en minuscules.
 Le module contient uniquement ces couleurs. Choisissez **JSON** pour obtenir
 aussi les valeurs OKLCH, les échelles de couleurs et les contrôles de contraste.
+
+### Générer un rapport Plotly [#generate-a-plotly-report]
+
+Le **Data Quality Report** présente six mois de contrôles fictifs de fichiers CSV.
+Vous y trouverez le nombre de lignes valides et rejetées par mois. Si seules les
+couleurs vous intéressent, `theme.py` suffit.
+
+Dans le [créateur de thèmes](/tools/theme-builder), choisissez **Python** → **Exemple Plotly**.
+Cliquez sur **Télécharger theme.py** et **Télécharger plotly_example.py**.
+Enregistrez les deux fichiers dans le même dossier sans les renommer.
+Depuis ce dossier, exécutez ces commandes dans Bash ou Zsh.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install plotly
+python plotly_example.py --mode light
+python plotly_example.py --mode dark
+```
+
+Nous avons testé ces commandes avec Python 3.9.6 et Plotly 7.1.0. Une fois
+Plotly installé, vous pouvez générer et ouvrir `report-light.html` et
+`report-dark.html` hors ligne. Chaque fichier intègre Plotly.js. Pour essayer
+une autre palette, remplacez `theme.py` et relancez les deux dernières commandes.
+
+Lisez les rejets dans le graphique du bas. Il couvre les mêmes mois, avec une
+échelle distincte qui rend visibles les petites variations du nombre de rejets,
+même quand le volume total est élevé. Le tableau HTML donne les valeurs exactes
+sans avoir à survoler le graphique ni à distinguer les couleurs.
+
+Le modèle lit directement `THEMES[mode]`. Comme le thème ne réserve aucune
+couleur aux graphiques, l’exemple réutilise ces rôles dans les deux modes.
+
+| Élément du rapport                            | Rôles sémantiques                                       |
+| --------------------------------------------- | ------------------------------------------------------- |
+| Page et fond du graphique (`paper_bgcolor`)   | `background`                                            |
+| Panneaux et zone de tracé (`plot_bgcolor`)    | `card`                                                  |
+| Texte, titres et légende                      | `foreground`                                            |
+| Libellés des graduations des deux axes        | `muted-foreground`                                      |
+| Axes, grille et séparateurs                   | `border`                                                |
+| Fond et texte des infobulles                  | `secondary` et `secondary-foreground`                   |
+| Volume total (barres)                         | `primary`                                               |
+| Lignes valides (courbe à marqueurs ronds)     | `success`                                               |
+| Barres des rejets                             | Contours et hachures `destructive` sur fond `secondary` |
+| Alerte de données manquantes ou taux indéfini | `warning`                                               |
+
+Dans les deux modes, vérifiez le contraste du texte, des infobulles, des courbes,
+des marqueurs et des motifs sur leur fond. Le modèle ne garantit pas un contraste
+suffisant.
+
+Appelez `create_plotly_template("dark")` pour obtenir le modèle seul ou
+`create_figure(data, "dark")` pour le graphique. Importer le module ne génère
+aucun rapport et laisse le thème global de Plotly intact. Pour générer un rapport
+avec vos propres données, enregistrez ce script à côté des deux fichiers
+téléchargés et exécutez `python monthly.py`.
+
+```python title="monthly.py"
+from plotly_example import Period, generate_report
+
+data = [Period("July", 12000, 11700, 300), Period("August", 0, 0, 0)]
+generate_report(data, "dark", "monthly.html")
+```
+
+`Period` reçoit le mois, le nombre total de lignes, le nombre de lignes valides
+puis le nombre de lignes rejetées. Utilisez des entiers positifs ou nuls et
+`None` pour une valeur manquante. Donnez un libellé distinct à chaque période.
+Lorsque les trois nombres sont disponibles, la somme des lignes valides et
+rejetées doit correspondre au total. Le taux de validation rapporte la somme des
+lignes valides à celle des lignes contrôlées. Un tiret (—) indique que le
+dénominateur est nul ou qu’une valeur nécessaire au calcul manque.
 
 ### Apparence partagée et Starter Pro [#shared-appearance-and-starter-pro]
 

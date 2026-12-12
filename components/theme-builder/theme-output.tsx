@@ -26,11 +26,13 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  cn,
 } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
 
 import { CopyButton } from "./copy-button";
 import { DownloadButton } from "./download-button";
+import { PLOTLY_EXAMPLE } from "./plotly-example";
 import { createThemeDesignFile } from "./theme-design-file";
 import type { ThemeFile } from "./theme-file";
 import { HighlightedThemeCode } from "./theme-code-highlighter";
@@ -146,6 +148,8 @@ const exportTabs = [
   "python",
 ] as const;
 type ExportTab = (typeof exportTabs)[number];
+const pythonFiles = ["theme", "plotly"] as const;
+type PythonFile = (typeof pythonFiles)[number];
 
 const EXPORT_FORMAT_LABELS: Record<ExportTab, string> = {
   css: "CSS",
@@ -196,6 +200,21 @@ const INTEGRATION_STEPS: Record<ExportTab, readonly IntegrationStep[]> = {
   ],
 };
 
+const PLOTLY_STEPS: readonly IntegrationStep[] = [
+  {
+    instruction: "Set up Plotly in that folder on macOS or Linux.",
+    code: "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install plotly",
+  },
+  {
+    instruction: "Run the command for your preferred mode.",
+    code: "python plotly_example.py --mode light\npython plotly_example.py --mode dark",
+  },
+  {
+    instruction: "Open the matching report offline in your browser.",
+    code: "report-light.html\nreport-dark.html",
+  },
+];
+
 function isExportTab(value: string): value is ExportTab {
   return (exportTabs as readonly string[]).includes(value);
 }
@@ -212,12 +231,16 @@ export function ThemeOutput({
 
   const resolvedTheme = useEffectiveTheme();
   const [activeFormat, setActiveFormat] = useState<ExportTab>("css");
+  const [pythonFile, setPythonFile] = useState<PythonFile>("theme");
   const [codeVisible, setCodeVisible] = useState(false);
-  const activeArtifact: OutputArtifact =
+  const themeArtifact: OutputArtifact =
     activeFormat === "design-md"
       ? createThemeDesignFile(theme, font.id, appearance.radius, tSite)
       : outputArtifact(theme, activeFormat);
-  const error = activeArtifact.error;
+  const error = themeArtifact.error;
+  const isPlotly = activeFormat === "python" && pythonFile === "plotly";
+  const activeArtifact = isPlotly ? PLOTLY_EXAMPLE : themeArtifact;
+  const steps = isPlotly ? PLOTLY_STEPS : INTEGRATION_STEPS[activeFormat];
   const codeColorScheme: ThemeCodeColorScheme =
     resolvedTheme === "light" ? "light" : "dark";
   const activeFormatLabel = EXPORT_FORMAT_LABELS[activeFormat];
@@ -235,6 +258,50 @@ export function ThemeOutput({
     previewMode,
   );
   const fileBase = theme.input.slug ?? "pycolors-theme";
+
+  const actions = !error ? (
+    <div
+      key={isPlotly ? "plotly" : activeFormat}
+      className={cn(
+        "grid items-start gap-2 sm:flex sm:flex-wrap max-sm:[&_button]:w-full",
+        !isPlotly && "grid-cols-[3fr_2fr] lg:shrink-0",
+      )}
+    >
+      <DownloadButton
+        file={themeArtifact}
+        errorMessage={
+          isPlotly
+            ? "Download could not start. To copy theme.py, select Theme colors."
+            : undefined
+        }
+        label={tSite("Download {value0}", {
+          value0:
+            activeFormat === "python"
+              ? themeArtifact.fileName
+              : activeFormatLabel,
+        })}
+      />
+      {isPlotly ? (
+        <DownloadButton
+          file={PLOTLY_EXAMPLE}
+          label={tSite("Download {value0}", {
+            value0: PLOTLY_EXAMPLE.fileName,
+          })}
+        />
+      ) : null}
+      <CopyButton
+        value={activeArtifact.content}
+        label={
+          isPlotly
+            ? tSite("Copy Plotly example")
+            : tSite("Copy {value0}", { value0: activeFormatLabel })
+        }
+        className="flex-col items-start gap-1.5"
+        statusClassName="max-w-64 empty:sr-only"
+        buttonClassName="rounded-[5px] border-foreground bg-foreground text-background hover:bg-foreground/90 hover:text-background"
+      />
+    </div>
+  ) : null;
 
   return (
     <section
@@ -257,28 +324,7 @@ export function ThemeOutput({
             )}
           </p>
         </div>
-        {!error ? (
-          <div className="grid grid-cols-[3fr_2fr] items-start gap-2 sm:flex lg:shrink-0 max-sm:[&_button]:w-full">
-            <DownloadButton
-              key={`download-${activeFormat}`}
-              file={activeArtifact}
-              label={tSite("Download {value0}", {
-                value0:
-                  activeFormat === "python"
-                    ? activeArtifact.fileName
-                    : activeFormatLabel,
-              })}
-            />
-            <CopyButton
-              key={activeFormat}
-              value={activeArtifact.content}
-              label={tSite("Copy {value0}", { value0: activeFormatLabel })}
-              className="flex-col items-start gap-1.5"
-              statusClassName="max-w-64 empty:sr-only"
-              buttonClassName="rounded-[5px] border-foreground bg-foreground text-background hover:bg-foreground/90 hover:text-background"
-            />
-          </div>
-        ) : null}
+        {activeFormat !== "python" ? actions : null}
       </div>
       <Tabs
         value={activeFormat}
@@ -332,12 +378,46 @@ export function ThemeOutput({
             )}
           </p>
         </TabsContent>
-        <TabsContent value="python">
-          <p className="text-sm leading-6 text-muted-foreground">
-            {tSite(
-              "Use light and dark semantic colors as sRGB hex values in Python 3. No packages required.",
-            )}
-          </p>
+        <TabsContent value="python" tabIndex={-1}>
+          <Tabs
+            value={pythonFile}
+            onValueChange={(value) => {
+              if (value === "theme" || value === "plotly") setPythonFile(value);
+            }}
+          >
+            <TabsList
+              aria-label={tSite("Python file")}
+              className="h-auto w-full justify-start gap-3 rounded-none border-b border-border-subtle bg-transparent p-0"
+            >
+              {pythonFiles.map((file) => (
+                <TabsTrigger
+                  key={file}
+                  value={file}
+                  size="sm"
+                  className="rounded-none border-b-2 border-transparent px-2 whitespace-normal motion-reduce:transition-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none max-sm:min-h-11 max-sm:flex-1 [@media(pointer:coarse)]:min-h-11"
+                >
+                  {tSite(file === "theme" ? "Theme colors" : "Plotly example")}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            {pythonFiles.map((file) => (
+              <TabsContent
+                key={file}
+                value={file}
+                tabIndex={-1}
+                className="space-y-3"
+              >
+                <p className="text-sm leading-6 text-muted-foreground">
+                  {tSite(
+                    file === "plotly"
+                      ? "Save both files in the same folder to create an interactive CSV quality report with sample data."
+                      : "Use light and dark semantic colors as sRGB hex values in Python 3. No packages required.",
+                  )}
+                </p>
+                {file === pythonFile ? actions : null}
+              </TabsContent>
+            ))}
+          </Tabs>
         </TabsContent>
       </Tabs>
 
@@ -362,8 +442,13 @@ export function ThemeOutput({
             >
               {tSite("Integration checklist")}
             </h3>
-            <ol className="mt-3 grid gap-4 md:grid-cols-3">
-              {INTEGRATION_STEPS[activeFormat].map((step, index) => (
+            <ol
+              className={cn(
+                "mt-3 grid gap-4",
+                isPlotly ? "lg:grid-cols-3" : "md:grid-cols-3",
+              )}
+            >
+              {steps.map((step, index) => (
                 <li
                   key={typeof step === "string" ? step : step.instruction}
                   className="flex gap-3 text-xs leading-5 text-muted-foreground"
@@ -376,7 +461,7 @@ export function ThemeOutput({
                   ) : (
                     <span className="min-w-0">
                       {tSite(step.instruction)}
-                      <code className="block wrap-anywhere text-foreground">
+                      <code className="block whitespace-pre-wrap wrap-anywhere text-foreground [font-variant-ligatures:none]">
                         {step.code}
                       </code>
                     </span>
@@ -406,7 +491,10 @@ export function ThemeOutput({
               className="mt-3"
             >
               <CodePanel
-                title={tSite(activeFormatLabel)}
+                key={isPlotly ? "plotly" : activeFormat}
+                title={
+                  isPlotly ? PLOTLY_EXAMPLE.fileName : tSite(activeFormatLabel)
+                }
                 content={activeArtifact.content}
                 language={CODE_LANGUAGES[activeFormat]}
                 active={codeVisible}
