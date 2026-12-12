@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { ProjectsDemoStage } from "@/components/ui-pro/projects-demo-stage";
@@ -224,6 +230,91 @@ it("shows a first-paint poster until the eager demo confirms readiness", () => {
   expect(screen.queryByText("Project list example")).toBeNull();
   expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
   expect(frame).not.toHaveAttribute("inert");
+});
+
+it("sends the brand only to a confirmed frame without leaking theme data into its URL", async () => {
+  const bytes = new ArrayBuffer(16);
+  const fetchAsset = vi.fn(async () => ({
+    ok: true,
+    arrayBuffer: async () => bytes,
+  }));
+  vi.stubGlobal("fetch", fetchAsset);
+  const tokens = tokensFor({ kind: "brand", color: "#e11d48" });
+  const branded = (mode: "dark" | "light", fontId: "mono" | "system") => (
+    <ProjectsDemoStage
+      url={origin + "/?view=list"}
+      preview
+      priority
+      tabs={null}
+      brandPreview={{ tokens, mode, fontId }}
+    />
+  );
+  site.resolvedTheme = "light";
+  const { rerender } = render(branded("dark", "mono"));
+  const frame = screen.getByTitle<HTMLIFrameElement>(
+    "Interactive Projects demo",
+  );
+  const send = vi
+    .spyOn(frame.contentWindow!, "postMessage")
+    .mockImplementation(() => {});
+  const ready = {
+    type: "pycolors-projects:theme",
+    theme: "light",
+    palettes: true,
+    fonts: true,
+  };
+  const receive = (source: Window | null, from: string, data: unknown) =>
+    fireEvent(
+      window,
+      new MessageEvent("message", { origin: from, source, data }),
+    );
+  receive(window, origin, ready);
+  receive(frame.contentWindow, "https://other.example.com", ready);
+  receive(frame.contentWindow, origin, { ...ready, fonts: "true" });
+  receive(frame.contentWindow, origin, {
+    ...ready,
+    asset: "https://other.example.com",
+  });
+  expect(send).not.toHaveBeenCalled();
+  expect(fetchAsset).not.toHaveBeenCalled();
+  confirmDemo(frame, origin, "light", true);
+  expect(send).toHaveBeenCalledExactlyOnceWith(
+    { type: "pycolors-projects:theme", theme: "dark", palette: tokens },
+    origin,
+  );
+  expect(screen.getByRole("status")).toHaveTextContent("Some theme settings");
+  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(fetchAsset).not.toHaveBeenCalled();
+  receive(frame.contentWindow, origin, ready);
+  await waitFor(() =>
+    expect(send).toHaveBeenLastCalledWith(
+      { type: "pycolors-projects:font", fontId: "mono", bytes },
+      origin,
+      [bytes],
+    ),
+  );
+  expect(fetchAsset).toHaveBeenCalledWith(
+    "/fonts/geist/GeistMono-Variable.woff2",
+    expect.objectContaining({
+      credentials: "omit",
+      mode: "same-origin",
+      referrerPolicy: "no-referrer",
+    }),
+  );
+  expect(screen.queryByRole("status")).toBeNull();
+  expect([...new URL(frame.src).searchParams.keys()]).toEqual(["view", "host"]);
+  rerender(branded("light", "system"));
+  expect(screen.getByTitle("Interactive Projects demo")).toBe(frame);
+  expect(send).toHaveBeenCalledWith(
+    { type: "pycolors-projects:theme", theme: "light", palette: tokens },
+    origin,
+  );
+  expect(send).toHaveBeenLastCalledWith(
+    { type: "pycolors-projects:font", fontId: "system" },
+    origin,
+  );
+  expect(fetchAsset).toHaveBeenCalledTimes(1);
 });
 
 it("offers retry if an eager frame never completes navigation", () => {

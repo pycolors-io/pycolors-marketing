@@ -39,6 +39,7 @@ import {
 import { SiteButton as Button } from "@/components/site-button";
 
 import { ThemeInputs } from "./theme-inputs";
+import { BrandedDemoActions } from "./branded-demo-actions";
 import { ThemeQuality } from "./theme-quality";
 import { ThemePalette, type ThemePaletteSelection } from "./theme-palette";
 import {
@@ -563,6 +564,7 @@ export function ThemeBuilder() {
           </div>
         </div>
       </section>
+      <BrandedDemoActions state={state} font={font} />
       <ThemeQuality theme={state.generatedTheme} />
       <ThemeOutput
         theme={state.generatedTheme}

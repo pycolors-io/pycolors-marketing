@@ -153,6 +153,42 @@ L'onglet d'aperçu sélectionné, la sélection de palettes et les contrôles de
 
 Utilisez **Copier la typographie CSS** ou **Télécharger typographie CSS** dans la section d’exportation pour enregistrer la configuration de la police séparément des fichiers de couleurs. Pour une police groupée, téléchargez la ressource et la licence fournies, enregistrez-la au niveau indiqué. `public/fonts` chemin, et placez la typographie CSS après vos importations de tokens. Le système n'a pas besoin de fichier de polices et utilise les polices disponibles sur l'appareil de chaque visiteur. La sélection d'une police ne modifie pas les tokens de couleur ou leurs résultats de contraste.
 
+### Partager une démo personnalisée [#share-a-branded-demo]
+
+1. Dans le [créateur de thèmes](/tools/theme-builder), choisissez une palette
+   ou saisissez votre couleur de marque. Sélectionnez une police et le mode clair ou sombre.
+2. Sous **Votre identité visuelle**, choisissez **Voir la démo**. Essayez la
+   recherche et le tri dans le tableau des clients, puis la liste et le tableau
+   Kanban de **Projets**. Ouvrez **Marketing** pour voir un exemple de page de présentation.
+3. Affichez la vue à présenter et sélectionnez **Copier le lien de démo**.
+   Toute personne disposant du lien peut l’ouvrir dans un nouveau navigateur,
+   sans compte ni installation.
+
+Revenez au créateur de thèmes pour ajuster les mêmes couleurs, la police et le
+mode. **Réinitialiser** rétablit la palette Monochrome et la police Geist en
+mode clair. L’apparence du site reste inchangée.
+Les vues enregistrées restent dans ce navigateur jusqu’à la réinitialisation
+de la démo dans Projects.
+
+Les clients et les projets sont fictifs. Le lien exclut le nom du thème, les
+saisies, les filtres, les modifications du Kanban et la mise en page du tableau
+de bord. Projects se charge séparément et ses anciennes versions peuvent ignorer
+certains réglages. Vérifiez le contraste dans les deux modes.
+Le [code du tableau et son archive ZIP](/docs/blocks/data/data-table) sont
+gratuits. L’accès au code source de Projects nécessite une licence distincte.
+
+Cet exemple ouvre le tableau en mode sombre avec une palette bleue et la police Mona Sans.
+Pour l’interface française, ajoutez `/fr` devant le chemin.
+
+```text
+/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=table
+```
+
+Le fragment `#demo=1` contient un préréglage ou des couleurs hexadécimales à
+six chiffres, l’identifiant d’une police prise en charge, le mode et la vue.
+Conservez le fragment entier lors du partage. La démo accepte aussi les anciens
+liens `#theme=`, `?palette=` et `?brand=`. Un lien invalide ouvre l’aperçu par défaut.
+
 ### Télécharger et rouvrir votre thème [#download-and-reopen-your-theme]
 
 Dans **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**, **JSON** ou **Python**, puis utilisez **Télécharger** pour enregistrer le format affiché. Les fichiers de couleurs incluent les modes clair et sombre. La typographie reste dans un fichier CSS séparé.

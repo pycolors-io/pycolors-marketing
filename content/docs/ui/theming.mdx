@@ -194,6 +194,38 @@ path, and place the typography CSS after your token imports. System
 needs no font file and uses the fonts available on each visitor's device. Selecting
 a font does not change the color tokens or their contrast results.
 
+### Share a branded demo
+
+1. In [Theme Builder](/tools/theme-builder), choose a palette or enter your brand
+   color. Select a font and light or dark mode.
+2. Under **Preview your brand**, select **Preview demo**. Search and sort the
+   sample client table, try the list and Kanban board in **Projects**, then
+   open **Marketing** to see a sample product page.
+3. Open the view you want to present and select **Copy demo link**. Anyone with
+   the link can open it in a fresh browser without an account or installation.
+
+Select **Theme Builder** to edit the same colors, font and mode. **Reset**
+restores Monochrome and Geist in light mode. The site’s appearance stays unchanged.
+Saved views stay in this browser until you use **Reset demo** inside Projects.
+
+The demo uses fictional clients and projects. The link leaves out theme names,
+form entries, filters, Kanban changes and dashboard layout settings. Projects
+loads separately and older versions may apply only some settings. Check contrast
+in both modes. The [Data Table code and ZIP](/docs/blocks/data/data-table) are
+free. Access to the Projects source code requires a separate licence.
+
+This example opens a blue table in dark mode with Mona Sans.
+For the French interface, prefix the path with `/fr`.
+
+```text
+/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=table
+```
+
+The `#demo=1` fragment stores a preset or six-digit hex colors, a supported font
+ID, the mode and the selected view. Keep the entire fragment when sharing.
+The demo also reads existing `#theme=`, `?palette=` and `?brand=` links.
+Invalid links open the default preview.
+
 ### Download and reopen your theme
 
 In **Export your theme**, choose **CSS**, **Tailwind v4**, **JSON** or **Python**, then use

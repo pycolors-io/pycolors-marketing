@@ -6,12 +6,17 @@ import {
 import {
   restoreThemeBuilderState,
   THEME_BUILDER_DEFAULTS,
+  type ThemeBuilderDraft,
   type ThemeBuilderState,
 } from "@/components/theme-builder/theme-builder-state";
 import { createThemePreviewVariables } from "@/components/theme-builder/theme-preview-variables";
 import { createThemeConfigurationFile } from "@/components/theme-builder/theme-configuration";
 import { createThemeShareLink } from "@/components/theme-builder/theme-share-link";
-import { DEFAULT_THEME_FONT } from "@/components/theme-builder/theme-typography";
+import {
+  DEFAULT_THEME_FONT,
+  type ThemeFont,
+} from "@/components/theme-builder/theme-typography";
+import { findThemePreset } from "@/components/theme-builder/theme-presets";
 import { THEME_BUILDER_PATH } from "@/components/theme-builder/theme-builder-launch";
 
 /**
@@ -98,16 +103,30 @@ export function demoPaletteTokens(state: ThemeBuilderState): DemoPaletteTokens {
   };
 }
 
+/** Only normalized colors and a public name may leave the editor via a demo. */
+export function demoPaletteDraft(state: ThemeBuilderState): ThemeBuilderDraft {
+  const { brandColor, neutralColor, lightBackgroundColor } =
+    state.generatedTheme.input;
+  const preset = state.presetId && findThemePreset(state.presetId);
+  return {
+    name: preset?.draft.name ?? "Brand",
+    brandColor,
+    neutralColor: neutralColor ?? "",
+    lightBackgroundColor: lightBackgroundColor ?? "",
+  };
+}
+
 /** Opens the same theme in the Theme Builder, ready to adjust and export.
  *  The link is relative so server and client render the same markup. */
 export function demoPaletteThemeBuilderHref(
   state: ThemeBuilderState,
   mode: "light" | "dark",
+  font: ThemeFont = DEFAULT_THEME_FONT,
 ): string | null {
   try {
     const file = createThemeConfigurationFile(
-      { ...state, previewMode: mode },
-      DEFAULT_THEME_FONT,
+      { ...state, draft: demoPaletteDraft(state), previewMode: mode },
+      font,
     );
     const base = "https://pycolors.invalid";
     const link = createThemeShareLink(base + THEME_BUILDER_PATH, file.content);
