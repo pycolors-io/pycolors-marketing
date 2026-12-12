@@ -9066,6 +9066,24 @@
     "m178fad20": "Deploying Kitebase",
     "mfe15dcc9": "The deployment guide covers your own domain. Canonical URLs, social cards, the sitemap and robots.txt use the domain you configure.",
     "m70feb741": "Copy or download DESIGN.md in English or French to explain your theme’s colours, typography, corner radius and contrast measurements.",
-    "mfcaceb5e": "Watch a project move across a Web Kanban board, then open the same record in Expo on an iOS simulator. The 72-second Projects demo includes a transcript. The prototype integration is not included in current downloads."
+    "mfcaceb5e": "Watch a project move across a Web Kanban board, then open the same record in Expo on an iOS simulator. The 72-second Projects demo includes a transcript. The prototype integration is not included in current downloads.",
+    "m807c2082": "{value0} output. Selectable code.",
+    "m5ee8d314": "Save theme.py next to your script.",
+    "m4218446b": "Import both modes.",
+    "m7bbe134e": "Read a color by mode and role.",
+    "mc851c8f5": "Check the theme colors and try exporting Python again.",
+    "m51f64b95": "Use light and dark semantic colors as sRGB hex values in Python 3. No packages required.",
+    "mb091e173": "Python file",
+    "mab818ede": "Theme colors",
+    "m2eadd70b": "Plotly example",
+    "medbcd8da": "Copy Plotly example",
+    "m6a52a7b9": "Save both files in the same folder to create an interactive CSV quality report with sample data.",
+    "mab3ca2bf": "Set up Plotly in that folder on macOS or Linux.",
+    "mcf15a2c0": "Run the command for your preferred mode.",
+    "m6c3c7c0a": "Open the matching report offline in your browser.",
+    "m11de8660": "Download could not start. To copy theme.py, select Theme colors.",
+    "mdd2f26e0": "Create your first Python chart with Plotly",
+    "m88c7ab7c": "See how semantic colors work across a SaaS dashboard. Try light and dark modes without an account. Python and Plotly run separately on your computer.",
+    "mb376fae6": "Explore the Starter Pro demo"
   }
 }

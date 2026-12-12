@@ -1,9 +1,7 @@
 ---
-title: Theming
-description: Chargez les tokens PyColors, comprenez leurs mappages Tailwind v4
-  et gardez les primitives de l'interface utilisateur cohérentes sur les thèmes
-  clairs et sombres.
-lastUpdated: "2026-11-02"
+title: Personnalisation du thème
+description: Utilisez les tokens PyColors avec Tailwind v4 et exportez votre palette en Python pour créer des graphiques Plotly interactifs en mode clair et sombre.
+lastUpdated: "2026-12-12"
 appliesTo: UI
 ---
 
@@ -12,10 +10,11 @@ import { Badge } from "@pycolors/ui";
 import { BookOpen, Layers3, Palette, Route } from "lucide-react";
 import { DocsLinks } from "@/components/docs/docs-links";
 import { PreferAvoid } from "@/components/docs/prefer-avoid";
+import { PythonDemoLink } from "@/components/marketing/python-demo-link";
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge variant="outline">UI</Badge>
-  <Badge>Theming</Badge>
+  <Badge>Thèmes</Badge>
 </div>
 
 ## Donnez à chaque primitive le même thème sémantique [#give-every-primitive-the-same-semantic-theme]
@@ -118,9 +117,10 @@ L'exemple utilise des utilitaires sémantiques plutôt que des valeurs de couleu
 
 ## Générer un point de départ sémantique [#generate-a-semantic-starting-point]
 
-Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez ses tokens clairs et sombres au format CSS, Tailwind v4 ou JSON.
+Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez les couleurs des modes clair et sombre au format CSS, Tailwind v4, JSON ou [Python](#use-your-colors-in-python).
+Pour essayer ces couleurs sur des données fictives, [générez un rapport Plotly](#generate-a-plotly-report).
 
-Maintenez l'ordre d'intégration inchangé :
+Pour CSS et Tailwind v4, procédez dans cet ordre.
 
 1. import `@pycolors/tokens/tokens.css` une fois;
 2. placer les remplacements générés après cette importation;
@@ -151,17 +151,161 @@ Dans l’en-tête du site, le menu **Apparence** permet de choisir entre Signatu
 
 L'onglet d'aperçu sélectionné, la sélection de palettes et les contrôles de démo des composants survivent également à l'ouverture et à la fermeture en plein écran. Les valeurs de formulaire de démonstration sont uniquement pour explorer les composants ; les fichiers de configuration enregistrent les paramètres du thème, pas le contenu de démonstration.
 
-Utilisation **Copier la typographie CSS** ou **Télécharger typographie CSS** dans la section d'exportation pour enregistrer la configuration de police séparément de la sortie couleur CSS, Tailwind v4 ou JSON. Pour une police groupée, téléchargez la ressource et la licence fournies, enregistrez-la au niveau indiqué. `public/fonts` chemin, et placez la typographie CSS après vos importations de tokens. Le système n'a pas besoin de fichier de polices et utilise les polices disponibles sur l'appareil de chaque visiteur. La sélection d'une police ne modifie pas les tokens de couleur ou leurs résultats de contraste.
+Utilisez **Copier la typographie CSS** ou **Télécharger typographie CSS** dans la section d’exportation pour enregistrer la configuration de la police séparément des fichiers de couleurs. Pour une police groupée, téléchargez la ressource et la licence fournies, enregistrez-la au niveau indiqué. `public/fonts` chemin, et placez la typographie CSS après vos importations de tokens. Le système n'a pas besoin de fichier de polices et utilise les polices disponibles sur l'appareil de chaque visiteur. La sélection d'une police ne modifie pas les tokens de couleur ou leurs résultats de contraste.
 
 ### Télécharger et rouvrir votre thème [#download-and-reopen-your-theme]
 
-En **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**ou **JSON**, puis utiliser **Télécharger** pour enregistrer le format affiché. Les fichiers de couleur incluent à la fois les modes clair et sombre. La typographie reste dans un fichier CSS séparé.
+Dans **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**, **JSON** ou **Python**, puis utilisez **Télécharger** pour enregistrer le format affiché. Les fichiers de couleurs incluent les modes clair et sombre. La typographie reste dans un fichier CSS séparé.
 
 Choisissez **DESIGN.md** pour copier ou télécharger un guide de marque avec les couleurs sémantiques des deux modes, la typographie, le rayon et les mesures de focus et de contraste. Le guide exclut le nom du thème. Conservez-le à côté des fichiers de jetons et vérifiez le focus clavier et la lisibilité sur des écrans réels avant livraison.
 
 Utilisation **Enregistrer la configuration** pour télécharger une `.pycolors-theme.json` fichier contenant vos entrées de couleur, nom du thème, preset, police, radius, mode d'aperçu et paramètres du tableau de bord. Plus tard, utilisez **Configuration ouverte** pour restaurer ces paramètres et régénérer le thème. Les nouveaux fichiers utilisent la version 2 ; les fichiers existants de la version 1 restent lisibles, y compris les anciens identifiants de police System Sans/System Mono. Les fichiers de configuration sont vérifiés avant de les appliquer ; un fichier invalide ou non pris en charge laisse vos paramètres actuels inchangés. L'exportation de tokens de couleur JSON est un format différent et ne peut pas être rouverte en tant que configuration modifiable.
 
-Les fichiers sont traités localement sans compte ni téléchargement. Il n'y a pas d'enregistrement automatique entre les rechargements de page : conservez le fichier de configuration pour continuer plus tard.
+Les fichiers sont traités localement, sans compte ni envoi au serveur. Conservez le fichier de configuration pour retrouver vos réglages après avoir rechargé la page.
+
+### Utiliser vos couleurs en Python [#use-your-colors-in-python]
+
+Dans le [créateur de thèmes](/tools/theme-builder), ouvrez l’onglet **Python** sous **Exporter votre thème**.
+Dans **Couleurs du thème**, choisissez **Afficher le code généré** pour vérifier les deux modes,
+puis **Télécharger theme.py**.
+Vous pouvez aussi utiliser **Copier Python** et enregistrer le code dans un fichier `theme.py` en UTF-8.
+
+Enregistrez cet exemple dans `example.py` à côté de `theme.py`, puis exécutez
+`python3 example.py` depuis ce dossier. Python 3 suffit, sans paquet supplémentaire.
+
+```python title="example.py"
+from theme import LIGHT_THEME, DARK_THEME, THEMES
+
+primary = LIGHT_THEME["primary"]
+background = DARK_THEME["background"]
+print(primary, background)
+
+for mode in ("light", "dark"):
+    print(mode, THEMES[mode]["primary-foreground"])
+```
+
+`THEMES["light"]` et `THEMES["dark"]` donnent accès aux deux dictionnaires.
+Chacun contient tous les tokens sémantiques. Les clés reprennent leurs noms sans le préfixe CSS `--`.
+Les valeurs sont des chaînes sRGB au format `#rrggbb` en minuscules.
+Le module contient uniquement ces couleurs. Choisissez **JSON** pour obtenir
+aussi les valeurs OKLCH, les échelles de couleurs et les contrôles de contraste.
+
+### Générer un rapport Plotly [#generate-a-plotly-report]
+
+Appliquez votre palette au rapport interactif **Data Quality Report** pour
+visualiser six mois de contrôles fictifs de fichiers CSV. Vous pouvez commencer
+ici sans compte PyColors, sans projet web et sans fournir de données.
+
+1. Dans le [créateur de thèmes](/tools/theme-builder), choisissez une **Palette de départ**.
+   Pour la personnaliser, modifiez **Couleur de marque**. Sur un petit écran, ouvrez d’abord **Paramètres du thème**.
+2. Sous **Exporter votre thème**, ouvrez **Python** → **Exemple Plotly**.
+3. Sélectionnez **Télécharger theme.py** pour les deux modes de couleur et
+   **Télécharger plotly_example.py** pour le graphique et les données fictives.
+   Enregistrez les deux fichiers dans un dossier vide sans les renommer.
+
+Ouvrez un terminal dans ce dossier. Dans Bash ou Zsh, créez un environnement
+virtuel, installez-y Plotly et générez les deux rapports.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install plotly
+python plotly_example.py --mode light
+python plotly_example.py --mode dark
+```
+
+Ouvrez `report-light.html` et `report-dark.html` dans votre navigateur. Chaque
+rapport doit afficher **186 000** lignes au total, dont **5 200** rejetées.
+Chaque fichier intègre Plotly.js. Activez JavaScript pour interagir avec le
+graphique. Une fois Plotly installé, vous pouvez générer et ouvrir les rapports
+hors ligne.
+
+Pour changer de palette, téléchargez un nouveau fichier `theme.py`, remplacez
+l’original et relancez les deux dernières commandes. Actualisez les deux
+onglets du navigateur pour voir les nouvelles couleurs.
+
+Nous avons testé Python 3.9.6 avec Plotly 7.1.0. Les annotations de type du
+script de rapport nécessitent Python 3.9 ou une version ultérieure. Utilisez
+une version compatible de Plotly. La commande d’installation nécessite un
+accès à un index de paquets. Pour [les couleurs seules](#use-your-colors-in-python),
+`theme.py` fonctionne sans Plotly.
+
+#### Résoudre les erreurs d’importation Python [#troubleshoot-python-imports]
+
+- **`ModuleNotFoundError: No module named 'plotly'`** indique que l’interpréteur
+  Python actif ne trouve pas Plotly. Exécutez `source .venv/bin/activate`, puis
+  `python -m pip show plotly`. Si le paquet manque, exécutez
+  `python -m pip install plotly` dans ce terminal et réessayez.
+- **`ModuleNotFoundError: No module named 'theme'`** indique que Python ne trouve
+  pas votre palette. Exécutez `ls theme.py plotly_example.py` dans le dossier du
+  script. Placez-y la palette téléchargée et vérifiez son nom exact. Si nécessaire,
+  renommez `theme (1).py` ou `theme.py.txt` en `theme.py`.
+
+#### Vérifier les couleurs du graphique [#check-your-chart-colors]
+
+Lisez les rejets dans le graphique du bas. Il couvre les mêmes mois, avec une
+échelle distincte qui rend visibles les petites variations du nombre de rejets,
+même quand le volume total est élevé. Le tableau HTML donne les valeurs exactes
+sans avoir à survoler le graphique ni à distinguer les couleurs.
+
+Le modèle lit directement `THEMES[mode]`. Comme le thème ne réserve aucune
+couleur aux graphiques, l’exemple réutilise ces rôles dans les deux modes.
+
+| Élément du rapport                            | Rôles sémantiques                                       |
+| --------------------------------------------- | ------------------------------------------------------- |
+| Page et fond du graphique (`paper_bgcolor`)   | `background`                                            |
+| Panneaux et zone de tracé (`plot_bgcolor`)    | `card`                                                  |
+| Texte, titres et légende                      | `foreground`                                            |
+| Libellés des graduations des deux axes        | `muted-foreground`                                      |
+| Axes, grille et séparateurs                   | `border`                                                |
+| Fond et texte des infobulles                  | `secondary` et `secondary-foreground`                   |
+| Volume total (barres)                         | `primary`                                               |
+| Lignes valides (courbe à marqueurs ronds)     | `success`                                               |
+| Barres des rejets                             | Contours et hachures `destructive` sur fond `secondary` |
+| Alerte de données manquantes ou taux indéfini | `warning`                                               |
+
+Dans les deux modes, vérifiez le contraste du texte, des infobulles, des courbes,
+des marqueurs et des motifs sur leur fond. Le modèle ne garantit pas un contraste
+suffisant.
+
+#### Réutiliser le modèle Plotly dans votre projet [#reuse-the-plotly-template-in-your-project]
+
+Conservez les deux fichiers téléchargés à côté de votre script. Pour appliquer
+le thème personnalisé à un seul graphique, enregistrez cet exemple dans
+`chart.py` et exécutez `python chart.py` dans l’environnement actif. Ouvrez
+`chart.html` pour voir le graphique en mode sombre. Remplacez `"dark"` par
+`"light"` et relancez le script pour passer au mode clair.
+
+```python title="chart.py"
+import plotly.graph_objects as go
+from plotly_example import create_plotly_template
+
+fig = go.Figure(go.Bar(x=["July", "August"], y=[120, 180]))
+fig.update_layout(template=create_plotly_template("dark"))
+fig.write_html("chart.html")
+```
+
+Importer `plotly_example` ne génère aucun rapport et laisse le thème global de
+Plotly intact. Appelez `create_figure(data, "dark")` pour obtenir le graphique
+des contrôles CSV seul. Pour générer un rapport complet avec vos propres données,
+enregistrez ce script à côté des deux fichiers téléchargés et exécutez `python monthly.py`.
+
+```python title="monthly.py"
+from plotly_example import Period, generate_report
+
+data = [Period("July", 12000, 11700, 300), Period("August", 0, 0, 0)]
+generate_report(data, "dark", "monthly.html")
+```
+
+`Period` reçoit le mois, le nombre total de lignes, le nombre de lignes valides
+puis le nombre de lignes rejetées. Utilisez des entiers positifs ou nuls et
+`None` pour une valeur manquante. Donnez un libellé distinct à chaque période.
+Lorsque les trois nombres sont disponibles, la somme des lignes valides et
+rejetées doit correspondre au total. Le taux de validation rapporte la somme des
+lignes valides à celle des lignes contrôlées. Un tiret (—) indique que le
+dénominateur est nul ou qu’une valeur nécessaire au calcul manque.
+
+<PythonDemoLink />
 
 ### Apparence partagée et Starter Pro [#shared-appearance-and-starter-pro]
 

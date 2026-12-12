@@ -1,6 +1,5 @@
 "use client";
 
-import { SiteText } from "@/components/site-text";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import type {
@@ -65,7 +64,7 @@ function getWorker() {
   return worker;
 }
 
-function highlightThemeCode(
+async function highlightThemeCode(
   content: string,
   language: ThemeCodeLanguage,
   colorScheme: ThemeCodeColorScheme,
@@ -134,7 +133,7 @@ function renderPrettyCode(nodes: readonly PrettyCodeNode[]): ReactNode {
         className={className}
         style={style}
       >
-        {<SiteText text={renderPrettyCode(node.children)} />}
+        {renderPrettyCode(node.children)}
       </span>
     );
   });
@@ -147,9 +146,12 @@ export function HighlightedThemeCode({
   active,
   colorScheme = "light",
 }: HighlightedThemeCodeProps) {
-  const [highlighted, setHighlighted] = useState<
-    readonly PrettyCodeNode[] | null
-  >(null);
+  const [highlighted, setHighlighted] = useState<{
+    content: string;
+    language: ThemeCodeLanguage;
+    colorScheme: ThemeCodeColorScheme;
+    code: readonly PrettyCodeNode[];
+  } | null>(null);
 
   useEffect(() => {
     if (!active) {
@@ -161,7 +163,8 @@ export function HighlightedThemeCode({
     const timer = window.setTimeout(() => {
       void highlightThemeCode(content, language, colorScheme)
         .then((code) => {
-          if (!cancelled) setHighlighted(code);
+          if (!cancelled)
+            setHighlighted({ content, language, colorScheme, code });
         })
         .catch(() => {
           if (!cancelled) setHighlighted(null);
@@ -174,5 +177,10 @@ export function HighlightedThemeCode({
     };
   }, [active, colorScheme, content, language]);
 
-  return <code>{highlighted ? renderPrettyCode(highlighted) : content}</code>;
+  // Show the current source while the worker is preparing new tokens.
+  const current =
+    highlighted?.content === content &&
+    highlighted.language === language &&
+    highlighted.colorScheme === colorScheme;
+  return <code>{current ? renderPrettyCode(highlighted.code) : content}</code>;
 }
