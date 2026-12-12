@@ -19,6 +19,14 @@ const requireUI = createRequire(
 );
 const { chromium } = requireUI("playwright");
 
+function allowLocalRequests(page) {
+  return page.route("**/*", (route) =>
+    new URL(route.request().url()).origin === origin.origin
+      ? route.continue()
+      : route.abort(),
+  );
+}
+
 async function disclosure(page, menu) {
   const panel = page.locator(`[data-menu-panel="${menu}"]`);
   const id = await panel.getAttribute("id");
@@ -78,8 +86,67 @@ async function checkHeader(page, pathname, state) {
   // Confirm the header has hydrated through a real keyboard interaction.
   await products.trigger.press("ArrowDown");
   await products.panel.waitFor({ state: "visible" });
+  const links = products.panel.locator("a[href]");
+  const hrefs = await links.evaluateAll((items) =>
+    items.map((item) => item.getAttribute("href")),
+  );
+  assert.equal(hrefs.length, 17, state);
+  assert.equal(new Set(hrefs).size, 17, state);
+  const french = pathname.startsWith("/fr");
+  assert(
+    hrefs.includes(french ? "/fr/docs/templates" : "/docs/templates"),
+    state,
+  );
+  assert(hrefs.includes(french ? "/fr/tarifs" : "/pricing"), state);
+  const layout = await products.panel.evaluate((panel) => {
+    const surface = panel.firstElementChild;
+    const columns = [...panel.querySelectorAll("ul")].slice(0, 3);
+    return {
+      overflowX: surface.scrollWidth - surface.clientWidth,
+      overflowY: surface.scrollHeight - surface.clientHeight,
+      rows: columns.map((column) =>
+        [...column.querySelectorAll("a")].map(
+          (link) => link.getBoundingClientRect().top,
+        ),
+      ),
+    };
+  });
+  assert.equal(layout.overflowX, 0, state);
+  if (page.viewportSize().height >= 600)
+    assert.equal(layout.overflowY, 0, state);
+  assert.equal(layout.rows.length, 3, state);
+  assert.equal(layout.rows[0].length, 4, state);
+  for (const column of layout.rows)
+    assert.deepEqual(column, layout.rows[0], state);
+
+  for (let index = 0; index < hrefs.length; index++) {
+    if (index) await page.keyboard.press("Tab");
+    assert(
+      await links
+        .nth(index)
+        .evaluate(
+          (link) =>
+            link === globalThis.document.activeElement &&
+            link.matches(":focus-visible"),
+        ),
+      `${state}: missing keyboard focus on ${hrefs[index]}`,
+    );
+  }
+  await page.keyboard.press("Shift+Tab");
+  assert(
+    await links
+      .nth(-2)
+      .evaluate((link) => link === globalThis.document.activeElement),
+    state,
+  );
   await page.keyboard.press("Escape");
   await products.panel.waitFor({ state: "hidden" });
+  assert(
+    await products.trigger.evaluate(
+      (button) => button === globalThis.document.activeElement,
+    ),
+    state,
+  );
 
   await products.trigger.hover();
   await products.panel.waitFor({ state: "visible" });
@@ -144,13 +211,67 @@ async function checkHeader(page, pathname, state) {
   );
 }
 
+// A 1024 × 360 window at 200% zoom leaves 512 × 180 CSS pixels.
+async function checkShortSheet(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 512, height: 180 },
+    reducedMotion: "reduce",
+  });
+  try {
+    await allowLocalRequests(page);
+    await page.goto(new URL("/fr/templates/kitebase", origin).href);
+    const reject = page.getByRole("button", {
+      name: "Refuser les facultatifs",
+    });
+    await reject.click();
+    await reject.waitFor({ state: "hidden" });
+    const open = page.getByRole("button", {
+      name: "Ouvrir le menu de navigation",
+    });
+    await open.press("Enter");
+    const sheet = page.getByRole("dialog", { name: /PyColors/ });
+    const products = sheet.getByRole("navigation", { name: "Produits" });
+    const active = products.locator('a[aria-current="page"]');
+    await active.waitFor({ state: "visible" });
+    assert.equal(await active.getAttribute("href"), "/fr/templates/kitebase");
+    assert.equal(await products.locator("a[href]").count(), 17);
+    assert(
+      await active.evaluate((link) => {
+        const current = globalThis.getComputedStyle(link).backgroundColor;
+        const sibling = link
+          .closest("ul")
+          .querySelector("a:not([aria-current])");
+        return current !== globalThis.getComputedStyle(sibling).backgroundColor;
+      }),
+      "Sheet must highlight the current product",
+    );
+    const demo = products.getByRole("link", { name: "Démo Starter Pro" });
+    await demo.scrollIntoViewIfNeeded();
+    assert(
+      await demo.evaluate((link) => {
+        const { top, bottom } = link.getBoundingClientRect();
+        return top >= 0 && bottom <= globalThis.innerHeight;
+      }),
+      "A complete target must fit in the scrollable area at high zoom",
+    );
+    await sheet.getByRole("button", { name: "Fermer", exact: true }).click();
+    await sheet.waitFor({ state: "hidden" });
+    console.log("PASS short mobile sheet");
+  } finally {
+    await page.close();
+  }
+}
+
 const browser = await chromium.launch();
 try {
+  await checkShortSheet(browser);
   for (const [pathname, viewport] of [
     ["/", { width: 1440, height: 900 }],
     ["/fr", { width: 1024, height: 900 }],
     ["/fr", { width: 1024, height: 360 }],
     ["/docs", { width: 1440, height: 900 }],
+    ["/fr/docs", { width: 1280, height: 800 }],
+    ["/", { width: 1920, height: 1080 }],
   ]) {
     for (const reducedMotion of ["no-preference", "reduce"]) {
       const state = `${pathname} at ${viewport.width}×${viewport.height} (${reducedMotion})`;
@@ -159,11 +280,7 @@ try {
         reducedMotion,
       });
       try {
-        await page.route("**/*", (route) =>
-          new URL(route.request().url()).origin === origin.origin
-            ? route.continue()
-            : route.abort(),
-        );
+        await allowLocalRequests(page);
         await checkHeader(page, pathname, state);
         console.log(`PASS ${state}`);
       } finally {

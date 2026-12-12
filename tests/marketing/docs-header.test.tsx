@@ -240,9 +240,10 @@ describe("Shared navigation in documentation", () => {
       PRODUCT_MENU_DEMO.href,
     ]);
     expect(
-      within(
-        products.getByRole("list", { name: "Build your interface" }),
-      ).getByRole("link", { name: /^Component catalog\b/ }),
+      within(products.getByRole("list", { name: "PyColors UI" })).getByRole(
+        "link",
+        { name: /^Components\b/ },
+      ),
     ).toHaveAttribute("href", "/ui/components");
     expect(
       within(products.getByRole("list", { name: "Quick links" })).getByRole(
@@ -322,7 +323,7 @@ describe("Shared navigation in documentation", () => {
     expect(appearance.setTheme).toHaveBeenLastCalledWith("light");
     fireEvent.keyDown(light, { key: "Escape" });
     const products = openDesktop();
-    const link = products.getByRole("link", { name: /^PyColors UI\b/ });
+    const link = products.getByRole("link", { name: /^UI Library\b/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(panel()).toBeVisible();
     fireEvent.click(link);
@@ -340,6 +341,9 @@ describe("Shared navigation in documentation", () => {
       "/starters/free",
       "/starters/pro",
       "/templates/na-ai-landing",
+      "/templates/kitebase",
+      "/docs/templates",
+      "/demo#demo-pro",
       "/tools/theme-builder",
       "/docs",
       "/pricing",
@@ -368,6 +372,21 @@ describe("Shared navigation in documentation", () => {
     );
     await waitFor(() => expect(button).toHaveFocus());
     expect(getComputedStyle(document.body).overflow).not.toBe("hidden");
+  });
+
+  it("marks Template Docs alone on nested template guides across layouts", () => {
+    route.pathname = "/docs/templates/kitebase/setup";
+    render(<Fixture />);
+    openDesktop();
+    const primary = within(screen.getByRole("navigation", { name: "Primary" }));
+    expect(primary.getByRole("link", { current: "page" })).toHaveAttribute(
+      "href",
+      "/docs/templates",
+    );
+    const { dialog } = openMobile();
+    expect(
+      within(dialog).getByRole("link", { current: "page" }),
+    ).toHaveAttribute("href", "/docs/templates");
   });
 
   it("opens the real article sidebar separately and closes it with Escape", () => {
@@ -409,7 +428,7 @@ describe("Shared navigation in documentation", () => {
 
   it("uses the same desktop breakpoint and restores focus when layouts change", async () => {
     render(<Fixture />);
-    const link = openDesktop().getByRole("link", { name: /^PyColors UI\b/ });
+    const link = openDesktop().getByRole("link", { name: /^UI Library\b/ });
     act(() => link.focus());
     resize(1023);
     expect(panel()).not.toBeVisible();

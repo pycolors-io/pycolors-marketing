@@ -29,7 +29,6 @@ import {
   type PrimaryMenu,
   type PrimaryNavItem,
   type ProductMenuGroupItem,
-  type ResourceMenuItem,
 } from "@/lib/layout.shared";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "../logo";
@@ -46,19 +45,24 @@ type SiteHeaderProps = Readonly<{
 
 // Keep this media query aligned with the header's lg responsive utilities.
 const DESKTOP_NAV_QUERY = "(min-width: 64rem)";
-const [starterLink, ...menuNavItems] = PRIMARY_NAV_ITEMS;
-// Keep global destinations in the bar and catalogue links in the menus.
-const desktopOrder = ["products", "/docs", "resources", "/pricing"];
-const desktopNavItems = [...menuNavItems].sort(
-  (a, b) =>
-    desktopOrder.indexOf("href" in a ? a.href : a.menu) -
-    desktopOrder.indexOf("href" in b ? b.href : b.menu),
-);
+const primaryHrefs = MOBILE_BROWSE_NAV_ITEMS.map((item) => item.href);
 const productHrefs = [
   ...PRODUCT_MENU_GROUPS.flatMap((group) => group.items),
   ...PRODUCT_MENU_QUICK_LINKS,
   PRODUCT_MENU_DEMO,
 ].map((item) => item.href);
+const desktopHrefs = [
+  ...primaryHrefs,
+  ...productHrefs,
+  ...RESOURCE_NAV_ITEMS.map((item) => item.href),
+];
+
+function currentProduct(href: string | null) {
+  return href && productHrefs.includes(href) && !primaryHrefs.includes(href)
+    ? href
+    : null;
+}
+
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
@@ -114,8 +118,7 @@ function MenuLink({
   compact = false,
 }: NavigationContentProps &
   Readonly<{
-    item: (ProductMenuGroupItem | ResourceMenuItem) &
-      Partial<Pick<ProductMenuGroupItem, "badge" | "shortLabel">>;
+    item: ProductMenuGroupItem;
     compact?: boolean;
   }>) {
   const tSite = useCopy();
@@ -138,14 +141,7 @@ function MenuLink({
       <span className={styles.menuCopy}>
         <span className={styles.menuTitle}>
           <span className={styles.menuName}>
-            {item.shortLabel ? (
-              <>
-                <span className="sr-only">{tSite(item.label)}</span>
-                <span aria-hidden="true">{tSite(item.shortLabel)}</span>
-              </>
-            ) : (
-              tSite(item.label)
-            )}
+            {tSite(item.label)}
             {external && (
               <ArrowUpRight
                 aria-hidden="true"
@@ -187,7 +183,7 @@ function ProductGroups({
   const tSite = useCopy();
 
   return PRODUCT_MENU_GROUPS.map((group) => (
-    <div key={group.title} className={styles.menuGroup}>
+    <div key={group.id} className={styles.menuGroup}>
       <p className={styles.menuGroupTitle}>{tSite(group.title)}</p>
       <ul aria-label={tSite(group.title)} className={styles.menuList}>
         {group.items.map((item) => (
@@ -227,13 +223,18 @@ function NavigationLinks({
             onClick={onNavigate}
             target={isExternal(item.href) ? "_blank" : undefined}
             aria-description={tSite(
-              isExternal(item.href) ? "Opens in a new tab" : undefined,
+              isExternal(item.href) ? "Opens in a new tab" : item.hint,
             )}
             rel={isExternal(item.href) ? "noreferrer noopener" : undefined}
             aria-current={activeHref === item.href ? "page" : undefined}
             className={cn(styles.secondaryLink, focusRing)}
           >
             {tSite(item.label)}
+            {item.hint && (
+              <span className={styles.linkHint} aria-hidden="true">
+                {tSite(item.hint)}
+              </span>
+            )}
             {isExternal(item.href) && (
               <ArrowUpRight
                 aria-hidden="true"
@@ -245,6 +246,49 @@ function NavigationLinks({
         </li>
       ))}
     </ul>
+  );
+}
+
+function ProductLinks({
+  activeHref,
+  onNavigate,
+  compact = false,
+}: NavigationContentProps & Readonly<{ compact?: boolean }>) {
+  const tSite = useCopy();
+  const groups = (
+    <ProductGroups
+      activeHref={activeHref}
+      onNavigate={onNavigate}
+      compact={compact}
+    />
+  );
+
+  return (
+    <>
+      {compact ? (
+        groups
+      ) : (
+        <div className={cn(styles.panelColumns, styles.productColumns)}>
+          {groups}
+        </div>
+      )}
+      <div className={styles.panelFooter}>
+        <NavigationLinks
+          items={PRODUCT_MENU_QUICK_LINKS}
+          activeHref={activeHref}
+          onNavigate={onNavigate}
+          label="Quick links"
+        />
+        <Link
+          href={PRODUCT_MENU_DEMO.href}
+          onClick={onNavigate}
+          className={cn(styles.panelAction, focusRing)}
+        >
+          {tSite(PRODUCT_MENU_DEMO.label)}
+          <ArrowRight aria-hidden="true" strokeWidth={1.5} />
+        </Link>
+      </div>
+    </>
   );
 }
 
@@ -399,12 +443,7 @@ export function SiteHeader({
   const productsButtonRef = React.useRef<HTMLButtonElement>(null);
   const resourcesButtonRef = React.useRef<HTMLButtonElement>(null);
   const mobileButtonRef = React.useRef<HTMLButtonElement>(null);
-  const mobileExcluded = new Set([
-    starterLink.href,
-    "/demo",
-    ...productHrefs,
-    ...MOBILE_BROWSE_NAV_ITEMS.map((item) => item.href),
-  ]);
+  const mobileExcluded = new Set(["/demo", ...productHrefs, ...primaryHrefs]);
   const mobileResources = RESOURCE_MENU_ITEMS.filter(
     (item) => !mobileExcluded.has(item.href),
   );
@@ -414,21 +453,23 @@ export function SiteHeader({
       !mobileResources.some((resource) => resource.href === item.href) &&
       all.findIndex((candidate) => candidate.href === item.href) === index,
   );
-  const activeProductHref = getMostSpecificActiveHref(pathname, productHrefs);
-  const activePrimaryHref = getMostSpecificActiveHref(
-    pathname,
-    desktopNavItems.flatMap((item) => ("href" in item ? [item.href] : [])),
-  );
-  const activeResourceHref = getMostSpecificActiveHref(
-    pathname,
-    [...RESOURCE_MENU_ITEMS, ...PYCOLORS_NAV_ITEMS].map((item) => item.href),
-  );
+  // Primary links own exact duplicates. A deeper link (e.g. Template Docs)
+  // takes precedence over its parent, even when it lives in another menu.
+  const activeDesktopHref = getMostSpecificActiveHref(pathname, desktopHrefs);
+  const activePrimaryHref =
+    activeDesktopHref && primaryHrefs.includes(activeDesktopHref)
+      ? activeDesktopHref
+      : null;
+  const activeProductHref = currentProduct(activeDesktopHref);
+  const activeResourceHref =
+    activePrimaryHref || activeProductHref ? null : activeDesktopHref;
   const activeMobileHref = getMostSpecificActiveHref(pathname, [
     ...productHrefs,
-    ...MOBILE_BROWSE_NAV_ITEMS.map((item) => item.href),
+    ...primaryHrefs,
     ...mobileResources.map((item) => item.href),
     ...mobileResourceLinks.map((item) => item.href),
   ]);
+  const mobileProductHref = currentProduct(activeMobileHref);
   const mobileResourcesCurrent = [
     ...mobileResources,
     ...mobileResourceLinks,
@@ -497,7 +538,7 @@ export function SiteHeader({
                 aria-label={tSite("Primary")}
                 className={cn(styles.primaryNavigation, "flex items-center")}
               >
-                {desktopNavItems.map((item) =>
+                {PRIMARY_NAV_ITEMS.map((item) =>
                   "href" in item ? (
                     <Link
                       key={item.href}
@@ -518,8 +559,8 @@ export function SiteHeader({
                       open={openMenu === item.menu}
                       active={
                         item.menu === "products"
-                          ? Boolean(activeProductHref && !activePrimaryHref)
-                          : Boolean(activeResourceHref && !activePrimaryHref)
+                          ? Boolean(activeProductHref)
+                          : Boolean(activeResourceHref)
                       }
                       switchImmediately={
                         openMenu !== null && openMenu !== item.menu
@@ -540,38 +581,10 @@ export function SiteHeader({
                       }
                     >
                       {item.menu === "products" ? (
-                        <>
-                          <div
-                            className={cn(
-                              styles.panelColumns,
-                              styles.productColumns,
-                            )}
-                          >
-                            <ProductGroups
-                              activeHref={activeProductHref}
-                              onNavigate={onNavigate}
-                            />
-                          </div>
-                          <div className={styles.panelFooter}>
-                            <NavigationLinks
-                              items={PRODUCT_MENU_QUICK_LINKS}
-                              activeHref={activeProductHref}
-                              onNavigate={onNavigate}
-                              label="Quick links"
-                            />
-                            <Link
-                              href={PRODUCT_MENU_DEMO.href}
-                              onClick={onNavigate}
-                              className={cn(styles.panelAction, focusRing)}
-                            >
-                              {tSite(PRODUCT_MENU_DEMO.label)}
-                              <ArrowRight
-                                aria-hidden="true"
-                                strokeWidth={1.5}
-                              />
-                            </Link>
-                          </div>
-                        </>
+                        <ProductLinks
+                          activeHref={activeProductHref}
+                          onNavigate={onNavigate}
+                        />
                       ) : (
                         <ResourceLinks
                           activeHref={activeResourceHref}
@@ -639,6 +652,12 @@ export function SiteHeader({
         // The app's generic dialog CSS adds an offset and rounded corners.
         // This navigation sheet must cover the viewport at every text size.
         style={{ top: 0, borderRadius: 0 }}
+        // Sheet renders its own direct close button with a fixed English name.
+        ref={(sheet) => {
+          sheet
+            ?.querySelector(":scope > button")
+            ?.setAttribute("aria-label", tSite("Close"));
+        }}
         aria-modal="true"
         aria-describedby={undefined}
         onCloseAutoFocus={(event) => {
@@ -657,24 +676,21 @@ export function SiteHeader({
             {tSite("Explore PyColors")}
           </SheetTitle>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2">
+        <div
+          className={cn(
+            styles.mobileScroll,
+            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2",
+          )}
+        >
           <nav aria-label={tSite("Products")} className={styles.mobileSection}>
             <MobileSection
               title="Products"
-              defaultOpen={Boolean(
-                activeMobileHref && productHrefs.includes(activeMobileHref),
-              )}
+              defaultOpen={Boolean(mobileProductHref)}
             >
-              <ProductGroups
-                activeHref={activeMobileHref}
+              <ProductLinks
+                activeHref={mobileProductHref}
                 onNavigate={onNavigate}
                 compact
-              />
-              <NavigationLinks
-                items={PRODUCT_MENU_QUICK_LINKS}
-                activeHref={activeMobileHref}
-                onNavigate={onNavigate}
-                className={styles.mobileCompanyLinks}
               />
             </MobileSection>
           </nav>

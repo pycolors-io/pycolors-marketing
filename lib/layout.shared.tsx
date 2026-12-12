@@ -3,7 +3,6 @@ import {
   AppWindow,
   BookOpen,
   Boxes,
-  Columns3,
   Compass,
   History,
   LayoutDashboard,
@@ -31,22 +30,24 @@ import {
 export type PrimaryNavItem = {
   label: string;
   href: string;
+  hint?: string;
 };
 
-export type ProductMenuGroupItem = {
-  /** Accessible name. */
-  label: string;
-  /** Visible name when the group title already gives the context. */
-  shortLabel?: string;
-  href: string;
-  description: string;
-  icon: LucideIcon;
+export type ProductMenuGroupItem = ResourceMenuItem & {
   badge?: { kind: "price" | "status"; label: string };
 };
 
+export type ProductFamilyId = "starters" | "ui" | "templates" | "ai";
+
 export type ProductMenuGroup = {
+  id: ProductFamilyId;
   title: string;
-  items: ProductMenuGroupItem[];
+  items: [
+    ProductMenuGroupItem,
+    ProductMenuGroupItem,
+    ProductMenuGroupItem,
+    ProductMenuGroupItem,
+  ];
 };
 
 export type ResourceMenuItem = PrimaryNavItem & {
@@ -56,26 +57,31 @@ export type ResourceMenuItem = PrimaryNavItem & {
 
 export type PrimaryMenu = "products" | "resources";
 
-export const PRIMARY_NAV_ITEMS: [
-  PrimaryNavItem,
-  ...(PrimaryNavItem | { label: string; menu: PrimaryMenu })[],
-] = [
-  { label: "SaaS starters", href: "/starters" },
+const docsLink = { label: "Docs", href: "/docs" };
+const pricingLink = { label: "Pricing", href: "/pricing" };
+
+export const PRIMARY_NAV_ITEMS: (
+  PrimaryNavItem | { label: string; menu: PrimaryMenu }
+)[] = [
   { label: "Products", menu: "products" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Docs", href: "/docs" },
+  docsLink,
   { label: "Resources", menu: "resources" },
+  pricingLink,
 ];
+
+export const MOBILE_BROWSE_NAV_ITEMS = PRIMARY_NAV_ITEMS.filter(
+  (item) => "href" in item,
+);
 
 export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
   {
-    title: "Starter Pro",
+    id: "starters",
+    title: "PyColors Starters",
     items: [
       {
         label: "Starter Pro Web",
-        shortLabel: "Web",
-        href: "/starters/pro",
-        description: "Auth, billing and dashboard",
+        href: PRODUCT_DISPLAY["starter-pro"].href,
+        description: "Authentication, billing and dashboard.",
         icon: AppWindow,
         badge: {
           kind: "price",
@@ -84,9 +90,8 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       },
       {
         label: "Starter Pro Mobile",
-        shortLabel: "Mobile",
-        href: "/starters/mobile",
-        description: "Native app with its backend",
+        href: PRODUCT_DISPLAY["starter-pro-mobile"].href,
+        description: "Native app with its backend.",
         icon: Smartphone,
         badge: {
           kind: "price",
@@ -95,9 +100,8 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       },
       {
         label: "Starter Pro Fullstack",
-        shortLabel: "Fullstack",
-        href: "/starters/fullstack",
-        description: "Web, Mobile and shared API",
+        href: PRODUCT_DISPLAY["starter-pro-fullstack"].href,
+        description: "Web, Mobile and shared API.",
         icon: Layers3,
         badge: {
           kind: "price",
@@ -105,55 +109,51 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
         },
       },
       {
-        label: "Compare starters",
-        href: "/starters",
-        description: "Pick the right licence",
-        icon: Columns3,
+        label: "Starter Free",
+        href: "/starters/free",
+        description: "Explore SaaS screens and sample flows.",
+        icon: LayoutDashboard,
+        badge: { kind: "price", label: STARTER_FREE_PRICE_LABEL },
       },
     ],
   },
   {
-    title: "Build your interface",
+    id: "ui",
+    title: "PyColors UI",
     items: [
       {
-        label: "PyColors UI",
+        label: "UI Library",
         href: "/ui",
-        description: "Open-source React library",
+        description: "Open-source React component library.",
         icon: Package2,
       },
       {
-        label: "Component catalog",
+        label: "Components",
         href: "/ui/components",
-        description: "Find and try components",
+        description: "Browse and test UI components.",
         icon: ListFilter,
-      },
-      {
-        label: "Projects · UI Pro",
-        href: "/ui-pro",
-        description: "Licensed React kit for project management",
-        icon: PanelsTopLeft,
       },
       {
         label: "Blocks",
         href: "/blocks",
-        description: "Reusable sections and screens",
+        description: "Tables, dashboards and AI chat.",
         icon: Boxes,
+      },
+      {
+        label: "Projects · UI Pro",
+        href: "/ui-pro",
+        description: "Premium project management workspace.",
+        icon: PanelsTopLeft,
       },
     ],
   },
   {
-    title: "Starter Free & templates",
+    id: "templates",
+    title: "PyColors Templates",
     items: [
       {
-        label: "Starter Free",
-        href: "/starters/free",
-        description: "SaaS screens, mocked flows",
-        icon: LayoutDashboard,
-        badge: { kind: "price", label: STARTER_FREE_PRICE_LABEL },
-      },
-      {
         label: "NA-AI Landing",
-        href: "/templates/na-ai-landing",
+        href: PRODUCT_DISPLAY["na-ai-landing"].href,
         description: "Landing page for AI and SaaS.",
         icon: LayoutTemplate,
         badge: {
@@ -164,15 +164,21 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
       {
         label: "Kitebase",
         href: "/templates/kitebase",
-        description: "Landing page for developer tools",
+        description: "Landing page for developer tools.",
         icon: PanelTop,
         badge: { kind: "price", label: STARTER_FREE_PRICE_LABEL },
       },
       {
-        label: "All templates",
+        label: "All Templates",
         href: "/templates",
-        description: "Marketing sites to customize",
+        description: "Explore website templates.",
         icon: LayoutGrid,
+      },
+      {
+        label: "Template Docs",
+        href: "/docs/templates",
+        description: "Setup, customize and deploy.",
+        icon: BookOpen,
       },
     ],
   },
@@ -180,20 +186,20 @@ export const PRODUCT_MENU_GROUPS: ProductMenuGroup[] = [
 
 /** Shortcuts at the foot of the desktop Products menu and in the mobile menu. */
 export const PRODUCT_MENU_QUICK_LINKS: PrimaryNavItem[] = [
+  { label: "Compare Starters", href: "/starters" },
   { label: "Examples", href: "/ui/examples" },
-  { label: "Theme Builder", href: "/tools/theme-builder" },
-  { label: "Compare products", href: "/pricing" },
+  {
+    label: "Theme Builder",
+    href: "/tools/theme-builder",
+    hint: "Python & Plotly",
+  },
+  { label: "Compare Products", href: pricingLink.href },
 ];
 
 export const PRODUCT_MENU_DEMO = {
-  label: "Starter Pro demo",
+  label: "Starter Pro Demo",
   href: "/demo#demo-pro",
 } as const satisfies PrimaryNavItem;
-
-export const MOBILE_BROWSE_NAV_ITEMS: PrimaryNavItem[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Pricing", href: "/pricing" },
-];
 
 export const RESOURCE_MENU_GROUPS: {
   title: string;
@@ -203,8 +209,7 @@ export const RESOURCE_MENU_GROUPS: {
     title: "Learn",
     items: [
       {
-        label: "Docs",
-        href: "/docs",
+        ...docsLink,
         description: "Install, configure and ship",
         icon: BookOpen,
       },
