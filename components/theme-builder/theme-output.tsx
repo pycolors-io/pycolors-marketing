@@ -32,6 +32,7 @@ import { SiteButton as Button } from "@/components/site-button";
 import { CopyButton } from "./copy-button";
 import { DownloadButton } from "./download-button";
 import { createThemeDesignFile } from "./theme-design-file";
+import type { ThemeFile } from "./theme-file";
 import { HighlightedThemeCode } from "./theme-code-highlighter";
 import type {
   ThemeCodeColorScheme,
@@ -52,29 +53,32 @@ type ThemeOutputProps = Readonly<{
   previewMode?: "light" | "dark";
 }>;
 
-type OutputArtifact = Readonly<{
-  content: string;
-  mediaType: string;
-  extension: string;
-  error?: string;
-}>;
+type OutputArtifact = ThemeFile & Readonly<{ error?: string }>;
 
 function outputArtifact(
   theme: SerializedThemeResult,
   format: ExportFormat,
 ): OutputArtifact {
   const result = serializeTheme(theme, format);
-  if (result.ok)
+  if (result.ok) {
+    const base = theme.input.slug ?? "pycolors-theme";
+    const names: Record<ExportFormat, string> = {
+      css: base,
+      "tailwind-v4": `${base}.tailwind`,
+      json: `${base}.tokens`,
+      python: "theme",
+    };
     return {
       content: result.value.content,
       mediaType: result.value.mediaType,
-      extension: result.value.suggestedFileExtension,
+      fileName: names[format] + result.value.suggestedFileExtension,
     };
+  }
 
   return {
     content: "",
     mediaType: "text/plain",
-    extension: ".txt",
+    fileName: "",
     error: result.errors.map((error) => error.message).join(" "),
   };
 }
@@ -114,7 +118,7 @@ function CodePanel({
         tabIndex={0}
         aria-label={
           language
-            ? `${title} output. Selectable code.`
+            ? tSite("{value0} output. Selectable code.", { value0: title })
             : tSite("{value0} output. Selectable text.", { value0: title })
         }
         className="max-h-105 max-w-full overflow-auto p-4 font-mono text-xs leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
@@ -134,7 +138,13 @@ function CodePanel({
   );
 }
 
-const exportTabs = ["css", "tailwind-v4", "json", "design-md"] as const;
+const exportTabs = [
+  "css",
+  "tailwind-v4",
+  "json",
+  "design-md",
+  "python",
+] as const;
 type ExportTab = (typeof exportTabs)[number];
 
 const EXPORT_FORMAT_LABELS: Record<ExportTab, string> = {
@@ -142,9 +152,20 @@ const EXPORT_FORMAT_LABELS: Record<ExportTab, string> = {
   "tailwind-v4": "Tailwind v4",
   json: "JSON",
   "design-md": "DESIGN.md",
+  python: "Python",
 };
 
-const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
+const CODE_LANGUAGES: Record<ExportTab, ThemeCodeLanguage | undefined> = {
+  css: "css",
+  "tailwind-v4": "css",
+  json: "json",
+  "design-md": undefined,
+  python: "python",
+};
+
+type IntegrationStep = string | Readonly<{ instruction: string; code: string }>;
+
+const INTEGRATION_STEPS: Record<ExportTab, readonly IntegrationStep[]> = {
   css: [
     "Keep the PyColors token import in your global stylesheet.",
     "Paste the generated override after that import so it wins predictably.",
@@ -165,6 +186,14 @@ const INTEGRATION_STEPS: Record<ExportTab, readonly string[]> = {
     "Use the semantic colors and typography from the guide.",
     "Review the focus and contrast checks in your finished interface.",
   ],
+  python: [
+    "Save theme.py next to your script.",
+    { instruction: "Import both modes.", code: "from theme import THEMES" },
+    {
+      instruction: "Read a color by mode and role.",
+      code: 'THEMES["dark"]["primary"]',
+    },
+  ],
 };
 
 function isExportTab(value: string): value is ExportTab {
@@ -184,22 +213,10 @@ export function ThemeOutput({
   const resolvedTheme = useEffectiveTheme();
   const [activeFormat, setActiveFormat] = useState<ExportTab>("css");
   const [codeVisible, setCodeVisible] = useState(false);
-  const css = outputArtifact(theme, "css");
-  const tailwind = outputArtifact(theme, "tailwind-v4");
-  const json = outputArtifact(theme, "json");
-  const design = createThemeDesignFile(
-    theme,
-    font.id,
-    appearance.radius,
-    tSite,
-  );
-  const artifacts = {
-    css,
-    "tailwind-v4": tailwind,
-    json,
-    "design-md": { ...design, extension: ".md", error: undefined },
-  };
-  const activeArtifact = artifacts[activeFormat];
+  const activeArtifact: OutputArtifact =
+    activeFormat === "design-md"
+      ? createThemeDesignFile(theme, font.id, appearance.radius, tSite)
+      : outputArtifact(theme, activeFormat);
   const error = activeArtifact.error;
   const codeColorScheme: ThemeCodeColorScheme =
     resolvedTheme === "light" ? "light" : "dark";
@@ -218,12 +235,6 @@ export function ThemeOutput({
     previewMode,
   );
   const fileBase = theme.input.slug ?? "pycolors-theme";
-  const fileSuffix =
-    activeFormat === "json"
-      ? ".tokens"
-      : activeFormat === "tailwind-v4"
-        ? ".tailwind"
-        : "";
 
   return (
     <section
@@ -232,7 +243,7 @@ export function ThemeOutput({
       aria-labelledby="theme-builder-output-heading"
       className="min-w-0 scroll-mt-24 overflow-hidden rounded-[5px] border border-border-subtle bg-background"
     >
-      <div className="flex flex-col gap-4 border-b border-border-subtle p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="flex flex-col gap-4 border-b border-border-subtle p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2
             id="theme-builder-output-heading"
@@ -247,93 +258,100 @@ export function ThemeOutput({
           </p>
         </div>
         {!error ? (
-          <div className="flex flex-wrap items-start gap-2">
+          <div className="grid grid-cols-[3fr_2fr] items-start gap-2 sm:flex lg:shrink-0 max-sm:[&_button]:w-full">
             <DownloadButton
               key={`download-${activeFormat}`}
-              file={{
-                content: activeArtifact.content,
-                mediaType: activeArtifact.mediaType,
-                fileName:
-                  activeFormat === "design-md"
-                    ? design.fileName
-                    : `${fileBase}${fileSuffix}${activeArtifact.extension}`,
-              }}
-              label={tSite("Download {value0}", { value0: activeFormatLabel })}
+              file={activeArtifact}
+              label={tSite("Download {value0}", {
+                value0:
+                  activeFormat === "python"
+                    ? activeArtifact.fileName
+                    : activeFormatLabel,
+              })}
             />
             <CopyButton
               key={activeFormat}
               value={activeArtifact.content}
               label={tSite("Copy {value0}", { value0: activeFormatLabel })}
-              className="justify-start sm:justify-end"
+              className="flex-col items-start gap-1.5"
+              statusClassName="max-w-64 empty:sr-only"
               buttonClassName="rounded-[5px] border-foreground bg-foreground text-background hover:bg-foreground/90 hover:text-background"
             />
           </div>
         ) : null}
       </div>
+      <Tabs
+        value={activeFormat}
+        onValueChange={(value) => {
+          if (isExportTab(value)) setActiveFormat(value);
+        }}
+        className="min-w-0 px-5 pt-5 sm:px-6 sm:pt-6"
+      >
+        <TabsList
+          size="sm"
+          aria-label={tSite("Export format")}
+          className="h-auto max-w-full flex-wrap justify-start gap-1"
+        >
+          {exportTabs.map((format) => (
+            <TabsTrigger
+              key={format}
+              value={format}
+              size="sm"
+              className="motion-reduce:transition-none max-sm:min-h-11 max-sm:grow max-sm:basis-1/4 max-sm:px-1 [@media(pointer:coarse)]:min-h-11"
+            >
+              {EXPORT_FORMAT_LABELS[format]}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value="css">
+          <p className="text-sm leading-6 text-muted-foreground">
+            {tSite("CSS variables for ")}
+            <code>:root</code> {tSite(" and ")}
+            <code>.dark</code>
+            {tSite(". Paste after your PyColors token import.")}
+          </p>
+        </TabsContent>
+        <TabsContent value="tailwind-v4">
+          <p className="text-sm leading-6 text-muted-foreground">
+            {tSite("Use the existing Tailwind v4 semantic utilities and")}
+            {tSite(" ")}
+            <code>@theme inline</code> {tSite(" bridge with your new colors.")}
+          </p>
+        </TabsContent>
+        <TabsContent value="json">
+          <p className="text-sm leading-6 text-muted-foreground">
+            {tSite(
+              "Both modes, color scales, semantic roles, contrast checks, and generation notes in one file.",
+            )}
+          </p>
+        </TabsContent>
+        <TabsContent value="design-md">
+          <p className="text-sm leading-6 text-muted-foreground">
+            {tSite(
+              "A Markdown guide to your colors, typography, focus and contrast checks.",
+            )}
+          </p>
+        </TabsContent>
+        <TabsContent value="python">
+          <p className="text-sm leading-6 text-muted-foreground">
+            {tSite(
+              "Use light and dark semantic colors as sRGB hex values in Python 3. No packages required.",
+            )}
+          </p>
+        </TabsContent>
+      </Tabs>
+
       {error ? (
         <Alert variant="destructive" ariaLive="assertive" className="m-5">
           <AlertTitle>{tSite("Export could not be prepared")}</AlertTitle>
-          <AlertDescription>{tSite(error)}</AlertDescription>
+          <AlertDescription>
+            {activeFormat === "python"
+              ? tSite("Check the theme colors and try exporting Python again.")
+              : tSite(error)}
+          </AlertDescription>
         </Alert>
       ) : (
         <div className="space-y-5 p-5 sm:p-6">
-          <Tabs
-            value={activeFormat}
-            onValueChange={(value) => {
-              if (isExportTab(value)) setActiveFormat(value);
-            }}
-            className="min-w-0"
-          >
-            <TabsList
-              size="sm"
-              aria-label={tSite("Export format")}
-              className="h-auto max-w-full justify-start gap-1 overflow-x-auto"
-            >
-              <TabsTrigger value="css" size="sm">
-                {tSite("CSS")}
-              </TabsTrigger>
-              <TabsTrigger value="tailwind-v4" size="sm">
-                {tSite("Tailwind v4")}
-              </TabsTrigger>
-              <TabsTrigger value="json" size="sm">
-                {tSite("JSON")}
-              </TabsTrigger>
-              <TabsTrigger value="design-md" size="sm">
-                DESIGN.md
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="css">
-              <p className="text-sm leading-6 text-muted-foreground">
-                {tSite("CSS variables for ")}
-                <code>:root</code> {tSite(" and ")}
-                <code>.dark</code>
-                {tSite(". Paste after your PyColors token import.")}
-              </p>
-            </TabsContent>
-            <TabsContent value="tailwind-v4">
-              <p className="text-sm leading-6 text-muted-foreground">
-                {tSite("Use the existing Tailwind v4 semantic utilities and")}
-                {tSite(" ")}
-                <code>@theme inline</code>{" "}
-                {tSite(" bridge with your new colors.")}
-              </p>
-            </TabsContent>
-            <TabsContent value="json">
-              <p className="text-sm leading-6 text-muted-foreground">
-                {tSite(
-                  "Both modes, color scales, semantic roles, contrast checks, and generation notes in one file.",
-                )}
-              </p>
-            </TabsContent>
-            <TabsContent value="design-md">
-              <p className="text-sm leading-6 text-muted-foreground">
-                {tSite(
-                  "A Markdown guide to your colors, typography, focus and contrast checks.",
-                )}
-              </p>
-            </TabsContent>
-          </Tabs>
-
           <section
             aria-labelledby="theme-builder-integration-checklist-heading"
             className="border-y border-border-subtle py-5"
@@ -347,13 +365,22 @@ export function ThemeOutput({
             <ol className="mt-3 grid gap-4 md:grid-cols-3">
               {INTEGRATION_STEPS[activeFormat].map((step, index) => (
                 <li
-                  key={step}
+                  key={typeof step === "string" ? step : step.instruction}
                   className="flex gap-3 text-xs leading-5 text-muted-foreground"
                 >
                   <span className="grid size-5 shrink-0 place-items-center rounded-full border border-border-subtle text-[10px] font-medium">
                     {tSite(index + 1)}
                   </span>
-                  <span>{tSite(step)}</span>
+                  {typeof step === "string" ? (
+                    <span>{tSite(step)}</span>
+                  ) : (
+                    <span className="min-w-0">
+                      {tSite(step.instruction)}
+                      <code className="block wrap-anywhere text-foreground">
+                        {step.code}
+                      </code>
+                    </span>
+                  )}
                 </li>
               ))}
             </ol>
@@ -381,13 +408,7 @@ export function ThemeOutput({
               <CodePanel
                 title={tSite(activeFormatLabel)}
                 content={activeArtifact.content}
-                language={
-                  activeFormat === "design-md"
-                    ? undefined
-                    : activeFormat === "json"
-                      ? "json"
-                      : "css"
-                }
+                language={CODE_LANGUAGES[activeFormat]}
                 active={codeVisible}
                 colorScheme={codeColorScheme}
               />

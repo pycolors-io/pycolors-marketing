@@ -6382,7 +6382,7 @@
     "m2abf4b23": "Acheter maintenant",
     "mae76015b": "Démo (s'ouvre dans un nouvel onglet)",
     "ma674c384": "Fermer la barre d'achat collante",
-    "me6898307": "Copiez dans votre presse-papiers.",
+    "me6898307": "Copié dans le presse-papiers.",
     "m10fdd4c7": "L'accès au presse-papiers est indisponible. Sélectionnez la sortie et copiez-la manuellement.",
     "m23730033": "La copie a été bloquée. Sélectionnez la sortie et copiez-la manuellement.",
     "mc41450e1": "Téléchargement demandé.",
@@ -6518,7 +6518,7 @@
     "mcfe8c167": "Consommez les modes sérialisés et les rôles sémantiques sans reconstruire les valeurs.",
     "mc07f6f8e": "Conservez les enregistrements de contraste disponibles pour la révision de la conception et les vérifications de régression.",
     "m5113082b": "Exporter votre thème",
-    "mf1b98ac3": "tokens de couleur pour les deux modes, avec police et rayon CSS séparés. Copiez ou téléchargez vos fichiers. Rien n'est téléchargé.",
+    "mf1b98ac3": "Les fichiers de couleurs incluent les deux modes. La police et le rayon ont leur propre fichier CSS. Copiez ou téléchargez les fichiers sans envoi au serveur.",
     "m1e0c409c": "sm:justify-end",
     "m82f013a9": "L'exportation n'a pu être préparée",
     "ma782c410": "space-y-5 p-5 sm:p-6",
@@ -9066,6 +9066,12 @@
     "m178fad20": "Déployer Kitebase",
     "mfe15dcc9": "Le guide explique comment utiliser votre propre domaine. Les URL canoniques, les cartes de partage, le plan du site et le fichier robots.txt reprennent le domaine configuré.",
     "m70feb741": "Copiez ou téléchargez DESIGN.md en français ou en anglais pour présenter les couleurs, la typographie, le rayon des angles et les mesures de contraste de votre thème.",
-    "mfcaceb5e": "Suivez le déplacement d’un projet sur un tableau Kanban web, puis retrouvez sa fiche dans Expo sur un simulateur iOS. La démo Projects de 72 secondes est accompagnée d’une transcription. Les téléchargements actuels ne comprennent pas cette intégration expérimentale."
+    "mfcaceb5e": "Suivez le déplacement d’un projet sur un tableau Kanban web, puis retrouvez sa fiche dans Expo sur un simulateur iOS. La démo Projects de 72 secondes est accompagnée d’une transcription. Les téléchargements actuels ne comprennent pas cette intégration expérimentale.",
+    "m807c2082": "Sortie {value0}. Code sélectionnable.",
+    "m5ee8d314": "Enregistrez theme.py dans le dossier de votre script.",
+    "m4218446b": "Importez les deux modes.",
+    "m7bbe134e": "Lisez une couleur par mode et par rôle.",
+    "mc851c8f5": "Vérifiez les couleurs du thème, puis relancez l’export Python.",
+    "m51f64b95": "Utilisez les couleurs sémantiques des modes clair et sombre en hexadécimal sRGB avec Python 3, sans paquet supplémentaire."
   }
 }

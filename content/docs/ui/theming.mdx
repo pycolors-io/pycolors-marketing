@@ -1,7 +1,7 @@
 ---
 title: Theming
 description: Load PyColors tokens, understand their Tailwind v4 mappings, and keep UI primitives consistent across light and dark themes.
-lastUpdated: "2026-11-02"
+lastUpdated: "2026-12-12"
 appliesTo: UI
 ---
 
@@ -126,9 +126,9 @@ component remains valid in both themes.
 Open [PyColors Theme Builder](/tools/theme-builder) to choose one of ten palettes
 and adjust it to your brand. Share a link to reopen the same colors, typography,
 layout and preview mode in another browser. To use the theme in your project,
-export its light and dark tokens as CSS, Tailwind v4 or JSON.
+export its light and dark colors as CSS, Tailwind v4, JSON or [Python](#use-your-colors-in-python).
 
-Keep the integration order unchanged:
+For CSS and Tailwind v4, follow these steps.
 
 1. import `@pycolors/tokens/tokens.css` once;
 2. place the generated overrides after that import;
@@ -187,14 +187,14 @@ components; configuration files save theme settings, not demo content.
 
 Use **Copy typography CSS** or **Download typography CSS** in the export section
 to save the font configuration
-separately from the CSS, Tailwind v4, or JSON color output. For a bundled font, download the provided asset and license, save it at the indicated `public/fonts`
+separately from the color files. For a bundled font, download the provided asset and license, save it at the indicated `public/fonts`
 path, and place the typography CSS after your token imports. System
 needs no font file and uses the fonts available on each visitor's device. Selecting
 a font does not change the color tokens or their contrast results.
 
 ### Download and reopen your theme
 
-In **Export your theme**, choose **CSS**, **Tailwind v4**, or **JSON**, then use
+In **Export your theme**, choose **CSS**, **Tailwind v4**, **JSON** or **Python**, then use
 **Download** to save the displayed format. Color files include both light and
 dark modes. Typography stays in a separate CSS file.
 
@@ -211,6 +211,32 @@ different format and cannot be reopened as an editable configuration.
 
 Files are processed locally without an account or uploads. There is no automatic
 save across page reloads: keep the configuration file to continue later.
+
+### Use your colors in Python
+
+In [Theme Builder](/tools/theme-builder), select **Python** under **Export your theme**.
+Choose **View generated code** to inspect both modes, then **Download theme.py**.
+You can also use **Copy Python** and save the code as `theme.py` in UTF-8.
+
+Save this example as `example.py` next to `theme.py` and run `python3 example.py`
+from that directory. Python 3 is the only requirement. No packages are needed.
+
+```python title="example.py"
+from theme import LIGHT_THEME, DARK_THEME, THEMES
+
+primary = LIGHT_THEME["primary"]
+background = DARK_THEME["background"]
+print(primary, background)
+
+for mode in ("light", "dark"):
+    print(mode, THEMES[mode]["primary-foreground"])
+```
+
+`THEMES["light"]` and `THEMES["dark"]` refer to the two dictionaries. Each
+contains every semantic token, keyed by its name without the CSS `--` prefix.
+Values are lowercase
+sRGB strings in `#rrggbb` format. The module contains only these colors.
+Choose **JSON** if you also need OKLCH values, color scales or contrast checks.
 
 ### Shared appearance and Starter Pro
 

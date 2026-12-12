@@ -3,7 +3,7 @@ title: Theming
 description: Chargez les tokens PyColors, comprenez leurs mappages Tailwind v4
   et gardez les primitives de l'interface utilisateur cohérentes sur les thèmes
   clairs et sombres.
-lastUpdated: "2026-11-02"
+lastUpdated: "2026-12-12"
 appliesTo: UI
 ---
 
@@ -118,9 +118,9 @@ L'exemple utilise des utilitaires sémantiques plutôt que des valeurs de couleu
 
 ## Générer un point de départ sémantique [#generate-a-semantic-starting-point]
 
-Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez ses tokens clairs et sombres au format CSS, Tailwind v4 ou JSON.
+Ouvrez le [créateur de thèmes PyColors](/tools/theme-builder), choisissez l’une des dix palettes et adaptez-la à votre marque. Partagez un lien pour retrouver les mêmes couleurs, la même typographie, la même disposition et le même mode d’aperçu dans un autre navigateur. Pour utiliser le thème dans votre projet, exportez les couleurs des modes clair et sombre au format CSS, Tailwind v4, JSON ou [Python](#use-your-colors-in-python).
 
-Maintenez l'ordre d'intégration inchangé :
+Pour CSS et Tailwind v4, procédez dans cet ordre.
 
 1. import `@pycolors/tokens/tokens.css` une fois;
 2. placer les remplacements générés après cette importation;
@@ -151,17 +151,43 @@ Dans l’en-tête du site, le menu **Apparence** permet de choisir entre Signatu
 
 L'onglet d'aperçu sélectionné, la sélection de palettes et les contrôles de démo des composants survivent également à l'ouverture et à la fermeture en plein écran. Les valeurs de formulaire de démonstration sont uniquement pour explorer les composants ; les fichiers de configuration enregistrent les paramètres du thème, pas le contenu de démonstration.
 
-Utilisation **Copier la typographie CSS** ou **Télécharger typographie CSS** dans la section d'exportation pour enregistrer la configuration de police séparément de la sortie couleur CSS, Tailwind v4 ou JSON. Pour une police groupée, téléchargez la ressource et la licence fournies, enregistrez-la au niveau indiqué. `public/fonts` chemin, et placez la typographie CSS après vos importations de tokens. Le système n'a pas besoin de fichier de polices et utilise les polices disponibles sur l'appareil de chaque visiteur. La sélection d'une police ne modifie pas les tokens de couleur ou leurs résultats de contraste.
+Utilisez **Copier la typographie CSS** ou **Télécharger typographie CSS** dans la section d’exportation pour enregistrer la configuration de la police séparément des fichiers de couleurs. Pour une police groupée, téléchargez la ressource et la licence fournies, enregistrez-la au niveau indiqué. `public/fonts` chemin, et placez la typographie CSS après vos importations de tokens. Le système n'a pas besoin de fichier de polices et utilise les polices disponibles sur l'appareil de chaque visiteur. La sélection d'une police ne modifie pas les tokens de couleur ou leurs résultats de contraste.
 
 ### Télécharger et rouvrir votre thème [#download-and-reopen-your-theme]
 
-En **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**ou **JSON**, puis utiliser **Télécharger** pour enregistrer le format affiché. Les fichiers de couleur incluent à la fois les modes clair et sombre. La typographie reste dans un fichier CSS séparé.
+Dans **Exporter votre thème**, choisissez **CSS**, **Tailwind v4**, **JSON** ou **Python**, puis utilisez **Télécharger** pour enregistrer le format affiché. Les fichiers de couleurs incluent les modes clair et sombre. La typographie reste dans un fichier CSS séparé.
 
 Choisissez **DESIGN.md** pour copier ou télécharger un guide de marque avec les couleurs sémantiques des deux modes, la typographie, le rayon et les mesures de focus et de contraste. Le guide exclut le nom du thème. Conservez-le à côté des fichiers de jetons et vérifiez le focus clavier et la lisibilité sur des écrans réels avant livraison.
 
 Utilisation **Enregistrer la configuration** pour télécharger une `.pycolors-theme.json` fichier contenant vos entrées de couleur, nom du thème, preset, police, radius, mode d'aperçu et paramètres du tableau de bord. Plus tard, utilisez **Configuration ouverte** pour restaurer ces paramètres et régénérer le thème. Les nouveaux fichiers utilisent la version 2 ; les fichiers existants de la version 1 restent lisibles, y compris les anciens identifiants de police System Sans/System Mono. Les fichiers de configuration sont vérifiés avant de les appliquer ; un fichier invalide ou non pris en charge laisse vos paramètres actuels inchangés. L'exportation de tokens de couleur JSON est un format différent et ne peut pas être rouverte en tant que configuration modifiable.
 
-Les fichiers sont traités localement sans compte ni téléchargement. Il n'y a pas d'enregistrement automatique entre les rechargements de page : conservez le fichier de configuration pour continuer plus tard.
+Les fichiers sont traités localement, sans compte ni envoi au serveur. Conservez le fichier de configuration pour retrouver vos réglages après avoir rechargé la page.
+
+### Utiliser vos couleurs en Python [#use-your-colors-in-python]
+
+Dans le [créateur de thèmes](/tools/theme-builder), ouvrez l’onglet **Python** sous **Exporter votre thème**.
+Choisissez **Afficher le code généré** pour vérifier les deux modes, puis **Télécharger theme.py**.
+Vous pouvez aussi utiliser **Copier Python** et enregistrer le code dans un fichier `theme.py` en UTF-8.
+
+Enregistrez cet exemple dans `example.py` à côté de `theme.py`, puis exécutez
+`python3 example.py` depuis ce dossier. Python 3 suffit, sans paquet supplémentaire.
+
+```python title="example.py"
+from theme import LIGHT_THEME, DARK_THEME, THEMES
+
+primary = LIGHT_THEME["primary"]
+background = DARK_THEME["background"]
+print(primary, background)
+
+for mode in ("light", "dark"):
+    print(mode, THEMES[mode]["primary-foreground"])
+```
+
+`THEMES["light"]` et `THEMES["dark"]` donnent accès aux deux dictionnaires.
+Chacun contient tous les tokens sémantiques. Les clés reprennent leurs noms sans le préfixe CSS `--`.
+Les valeurs sont des chaînes sRGB au format `#rrggbb` en minuscules.
+Le module contient uniquement ces couleurs. Choisissez **JSON** pour obtenir
+aussi les valeurs OKLCH, les échelles de couleurs et les contrôles de contraste.
 
 ### Apparence partagée et Starter Pro [#shared-appearance-and-starter-pro]
 

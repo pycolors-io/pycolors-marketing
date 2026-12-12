@@ -52,7 +52,7 @@ export function DownloadButton({
       <p
         role="status"
         aria-live="polite"
-        className={`max-w-64 text-xs ${current?.error ? "text-destructive" : "text-muted-foreground"} empty:hidden`}
+        className={`max-w-64 text-xs ${current?.error ? "text-destructive" : "text-muted-foreground"} empty:sr-only`}
       >
         {tSite(current?.message ?? "")}
       </p>

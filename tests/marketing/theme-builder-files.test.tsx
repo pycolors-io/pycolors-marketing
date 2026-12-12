@@ -7,9 +7,10 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { serializeTheme } from "@pycolors/color-engine";
 import { ThemeBuilder } from "@/components/theme-builder/theme-builder";
+import { ThemeOutput } from "@/components/theme-builder/theme-output";
 import {
   createThemeBuilderState,
   updateThemeBuilderField,
@@ -20,14 +21,10 @@ import {
 } from "@/components/theme-builder/theme-configuration";
 import { DEFAULT_THEME_FONT } from "@/components/theme-builder/theme-typography";
 import { downloadThemeFile } from "@/components/theme-builder/theme-file";
+import { createThemeShareLink } from "@/components/theme-builder/theme-share-link";
 
 vi.mock("fumadocs-ui/provider/base", () => ({
   useTheme: () => ({ resolvedTheme: "dark" }),
-}));
-vi.mock("@/components/theme-builder/theme-code-highlighter", () => ({
-  HighlightedThemeCode: ({ content }: { content: string }) => (
-    <code>{content}</code>
-  ),
 }));
 vi.mock("@/components/theme-builder/theme-file", () => ({
   downloadThemeFile: vi.fn(),
@@ -36,6 +33,19 @@ vi.mock("@/components/theme-builder/theme-file", () => ({
 beforeEach(() => {
   vi.mocked(downloadThemeFile).mockReset();
 });
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+function mockClipboard() {
+  const writeText = vi
+    .fn<Clipboard["writeText"]>()
+    .mockResolvedValue(undefined);
+  vi.stubGlobal(
+    "navigator",
+    Object.create(window.navigator, { clipboard: { value: { writeText } } }),
+  );
+  return writeText;
+}
 function configuration() {
   return within(screen.getByRole("group", { name: "Theme configuration" }));
 }
@@ -163,6 +173,109 @@ describe("Theme Builder files", () => {
     expect(
       screen.getByLabelText("DESIGN.md output. Selectable text.").textContent,
     ).toBe(custom?.content);
+  });
+
+  it("reaches Python by keyboard without changing the theme link", async () => {
+    const writeText = mockClipboard();
+    render(<ThemeBuilder />);
+    const formats = within(
+      screen.getByRole("tablist", { name: "Export format" }),
+    );
+    act(() => formats.getByRole("tab", { name: "CSS" }).focus());
+    for (const name of ["Tailwind v4", "JSON", "DESIGN.md", "Python"]) {
+      fireEvent.keyDown(formats.getByRole("tab", { selected: true }), {
+        key: "ArrowRight",
+      });
+      await waitFor(() =>
+        expect(
+          formats.getByRole("tab", { name, selected: true }),
+        ).toHaveFocus(),
+      );
+    }
+
+    fireEvent.click(screen.getByRole("button", { name: /Copy theme link/ }));
+    await screen.findByText("Theme link copied.");
+    const config = createThemeConfigurationFile(
+      createThemeBuilderState(),
+      DEFAULT_THEME_FONT,
+    );
+    expect(writeText).toHaveBeenLastCalledWith(
+      createThemeShareLink(location.href, config.content),
+    );
+  });
+
+  it("previews, copies and downloads the last valid Python module", async () => {
+    const writeText = mockClipboard();
+    render(<ThemeBuilder />);
+    chooseFormat("Python");
+    fireEvent.click(
+      screen.getByRole("button", { name: "View generated code" }),
+    );
+    const preview = screen.getByLabelText("Python output. Selectable code.");
+    const initial = createThemeBuilderState();
+    const preset = serializeTheme(initial.generatedTheme, "python");
+    if (!preset.ok) throw new Error("Expected preset Python export");
+    expect(preview.textContent).toBe(preset.value.content);
+
+    const brand = screen.getByRole("textbox", { name: /^Brand color/ });
+    fireEvent.change(brand, { target: { value: "#0ea5e9" } });
+    const custom = updateThemeBuilderField(initial, "brandColor", "#0ea5e9");
+    const result = serializeTheme(custom.generatedTheme, "python");
+    if (!result.ok) throw new Error("Expected custom Python export");
+    const { content } = result.value;
+    expect(preview.textContent).toBe(content);
+
+    fireEvent.change(brand, { target: { value: "#0e" } });
+    expect(preview.textContent).toBe(content);
+    fireEvent.click(screen.getByRole("button", { name: "Copy Python" }));
+    expect(await screen.findByText("Copied to your clipboard.")).toHaveRole(
+      "status",
+    );
+    expect(writeText).toHaveBeenLastCalledWith(content);
+    fireEvent.click(screen.getByRole("button", { name: "Download theme.py" }));
+    expect(screen.getByText("Download requested.")).toHaveRole("status");
+    expect(downloadThemeFile).toHaveBeenLastCalledWith({
+      fileName: "theme.py",
+      mediaType: "text/x-python",
+      content,
+    });
+  });
+
+  it("keeps other formats available when a Python color is malformed", () => {
+    const { generatedTheme } = createThemeBuilderState();
+    Object.assign(generatedTheme.modes.dark.semantic.primary, {
+      srgbHex: "#GGGGGG",
+    });
+    render(<ThemeOutput theme={generatedTheme} />);
+    chooseFormat("Python");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Check the theme colors and try exporting Python again.",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Download theme.py" }),
+    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy Python" })).toBeNull();
+    chooseFormat("JSON");
+    expect(screen.getByRole("button", { name: "Copy JSON" })).toBeVisible();
+  });
+
+  it("announces failed Python transfers and keeps the code available for manual selection", async () => {
+    mockClipboard().mockRejectedValue(new Error("Blocked"));
+    vi.mocked(downloadThemeFile).mockImplementationOnce(() => {
+      throw new Error("Unavailable");
+    });
+    render(<ThemeBuilder />);
+    chooseFormat("Python");
+    fireEvent.click(screen.getByRole("button", { name: "Copy Python" }));
+    expect(await screen.findByText(/Copying was blocked/)).toHaveRole("status");
+    fireEvent.click(screen.getByRole("button", { name: "Download theme.py" }));
+    expect(screen.getByText(/Download could not start/)).toHaveRole("status");
+    fireEvent.click(
+      screen.getByRole("button", { name: "View generated code" }),
+    );
+    expect(
+      screen.getByLabelText("Python output. Selectable code."),
+    ).toBeVisible();
   });
 
   it("saves and reopens a theme after a fresh editor mount", async () => {
