@@ -50,7 +50,7 @@ export function useProductPalette(): DemoPalette {
   return usePaletteSelection().palette;
 }
 
-function declarations(tokens: Readonly<Record<string, string>>) {
+export function paletteDeclarations(tokens: Readonly<Record<string, string>>) {
   return Object.entries(tokens)
     .map(([name, color]) => `${name}:${color};`)
     .join("");
@@ -67,8 +67,8 @@ function usePaletteScope() {
     const { light, dark } = demoPaletteTokens(state);
     const target = `[data-product-palette-scope="${scope}"]`;
     return (
-      `${target}{${declarations(light)}--chart-1:var(--primary);color-scheme:light;}` +
-      `.dark ${target}{${declarations(dark)}color-scheme:dark;}`
+      `${target}{${paletteDeclarations(light)}--chart-1:var(--primary);color-scheme:light;}` +
+      `.dark ${target}{${paletteDeclarations(dark)}color-scheme:dark;}`
     );
   }, [palette, scope]);
   return {

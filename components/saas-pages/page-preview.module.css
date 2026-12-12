@@ -1,0 +1,126 @@
+.preview {
+  container-type: inline-size;
+  scroll-margin-top: calc(var(--site-header-height, 4rem) + 1rem);
+  border: 1px solid var(--border);
+  border-radius: var(--marketing-card-radius, 0.75rem);
+  overflow: clip;
+}
+.toolbar,
+.actions,
+.sizes {
+  display: flex;
+  align-items: center;
+}
+.toolbar {
+  flex-wrap: wrap;
+  gap: 0.625rem 1rem;
+  padding: 0.75rem 1rem;
+  min-width: 0;
+}
+.scenario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.scenario [data-slot="native-select-wrapper"] {
+  width: auto;
+}
+.scenario select {
+  box-shadow: none;
+  border-color: var(--border);
+  font-size: 0.8125rem;
+}
+.actions {
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.sizes {
+  margin-inline: 0.5rem;
+  border-inline: 1px solid var(--border);
+  padding-inline: 0.5rem;
+}
+.actions button[aria-pressed="true"] {
+  background: var(--muted);
+}
+.toolbar :focus-visible,
+.workspace :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.canvas {
+  background: var(--muted);
+}
+.workspace {
+  position: relative;
+  container: workspace / inline-size;
+  margin-inline: auto;
+  max-width: 100%;
+  color: var(--foreground);
+  background: var(--background);
+}
+.workspace [data-slot="responsive-sidebar-desktop"] {
+  position: static;
+  height: auto;
+  width: 13.5rem;
+}
+.workspace [data-slot="responsive-sidebar-skip-link"]:focus {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+.body {
+  padding: clamp(0.75rem, 2cqi, 1.5rem);
+  min-width: 0;
+}
+@container workspace (width < 56rem) {
+  .workspace [data-slot="responsive-sidebar-desktop"] {
+    display: none;
+  }
+  .workspace [data-slot="responsive-sidebar-mobile-trigger"] {
+    display: inline-flex;
+  }
+}
+@container (width < 60rem) {
+  .actions {
+    margin-inline: 0;
+  }
+  .toolbar {
+    justify-content: space-between;
+  }
+}
+@container (width < 36rem) {
+  .sizes {
+    display: none;
+  }
+  .toolbar {
+    padding: 0.75rem;
+  }
+  .toolbar label {
+    flex-wrap: wrap;
+  }
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (pointer: coarse) {
+  .toolbar button,
+  .toolbar select,
+  .toolbar input[type="color"],
+  .toolbar [type="radio"] + span {
+    min-height: 2.75rem;
+  }
+  .toolbar button,
+  .toolbar input[type="color"] {
+    min-width: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview * {
+    transition: none;
+    animation: none;
+  }
+}

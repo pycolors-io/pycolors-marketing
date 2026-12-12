@@ -1,3 +1,5 @@
+import { pageSlugs } from "@/lib/saas-pages";
+
 // The client receives these public identifiers, not the catalogue copy or images.
 export interface CatalogIdentity {
   readonly id: string;
@@ -28,6 +30,11 @@ export type IntegrationGuide = NonNullable<ReturnType<typeof integrationGuide>>;
 export function catalogSurface(pathname: string) {
   const path = normalizedPath(pathname);
   if (path.startsWith("/docs/blocks/")) return "block-docs";
+  if (path === "/pages") return "pages";
+  const page = Object.values(pageSlugs).find(
+    (slug) => path === `/pages/${slug}`,
+  );
+  if (page) return `page-${page}`;
   if (path === "/blocks") return "blocks";
   if (path.startsWith("/blocks/")) return "block-detail";
   if (path === "/ui-pro") return "ui-pro";

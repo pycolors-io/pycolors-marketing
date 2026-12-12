@@ -17,6 +17,7 @@ const destinations = [
   { id: "overview", label: "Overview", href: "/ui" },
   { id: "components", label: "Components", href: "/ui/components" },
   { id: "blocks", label: "Blocks", href: "/blocks" },
+  { id: "pages", label: "Pages", href: "/pages" },
   { id: "themes", label: "Theme Builder", href: "/tools/theme-builder" },
   { id: "patterns", label: "Patterns", href: "/ui/patterns" },
   { id: "examples", label: "Examples", href: "/ui/examples" },

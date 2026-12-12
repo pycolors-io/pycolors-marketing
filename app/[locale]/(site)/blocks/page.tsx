@@ -187,6 +187,10 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                   {tSite("Integration guide")}
                 </Link>
               </MarketingLinkButton>
+              <Link href="/pages" className={frame.textLink}>
+                {tSite("Explore SaaS pages")}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </header>
           <section

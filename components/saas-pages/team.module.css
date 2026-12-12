@@ -1,0 +1,107 @@
+.team {
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.controls {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+  width: 22rem;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+}
+
+.controls input {
+  min-width: 0;
+}
+
+.team button {
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
+}
+
+.team :is(select, button):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team button {
+    transition: none;
+  }
+}
+
+/* The preview can be narrower than the viewport used by the Blocks. */
+.team section > div:first-child,
+.team li {
+  padding: 1rem;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+@container (min-width: 42rem) {
+  .team section > div:first-child > [data-slot] {
+    flex-shrink: 0;
+  }
+
+  .team [data-slot="workspace-member"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem;
+  }
+
+  .team [data-slot="workspace-member"] > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .team [data-slot="workspace-member"] dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team [data-slot="workspace-member"] button {
+    width: 100%;
+  }
+
+  .team [data-slot="workspace-member"] > div:first-child > div {
+    margin: 0;
+  }
+}
+
+@container (width < 42rem) {
+  .team section > div:first-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls {
+    width: 100%;
+  }
+}
+
+@container (width < 26rem) {
+  .team li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team [data-slot="workspace-invitation"] dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team button {
+    width: 100%;
+  }
+}

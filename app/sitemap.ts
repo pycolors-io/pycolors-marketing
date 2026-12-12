@@ -1,3 +1,4 @@
+import { gallery, pageHref, saasPages } from "@/lib/saas-pages";
 import { locales, localizedHref } from "@/lib/i18n/routing";
 import type { MetadataRoute } from "next";
 
@@ -59,6 +60,8 @@ const STATIC_ROUTES = [
   "/starters",
   "/starters/mobile",
   "/starters/fullstack",
+  gallery.href,
+  ...saasPages.map(pageHref),
   "/blocks",
   ...BLOCK_CATEGORIES.map(({ slug }) => `/blocks/${slug}`),
   "/blocks/marketing/changelog-page",
