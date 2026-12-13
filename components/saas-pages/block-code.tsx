@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { SiteButton } from "@/components/site-button";
 import { CopyBlockPrompt } from "@/components/marketing/blocks/copy-block-prompt";
+import type { BlockId } from "@/lib/blocks/measurement";
 import type { BlockSource } from "@/lib/blocks/source";
 import { useCopy } from "@/lib/i18n/use-copy";
 
@@ -15,10 +16,12 @@ const SourceExplorer = dynamic(() =>
 );
 
 export function BlockCode({
+  blockId,
   titleId,
   source,
   prompt,
 }: {
+  blockId: BlockId;
   titleId: string;
   source: BlockSource;
   prompt: string | null;
@@ -51,7 +54,7 @@ export function BlockCode({
         hidden={!open}
         className="min-w-0 basis-full rounded-md border border-border-subtle"
       >
-        {open && <SourceExplorer source={source} active />}
+        {open && <SourceExplorer blockId={blockId} source={source} active />}
         {prompt && (
           <div className="border-t border-border-subtle p-3">
             <CopyBlockPrompt prompt={prompt} />

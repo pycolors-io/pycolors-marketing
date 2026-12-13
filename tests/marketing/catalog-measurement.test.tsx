@@ -393,10 +393,16 @@ it("ignores disabled controls and non-Docs sources without suppressing a keyboar
       <button aria-disabled="true" data-catalog-action="demo">
         Unavailable
       </button>
+      <div hidden>
+        <button data-catalog-action="demo">Hidden</button>
+      </div>
+      <div inert>
+        <button data-catalog-action="demo">Inert</button>
+      </div>
       <button data-catalog-action="demo">Preview</button>
     </div>,
   );
-  for (const text of ["Pricing", "Disabled", "Unavailable"])
+  for (const text of ["Pricing", "Disabled", "Unavailable", "Hidden", "Inert"])
     fireEvent.click(screen.getByText(text));
   expect(browser.dataLayer).toBeUndefined();
   fireEvent.click(screen.getByText("Preview"), { detail: 0 });

@@ -1,7 +1,9 @@
 import {
   type AnalyticsEvent,
   type AnalyticsPayload,
+  type BlockZipEvent,
   type CheckoutAction,
+  blockZipMeasurementApproved,
   catalogActions,
   catalogFilters,
   catalogProducts,
@@ -14,6 +16,7 @@ import {
   pythonActions,
 } from "./analytics-contract";
 import {
+  blockZipSurface,
   isBlockId,
   isCatalogSurface,
   isCategoryId,
@@ -137,6 +140,17 @@ function validCatalogDimensions({
 function publicEvent(input: AnalyticsEvent): AnalyticsPayload | null {
   const { event } = input;
   switch (event) {
+    case "block_zip_exposed":
+    case "block_zip_requested": {
+      if (!blockZipMeasurementApproved || typeof window === "undefined")
+        return null;
+      const { entryId, catalogSurface } = input;
+      if (!isBlockId(entryId)) return null;
+      const surface = blockZipSurface(window.location.pathname, entryId);
+      if (!surface || surface !== catalogSurface) return null;
+      const message: BlockZipEvent = { event, entryId, catalogSurface };
+      return message;
+    }
     case "catalog_engagement": {
       const {
         status,

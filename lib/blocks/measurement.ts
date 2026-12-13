@@ -43,6 +43,31 @@ export const pageSlugs = {
   billing: "billing",
 } as const;
 
+// Shared by the page definitions and the client-side ZIP allowlist. Keep
+// descriptions, source files and the full gallery out of the analytics bundle.
+const shell = [
+  "app-shells/responsive-sidebar",
+  "feedback/empty-state-panel",
+] as const;
+export type BlockId = (typeof blockIds)[number];
+export const pageBlockIds = {
+  [pageSlugs.dashboard]: ["data/data-table", "data/stats-overview", ...shell],
+  [pageSlugs.team]: [
+    "account/workspace-members",
+    "account/workspace-invitations",
+    ...shell,
+  ],
+  [pageSlugs.billing]: [
+    "commerce/billing-overview",
+    "commerce/payment-method",
+    "commerce/invoice-history",
+    ...shell,
+  ],
+} as const satisfies Record<
+  (typeof pageSlugs)[keyof typeof pageSlugs],
+  readonly BlockId[]
+>;
+
 const pageCategories = {
   [pageSlugs.dashboard]: "data",
   [pageSlugs.team]: "account",
@@ -50,8 +75,7 @@ const pageCategories = {
 } as const;
 
 export type ProjectId = keyof typeof projectCategories;
-export type EntryId =
-  (typeof blockIds)[number] | ProjectId | keyof typeof pageCategories;
+export type EntryId = BlockId | ProjectId | keyof typeof pageCategories;
 const blocks = new Set<string>(blockIds);
 const categories = new Set(blockIds.map((id) => id.split("/")[0]));
 
@@ -59,7 +83,7 @@ export function isProjectId(value: unknown): value is ProjectId {
   return typeof value === "string" && Object.hasOwn(projectCategories, value);
 }
 
-export function isBlockId(value: unknown): value is (typeof blockIds)[number] {
+export function isBlockId(value: unknown): value is BlockId {
   return typeof value === "string" && blocks.has(value);
 }
 
@@ -104,6 +128,26 @@ export interface CatalogIdentity {
 function normalizedPath(path: string) {
   return path.replace(/^\/(?:fr|en)(?=\/|$)/, "").replace(/\/$/, "");
 }
+
+// Block previews, Docs and personalized Theme Builder documents are not ZIP
+// surfaces. Do not infer identity from the file tree, the DOM or a URL suffix.
+export function blockZipSurface(pathname: string, id: BlockId) {
+  const path = normalizedPath(pathname);
+  if (path === "/blocks") return "blocks";
+  if (
+    path === "/blocks/" + id.split("/")[0] ||
+    (path === "/blocks/marketing/changelog-page" &&
+      id === "data/changelog-page")
+  )
+    return "block-detail";
+  const slug = Object.values(pageSlugs).find(
+    (slug) => path === "/pages/" + slug,
+  );
+  if (!slug || !pageBlockIds[slug].some((block) => block === id)) return null;
+  return `page-${slug}` as const;
+}
+
+export type BlockZipSurface = NonNullable<ReturnType<typeof blockZipSurface>>;
 
 export function integrationGuide(path: string) {
   switch (normalizedPath(path)) {

@@ -1,13 +1,9 @@
 import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 import { projectsGuideHref } from "@/lib/products/projects-catalog";
 
-import { pageSlugs } from "@/lib/blocks/measurement";
+import { pageBlockIds, pageSlugs } from "@/lib/blocks/measurement";
 export { pageSlugs };
 
-const shell = [
-  "app-shells/responsive-sidebar",
-  "feedback/empty-state-panel",
-] as const;
 const commonStates = ["default", "loading", "empty", "error"] as const;
 
 export const gallery = {
@@ -27,7 +23,7 @@ export const saasPages = [
     seoTitle: "React SaaS dashboard example for Next.js",
     description:
       "Track project activity, sort by lead and pause work from a searchable table. See how the totals change as you go.",
-    blocks: ["data/data-table", "data/stats-overview", ...shell],
+    blocks: pageBlockIds[pageSlugs.dashboard],
     states: commonStates,
     empty: "No projects in this workspace",
     guide: projectsGuideHref,
@@ -46,11 +42,7 @@ export const saasPages = [
     seoTitle: "React team management page with roles and invitations",
     description:
       "Find a teammate by role, invite a new member and revoke a pending invitation. No email is sent and no account is created.",
-    blocks: [
-      "account/workspace-members",
-      "account/workspace-invitations",
-      ...shell,
-    ],
+    blocks: pageBlockIds[pageSlugs.team],
     states: [...commonStates, "denied"],
     empty: "No members or pending invitations",
     guide: "/docs/guides/workspace-invitations",
@@ -69,12 +61,7 @@ export const saasPages = [
     seoTitle: "React SaaS billing page example with invoices",
     description:
       "Inspect a subscription, open an invoice and retry a failed payment. All amounts are fictional and independent of PyColors pricing.",
-    blocks: [
-      "commerce/billing-overview",
-      "commerce/payment-method",
-      "commerce/invoice-history",
-      ...shell,
-    ],
+    blocks: pageBlockIds[pageSlugs.billing],
     states: [...commonStates, "failed"],
     empty: "No subscription or invoices yet",
     guide: "/docs/starter-pro/billing-testing",

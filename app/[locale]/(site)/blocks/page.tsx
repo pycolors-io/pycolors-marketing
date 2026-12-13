@@ -171,6 +171,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                         : `${dataHref}#block-data-table`
                     }
                     data-catalog-action="demo"
+                    data-catalog-id={featured.id}
                   >
                     {tSite(
                       access === "pro"

@@ -104,6 +104,7 @@ export function BlockCatalogCard({
         }}
       >
         <BlockShowcaseTabs
+          blockId={block.id}
           preview={
             <BlockCatalogPreview
               blockId={blockId}

@@ -113,6 +113,7 @@ export default async function ChangelogShowcasePage() {
           >
             <span className={frame.cross} aria-hidden="true" />
             <BlockShowcaseTabs
+              blockId={CHANGELOG_BLOCK.id}
               data-graphite-panel
               preview={<BlockCatalogPreview blockId="changelog-page" />}
               previewHref={t.href(`/blocks/${CHANGELOG_BLOCK.id}/preview`)}

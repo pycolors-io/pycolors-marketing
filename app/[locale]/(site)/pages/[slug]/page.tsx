@@ -58,6 +58,7 @@ function BlockList({ page }: { page: SaasPage }) {
                 {t("Preview")}
               </Link>
               <BlockCode
+                blockId={id}
                 titleId={titleId}
                 source={readBlockSource(entry.block)}
                 prompt={createBlockIntegrationPrompt(id, t.locale)}

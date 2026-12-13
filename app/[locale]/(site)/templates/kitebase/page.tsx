@@ -359,7 +359,11 @@ export default function KitebasePage() {
               </div>
               <div className={framed.nextActions}>
                 <MarketingLinkButton>
-                  <Link href="/starters/pro">
+                  <Link
+                    href="/starters/pro"
+                    data-catalog-action="product"
+                    data-catalog-product="starter-pro"
+                  >
                     {tSite("Explore Starter Pro — {value0}", {
                       value0: starterPro.priceLabel,
                     })}{" "}
@@ -370,7 +374,12 @@ export default function KitebasePage() {
                   {tSite("Start with Starter Free")}{" "}
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
-                <Link href="/ui" className={frame.textLink}>
+                <Link
+                  href="/ui"
+                  className={frame.textLink}
+                  data-catalog-action="product"
+                  data-catalog-product="ui"
+                >
                   {tSite("Explore PyColors UI")}{" "}
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>

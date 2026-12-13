@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { isCatalogControlAvailable } from "./catalog-control";
 import { hasAnalyticsConsent, trackMoneyPathEvent } from "@/lib/analytics";
 import {
   catalogActions as actions,
@@ -35,7 +36,7 @@ export function CatalogMeasurement({
       if (
         !node ||
         measuredClicks.has(event) ||
-        node.matches(':disabled, [aria-disabled="true"]') ||
+        !isCatalogControlAvailable(node) ||
         !hasAnalyticsConsent() ||
         node.getAttribute("aria-selected") === "true"
       )

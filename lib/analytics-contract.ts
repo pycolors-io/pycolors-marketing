@@ -1,4 +1,6 @@
 import type {
+  BlockId,
+  BlockZipSurface,
   CatalogSurface,
   CategoryId,
   EntryId,
@@ -9,6 +11,18 @@ import {
   getPublicProduct,
   type PublicProductDisplay,
 } from "./products/public-catalog";
+
+// Requires separate review under #159. No consent setting, URL or provider
+// configuration can enable these candidate signals.
+export const blockZipMeasurementApproved = false;
+
+export type BlockZipEvent = {
+  readonly entryId: BlockId;
+  readonly catalogSurface: BlockZipSurface;
+} & (
+  | { readonly event: "block_zip_exposed" }
+  | { readonly event: "block_zip_requested" }
+);
 
 export const catalogActions = [
   "category",
@@ -155,6 +169,7 @@ export type PageView =
 
 export type AnalyticsEvent =
   | CatalogEngagement
+  | BlockZipEvent
   | ProjectsEngagement
   | {
       readonly event: "python_engagement";

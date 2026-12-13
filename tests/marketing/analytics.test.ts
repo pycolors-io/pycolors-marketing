@@ -3,10 +3,26 @@ import { type AnalyticsEvent, trackMoneyPathEvent } from "@/lib/analytics";
 import { localizedHref } from "@/lib/i18n/routing";
 import { storePrivacyConsent } from "@/lib/privacy-consent";
 
+// Simulate the policy decision only inside tests. No browser preference can
+// change the production gate.
+const review = vi.hoisted(() => ({ approved: false }));
+vi.mock("@/lib/analytics-contract", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/lib/analytics-contract")>();
+  return {
+    ...actual,
+    get blockZipMeasurementApproved() {
+      return review.approved || actual.blockZipMeasurementApproved;
+    },
+  };
+});
+
 const browser = window as Window & { dataLayer?: unknown[] };
 
 afterEach(() => {
   vi.restoreAllMocks();
+  review.approved = false;
+  history.replaceState(null, "", "/");
   localStorage.clear();
   delete browser.dataLayer;
 });
@@ -156,6 +172,16 @@ const docs = {
 } as const;
 
 const examples = {
+  block_zip_exposed: {
+    event: "block_zip_exposed",
+    entryId: "data/data-table",
+    catalogSurface: "blocks",
+  },
+  block_zip_requested: {
+    event: "block_zip_requested",
+    entryId: "data/data-table",
+    catalogSurface: "blocks",
+  },
   catalog_engagement: entry,
   projects_engagement: projects,
   python_engagement: { event: "python_engagement", status: "demo_requested" },
@@ -200,6 +226,8 @@ const examples = {
 it.each(Object.values(examples))(
   "projects $event once with current consent and survives a broken queue",
   (expected) => {
+    history.replaceState(null, "", "/blocks");
+    review.approved = true;
     const request = {
       ...expected,
       email: "synthetic@example.invalid",
@@ -240,7 +268,65 @@ it.each(Object.values(examples))(
   },
 );
 
+it("keeps both ZIP signals off even when the visitor accepts analytics", () => {
+  storePrivacyConsent("accepted");
+  history.replaceState(null, "", "/blocks?approved=true#synthetic");
+  trackMoneyPathEvent(examples.block_zip_exposed);
+  trackMoneyPathEvent(examples.block_zip_requested);
+  expect(browser.dataLayer).toBeUndefined();
+});
+
+it.each([examples.block_zip_exposed, examples.block_zip_requested])(
+  "requires a matching public Block and surface for $event",
+  (signal) => {
+    review.approved = true;
+    storePrivacyConsent("accepted");
+    for (const [pathname, catalogSurface] of [
+      ["/fr/blocks/auth", "block-detail"],
+      ["/pages/billing", "page-billing"],
+      ["/fr/pages/saas-dashboard", "blocks"],
+      ["/blocks/marketing/changelog-page", "block-detail"],
+      ["/blocks/data/data-table/preview", "block-detail"],
+      ["/tools/theme-builder#theme=synthetic", "blocks"],
+      ["/fr/tools/theme-builder/demo", null],
+      ["/docs/blocks/data/data-table", "block-docs"],
+      ["/fr/blocks", "synthetic"],
+    ]) {
+      history.replaceState(null, "", pathname);
+      sendUntrusted({ ...signal, catalogSurface });
+    }
+    for (const entryId of [
+      "project-board",
+      "saas-dashboard",
+      "data/synthetic",
+      null,
+      ["data/data-table"],
+    ])
+      sendUntrusted({ ...signal, entryId });
+    expect(browser.dataLayer).toBeUndefined();
+
+    history.replaceState(null, "", "/en/blocks/marketing/changelog-page/");
+    const showcase = {
+      ...signal,
+      entryId: "data/changelog-page",
+      catalogSurface: "block-detail",
+    } as const;
+    trackMoneyPathEvent(showcase);
+    expect(browser.dataLayer).toStrictEqual([showcase]);
+  },
+);
+
 it("requires a reviewed event, complete dimensions and a family-specific status at compile time", () => {
+  // @ts-expect-error The Projects pack has no public Block ZIP.
+  trackMoneyPathEvent({
+    ...examples.block_zip_requested,
+    entryId: "project-board",
+  });
+  // @ts-expect-error A public Block ZIP cannot be exposed on Pricing.
+  trackMoneyPathEvent({
+    ...examples.block_zip_exposed,
+    catalogSurface: "pricing",
+  });
   // @ts-expect-error A checkout return cannot confirm a payment.
   trackMoneyPathEvent({ event: "payment_confirmed" });
   // @ts-expect-error Only Python requests can be reported here.

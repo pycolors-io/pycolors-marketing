@@ -8,14 +8,16 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import { MarketingLinkButton } from "../../components/marketing/cta-panel";
 import { catalogEntries, catalogGroups } from "../../lib/blocks/discovery";
 import BlockCategoryPage from "../../app/[locale]/(site)/blocks/[category]/page";
 import type { BlockSource } from "../../lib/blocks/source";
+import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
 import { BlockCatalogExample } from "@/components/marketing/blocks/block-catalog-example";
+import { storePrivacyConsent } from "@/lib/privacy-consent";
 
 vi.mock("@/lib/blocks/source.server", () => ({
   readBlockSource: () => ({
@@ -278,6 +280,55 @@ describe("Blocks Marketing consistency", () => {
     });
     expect(result).toHaveNoViolations();
   });
+});
+
+describe("Featured Block demo", () => {
+  afterEach(() => {
+    localStorage.clear();
+    history.replaceState(null, "", "/");
+    vi.unstubAllGlobals();
+  });
+
+  it.each(["all", "free", "pro"] as const)(
+    "identifies the demo once per consented click with the %s filter",
+    async (filter) => {
+      const queue: unknown[] = [];
+      vi.stubGlobal("dataLayer", queue);
+      history.replaceState(null, "", `/blocks?access=${filter}#private`);
+      render(
+        <div onClickCapture={(event) => event.preventDefault()}>
+          <CatalogMeasurement entries={catalogEntries} />
+          {await catalogPage(filter)}
+        </div>,
+      );
+      const pro = filter === "pro";
+      const link = screen.getByRole("link", {
+        name: pro ? "Try the project board" : "Try the data table",
+      });
+      const entryId = pro ? "project-board" : "data/data-table";
+      expect(link).toHaveAttribute("data-catalog-id", entryId);
+      fireEvent.click(link);
+      expect(queue).toHaveLength(0);
+      storePrivacyConsent("accepted");
+      fireEvent.click(link);
+      expect(queue).toHaveLength(1);
+      storePrivacyConsent("denied");
+      fireEvent.click(link);
+      expect(queue).toStrictEqual([
+        {
+          event: "catalog_engagement",
+          status: "demo",
+          catalogSurface: "blocks",
+          entryId,
+          categoryId: pro ? "account" : "data",
+          access: pro ? "pro" : "free",
+          packId: pro ? "projects" : null,
+          accessFilter: null,
+          targetProduct: null,
+        },
+      ]);
+    },
+  );
 });
 
 describe("MarketingLinkButton", () => {

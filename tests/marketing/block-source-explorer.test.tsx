@@ -8,6 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { BlockSourceExplorer } from "../../components/marketing/blocks/block-source-explorer";
+import { storePrivacyConsent } from "@/lib/privacy-consent";
 import type { BlockSource } from "../../lib/blocks/source";
 
 const { downloadBlockSource } = vi.hoisted(() => ({
@@ -47,10 +48,32 @@ const source: BlockSource = {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  localStorage.clear();
+  history.replaceState(null, "", "/");
   downloadBlockSource.mockReset();
 });
 
 describe("Block source explorer", () => {
+  it("keeps ZIP measurement disabled even for a consented public Block", async () => {
+    const queue: unknown[] = [];
+    const observer = vi.fn();
+    vi.stubGlobal("IntersectionObserver", observer);
+    vi.stubGlobal("dataLayer", queue);
+    history.replaceState(null, "", "/blocks");
+    storePrivacyConsent("accepted");
+    render(
+      <BlockSourceExplorer source={source} blockId="data/data-table" active />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Download complete block as ZIP" }),
+    );
+    await waitFor(() =>
+      expect(downloadBlockSource).toHaveBeenCalledExactlyOnceWith(source),
+    );
+    expect(observer).not.toHaveBeenCalled();
+    expect(queue).toStrictEqual([]);
+  });
+
   it("shows the full folder structure by default even for a single file", () => {
     render(
       <BlockSourceExplorer
