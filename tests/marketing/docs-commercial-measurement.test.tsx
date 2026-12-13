@@ -1,8 +1,12 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve, sep } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Activity } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
 import { MoneyPathPageEvent } from "@/components/analytics/money-path-event";
+import { publicDocsPath } from "@/lib/analytics";
+import { publicDocsPaths } from "@/lib/analytics-docs";
 import { storePrivacyConsent } from "@/lib/privacy-consent";
 
 const browser = window as Window & { dataLayer?: unknown[] };
@@ -13,7 +17,68 @@ afterEach(() => {
   delete browser.dataLayer;
 });
 
+describe("published Docs paths", () => {
+  it.each(["en", "fr"] as const)(
+    "matches the public %s MDX pages",
+    (locale) => {
+      const root = resolve(import.meta.dirname, "../../content/docs");
+      const paths: string[] = [];
+      for (const file of readdirSync(root, {
+        recursive: true,
+        encoding: "utf8",
+      })) {
+        if (
+          !file.endsWith(".mdx") ||
+          file.endsWith(".fr.mdx") !== (locale === "fr")
+        )
+          continue;
+        const source = readFileSync(resolve(root, file), "utf8");
+        const frontmatter = source.split(/^---\s*$/m, 2)[1] ?? "";
+        if (/^(?:draft|private):\s*true\b/m.test(frontmatter)) continue;
+        const slug = file
+          .split(sep)
+          .join("/")
+          .replace(/(?:\.fr)?\.mdx$/, "");
+        const path = `/docs/${slug}`.replace(/\/index$/, "");
+        const localized = locale === "fr" ? "/fr" + path : path;
+        expect(publicDocsPath(localized)).toBe(localized);
+        paths.push(path);
+      }
+      expect([...publicDocsPaths].sort()).toEqual(paths.sort());
+    },
+  );
+
+  it("ignores a well-formed but unpublished source even with consent", () => {
+    storePrivacyConsent("accepted");
+    render(
+      <>
+        <DocsCommercialLinks
+          page="/fr/docs/starter/synthetic-secret"
+          locale="fr"
+        />
+        <a href="/fr/tarifs" onClick={(event) => event.preventDefault()}>
+          Tarifs
+        </a>
+      </>,
+    );
+    fireEvent.click(screen.getByRole("link"));
+    expect(browser.dataLayer).toBeUndefined();
+  });
+});
+
 describe("consented commercial events", () => {
+  it("does not replay the same cancel view when unrelated props change after consent", () => {
+    const page = {
+      event: "checkout_cancel_viewed",
+      page: "/checkout/cancel",
+      status: "synthetic",
+    } as const;
+    const { rerender } = render(<MoneyPathPageEvent {...page} />);
+    storePrivacyConsent("accepted");
+    rerender(<MoneyPathPageEvent {...{ ...page, status: "unrelated" }} />);
+    expect(browser.dataLayer).toBeUndefined();
+  });
+
   it("counts changed views and real remounts once each in Strict Mode", () => {
     storePrivacyConsent("accepted");
     const claim = {

@@ -8,6 +8,7 @@ import {
   PrivacyConsentSettings,
 } from "@/components/privacy/privacy-consent-banner";
 import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
+import { trackMoneyPathEvent } from "@/lib/analytics";
 import { readPrivacyConsent, storePrivacyConsent } from "@/lib/privacy-consent";
 
 vi.mock("next/script", () => ({
@@ -185,7 +186,14 @@ describe("privacy consent banner", () => {
     storePrivacyConsent("accepted");
     const { reload } = renderPreferences();
     expect(screen.getByTestId("optional-analytics")).toBeInTheDocument();
+    const queue: unknown[] = [];
+    vi.stubGlobal("dataLayer", queue);
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    trackMoneyPathEvent({
+      event: "checkout_cancel_viewed",
+      page: "/checkout/cancel",
+    });
+    expect(queue).toHaveLength(0);
     fireEvent.pageShow(window, { persisted: true });
     expect(localStorage.getItem(consentKey)).toBe("accepted");
     expect(readPrivacyConsent()).toBeNull();

@@ -12,6 +12,7 @@ import { CircleCheck, Download } from "lucide-react";
 import { Badge, Card, CardContent } from "@pycolors/ui";
 import { OrderInvoice } from "@/components/orders/order-invoice";
 import { SiteButton as Button } from "@/components/site-button";
+import { publicProduct } from "@/lib/analytics-contract";
 import { MoneyPathPageEvent } from "@/components/analytics/money-path-event";
 
 type ClaimOrderPageProps = {
@@ -199,8 +200,7 @@ export default async function ClaimOrderPage({
     >
       <MoneyPathPageEvent
         event="claim_page_viewed"
-        productSlug={productSlug}
-        productName={productName}
+        {...publicProduct(productSlug, productName)}
         page="/orders/claim"
         status="ready"
       />

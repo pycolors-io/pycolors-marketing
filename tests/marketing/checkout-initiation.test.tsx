@@ -224,8 +224,19 @@ describe.each(["product", "starter"])(
               locale: "en",
             },
       );
+      expect(trackMoneyPathEvent).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ event: "buy_clicked" }),
+      );
       await act(async () => pending.resolve(Response.json({ url })));
       expect(navigateToCheckout).toHaveBeenCalledExactlyOnceWith(url);
+      const events = vi
+        .mocked(trackMoneyPathEvent)
+        .mock.calls.map(([payload]) => payload);
+      expect(events.map((payload) => payload.event)).toStrictEqual([
+        "buy_clicked",
+        "checkout_redirect_started",
+      ]);
+      expect(JSON.stringify(events)).not.toMatch(/synthetic|checkout\.example/);
     });
 
     it("restores safe recovery after timeout and ignores a late old response during retry", async () => {

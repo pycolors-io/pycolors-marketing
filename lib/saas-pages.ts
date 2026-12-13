@@ -1,11 +1,8 @@
 import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 import { projectsGuideHref } from "@/lib/products/projects-catalog";
 
-export const pageSlugs = {
-  dashboard: "saas-dashboard",
-  team: "team-management",
-  billing: "billing",
-} as const;
+import { pageSlugs } from "@/lib/blocks/measurement";
+export { pageSlugs };
 
 const shell = [
   "app-shells/responsive-sidebar",

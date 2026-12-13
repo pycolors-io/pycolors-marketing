@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { createCheckoutSession } from "@/lib/api/client";
 import { navigateToCheckout } from "@/lib/api/checkout-navigation";
+import { type CheckoutAction, publicProduct } from "@/lib/analytics-contract";
 import { trackMoneyPathEvent } from "@/lib/analytics";
 
 export function useProductCheckout(input: {
@@ -57,26 +58,19 @@ export function useProductCheckout(input: {
     active.current = attempt;
     setState({ key, status: "pending" });
 
-    function track(
-      event:
-        | "buy_clicked"
-        | "checkout_redirect_started"
-        | "checkout_redirect_failed",
-    ) {
+    function track(action: CheckoutAction) {
       try {
         trackMoneyPathEvent({
-          event,
-          productSlug: input.productSlug,
-          productName: input.productName,
+          ...action,
+          ...publicProduct(input.productSlug, input.productName),
           page: globalThis.location.pathname,
-          ...(event === "checkout_redirect_failed" ? { status: "error" } : {}),
         });
       } catch {
         // Optional telemetry must never control purchase or recovery.
       }
     }
 
-    track("buy_clicked");
+    track({ event: "buy_clicked" });
     try {
       const url = await createCheckoutSession(
         {
@@ -89,13 +83,13 @@ export function useProductCheckout(input: {
       );
       if (active.current !== attempt || attempt.controller.signal.aborted)
         return;
-      track("checkout_redirect_started");
+      track({ event: "checkout_redirect_started" });
       navigateToCheckout(url);
     } catch {
       if (active.current !== attempt) return;
       active.current = null;
       setState({ key, status: "failed" });
-      track("checkout_redirect_failed");
+      track({ event: "checkout_redirect_failed", status: "error" });
     }
   }
 

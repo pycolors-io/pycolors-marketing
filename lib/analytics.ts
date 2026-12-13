@@ -1,56 +1,54 @@
-import { getPublicProduct } from "@/lib/products/public-catalog";
-import { PROJECTS_NAME, PROJECTS_SLUG } from "@/lib/products/projects-slug";
-import { projectsCompositions } from "@/lib/products/projects-catalog";
-import { readPrivacyConsent } from "@/lib/privacy-consent";
+import {
+  type AnalyticsEvent,
+  type AnalyticsPayload,
+  type CheckoutAction,
+  catalogActions,
+  catalogFilters,
+  catalogProducts,
+  claimStatuses,
+  docsDestinations,
+  isAllowed,
+  paymentStatuses,
+  projectsActions,
+  publicProduct,
+  pythonActions,
+} from "./analytics-contract";
+import {
+  isBlockId,
+  isCatalogSurface,
+  isCategoryId,
+  isEntryId,
+  isProjectId,
+  isPricingPath,
+  matchesCatalogEntry,
+  projectCategories,
+} from "./blocks/measurement";
+import { publicDocsPaths } from "./analytics-docs";
+import { PROJECTS_SLUG } from "./products/projects-slug";
+import { readPrivacyConsent } from "./privacy-consent";
 
-type MoneyPathEventName =
-  | "docs_commercial_link_clicked"
-  | "catalog_engagement"
-  | "projects_engagement"
-  | "checkout_cancel_viewed"
-  | "buy_clicked"
-  | "checkout_redirect_started"
-  | "checkout_redirect_failed"
-  | "checkout_success_viewed"
-  | "claim_page_viewed"
-  | "recovery_page_viewed";
+export type {
+  AnalyticsEvent,
+  PythonDownloadStatus,
+} from "./analytics-contract";
 
-export type PythonDownloadStatus =
-  "theme_download_requested" | "plotly_download_requested";
+function publicPath(page: unknown) {
+  if (typeof page !== "string" || !page.startsWith("/")) return null;
+  const path = page.split(/[?#]/, 1)[0];
+  if (!path || path.includes("//")) return null;
+  return path.replace(/\/$/, "") || "/";
+}
 
-type PythonEngagement = {
-  readonly event: "python_engagement";
-  readonly status: PythonDownloadStatus | "guide_requested" | "demo_requested";
-};
+function withoutLocale(path: string) {
+  return path.replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
+}
 
-type MoneyPathEvent = PythonEngagement | CommercialEvent;
-
-type CommercialEvent = {
-  readonly event: MoneyPathEventName;
-  readonly catalogSurface?: string | null;
-  readonly entryId?: string | null;
-  readonly categoryId?: string | null;
-  readonly access?: "free" | "pro" | null;
-  readonly accessFilter?: "all" | "free" | "pro" | null;
-  readonly packId?: "projects" | null;
-  readonly targetProduct?: string | null;
-  readonly productSlug?: string | null;
-  readonly productName?: string | null;
-  readonly page?: string;
-  readonly destination?: string;
-  readonly status?: string | null;
-};
-
-type DataLayerWindow = Window & {
-  dataLayer?: MoneyPathEvent[];
-};
-
-export function publicDocsPath(page: string) {
-  const path = page.split(/[?#]/, 1)[0]?.replace(/\/$/, "");
-  return path &&
-    /^\/(?:(?:en|fr)\/)?docs(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(path)
-    ? path
-    : null;
+export function publicDocsPath(page: unknown) {
+  const path = publicPath(page);
+  if (!path) return null;
+  const route = withoutLocale(path);
+  if (!publicDocsPaths.has(route)) return null;
+  return path.startsWith("/fr/") ? path : route;
 }
 
 const checkoutPages = new Set([
@@ -59,8 +57,6 @@ const checkoutPages = new Set([
   "/compare/build-vs-buy",
   "/guides",
   "/orders/claim",
-  "/pricing",
-  "/tarifs",
   "/starters",
   "/starters/free",
   "/starters/pro",
@@ -74,52 +70,76 @@ const checkoutPages = new Set([
   "/ui-pro",
   "/ui-pro/projects",
   "/upgrade",
-  ...projectsCompositions.map(({ file }) => "/ui-pro/components/" + file),
+  ...Object.keys(projectCategories).map((file) => "/ui-pro/components/" + file),
 ]);
 
-function checkoutPage(page: string | undefined) {
-  if (!page?.startsWith("/")) return undefined;
-  const path = page?.split(/[?#]/, 1)[0]?.replace(/\/$/, "") || "/";
-  const route = path.replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
-  return checkoutPages.has(route) || publicDocsPath(route) ? path : undefined;
+function checkoutPage(page: unknown) {
+  const path = publicPath(page);
+  if (!path) return undefined;
+  if (isPricingPath(path)) return path;
+  const route = withoutLocale(path);
+  return checkoutPages.has(route) || publicDocsPaths.has(route)
+    ? path
+    : undefined;
 }
 
-function publicProduct({ productSlug, productName }: CommercialEvent) {
-  if (productSlug === undefined && productName === undefined) return {};
-  const product =
-    productSlug === PROJECTS_SLUG
-      ? { slug: PROJECTS_SLUG, name: PROJECTS_NAME }
-      : getPublicProduct(productSlug);
-  return {
-    productSlug: product?.slug ?? null,
-    productName: product && productName === product.name ? product.name : null,
-  };
+type CatalogEvent = Extract<AnalyticsEvent, { event: "catalog_engagement" }>;
+
+function validCatalogDimensions({
+  status,
+  catalogSurface,
+  entryId,
+  categoryId,
+  access,
+  accessFilter,
+  packId,
+  targetProduct,
+}: CatalogEvent) {
+  if (!isAllowed(catalogActions, status) || !isCatalogSurface(catalogSurface))
+    return false;
+
+  // A Code action here is a free Block. Projects owns its own Code action.
+  if (status === "code" && !isBlockId(entryId)) return false;
+  if (status === "filter") {
+    if (!isAllowed(catalogFilters, accessFilter)) return false;
+  } else if (accessFilter !== null) return false;
+
+  // Hosted Starter demos and the Projects dialog have no catalogue card.
+  if (status === "demo" && targetProduct !== null)
+    return (
+      targetProduct === "starter-pro" &&
+      access === "pro" &&
+      packId === null &&
+      entryId === null &&
+      categoryId === null
+    );
+  if (status === "product") {
+    if (!isAllowed(catalogProducts, targetProduct)) return false;
+  } else if (targetProduct !== null) return false;
+
+  if (entryId !== null) {
+    return (
+      status !== "category" &&
+      status !== "filter" &&
+      isEntryId(entryId) &&
+      matchesCatalogEntry(entryId, categoryId, access, packId)
+    );
+  }
+  if (status === "entry" || access !== null) return false;
+  if (
+    packId !== null &&
+    !(targetProduct === "projects" && packId === "projects")
+  )
+    return false;
+  return status === "category" ? isCategoryId(categoryId) : categoryId === null;
 }
 
-// A structurally typed value can carry extra fields. Never enqueue the caller's
-// object, even when it came from an already validated component.
-function publicEvent(input: MoneyPathEvent): MoneyPathEvent | null {
-  const { event, status } = input;
+function publicEvent(input: AnalyticsEvent): AnalyticsPayload | null {
+  const { event } = input;
   switch (event) {
-    case "python_engagement":
-      return { event, status };
-    case "docs_commercial_link_clicked": {
-      const page = input.page && publicDocsPath(input.page);
-      const destination = input.destination;
-      if (
-        !page ||
-        !destination ||
-        !/^\/(?:fr\/)?(?:starters\/(?:free|pro|mobile|fullstack)|pricing|tarifs)$/.test(
-          destination,
-        )
-      )
-        return null;
-      return { event, page, destination };
-    }
-    case "catalog_engagement":
-    case "projects_engagement": {
-      // The public catalogue projection and named actions are resolved at the control.
+    case "catalog_engagement": {
       const {
+        status,
         catalogSurface,
         entryId,
         categoryId,
@@ -128,7 +148,7 @@ function publicEvent(input: MoneyPathEvent): MoneyPathEvent | null {
         packId,
         targetProduct,
       } = input;
-      return {
+      const message = {
         event,
         status,
         catalogSurface,
@@ -138,69 +158,129 @@ function publicEvent(input: MoneyPathEvent): MoneyPathEvent | null {
         accessFilter,
         packId,
         targetProduct,
-        ...(event === "projects_engagement"
-          ? { productSlug: PROJECTS_SLUG }
-          : {}),
+      } satisfies CatalogEvent;
+      return validCatalogDimensions(message) ? message : null;
+    }
+    case "projects_engagement": {
+      const {
+        status,
+        catalogSurface,
+        entryId,
+        categoryId,
+        access,
+        packId,
+        accessFilter,
+        targetProduct,
+        productSlug,
+      } = input;
+      if (
+        !isAllowed(projectsActions, status) ||
+        !isCatalogSurface(catalogSurface) ||
+        productSlug !== PROJECTS_SLUG ||
+        access !== "pro" ||
+        packId !== "projects" ||
+        accessFilter !== null ||
+        targetProduct !== null
+      )
+        return null;
+      if (
+        entryId === null
+          ? categoryId !== null
+          : !isProjectId(entryId) || projectCategories[entryId] !== categoryId
+      )
+        return null;
+      return {
+        event,
+        status,
+        catalogSurface,
+        entryId,
+        categoryId,
+        access,
+        packId,
+        accessFilter,
+        targetProduct,
+        productSlug,
       };
+    }
+    case "python_engagement": {
+      const { status } = input;
+      return isAllowed(pythonActions, status) ? { event, status } : null;
+    }
+    case "docs_commercial_link_clicked": {
+      const page = publicDocsPath(input.page);
+      const { destination } = input;
+      if (
+        !page ||
+        !isAllowed(
+          docsDestinations[page.startsWith("/fr/") ? "fr" : "en"],
+          destination,
+        )
+      )
+        return null;
+      return { event, page, destination };
     }
     case "buy_clicked":
     case "checkout_redirect_started":
-    case "checkout_redirect_failed":
+    case "checkout_redirect_failed": {
+      const page = checkoutPage(input.page);
+      const action: CheckoutAction =
+        event === "checkout_redirect_failed"
+          ? { event, status: "error" }
+          : { event };
       return {
-        event,
-        ...publicProduct(input),
-        page: checkoutPage(input.page),
-        ...(event === "checkout_redirect_failed" ? { status: "error" } : {}),
+        ...action,
+        ...publicProduct(input.productSlug, input.productName),
+        ...(page ? { page } : {}),
       };
-    case "checkout_success_viewed":
+    }
+    case "checkout_success_viewed": {
+      const { status } = input;
       return {
         event,
-        ...publicProduct(input),
+        ...publicProduct(input.productSlug, input.productName),
         page: "/checkout/success",
-        status:
-          status === "paid" ||
-          status === "unpaid" ||
-          status === "no_payment_required"
-            ? status
-            : null,
+        status: isAllowed(paymentStatuses, status) ? status : null,
       };
+    }
     case "checkout_cancel_viewed":
       return { event, page: "/checkout/cancel" };
-    case "claim_page_viewed":
-      return {
+    case "claim_page_viewed": {
+      const { status, productSlug, productName } = input;
+      const view = {
         event,
-        ...publicProduct(input),
         page: "/orders/claim",
-        status:
-          status === "ready" ||
-          status === "unavailable" ||
-          status === "missing_token"
-            ? status
-            : null,
-      };
+        status: isAllowed(claimStatuses, status) ? status : null,
+      } as const;
+      return productSlug === undefined && productName === undefined
+        ? view
+        : { ...view, ...publicProduct(productSlug, productName) };
+    }
     case "recovery_page_viewed":
       return { event, page: "/orders/recover", status: "viewed" };
     default:
+      // Reject unknown names at runtime. New union members must be handled above.
+      input satisfies never;
       return null;
   }
 }
+
+type DataLayerWindow = Window & {
+  dataLayer?: AnalyticsPayload[];
+};
 
 export function hasAnalyticsConsent() {
   return typeof window !== "undefined" && readPrivacyConsent() === "accepted";
 }
 
-export function trackMoneyPathEvent(event: MoneyPathEvent) {
-  if (!hasAnalyticsConsent()) {
-    return;
-  }
-
+export function trackMoneyPathEvent(event: AnalyticsEvent) {
   try {
+    if (!event || typeof event !== "object" || Array.isArray(event)) return;
     const payload = publicEvent(event);
-    if (!payload) return;
+    if (!payload || !hasAnalyticsConsent()) return;
     const targetWindow = window as DataLayerWindow;
     targetWindow.dataLayer = targetWindow.dataLayer ?? [];
     targetWindow.dataLayer.push(payload);
   } catch {
-    // Analytics must never interrupt checkout or recovery flows.
+    // Invalid inputs and unavailable telemetry must never interrupt the product.
   }
 }

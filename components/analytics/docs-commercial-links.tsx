@@ -2,15 +2,8 @@
 
 import { useEffect } from "react";
 import { publicDocsPath, trackMoneyPathEvent } from "@/lib/analytics";
+import { docsDestinations, isAllowed } from "@/lib/analytics-contract";
 import { localizedHref, type SiteLocale } from "@/lib/i18n/routing";
-
-const destinations = [
-  "/starters/free",
-  "/starters/pro",
-  "/starters/mobile",
-  "/starters/fullstack",
-  "/pricing",
-] as const;
 
 const measuredClicks = new WeakSet<MouseEvent>();
 
@@ -24,9 +17,6 @@ export function DocsCommercialLinks({
   useEffect(() => {
     const pagePath = publicDocsPath(page);
     if (!pagePath) return;
-    const paths = new Set(
-      destinations.map((path) => localizedHref(path, locale)),
-    );
     const source = localizedHref(pagePath, locale);
     function trackClick(event: MouseEvent) {
       const link =
@@ -42,7 +32,7 @@ export function DocsCommercialLinks({
       )
         return;
       const destination = link.pathname.replace(/\/$/, "");
-      if (paths.has(destination)) {
+      if (isAllowed(docsDestinations[locale], destination)) {
         measuredClicks.add(event);
         trackMoneyPathEvent({
           event: "docs_commercial_link_clicked",

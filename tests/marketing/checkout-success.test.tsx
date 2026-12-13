@@ -151,6 +151,13 @@ describe("Checkout success", () => {
       },
     });
     await renderPage();
+    expect(vi.mocked(MoneyPathPageEvent).mock.calls[0]?.[0]).toStrictEqual({
+      event: "checkout_success_viewed",
+      productSlug: "na-ai-landing",
+      productName: null,
+      page: "/checkout/success",
+      status: "paid",
+    });
     expect(screen.getByRole("link", { name: /Start setup/ })).toHaveAttribute(
       "href",
       "/docs/templates/na-ai-landing/setup",

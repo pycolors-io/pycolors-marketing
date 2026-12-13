@@ -3,39 +3,27 @@
 import * as React from "react";
 
 import { trackMoneyPathEvent } from "@/lib/analytics";
+import type { PageView } from "@/lib/analytics-contract";
 
-type MoneyPathPageEventProps = {
-  readonly event:
-    | "checkout_cancel_viewed"
-    | "checkout_success_viewed"
-    | "claim_page_viewed"
-    | "recovery_page_viewed";
-  readonly productSlug?: string | null;
-  readonly productName?: string | null;
-  readonly page: string;
-  readonly status?: string | null;
-};
-
-export function MoneyPathPageEvent({
-  event,
-  productSlug,
-  productName,
-  page,
-  status,
-}: MoneyPathPageEventProps) {
+export function MoneyPathPageEvent(view: PageView) {
   const lastView = React.useRef<string | null>(null);
 
   React.useEffect(() => {
-    const view =
-      event === "recovery_page_viewed"
-        ? { event, page, status }
-        : { event, productSlug, productName, page, status };
-    const key = JSON.stringify(view);
+    const key =
+      view.event === "checkout_success_viewed" ||
+      view.event === "claim_page_viewed"
+        ? JSON.stringify([
+            view.event,
+            view.status,
+            view.productSlug,
+            view.productName,
+          ])
+        : view.event;
     if (lastView.current === key) return;
     // Remember even a denied view before React can replay this effect.
     lastView.current = key;
     trackMoneyPathEvent(view);
-  }, [event, page, productName, productSlug, status]);
+  }, [view]);
 
   return null;
 }

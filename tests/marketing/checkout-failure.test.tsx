@@ -123,6 +123,14 @@ describe.each(checkoutCases)(
             status: "error",
           }),
         );
+        const calls = vi.mocked(trackMoneyPathEvent).mock.calls;
+        expect(calls.map(([payload]) => payload.event)).toEqual([
+          "buy_clicked",
+          "checkout_redirect_failed",
+        ]);
+        expect(JSON.stringify(calls)).not.toMatch(
+          /Internal provider diagnostic|Network unavailable/,
+        );
         await expect(axe(container)).resolves.toHaveNoViolations();
       },
     );

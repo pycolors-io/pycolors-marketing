@@ -1,4 +1,17 @@
-import { expect, it } from "vitest";
+import { expect, expectTypeOf, it } from "vitest";
+import type { AnalyticsEvent } from "@/lib/analytics";
+
+it("keeps payment and refund confirmations outside browser conversion evidence", () => {
+  expectTypeOf<
+    Extract<AnalyticsEvent, { event: "payment_confirmed" | "refund_confirmed" }>
+  >().toBeNever();
+  expectTypeOf<
+    Extract<
+      AnalyticsEvent,
+      { status: "paid" | "unpaid" | "no_payment_required" | null }
+    >["event"]
+  >().toEqualTypeOf<"checkout_success_viewed">();
+});
 
 // Each synthetic visitor has one or more eligible sessions. Each number is
 // the count of distinct, confirmed orders attributed to that session.

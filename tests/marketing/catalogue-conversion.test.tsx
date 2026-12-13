@@ -377,12 +377,17 @@ describe.each(["en", "fr"] as const)(
             : [],
         );
         if (scenario === "paid")
-          expect(checkoutEvents.at(-1)).toMatchObject({
+          expect(checkoutEvents.at(-1)).toStrictEqual({
+            event: "checkout_success_viewed",
+            productSlug: "ui-pro-projects",
+            // The session fixture's legacy display name is not the public one.
+            productName: null,
             status: "paid",
             page: "/checkout/success",
           });
         if (scenario === "abandoned")
-          expect(checkoutEvents.at(-1)).toMatchObject({
+          expect(checkoutEvents.at(-1)).toStrictEqual({
+            event: "checkout_cancel_viewed",
             page: "/checkout/cancel",
           });
         const payload = JSON.stringify(events());

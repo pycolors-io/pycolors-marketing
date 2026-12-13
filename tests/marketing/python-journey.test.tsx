@@ -13,6 +13,7 @@ import {
 } from "@/components/theme-builder/theme-builder-state";
 import { downloadThemeFile } from "@/components/theme-builder/theme-file";
 import { ThemeOutput } from "@/components/theme-builder/theme-output";
+import type { AnalyticsEvent } from "@/lib/analytics";
 import type { SiteLocale } from "@/lib/i18n/routing";
 import {
   PRIVACY_CONSENT_KEY,
@@ -128,7 +129,7 @@ it("records only explicit requests once per click and rechecks consent on every 
     { event: "python_engagement", status: "plotly_download_requested" },
     { event: "python_engagement", status: "guide_requested" },
     { event: "python_engagement", status: "demo_requested" },
-  ];
+  ] satisfies Extract<AnalyticsEvent, { event: "python_engagement" }>[];
   const expected: typeof requests = [];
   for (const consent of [
     null,
@@ -182,7 +183,10 @@ it("keeps a successful download when the analytics queue throws", () => {
   selectTab("Python");
   fireEvent.click(screen.getByRole("button", { name: "Download theme.py" }));
   expect(downloadThemeFile).toHaveBeenCalledTimes(1);
-  expect(push).toHaveBeenCalledTimes(1);
+  expect(push).toHaveBeenCalledExactlyOnceWith({
+    event: "python_engagement",
+    status: "theme_download_requested",
+  });
   expect(screen.getByText("Download requested.")).toHaveRole("status");
 });
 

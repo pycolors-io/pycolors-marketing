@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { trackMoneyPathEvent } from "@/lib/analytics";
-import { catalogSurface } from "@/lib/blocks/measurement";
+import { catalogSurface, type CategoryId } from "@/lib/blocks/measurement";
 import { Link } from "@/lib/i18n/navigation";
 import type { SaasPage } from "@/lib/saas-pages";
 
@@ -12,7 +12,7 @@ export function PageLink({
   entry,
   ...props
 }: ComponentProps<typeof Link> & {
-  entry?: { slug: SaasPage["slug"]; category: string };
+  entry?: { slug: SaasPage["slug"]; category: CategoryId };
 }) {
   return (
     <Link
