@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { Activity } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
 import { MoneyPathPageEvent } from "@/components/analytics/money-path-event";
@@ -13,6 +14,43 @@ afterEach(() => {
 });
 
 describe("consented commercial events", () => {
+  it("counts changed views and real remounts once each in Strict Mode", () => {
+    storePrivacyConsent("accepted");
+    const claim = {
+      event: "claim_page_viewed",
+      page: "/orders/claim",
+      status: "missing_token",
+    } as const;
+    const unavailable = { ...claim, status: "unavailable" } as const;
+    const { rerender, unmount } = render(<MoneyPathPageEvent {...claim} />, {
+      reactStrictMode: true,
+    });
+    rerender(<MoneyPathPageEvent {...claim} />);
+    expect(browser.dataLayer).toEqual([claim]);
+    rerender(<MoneyPathPageEvent {...unavailable} />);
+    rerender(<MoneyPathPageEvent {...claim} />);
+    expect(browser.dataLayer).toEqual([claim, unavailable, claim]);
+    unmount();
+    render(<MoneyPathPageEvent {...claim} />, { reactStrictMode: true });
+    expect(browser.dataLayer).toEqual([claim, unavailable, claim, claim]);
+  });
+
+  it("never replays a pre-consent view when React restores its effects", () => {
+    const checkout = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <MoneyPathPageEvent
+          event="checkout_cancel_viewed"
+          page="/checkout/cancel"
+        />
+      </Activity>
+    );
+    const { rerender } = render(checkout("visible"));
+    rerender(checkout("hidden"));
+    storePrivacyConsent("accepted");
+    rerender(checkout("visible"));
+    expect(browser.dataLayer).toBeUndefined();
+  });
+
   it.each([
     ["en", "/pricing", "/docs/starter/upgrade"],
     ["fr", "/fr/tarifs", "/fr/docs/starter/upgrade"],

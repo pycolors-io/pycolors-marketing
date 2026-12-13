@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, expect, it } from "vitest";
 import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
+import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
 import { trackProjects } from "@/components/ui-pro/projects-events";
 import { storePrivacyConsent } from "@/lib/privacy-consent";
 import { catalogEntries } from "@/lib/blocks/discovery";
@@ -166,6 +168,68 @@ it("accepts only canonical categories, entries and product names without inspect
       ?.filter((e) => e.status === "product")
       .map((e) => e.targetProduct),
   ).toEqual(["projects", "starter-pro", "templates"]);
+});
+
+it("counts each activation once across overlapping Docs and catalogue listeners", () => {
+  storePrivacyConsent("accepted");
+  const page = "/docs/starter/upgrade?ref=private#section";
+  render(
+    <StrictMode>
+      <div onClick={(event) => event.preventDefault()}>
+        <DocsCommercialLinks page={page} locale="fr" />
+        <CatalogMeasurement entries={catalogEntries} />
+        <CatalogMeasurement entries={catalogEntries} />
+        <DocsCommercialLinks page={page} locale="fr" />
+        <a
+          href="/fr/starters/pro"
+          data-catalog-action="product"
+          data-catalog-product="starter-pro"
+        >
+          <span>Starter</span>
+        </a>
+        <a href="/fr/tarifs?ref=private#section">Pricing</a>
+      </div>
+    </StrictMode>,
+  );
+  const starter = screen.getByText("Starter");
+  fireEvent.click(starter, { detail: 1 });
+  fireEvent.click(starter, { detail: 2 });
+  fireEvent.doubleClick(starter);
+  screen.getByText("Pricing").click();
+  expect(browser.dataLayer).toEqual([
+    expect.objectContaining({ event: "catalog_engagement", status: "product" }),
+    expect.objectContaining({ event: "catalog_engagement", status: "product" }),
+    {
+      event: "docs_commercial_link_clicked",
+      page: "/fr/docs/starter/upgrade",
+      destination: "/fr/tarifs",
+    },
+  ]);
+});
+
+it("ignores disabled controls and non-Docs sources without suppressing a keyboard click", () => {
+  storePrivacyConsent("accepted");
+  render(
+    <div onClick={(event) => event.preventDefault()}>
+      <DocsCommercialLinks page="/orders/claim?token=private" locale="en" />
+      <CatalogMeasurement entries={catalogEntries} />
+      <a href="/pricing">Pricing</a>
+      <button disabled data-catalog-action="demo">
+        <span>Disabled</span>
+      </button>
+      <button aria-disabled="true" data-catalog-action="demo">
+        Unavailable
+      </button>
+      <button data-catalog-action="demo">Preview</button>
+    </div>,
+  );
+  for (const text of ["Pricing", "Disabled", "Unavailable"])
+    fireEvent.click(screen.getByText(text));
+  expect(browser.dataLayer).toBeUndefined();
+  fireEvent.click(screen.getByText("Preview"), { detail: 0 });
+  expect(browser.dataLayer).toEqual([
+    expect.objectContaining({ event: "catalog_engagement", status: "demo" }),
+  ]);
 });
 
 it("retains the Projects engagement contract and resolves only known composition IDs", () => {

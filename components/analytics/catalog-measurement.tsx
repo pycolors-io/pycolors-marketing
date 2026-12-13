@@ -24,6 +24,9 @@ const products = [
   "templates",
 ] as const;
 
+// Overlapping catalogue projections can observe the same native click.
+const measuredClicks = new WeakSet<MouseEvent>();
+
 export function CatalogMeasurement({
   entries,
 }: {
@@ -41,6 +44,8 @@ export function CatalogMeasurement({
           : null;
       if (
         !node ||
+        measuredClicks.has(event) ||
+        node.matches(':disabled, [aria-disabled="true"]') ||
         !hasAnalyticsConsent() ||
         node.getAttribute("aria-selected") === "true"
       )
@@ -77,6 +82,7 @@ export function CatalogMeasurement({
         : node.closest('[data-catalog-pack="projects"]')
           ? "projects"
           : null;
+      measuredClicks.add(event);
       trackMoneyPathEvent({
         event: "catalog_engagement",
         status: action,

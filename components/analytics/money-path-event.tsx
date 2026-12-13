@@ -23,14 +23,18 @@ export function MoneyPathPageEvent({
   page,
   status,
 }: MoneyPathPageEventProps) {
+  const lastView = React.useRef<string | null>(null);
+
   React.useEffect(() => {
-    trackMoneyPathEvent({
-      event,
-      productSlug,
-      productName,
-      page,
-      status,
-    });
+    const view =
+      event === "recovery_page_viewed"
+        ? { event, page, status }
+        : { event, productSlug, productName, page, status };
+    const key = JSON.stringify(view);
+    if (lastView.current === key) return;
+    // Remember even a denied view before React can replay this effect.
+    lastView.current = key;
+    trackMoneyPathEvent(view);
   }, [event, page, productName, productSlug, status]);
 
   return null;

@@ -172,6 +172,20 @@ it.each([
   },
 );
 
+it("keeps a successful download when the analytics queue throws", () => {
+  storePrivacyConsent("accepted");
+  showJourney();
+  browser.dataLayer = [];
+  const push = vi.spyOn(browser.dataLayer, "push").mockImplementation(() => {
+    throw new Error("Analytics unavailable");
+  });
+  selectTab("Python");
+  fireEvent.click(screen.getByRole("button", { name: "Download theme.py" }));
+  expect(downloadThemeFile).toHaveBeenCalledTimes(1);
+  expect(push).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("Download requested.")).toHaveRole("status");
+});
+
 it("keeps downloads and links usable without access to stored consent", () => {
   storePrivacyConsent("accepted");
   showJourney();
