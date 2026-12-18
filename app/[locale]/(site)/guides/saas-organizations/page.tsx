@@ -353,6 +353,14 @@ export default function GuideSaaSOrganizationsPage() {
               "Invitations should not feel like backend administration. They should feel like a natural product action that expands the team.",
             )}
           </p>
+          <p>
+            <Link
+              href="/docs/guides/workspace-invitations"
+              className="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              {tSite("Test invitations, expiration and role checks in Next.js")}
+            </Link>
+          </p>
         </Section>
 
         <Section

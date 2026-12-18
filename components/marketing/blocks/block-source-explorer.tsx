@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { SiteButton as Button } from "@/components/site-button";
 
+import type { BlockId } from "@/lib/blocks/measurement";
+import { useBlockZipMeasurement } from "./use-block-zip-measurement";
 import type { BlockSource, BlockSourceFile } from "@/lib/blocks/source";
 import styles from "./block-source-explorer.module.css";
 
@@ -89,9 +91,10 @@ function FileTree({
 }
 
 export function BlockSourceExplorer({
+  blockId,
   source,
   active,
-}: Readonly<{ source: BlockSource; active: boolean }>) {
+}: Readonly<{ blockId?: BlockId; source: BlockSource; active: boolean }>) {
   const tSite = useCopy();
 
   const id = useId();
@@ -102,6 +105,7 @@ export function BlockSourceExplorer({
   >("idle");
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadPending = useRef(false);
+  const { buttonRef, recordRequest } = useBlockZipMeasurement(blockId, active);
   const feedbackRequest = useRef(0);
   const codeRef = useRef<HTMLDivElement>(null);
   const file =
@@ -127,8 +131,20 @@ export function BlockSourceExplorer({
   }
 
   async function downloadBlock() {
-    if (downloadPending.current) return;
+    if (
+      !active ||
+      downloadPending.current ||
+      buttonRef.current?.matches(':disabled, [aria-disabled="true"]')
+    )
+      return;
     downloadPending.current = true;
+    // The accepted request precedes the asynchronous launch. Only the browser
+    // knows whether the resulting archive was actually saved.
+    try {
+      recordRequest();
+    } catch {
+      // Optional measurement must not hold the lock or prevent the download.
+    }
     setIsDownloading(true);
     setFeedback("idle");
     const request = ++feedbackRequest.current;
@@ -184,6 +200,7 @@ export function BlockSourceExplorer({
           type="button"
           variant="outline"
           size="sm"
+          ref={buttonRef}
           className={styles.download}
           onClick={downloadBlock}
           aria-disabled={isDownloading}

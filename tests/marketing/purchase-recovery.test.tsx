@@ -44,7 +44,7 @@ describe("Purchase recovery guidance", () => {
 
   it("submits the selected NA-AI product with the same neutral confirmation", async () => {
     vi.mocked(recoverCommerceAccess).mockResolvedValue({ ok: true });
-    render(<RecoverOrderPage />);
+    render(<RecoverOrderPage />, { reactStrictMode: true });
     submitRecovery("na-ai-landing");
     expect(await screen.findByRole("status")).toHaveTextContent(
       "does not verify a purchase or email delivery",
@@ -52,6 +52,11 @@ describe("Purchase recovery guidance", () => {
     expect(recoverCommerceAccess).toHaveBeenCalledExactlyOnceWith({
       email: "buyer@example.com",
       productSlug: "na-ai-landing",
+    });
+    expect(trackMoneyPathEvent).toHaveBeenCalledExactlyOnceWith({
+      event: "recovery_page_viewed",
+      page: "/orders/recover",
+      status: "viewed",
     });
   });
   beforeEach(() => {

@@ -158,6 +158,7 @@ const nextSteps = [
     accent: "template",
     icon: PanelTop,
     href: "/templates/kitebase",
+    product: "templates",
     label: "Explore Kitebase, free",
   },
   {
@@ -172,6 +173,7 @@ const nextSteps = [
     accent: "web",
     icon: ShieldCheck,
     href: "/starters/pro",
+    product: "starter-pro",
     label: "Explore Starter Pro",
   },
 ] as const;
@@ -707,7 +709,16 @@ export default function UiPage() {
                   <li key={item.href} data-mono-accent={item.accent}>
                     <item.icon aria-hidden="true" />
                     <h3>{tSite(item.title)}</h3>
-                    <Link href={item.href} data-mono-product-link>
+                    <Link
+                      href={item.href}
+                      data-mono-product-link
+                      data-catalog-action={
+                        "product" in item ? "product" : undefined
+                      }
+                      data-catalog-product={
+                        "product" in item ? item.product : undefined
+                      }
+                    >
                       {tSite(item.label)}
                       <ArrowRight aria-hidden="true" />
                     </Link>

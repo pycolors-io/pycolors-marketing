@@ -196,6 +196,7 @@ const foundations = [
       "Forms, tables, dialogs and sheets",
     ],
     href: "/ui",
+    product: "ui",
     link: "Discover PyColors UI",
   },
   {
@@ -524,7 +525,16 @@ export default function StarterFreePage() {
                   icon={<Icon />}
                   eyebrow={tSite(item.label)}
                   footer={
-                    <Link href={item.href} className={styles.cardAction}>
+                    <Link
+                      href={item.href}
+                      className={styles.cardAction}
+                      data-catalog-action={
+                        "product" in item ? "product" : undefined
+                      }
+                      data-catalog-product={
+                        "product" in item ? item.product : undefined
+                      }
+                    >
                       {tSite(item.link)}
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </Link>
@@ -665,7 +675,12 @@ export default function StarterFreePage() {
                 "Keep Free while shaping the interface. Consider Pro when real accounts and subscriptions become the next implementation step.",
               )}
               action={
-                <Link href="/starters/pro#free-vs-pro" className={textLink}>
+                <Link
+                  href="/starters/pro#free-vs-pro"
+                  className={textLink}
+                  data-catalog-action="product"
+                  data-catalog-product="starter-pro"
+                >
                   {tSite("Compare all features")}{" "}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
@@ -754,6 +769,8 @@ export default function StarterFreePage() {
                   />
                   <Link
                     href="/starters/pro"
+                    data-catalog-action="product"
+                    data-catalog-product="starter-pro"
                     className={`${styles.cardAction} ${styles.secondaryAction}`}
                   >
                     {tSite("Explore Pro")}
@@ -815,6 +832,7 @@ export default function StarterFreePage() {
                   description:
                     "Reuse application blocks built with PyColors UI.",
                   href: "/blocks",
+                  product: "blocks",
                   accent: "blocks",
                   icon: Layers3,
                 },
@@ -830,6 +848,8 @@ export default function StarterFreePage() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-catalog-action={item.product ? "product" : undefined}
+                  data-catalog-product={item.product}
                   data-mono-accent={item.accent}
                   data-mono-product-link
                   className="group bg-background p-6 transition-colors hover:bg-surface-muted/40 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring sm:p-7"

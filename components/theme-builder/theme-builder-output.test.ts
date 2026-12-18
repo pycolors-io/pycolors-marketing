@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { SEMANTIC_ROLES, serializeTheme } from "@pycolors/color-engine";
+import {
+  EXPORT_FORMATS,
+  SEMANTIC_ROLES,
+  serializeTheme,
+  type ExportFormat,
+} from "@pycolors/color-engine";
 
 import { createThemeDesignFile } from "./theme-design-file";
 import { DEFAULT_THEME_FONT } from "./theme-typography";
@@ -15,7 +20,7 @@ import {
 
 function serializedOutput(
   state: ReturnType<typeof createThemeBuilderState>,
-  format: "css" | "json",
+  format: ExportFormat,
 ) {
   const result = serializeTheme(state.generatedTheme, format);
   assert.equal(result.ok, true);
@@ -64,28 +69,17 @@ test("switching preview mode changes only the selected scoped map", () => {
   assert.equal(dark.previewMode, "dark");
 });
 
-test("uses the engine output for CSS and JSON, including during invalid input", () => {
+test("keeps every engine export on the last valid theme while editing", () => {
   const initial = createThemeBuilderState();
   const updated = updateThemeBuilderField(initial, "brandColor", "#0ea5e9");
   const invalid = updateThemeBuilderField(updated, "brandColor", "#0e");
 
-  assert.notEqual(
-    serializedOutput(initial, "css"),
-    serializedOutput(updated, "css"),
-  );
-  assert.notEqual(
-    serializedOutput(initial, "json"),
-    serializedOutput(updated, "json"),
-  );
   assert.strictEqual(invalid.generatedTheme, updated.generatedTheme);
-  assert.equal(
-    serializedOutput(invalid, "css"),
-    serializedOutput(updated, "css"),
-  );
-  assert.equal(
-    serializedOutput(invalid, "json"),
-    serializedOutput(updated, "json"),
-  );
+  for (const format of EXPORT_FORMATS) {
+    const custom = serializedOutput(updated, format);
+    assert.notEqual(serializedOutput(initial, format), custom);
+    assert.equal(serializedOutput(invalid, format), custom);
+  }
 });
 
 test("keeps the preview root-scoped and imports public UI components", () => {

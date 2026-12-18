@@ -8,7 +8,6 @@ import {
   PRODUCT_STYLE_NAMES,
   SITE_STYLE_STORAGE_KEY,
 } from "@/lib/product-style";
-import { Analytics } from "@vercel/analytics/react";
 
 import "@/app/global.css";
 import "@/app/mono.css";
@@ -24,7 +23,7 @@ import {
 } from "@/lib/seo/website";
 import { PrivacyConsentBanner } from "@/components/privacy/privacy-consent-banner";
 import { SiteAppearanceProvider } from "@/components/layout/site-appearance-provider";
-import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
+import { SiteAnalytics } from "@/components/privacy/site-analytics";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const clientFrenchMessages = {
@@ -138,10 +137,9 @@ export function RootDocument({
         >
           <SiteAppearanceProvider i18n={docsUI.provider(locale)}>
             {children}
-            <ConsentGatedGtm gtmId={GTM_ID} />
+            <SiteAnalytics gtmId={GTM_ID} />
             <PrivacyConsentBanner locale={locale} />
           </SiteAppearanceProvider>
-          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

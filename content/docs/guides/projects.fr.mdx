@@ -1,62 +1,331 @@
 ---
-title: Évaluer et intégrer Projects
-description: Essayez l’interface Projects, examinez un Block public PyColors et identifiez les responsabilités de votre application.
+title: Créer un tableau Kanban persistant avec Next.js
+description: Enregistrez les déplacements dans SQLite avec une Server Action Next.js. Testez les mises à jour optimistes, les échecs et l’isolation des espaces.
+lastUpdated: "2026-12-12"
 appliesTo: Guides
 ---
 
-[Ouvrez l’aperçu Projects](/fr/ui-pro#preview) pour essayer la liste, la fiche, l’éditeur et les vues enregistrées. Projects est le premier pack PyColors UI Pro. Consultez la [fiche du pack Projects](/fr/ui-pro/projects) pour vérifier sa disponibilité à l’achat.
+import { Callout } from "fumadocs-ui/components/callout";
+import { DataTableQueryExample } from "@/components/docs/blocks/data-table-example";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+import { Preview } from "@/components/docs/preview";
 
-## Évaluer le parcours
+Une carte passe dans **Doing**, puis revient dans **Todo** au rechargement. React a modifié l’affichage, mais la requête suivante lit toujours l’ancienne ligne. Construisez un Kanban à trois colonnes qui conserve les déplacements après un redémarrage du serveur. Provoquez ensuite un échec pour voir la carte retrouver sa dernière position confirmée.
 
-Utilisez les commandes Bureau, Tablette et Mobile pour redimensionner la démo. Choisissez le **Style du site** dans le menu ou dans l’aperçu. Ce choix vous accompagne dans les autres aperçus produits. Monochrome propose un mode clair et un mode sombre. Horizon et Azur affichent le produit en clair, y compris sur un site sombre. L’ouverture dans un nouvel onglet reprend le style choisi dans une nouvelle démo. Les **Commandes de démonstration** permettent de simuler le chargement, un espace vide, une erreur de lecture ou un échec d’enregistrement. Recherchez un nom comme Lunar pour voir une liste sans résultat. Lorsqu’une sauvegarde échoue, le formulaire conserve le brouillon pour vous permettre de réessayer.
+## Essayer une vue en mémoire [#example]
 
-Au rechargement, la démo restaure les projets d’exemple et réinitialise les filtres. Les vues enregistrées restent dans le navigateur si le stockage est disponible. La réinitialisation de la démo les efface. Le [Block public de tableau de données](/fr/docs/blocks/data/data-table) illustre la gestion des données, des filtres et de la pagination avec du code librement consultable.
+Recherchez **Contoso** dans le [Block gratuit Data table](/docs/blocks/data/data-table#copy-source) ci-dessous. Inspectez la ligne, puis effacez le filtre. L’affichage change et les données restent intactes. Chaque colonne du Kanban est aussi une vue filtrée. Déplacer une carte modifie le statut du projet, que le serveur doit enregistrer.
 
-## Des vues enregistrées au Kanban [#saved-views-and-kanban]
+<Preview className="my-6 overflow-hidden">
+  <DataTableQueryExample />
+</Preview>
 
-1. [Ouvrez les vues enregistrées](/fr/ui-pro/components/project-views#preview). Dans l’aperçu Projects, choisissez un filtre, enregistrez une vue, puis rouvrez-la.
-2. [Ouvrez le Kanban](/fr/ui-pro/components/project-board#preview) et déplacez un projet d’exemple dans une autre colonne.
+## Créer l’application Next.js [#setup]
 
-Les aperçus utilisent des données fictives. Recréez la vue dans Projects avec les filtres de la démo. Les filtres du Block gratuit restent dans le Block. Si la démo interactive est indisponible, les fiches des compositions affichent une capture et décrivent les commandes.
+Partez d’un dossier vide sur un disque accessible en écriture. L’exemple a été testé avec Node.js 24.18.1, pnpm 10.32.1 et les packages publics ci-dessous. Il utilise la configuration par défaut de l’App Router et le pilote SQLite intégré à Node. Aucun compte ni aucune licence ne sont nécessaires.
 
-## Démarrer avec l’archive sous licence
+```bash
+mkdir kanban && cd kanban
+pnpm init
+pnpm add next@16.4.5 react@19.3.1 react-dom@19.3.1
+pnpm add -D typescript@6.0.3 @types/node@24 @types/react@19 @types/react-dom@19
+mkdir app
+```
+
+Créez les fichiers suivants depuis la racine de l’application. Les contrôles natifs du navigateur suivent le mode clair ou sombre.
+
+```tsx title="app/layout.tsx"
+import type { ReactNode } from "react";
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" style={{ colorScheme: "light dark" }}>
+      <body style={{ fontFamily: "system-ui", margin: "2rem" }}>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+### Définir les colonnes [#model]
+
+Utilisez les mêmes trois valeurs pour afficher les colonnes et valider les déplacements. Chaque projet possède un seul statut. En filtrant les lignes pour chaque colonne, vous évitez qu’une carte apparaisse à deux endroits.
+
+```ts title="app/model.ts"
+export const columns = ["Todo", "Doing", "Done"] as const;
+export type Status = (typeof columns)[number];
+export type Project = { id: number; name: string; status: Status };
+
+export function isStatus(value: unknown): value is Status {
+  return columns.some((status) => status === value);
+}
+```
+
+### Préparer deux espaces de travail [#database]
+
+Atlas et Lyra portent tous deux l’identifiant 1. La clé composée les distingue. Le script ignore les lignes existantes et conserve donc les déplacements si vous le relancez. Gardez `projects.db` hors de `public` et excluez-le du suivi Git.
+
+```js title="app/seed.mjs"
+import { DatabaseSync } from "node:sqlite";
+
+using db = new DatabaseSync("projects.db");
+db.exec(`
+  CREATE TABLE IF NOT EXISTS projects (
+    workspace TEXT NOT NULL, id INTEGER NOT NULL,
+    name TEXT NOT NULL, status TEXT NOT NULL,
+    PRIMARY KEY (workspace, id)
+  );
+  INSERT OR IGNORE INTO projects VALUES
+    ('north', 1, 'Atlas', 'Todo'),
+    ('north', 2, 'Orion', 'Doing'),
+    ('south', 1, 'Lyra', 'Todo');
+`);
+```
+
+## Lire et enregistrer côté serveur [#server]
+
+[Attendez la requête](https://nextjs.org/docs/app/api-reference/functions/connection) avant de lire SQLite. La page affiche les lignes de l’espace courant. La Server Action vérifie les droits du membre et valide les données reçues. Elle accepte le déplacement si le statut enregistré correspond encore à la colonne de départ. Après une écriture réussie, `refresh()` déclenche une nouvelle lecture.
+
+<Callout type="warn" title="Exercice local uniquement">
+  `demoMember()` représente un seul membre fictif pour tout le processus. Gardez
+  le serveur sur l’interface locale. Dans votre application, authentifiez chaque
+  requête, vérifiez l’appartenance à l’espace à chaque lecture et contrôlez les
+  droits au moment de l’écriture. Déterminez toujours l’espace autorisé côté
+  serveur.
+</Callout>
+
+```tsx title="app/page.tsx"
+import { DatabaseSync } from "node:sqlite";
+import { refresh } from "next/cache";
+import { connection } from "next/server";
+import Board from "./board";
+import { isStatus, type Project, type Status } from "./model";
+
+function demoMember() {
+  return {
+    workspace: process.env.BOARD_SPACE ?? "north",
+    canMove: process.env.BOARD_READ_ONLY !== "1",
+  };
+}
+
+function withDb<T>(run: (db: DatabaseSync) => T) {
+  using db = new DatabaseSync("projects.db");
+  return run(db);
+}
+
+async function move(id: number, from: Status, to: Status) {
+  "use server";
+  const member = demoMember();
+  if (
+    !member.canMove ||
+    !Number.isSafeInteger(id) ||
+    !isStatus(from) ||
+    !isStatus(to)
+  )
+    return false;
+
+  const result = withDb((db) =>
+    db
+      .prepare(
+        `
+    UPDATE projects SET status = ?
+    WHERE workspace = ? AND id = ? AND status = ?
+  `,
+      )
+      .run(to, member.workspace, id, from),
+  );
+  if (result.changes !== 1) return false;
+  refresh();
+  return true;
+}
+
+export default async function Page() {
+  await connection();
+  const rows = withDb((db) =>
+    db
+      .prepare(
+        `
+    SELECT id, name, status FROM projects WHERE workspace = ? ORDER BY id
+  `,
+      )
+      .all(demoMember().workspace),
+  );
+
+  const projects = rows.map(({ id, name, status }): Project => {
+    if (
+      typeof id !== "number" ||
+      typeof name !== "string" ||
+      !isStatus(status)
+    ) {
+      throw new Error("Invalid project");
+    }
+    return { id, name, status };
+  });
+  return <Board projects={projects} moveAction={move} />;
+}
+```
+
+## Déplacer une carte avec une mise à jour optimiste [#board]
+
+Les commandes restent en place pendant le déplacement des cartes, ce qui conserve le focus clavier sur le bouton. Pendant la transition, [useOptimistic](https://react.dev/reference/react/useOptimistic) affiche immédiatement la carte à destination. À la fin de la transition, React affiche les lignes fournies par le serveur. En cas d’échec, les dernières valeurs confirmées réapparaissent. Un message annonce le résultat aux lecteurs d’écran.
+
+```tsx title="app/board.tsx"
+"use client";
+
+import { useOptimistic, useState, useTransition } from "react";
+import { columns, type Project, type Status } from "./model";
+
+type Props = {
+  projects: Project[];
+  moveAction: (id: number, from: Status, to: Status) => Promise<boolean>;
+};
+
+export default function Board({ projects, moveAction }: Props) {
+  const [pending, start] = useTransition();
+  const [message, report] = useState("");
+  const [cards, show] = useOptimistic(projects, (rows, next: Project) =>
+    rows.map((row) => (row.id === next.id ? next : row)),
+  );
+
+  function move(project: Project, to: Status) {
+    if (pending || project.status === to) return;
+    start(async () => {
+      show({ ...project, status: to });
+      try {
+        const saved = await moveAction(project.id, project.status, to);
+        report(saved ? "Saved." : "Move refused. Reload before retrying.");
+      } catch {
+        report("Save unconfirmed. Reload to check.");
+      }
+    });
+  }
+
+  return (
+    <main>
+      <h1>Projects</h1>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+        {columns.map((status) => (
+          <section key={status} aria-label={status}>
+            <h2>{status}</h2>
+            {cards
+              .filter((p) => p.status === status)
+              .map((p) => (
+                <p key={p.id}>{p.name}</p>
+              ))}
+          </section>
+        ))}
+      </div>
+      {cards.map((p) => (
+        <fieldset key={p.id}>
+          <legend>Move {p.name}</legend>
+          {columns.map((to) => (
+            <button
+              key={to}
+              type="button"
+              aria-disabled={pending || p.status === to}
+              onClick={() => move(p, to)}
+              style={{ padding: 10 }}
+            >
+              {to}
+              {p.status === to && " (current)"}
+            </button>
+          ))}
+        </fieldset>
+      ))}
+      <p role="status">{pending ? "Saving…" : message}</p>
+    </main>
+  );
+}
+```
+
+## Vérifier la persistance et le retour en arrière [#verify]
+
+Exécutez ces commandes dans l’ordre, puis ouvrez `http://127.0.0.1:3960` dans deux onglets. Ces essais partent d’une base neuve. Pour les répéter, arrêtez le serveur, mettez le fichier de la base de côté et relancez les commandes.
+
+```bash
+node app/seed.mjs
+pnpm exec next build
+pnpm exec tsc --strict --noEmit
+pnpm exec next start -H 127.0.0.1 -p 3960
+```
+
+1. **Enregistrer un déplacement.** Dans le premier onglet, utilisez Tab pour atteindre **Doing** sous **Move Atlas**, puis appuyez sur Entrée. Attendez le message **Saved.** Rechargez la page. Atlas et Orion doivent tous deux apparaître dans **Doing**.
+2. **Refuser un déplacement obsolète.** Dans le second onglet, déplacez Atlas directement de **Todo** à **Done**. Le message **Move refused.** apparaît et la carte revient dans **Todo** dans cet onglet. Rechargez la page pour retrouver **Doing**, le statut enregistré dans le premier onglet.
+3. **Vérifier les permissions.** Arrêtez le serveur. Dans un terminal POSIX, exécutez `BOARD_READ_ONLY=1 pnpm exec next start -H 127.0.0.1 -p 3960`. Rechargez la page et tentez de déplacer Atlas vers **Done**. Le serveur refuse le déplacement et Atlas reste dans **Doing**.
+4. **Vérifier l’isolation.** Redémarrez avec `BOARD_SPACE=south pnpm exec next start -H 127.0.0.1 -p 3960`. Rechargez et déplacez Lyra vers **Done**. Relancez le serveur avec la commande de démarrage initiale et rechargez la page. Atlas reste dans **Doing**.
+
+### Diagnostiquer un échec d’enregistrement [#limits]
+
+- **Save unconfirmed.** La réponse peut se perdre après l’écriture. Rechargez avant de réessayer. Pour observer le retour en arrière en local, passez hors ligne dans le panneau réseau du navigateur après le chargement du tableau, déplacez une carte, puis reconnectez-vous et rechargez la page.
+- **Table introuvable.** Lancez le script d’initialisation et le serveur depuis le même dossier. Vérifiez que le processus Node peut écrire dans le dossier de la base.
+- **Modifications simultanées.** La vérification du statut précédent laisse passer un aller-retour entre deux colonnes. Pour détecter ce conflit, ajoutez une version de ligne à la condition d’écriture. Avec plusieurs serveurs ou des disques éphémères, utilisez une base persistante partagée. Conservez le filtre par espace dans chaque requête.
+
+<span id="évaluer-le-parcours" className="block scroll-mt-40" />
+
+## Évaluer le parcours [#evaluate-the-workflow]
+
+Le tableau local enregistre le statut des projets dans SQLite. L’aperçu Projects utilise des données fictives en mémoire dans le navigateur. Un rechargement restaure les projets d’origine. Modifiez la largeur pour comparer les rendus et utilisez les commandes de démonstration de l’espace pour tester le chargement, l’état vide et les erreurs. La démo complète peut conserver les vues nommées dans ce navigateur. L’exemple isolé les garde en mémoire.
+
+<span id="démarrer-avec-larchive-sous-licence" className="block scroll-mt-40" />
+
+### Démarrer avec l’archive sous licence [#start-with-the-licensed-archive]
 
 1. Extrayez le ZIP complet. Il contient les sources Projects, les contrats TypeScript, la démo et ses données d’exemple, `example/application.tsx`, `README.md`, la licence et le fichier de verrouillage des dépendances.
 2. À la racine du dossier extrait, lancez `pnpm install --frozen-lockfile`, `pnpm build` puis `pnpm preview`. Ouvrez l’adresse indiquée par la commande. Le guide livré détaille les versions compatibles et les commandes de développement.
 3. Importez `ProjectWorkspace` et ses types depuis le point d’entrée local sous licence, `src/index.ts`. Le fichier `example/application.tsx` montre comment fournir les données et publier la liste après un enregistrement.
 4. Fournissez un identifiant stable, un nom et un statut par projet. Le responsable et la description sont facultatifs. Branchez `onCreate(draft)` et `onUpdate(id, draft)` lorsque ces actions sont autorisées. Utilisez `onRetry` pour relancer une lecture après un échec. Fournissez la prop contrôlée `pagination` si votre application pilote les filtres, le tri et les pages.
-5. Votre application gère l’authentification, les autorisations, l’isolation des espaces et la persistance. Projects fournit le parcours d’interface. Starter Pro propose ses propres fondations applicatives. Le [Theme Builder](/fr/tools/theme-builder) permet d’explorer les tokens publics.
+5. Votre application gère l’authentification, les autorisations, l’isolation des espaces et la persistance. Projects fournit le parcours d’interface. Starter Pro propose ses propres fondations applicatives. Le [Theme Builder](/tools/theme-builder) permet d’explorer les tokens publics.
 
-## Reproduire le rendu Azur
+<span id="reproduire-le-rendu-azur" className="block scroll-mt-40" />
 
-Après avoir lancé `pnpm preview` depuis l’archive extraite, ouvrez `http://127.0.0.1:4175/?style=azur&theme=light`. Ajoutez `&lang=fr` à cette adresse pour afficher l’interface en français. L’espace de travail, l’éditeur et la fiche projet utilisent la même feuille de style et les mêmes données d’exemple que la démo marketing. Vous pouvez ajouter cette URL aux favoris ou la recharger pour retrouver les exemples en Azur.
+### Reproduire le rendu Azur [#reproduce-the-azur-preview]
 
-Pour appliquer Azur à votre propre écran Projects :
+Si votre archive inclut Azur, lancez `pnpm preview` et ouvrez `http://127.0.0.1:4175/?style=azur&theme=light`. Ajoutez `&lang=fr` pour afficher l’interface en français. Suivez ces étapes pour reproduire la palette dans votre application.
 
 1. Chargez `@pycolors/tokens/tokens.css`. Dans votre feuille Tailwind, incluez les sources Projects sous licence et la distribution publique de PyColors UI dans les fichiers à analyser. Reprenez les directives `@source` de `demo/demo.css` en adaptant les chemins à votre projet.
 2. Dans ce même fichier, reprenez les règles `:root[data-product-style]` et `:root[data-product-style="azur"]` après les tokens. Conservez leur condition média pour les couleurs forcées. Ensemble, elles définissent le fond (`#f2f7fc`), les cartes blanches, le texte bleu nuit (`#182663`), la couleur des actions (`#006bad`), les contours de focus et les bordures.
-3. Utilisez `<html data-product-style="azur" style="color-scheme: light">` sur le document clair qui affiche Projects. Appliquez `bg-background text-foreground antialiased` au corps du document et gardez la classe `dark` hors de cette racine. Ouvrez l’éditeur pour vérifier que sa fenêtre hérite des mêmes couleurs. Pour conserver une application parente sombre, affichez l’aperçu dans un document séparé, comme le fait le site marketing.
+3. Utilisez `<html data-product-style="azur" style="color-scheme: light">` sur le document clair qui affiche Projects. Appliquez `bg-background text-foreground antialiased` au corps du document et gardez la classe `dark` hors de cette racine. Ouvrez l’éditeur pour vérifier que sa fenêtre hérite des mêmes couleurs. Pour conserver une application parente sombre, affichez l’aperçu dans un document séparé.
 
-## Données, dépendances et application hôte
+<span
+  id="données-dépendances-et-application-hôte"
+  className="block scroll-mt-40"
+/>
+
+### Données, dépendances et application hôte [#data-dependencies-and-the-host-application]
 
 Projects cible React 19 pour le Web avec React DOM, PyColors UI et ses tokens, Tailwind CSS 4 et Lucide. Chargez les tokens et incluez les deux sources dans les chemins analysés par Tailwind, comme dans la feuille de style de la démo livrée.
 
 Avec une collection complète, le workspace applique la requête localement. Pour des résultats traités par le serveur, transmettez les lignes d’une page et `pagination={{ query, pageSize, totalResults, onQueryChange }}`. Le workspace affiche ces lignes dans l’ordre reçu. Les pages commencent à un. L’application fournit le total filtré, écarte les réponses obsolètes et ajuste la page après une mutation. Une API à curseurs demande une adaptation. Utilisez `savedViews={{ value, onChange }}` pour enregistrer les vues par utilisateur et par espace. Sans cet adaptateur, elles restent en mémoire.
 
-La démo autonome conserve les projets et l’activité en mémoire et répercute les modifications entre ses vues. En production, l’application valide les droits, enregistre les opérations et fournit les lignes, agrégats et événements à jour. Le pilote **Web** de Starter Pro illustre un adaptateur distinct, relié aux services de l’espace de travail. Les licences Starter et les éditions natives ont leur propre périmètre. L’archive Projects fonctionne indépendamment de ce backend.
+Avec Projects, votre application fournit les lignes validées, les agrégats et les événements à jour. Vérifiez le contenu de votre archive sous licence avant de prévoir une intégration avec Starter Pro. L’exercice fonctionne indépendamment des deux produits.
 
-## Retrouver et mettre à jour sa version
+<span
+  id="retrouver-et-mettre-à-jour-sa-version"
+  className="block scroll-mt-40"
+/>
 
-Si vous avez acheté Projects, utilisez la [récupération d’achat](/fr/orders/recover) avec l’adresse utilisée lors de l’achat. Ouvrez le lien privé, sélectionnez une version accessible et conservez-en une copie intacte. Comparez-la à votre code adapté avant d’appliquer une mise à jour. La licence de 99 € HT en paiement unique couvre un développeur pour plusieurs projets. Elle inclut 12 mois de mises à jour éligibles. Vous conservez l’accès aux versions couvertes après cette période.
+### Retrouver et mettre à jour sa version [#recover-and-update-your-version]
 
-## Relier les vues du pack Projects
+Si vous avez acheté Projects, utilisez la [récupération d’achat](/orders/recover) avec l’adresse utilisée lors de l’achat. Ouvrez le lien privé, sélectionnez une version accessible et conservez-en une copie intacte. Comparez-la à votre code adapté avant d’appliquer une mise à jour. La licence de 99 € HT en paiement unique couvre un développeur pour plusieurs projets. Elle inclut 12 mois de mises à jour éligibles. Vous conservez l’accès aux versions couvertes après cette période.
 
-Dans la [démo du pack Projects](/fr/ui-pro/projects), déplacez **Atlas design system** dans le Kanban, puis retrouvez son nouveau statut sur la ligne de Mira Chen dans la matrice. Ouvrez la feuille de route pour consulter les jalons de ce projet. Le point d’entrée local du pack exporte cinq compositions autonomes.
+<span id="relier-les-vues-du-pack-projects" className="block scroll-mt-40" />
 
-- Le [Kanban](/fr/ui-pro/components/project-board) exporte `ProjectBoard` et utilise les statuts de l’application et le callback asynchrone `onMove(id, status)`. Un tableau partiel indique son périmètre. L’application fournit le total de référence et le chargement supplémentaire.
-- L’[activité](/fr/ui-pro/components/project-activity) exporte `ProjectActivity` et présente les événements fournis par l’application. Les filtres portent sur les entrées chargées, et les événements antérieurs peuvent être ajoutés progressivement. Un journal d’audit relève de votre backend.
-- La [vue d’ensemble](/fr/ui-pro/components/project-overview) exporte `ProjectOverview` et reçoit une collection complète pour le périmètre affiché ou des agrégats de l’application. Reliez `onOpenList(status)` à une liste filtrée. Affichez les projets récents uniquement si des horodatages sont disponibles.
-- La [matrice de répartition](/fr/ui-pro/components/project-allocation) exporte `ProjectAllocationMatrix`. Fournissez les projets et le catalogue des statuts. Ouvrez la cellule d’un responsable pour retrouver les projets comptés dans un statut. Indiquez si la collection est partielle lorsque vous fournissez une page de résultats.
-- La [feuille de route](/fr/ui-pro/components/project-roadmap) exporte `ProjectRoadmap`. Fournissez les jalons datés de chaque projet. Le composant utilise les dates du calendrier UTC. L’application fournit les jalons que la personne a le droit de consulter.
+### Relier les vues du pack Projects [#connect-the-projects-views]
 
-Utilisez `ProjectWorkspace` pour la [liste](/fr/ui-pro/components/projects-list), la [fiche](/fr/ui-pro/components/project-details), l’[éditeur](/fr/ui-pro/components/project-editor) et les [vues enregistrées](/fr/ui-pro/components/project-views).
+Dans la démo complète de Projects, déplacez **Atlas design system** dans le Kanban, puis retrouvez son nouveau statut sur la ligne de Mira Chen dans la matrice. Ouvrez la feuille de route pour consulter les jalons de ce projet. Le point d’entrée local du pack exporte cinq compositions autonomes.
+
+- Le Kanban exporte `ProjectBoard` et utilise les statuts de l’application et le callback asynchrone `onMove(id, status)`. Un tableau partiel indique son périmètre. L’application fournit le total de référence et le chargement supplémentaire.
+- L’[activité](/ui-pro/components/project-activity) exporte `ProjectActivity` et présente les événements fournis par l’application. Les filtres portent sur les entrées chargées, et les événements antérieurs peuvent être ajoutés progressivement. Un journal d’audit relève de votre backend.
+- La [vue d’ensemble](/ui-pro/components/project-overview) exporte `ProjectOverview` et reçoit une collection complète pour le périmètre affiché ou des agrégats de l’application. Reliez `onOpenList(status)` à une liste filtrée. Affichez les projets récents uniquement si des horodatages sont disponibles.
+- La [matrice de répartition](/ui-pro/components/project-allocation) exporte `ProjectAllocationMatrix`. Fournissez les projets et le catalogue des statuts. Ouvrez la cellule d’un responsable pour retrouver les projets comptés dans un statut. Indiquez si la collection est partielle lorsque vous fournissez une page de résultats.
+- La [feuille de route](/ui-pro/components/project-roadmap) exporte `ProjectRoadmap`. Fournissez les jalons datés de chaque projet. Le composant utilise les dates du calendrier UTC. L’application fournit les jalons que la personne a le droit de consulter.
+
+Utilisez `ProjectWorkspace` pour la [liste](/ui-pro/components/projects-list), la [fiche](/ui-pro/components/project-details), l’[éditeur](/ui-pro/components/project-editor) et les [vues enregistrées](/ui-pro/components/project-views).
+
+## Des vues enregistrées au Kanban [#saved-views-and-kanban]
+
+1. Dans l’[exemple de vues enregistrées](/ui-pro/components/project-views#preview), choisissez un filtre, enregistrez une vue et rouvrez-la. Les filtres du Block gratuit restent dans le Block.
+2. Dans la démo Kanban, choisissez une destination pour un projet d’exemple et confirmez le déplacement. Simulez un échec et réessayez depuis la colonne d’origine. Si la démo interactive est indisponible, la page présente une capture et décrit les commandes.
+
+<IntegrationDemo guide="kanban" />

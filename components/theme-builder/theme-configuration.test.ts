@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { serializeTheme } from "@pycolors/color-engine";
+import { EXPORT_FORMATS, serializeTheme } from "@pycolors/color-engine";
 import {
   createThemeBuilderState,
   selectThemeBuilderMode,
@@ -33,7 +33,7 @@ test("round-trips all editable settings and regenerates identical color exports"
   assert.equal(restored.ok, true);
   assert.deepEqual(restored.value.state, state);
   assert.equal(restored.value.font.id, font.id);
-  for (const format of ["css", "tailwind-v4", "json"] as const) {
+  for (const format of EXPORT_FORMATS) {
     assert.deepEqual(
       serializeTheme(restored.value.state.generatedTheme, format),
       serializeTheme(state.generatedTheme, format),

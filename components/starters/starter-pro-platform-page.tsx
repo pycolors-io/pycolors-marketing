@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "Which native journeys are included?",
     answer:
-      "The native app supports verified email/password sign-in, session restoration, workspace selection, project creation, project details, task lists and account information. Registration and password recovery open in the browser on your configured backend. Native social login, native signup, task editing and offline replay are not included in these journeys.",
+      "The native app supports verified email/password sign-in, session restoration, workspace selection, project creation, project details, task lists and account information. Registration and password recovery open in the browser on your configured backend. Check the README in your download for the task actions supported by that version. Native social login, native signup and offline replay are unavailable.",
     links: [{ href: "/docs/starter-pro/mobile", label: "Mobile setup guide" }],
   },
   {

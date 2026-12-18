@@ -171,6 +171,7 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                         : `${dataHref}#block-data-table`
                     }
                     data-catalog-action="demo"
+                    data-catalog-id={featured.id}
                   >
                     {tSite(
                       access === "pro"
@@ -187,6 +188,10 @@ function BlocksDiscovery({ access }: { access: CatalogAccess | null }) {
                   {tSite("Integration guide")}
                 </Link>
               </MarketingLinkButton>
+              <Link href="/pages" className={frame.textLink}>
+                {tSite("Explore SaaS pages")}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </header>
           <section

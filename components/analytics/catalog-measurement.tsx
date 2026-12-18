@@ -1,28 +1,22 @@
 "use client";
 
 import { useEffect } from "react";
+import { isCatalogControlAvailable } from "./catalog-control";
 import { hasAnalyticsConsent, trackMoneyPathEvent } from "@/lib/analytics";
-import { catalogSurface, type CatalogIdentity } from "@/lib/blocks/measurement";
+import {
+  catalogActions as actions,
+  catalogFilters as filters,
+  catalogProducts as products,
+} from "@/lib/analytics-contract";
+import {
+  catalogSurface,
+  type CatalogIdentity,
+  isCategoryId,
+  isEntryId,
+} from "@/lib/blocks/measurement";
 
-const actions = [
-  "category",
-  "filter",
-  "entry",
-  "demo",
-  "code",
-  "guide",
-  "product",
-  "contact",
-] as const;
-const filters = ["all", "free", "pro"] as const;
-const products = [
-  "ui",
-  "blocks",
-  "ui-pro",
-  "projects",
-  "starter-pro",
-  "templates",
-] as const;
+// Overlapping catalogue projections can observe the same native click.
+const measuredClicks = new WeakSet<MouseEvent>();
 
 export function CatalogMeasurement({
   entries,
@@ -41,6 +35,8 @@ export function CatalogMeasurement({
           : null;
       if (
         !node ||
+        measuredClicks.has(event) ||
+        !isCatalogControlAvailable(node) ||
         !hasAnalyticsConsent() ||
         node.getAttribute("aria-selected") === "true"
       )
@@ -58,8 +54,14 @@ export function CatalogMeasurement({
         node.closest<HTMLElement>("[data-catalog-id]")?.dataset.catalogId;
       const entry = id ? byId.get(id) : undefined;
       if (id && !entry) return;
+      const entryId = entry?.id ?? null;
+      if (entryId !== null && !isEntryId(entryId)) return;
       const category = entry?.category ?? node.dataset.catalogCategory;
-      if (category && !categories.has(category)) return;
+      if (
+        category !== undefined &&
+        (!isCategoryId(category) || !categories.has(category))
+      )
+        return;
       const filter = filters.find(
         (item) => item === node.dataset.catalogFilter,
       );
@@ -77,11 +79,12 @@ export function CatalogMeasurement({
         : node.closest('[data-catalog-pack="projects"]')
           ? "projects"
           : null;
+      measuredClicks.add(event);
       trackMoneyPathEvent({
         event: "catalog_engagement",
         status: action,
         catalogSurface: catalogSurface(window.location.pathname),
-        entryId: entry?.id ?? null,
+        entryId,
         categoryId: category ?? null,
         access: entry?.access ?? null,
         packId: pack,

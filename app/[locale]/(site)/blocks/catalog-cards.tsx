@@ -1,3 +1,4 @@
+import { pageForBlock, pageHref } from "@/lib/saas-pages";
 import { Badge } from "@pycolors/ui";
 import { ArrowRight, ArrowUpRight, Eye } from "lucide-react";
 import { BlockCatalogExample } from "@/components/marketing/blocks/block-catalog-example";
@@ -29,6 +30,7 @@ export function BlockCatalogCard({
   const { block } = entry;
   const blockId = block.id.split("/")[1];
   const source = readBlockSource(block);
+  const page = pageForBlock(block.id);
   const Heading = headingLevel === 3 ? "h3" : "h4";
 
   return (
@@ -68,6 +70,17 @@ export function BlockCatalogCard({
           <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">
             {tSite(block.description)}
           </p>
+          {page && (
+            <Link
+              href={pageHref(page)}
+              className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {tSite("See this block in {value0}", {
+                value0: tSite(page.title),
+              })}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         <Link
@@ -91,6 +104,7 @@ export function BlockCatalogCard({
         }}
       >
         <BlockShowcaseTabs
+          blockId={block.id}
           preview={
             <BlockCatalogPreview
               blockId={blockId}

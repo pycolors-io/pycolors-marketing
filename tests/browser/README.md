@@ -107,3 +107,33 @@ name. Reports contain bounded geometry, counts and axe rule IDs, never arbitrary
 error messages, HTML, credentials, cookies, storage, traces or request URLs. The
 source CI job retains only this JSON/PNG allowlist for seven days. Captures support
 visual review; their existence alone is not human visual approval.
+
+## Theme Builder to Projects
+
+Use two distinct loopback origins. Serve the separately built Projects demo
+at `http://127.0.0.1:4215` and set that origin when building Marketing.
+The Projects demo source is outside the public Marketing distribution.
+
+```sh
+UI_PRO_PROJECTS_PREVIEW_ORIGIN=http://127.0.0.1:4215 pnpm --filter pycolors-marketing build
+pnpm --filter pycolors-marketing exec next start --hostname 127.0.0.1 --port 3956
+```
+
+Run `node apps/marketing/tests/browser/branded-demo.mjs http://127.0.0.1:3956 http://127.0.0.1:4215`
+with Playwright Chromium installed. The journey compares the editor with the
+free table, Projects list and Kanban, and the marketing page. It opens the copied
+link in a new browser context, checks the return link, then resets the theme.
+
+The version 1 fragment has a canonical order and a 256-character limit.
+It carries either `palette` or `brand` with optional `neutral`, then an optional
+`background` override (`auto` clears the preset value), `font`, `mode` and `view`.
+Colors use six lowercase hex digits. The editor's legacy `#theme=` parser keeps
+its own size limit. Only validated style settings survive conversion.
+
+The iframe advertises `fonts: true` in its existing ready message. The host
+sends `pycolors-projects:font` only after verifying the origin and frame.
+It sends the system ID alone or transfers the selected local WOFF2 bytes
+with the font ID. When replacing a public font, update the corresponding
+SHA-256 in the standalone demo and run the UI Pro browser checks against
+the extracted static build. A missing capability or a rejected font leaves
+Projects usable and shows a notice.

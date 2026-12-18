@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import Script from "next/script";
-import { readPrivacyConsent } from "@/lib/privacy-consent";
+import {
+  PRIVACY_CONSENT_EVENT,
+  PRIVACY_CONSENT_KEY,
+  readPrivacyConsent,
+} from "@/lib/privacy-consent";
 
 export { PRIVACY_CONSENT_KEY } from "@/lib/privacy-consent";
-
-type ConsentEvent = CustomEvent<{
-  value: "accepted" | "denied";
-}>;
 
 export function ConsentGatedGtm({ gtmId }: { readonly gtmId?: string }) {
   const [hasConsent, setHasConsent] = React.useState(false);
@@ -16,17 +16,29 @@ export function ConsentGatedGtm({ gtmId }: { readonly gtmId?: string }) {
   React.useEffect(() => {
     if (!gtmId) return;
 
-    setHasConsent(readPrivacyConsent() === "accepted");
-
-    function handleConsent(event: Event) {
-      const consentEvent = event as ConsentEvent;
-      setHasConsent(consentEvent.detail.value === "accepted");
+    let granted = false;
+    function syncConsent() {
+      // Notifications are only hints. Never authorize tags from event data.
+      const previous = granted;
+      granted = readPrivacyConsent() === "accepted";
+      setHasConsent(granted);
+      // Removing Next's Script component cannot stop tags already executed.
+      if (previous && !granted) globalThis.location.reload();
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === PRIVACY_CONSENT_KEY || event.key === null)
+        syncConsent();
     }
 
-    globalThis.addEventListener("pycolors:privacy-consent", handleConsent);
+    syncConsent();
+    globalThis.addEventListener(PRIVACY_CONSENT_EVENT, syncConsent);
+    globalThis.addEventListener("storage", onStorage);
+    globalThis.addEventListener("pageshow", syncConsent);
 
     return () => {
-      globalThis.removeEventListener("pycolors:privacy-consent", handleConsent);
+      globalThis.removeEventListener(PRIVACY_CONSENT_EVENT, syncConsent);
+      globalThis.removeEventListener("storage", onStorage);
+      globalThis.removeEventListener("pageshow", syncConsent);
     };
   }, [gtmId]);
 

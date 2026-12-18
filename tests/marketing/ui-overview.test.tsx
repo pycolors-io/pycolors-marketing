@@ -526,6 +526,7 @@ describe("UI discovery navigation", () => {
     ["patterns", "/ui/patterns"],
     ["examples", "/ui/examples"],
     ["blocks", "/blocks"],
+    ["pages", "/pages"],
   ] as const)("identifies only the current %s page", async (active, href) => {
     render(<UiSectionNav active={active} />);
     const nav = screen.getByRole("navigation", {
@@ -547,6 +548,7 @@ describe("UI discovery navigation", () => {
       "/ui",
       "/ui/components",
       "/blocks",
+      "/pages",
       "/tools/theme-builder",
       "/ui/patterns",
       "/ui/examples",

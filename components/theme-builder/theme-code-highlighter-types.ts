@@ -1,4 +1,4 @@
-export type ThemeCodeLanguage = "css" | "json";
+export type ThemeCodeLanguage = "css" | "json" | "python";
 export type ThemeCodeColorScheme = "light" | "dark";
 
 export type PrettyCodeNode =

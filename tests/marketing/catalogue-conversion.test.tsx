@@ -15,6 +15,9 @@ import {
 import CheckoutCancelPage from "@/app/[locale]/(site)/checkout/cancel/page";
 import CheckoutSuccessPage from "@/app/[locale]/(site)/checkout/success/page";
 import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
+import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+import { integrationGuide } from "@/lib/blocks/measurement";
 import ProjectsPackPage from "@/app/[locale]/(site)/ui-pro/projects/page";
 import { navigateToCheckout } from "@/lib/api/checkout-navigation";
 import { catalogEntries } from "@/lib/blocks/discovery";
@@ -111,12 +114,103 @@ afterEach(() => {
   history.replaceState(null, "", "/");
   delete browser.dataLayer;
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   vi.clearAllMocks();
 });
 
 describe.each(["en", "fr"] as const)(
   "catalogue conversion signals (%s)",
   (locale) => {
+    it.each([
+      [
+        "/docs/guides/projects",
+        "/ui-pro/components/project-board#preview",
+        /Kanban/,
+      ],
+      [
+        "/docs/guides/workspace-invitations",
+        "https://demo.example/demo?destination=%2Fadmin",
+        locale === "fr" ? /équipes/ : /workspace management/,
+      ],
+      [
+        "/docs/starter-pro/billing-testing",
+        "https://demo.example/demo?destination=%2Fbilling",
+        locale === "fr" ? /facturation/ : /billing/,
+      ],
+    ] as const)(
+      "counts a single consented demo request from %s",
+      (path, destination, name) => {
+        vi.stubEnv(
+          "NEXT_PUBLIC_STARTER_PRO_DEMO_URL",
+          "https://demo.example/demo",
+        );
+        settings.locale = locale;
+        at(path + "?private=value#private");
+        const guide = integrationGuide(location.pathname);
+        if (!guide) throw new Error("Missing integration guide");
+        show(
+          <>
+            <CatalogMeasurement entries={catalogEntries} />
+            <DocsCommercialLinks page={path} locale={locale} />
+            <IntegrationDemo guide={guide} />
+          </>,
+        );
+        const link = screen.getByRole("link", { name });
+        expect(link).toHaveAttribute(
+          "href",
+          localizedHref(destination, locale),
+        );
+        expect(link).toHaveAttribute("rel", "noreferrer");
+        fireEvent.click(link);
+        storePrivacyConsent("denied");
+        fireEvent.click(link);
+        expect(events()).toEqual([]);
+        storePrivacyConsent("accepted");
+        fireEvent.click(link);
+        storePrivacyConsent("denied");
+        fireEvent.click(link);
+        expect(events()).toEqual([
+          {
+            status: "demo",
+            catalogSurface: `guide-${guide}`,
+            access: "pro",
+            accessFilter: null,
+            ...(guide === "kanban"
+              ? {
+                  event: "projects_engagement",
+                  productSlug: "ui-pro-projects",
+                  entryId: "project-board",
+                  categoryId: "account",
+                  packId: "projects",
+                  targetProduct: null,
+                }
+              : {
+                  event: "catalog_engagement",
+                  entryId: null,
+                  categoryId: null,
+                  packId: null,
+                  targetProduct: "starter-pro",
+                }),
+          },
+        ]);
+      },
+    );
+
+    it("keeps unavailable demo destinations out of guides", () => {
+      vi.stubEnv(
+        "NEXT_PUBLIC_STARTER_PRO_DEMO_URL",
+        "https://demo.example/demo?private=value",
+      );
+      settings.locale = locale;
+      show(
+        <>
+          <IntegrationDemo guide="billing" />
+          <IntegrationDemo guide="invitations" />
+        </>,
+      );
+      expect(screen.queryAllByRole("link")).toHaveLength(0);
+    });
+
     it.each(["paid", "abandoned", "denied", "withdrawn", "unset"] as const)(
       "verifies %s checkout with an intercepted API and navigation",
       async (scenario) => {
@@ -283,12 +377,17 @@ describe.each(["en", "fr"] as const)(
             : [],
         );
         if (scenario === "paid")
-          expect(checkoutEvents.at(-1)).toMatchObject({
+          expect(checkoutEvents.at(-1)).toStrictEqual({
+            event: "checkout_success_viewed",
+            productSlug: "ui-pro-projects",
+            // The session fixture's legacy display name is not the public one.
+            productName: null,
             status: "paid",
             page: "/checkout/success",
           });
         if (scenario === "abandoned")
-          expect(checkoutEvents.at(-1)).toMatchObject({
+          expect(checkoutEvents.at(-1)).toStrictEqual({
+            event: "checkout_cancel_viewed",
             page: "/checkout/cancel",
           });
         const payload = JSON.stringify(events());

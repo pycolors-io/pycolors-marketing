@@ -29,6 +29,7 @@ import {
   useProductPalette,
 } from "@/components/marketing/product-style-preview";
 import { demoPaletteSearch } from "@/lib/demo-palette";
+import type { BlockId } from "@/lib/blocks/measurement";
 import type { BlockSource } from "@/lib/blocks/source";
 import { BlockReferenceLinks } from "./block-catalog-example";
 import { BlockSourceExplorer } from "./block-source-explorer";
@@ -112,6 +113,7 @@ type ShowcaseProps = Readonly<{
   preview: ReactNode;
   previewHref: string;
   sourceHref: string;
+  blockId: BlockId;
   source: BlockSource;
   sourceFooter?: ReactNode;
 }>;
@@ -126,6 +128,7 @@ export function BlockShowcaseTabs(props: ShowcaseProps) {
 }
 
 function BlockShowcaseContent({
+  blockId,
   preview,
   previewHref,
   sourceHref,
@@ -448,6 +451,7 @@ function BlockShowcaseContent({
       >
         <BlockSourceExplorer
           key={source.directory}
+          blockId={blockId}
           source={source}
           active={view === "source"}
         />

@@ -24,7 +24,7 @@ import {
   PRODUCT_DISPLAY,
   type PublicProductSlug,
 } from "@/lib/products/public-catalog";
-import { trackMoneyPathEvent } from "@/lib/analytics";
+import { MoneyPathPageEvent } from "@/components/analytics/money-path-event";
 import styles from "./purchase-recovery.module.css";
 
 import { PROJECTS_SLUG, PROJECTS_NAME } from "@/lib/products/projects-preview";
@@ -43,14 +43,6 @@ export function PurchaseRecoveryForm() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    trackMoneyPathEvent({
-      event: "recovery_page_viewed",
-      page: "/orders/recover",
-      status: "viewed",
-    });
-  }, []);
 
   React.useEffect(() => {
     if (done) confirmationRef.current?.focus({ preventScroll: true });
@@ -83,6 +75,11 @@ export function PurchaseRecoveryForm() {
       aria-labelledby="recovery-form-heading"
       className={styles.formPanel}
     >
+      <MoneyPathPageEvent
+        event="recovery_page_viewed"
+        page="/orders/recover"
+        status="viewed"
+      />
       <div className={styles.formContent}>
         <div className={styles.formHeading}>
           <span className={styles.formIcon}>

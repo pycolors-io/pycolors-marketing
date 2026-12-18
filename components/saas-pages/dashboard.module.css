@@ -1,0 +1,72 @@
+.dashboard [data-slot="stats-overview-metrics"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dashboard [data-slot="stats-overview-metrics"] > div {
+  padding: clamp(0.75rem, 2cqi, 1rem);
+}
+
+.dashboard dt {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.dashboard dd {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.dashboard [data-slot="data-table-search"],
+.dashboard [data-slot="pagination"] button {
+  min-height: 2.75rem;
+}
+
+.dashboard [data-slot="pagination"] [aria-current="page"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  opacity: 1;
+}
+
+.dashboard [data-slot="data-table-table"] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard :is(th, td) {
+  padding: 0.5rem 0.75rem;
+}
+
+.dashboard :focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@container (width < 36rem) {
+  .dashboard [data-slot="stats-overview-metrics"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard [data-slot="data-table-query"] > div:first-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard [data-slot="pagination"] {
+    margin-inline: auto;
+  }
+
+  .dashboard [data-slot="pagination"] button > span {
+    display: none;
+  }
+
+  .dashboard :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard :is(button, tr, [data-slot="badge"]) {
+    transition: none;
+  }
+}

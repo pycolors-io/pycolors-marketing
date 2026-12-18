@@ -587,6 +587,8 @@ export default function NaAiTemplatePage() {
                 </MarketingPillList>
                 <Link
                   href="/starters/pro"
+                  data-catalog-action="product"
+                  data-catalog-product="starter-pro"
                   className={cn("mt-3", styles.textLink)}
                 >
                   {tSite("Need auth and billing? Explore Starter Pro")}
@@ -708,7 +710,12 @@ export default function NaAiTemplatePage() {
                     )}
                   </p>
                   <div className="mt-1 flex flex-wrap gap-x-5">
-                    <Link href="/ui" className={styles.textLink}>
+                    <Link
+                      href="/ui"
+                      className={styles.textLink}
+                      data-catalog-action="product"
+                      data-catalog-product="ui"
+                    >
                       {tSite("Explore PyColors UI")}
                       {tSite("  ")}
                       <ArrowRight className="size-3.5" aria-hidden="true" />

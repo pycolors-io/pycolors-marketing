@@ -1,14 +1,24 @@
 ---
 title: Overview
 description: Production-ready UX patterns to turn UI primitives into real SaaS product experiences.
-lastUpdated: "2026-04-27"
+lastUpdated: "2026-12-12"
 appliesTo: Guides
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Badge, Card, CardHeader, CardTitle, CardContent } from "@pycolors/ui";
-import { AlertCircle, CheckCircle, Component, FormInput, Layers3, PanelsTopLeft, Rocket, ShieldCheck, Sparkles } from "lucide-react";
-import { PreferAvoid } from '@/components/docs/prefer-avoid';
+import {
+  AlertCircle,
+  CheckCircle,
+  Component,
+  FormInput,
+  Layers3,
+  PanelsTopLeft,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { PreferAvoid } from "@/components/docs/prefer-avoid";
 import { DocsLinks } from "@/components/docs/docs-links";
 import { DocsFeatureGrid } from "@/components/docs/docs-feature-grid";
 
@@ -31,7 +41,8 @@ And answer one critical question:
 > How do you turn components into a product that feels reliable, predictable, and ready for production?
 
 <Callout title="Why this matters">
-  Most UI libraries stop at components. Real products fail in composition, not in primitives.
+  Most UI libraries stop at components. Real products fail in composition, not
+  in primitives.
 </Callout>
 
 ## What you’ll learn
@@ -41,21 +52,21 @@ And answer one critical question:
   tone="platform"
   items={[
     {
-      title: 'Composition',
+      title: "Composition",
       description:
-        'Learn how primitives combine into real product surfaces, layouts, and reusable SaaS flows.',
+        "Learn how primitives combine into real product surfaces, layouts, and reusable SaaS flows.",
       icon: Layers3,
     },
     {
-      title: 'Behavior',
+      title: "Behavior",
       description:
-        'Understand async states, validation, interactions, overlays, and user feedback patterns.',
+        "Understand async states, validation, interactions, overlays, and user feedback patterns.",
       icon: Sparkles,
     },
     {
-      title: 'Consistency',
+      title: "Consistency",
       description:
-        'Keep UX, semantics, spacing, and product behavior stable as the system grows.',
+        "Keep UX, semantics, spacing, and product behavior stable as the system grows.",
       icon: ShieldCheck,
     },
   ]}
@@ -112,25 +123,44 @@ This is the moment where:
   tone="platform"
   items={[
     {
-      title: 'Building a SaaS layout',
-      href: '/docs/guides/building-a-saas-layout',
+      title: "Building a SaaS layout",
+      href: "/docs/guides/building-a-saas-layout",
       description:
-        'Compose navigation, header, and content areas for a scalable SaaS product.',
+        "Compose navigation, header, and content areas for a scalable SaaS product.",
       icon: PanelsTopLeft,
     },
     {
-      title: 'Empty, loading, and error states',
-      href: '/docs/guides/empty-loading-error',
-      description:
-        'Handle async product states clearly and consistently.',
+      title: "Empty, loading, and error states",
+      href: "/docs/guides/empty-loading-error",
+      description: "Handle async product states clearly and consistently.",
       icon: AlertCircle,
     },
     {
-      title: 'Forms with validation',
-      href: '/docs/guides/forms-with-validation',
+      title: "Forms with validation",
+      href: "/docs/guides/forms-with-validation",
       description:
-        'Build predictable, accessible forms with clear validation behavior.',
+        "Build predictable, accessible forms with clear validation behavior.",
       icon: FormInput,
+    },
+    {
+      title: "Persistent Kanban in Next.js",
+      href: "/docs/guides/projects",
+      description: "Move a card, reload the board and undo a failed save.",
+      icon: Layers3,
+    },
+    {
+      title: "Team invitations and roles",
+      href: "/docs/guides/workspace-invitations",
+      description:
+        "Check who can invite a member and what happens when an invitation expires.",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Failed Stripe payments",
+      href: "/docs/starter-pro/billing-testing",
+      description:
+        "Simulate a declined renewal, replay an event and verify recovery.",
+      icon: AlertCircle,
     },
   ]}
 />
@@ -148,7 +178,8 @@ They come from:
 - lack of system-level thinking
 
 <Callout title="What Guides prevent">
-  Without Guides, you will rebuild the same UX logic repeatedly, with inconsistencies across your product.
+  Without Guides, you will rebuild the same UX logic repeatedly, with
+  inconsistencies across your product.
 </Callout>
 
 ## Decision guide
@@ -157,16 +188,16 @@ They come from:
   preferTitle="Use Guides if"
   avoidTitle="Do not rely only on"
   prefer={[
-    'you are building real product flows',
-    'you need consistent UX across screens',
-    'you handle async data or forms',
-    'your UI is growing beyond simple pages',
+    "you are building real product flows",
+    "you need consistent UX across screens",
+    "you handle async data or forms",
+    "your UI is growing beyond simple pages",
   ]}
   avoid={[
-    'component-level thinking',
-    'visual-only decisions',
-    'one-off UI implementations',
-    'implicit product behavior',
+    "component-level thinking",
+    "visual-only decisions",
+    "one-off UI implementations",
+    "implicit product behavior",
   ]}
 />
 
@@ -177,17 +208,16 @@ They come from:
   tone="platform"
   items={[
     {
-      title: 'UI Components',
-      href: '/docs/ui',
-      description:
-        'Explore the primitives used to build product interfaces.',
+      title: "UI Components",
+      href: "/docs/ui",
+      description: "Explore the primitives used to build product interfaces.",
       icon: Component,
     },
     {
-      title: 'Starter Pro',
-      href: '/docs/starter-pro',
+      title: "Starter Pro",
+      href: "/docs/starter-pro",
       description:
-        'Move from UI to a real SaaS with auth, billing, and backend.',
+        "Move from UI to a real SaaS with auth, billing, and backend.",
       icon: Rocket,
     },
   ]}

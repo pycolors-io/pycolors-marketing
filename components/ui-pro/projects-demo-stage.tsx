@@ -23,11 +23,16 @@ import {
 import { TabsContent } from "@pycolors/ui";
 import { DemoPaletteControls } from "@/components/marketing/demo-palette-controls";
 import {
+  THEME_FONTS,
+  type ThemeFont,
+} from "@/components/theme-builder/theme-typography";
+import {
   DEFAULT_DEMO_PALETTE,
   demoPaletteState,
   demoPaletteThemeBuilderHref,
   demoPaletteTokens,
   type DemoPalette,
+  type DemoPaletteTokens,
 } from "@/lib/demo-palette";
 import { useEffectiveTheme } from "@/lib/use-effective-theme";
 import { useCopy } from "@/lib/i18n/use-copy";
@@ -51,6 +56,11 @@ type StageProps = {
   frameTitle?: string;
   fallback?: ReactNode;
   children?: ReactNode;
+  brandPreview?: Readonly<{
+    tokens: DemoPaletteTokens;
+    mode: "light" | "dark";
+    fontId: ThemeFont["id"];
+  }>;
 };
 
 /**
@@ -68,24 +78,36 @@ export function ProjectsDemoStage({
   frameTitle,
   fallback,
   children,
+  brandPreview,
 }: StageProps) {
   const t = useCopy();
-  const resolvedTheme = useEffectiveTheme();
+  const siteTheme = useEffectiveTheme();
+  const resolvedTheme = brandPreview?.mode ?? siteTheme;
   const [palette, setPalette] = useState<DemoPalette>(DEFAULT_DEMO_PALETTE);
-  const paletteState = useMemo(() => demoPaletteState(palette), [palette]);
+  const localPalette = brandPreview ? null : palette;
+  const paletteState = useMemo(
+    () => localPalette && demoPaletteState(localPalette),
+    [localPalette],
+  );
   const paletteTokens = useMemo(
-    () => (paletteState ? demoPaletteTokens(paletteState) : null),
-    [paletteState],
+    () =>
+      brandPreview?.tokens ??
+      (paletteState ? demoPaletteTokens(paletteState) : null),
+    [brandPreview?.tokens, paletteState],
   );
   const [width, setWidth] = useState<(typeof widths)[number]["width"]>("100%");
   const [appearance, setAppearance] = useState<{
     url: string;
     theme: "light" | "dark";
     palettes: boolean;
+    fonts: boolean;
   } | null>(null);
   const theme = appearance?.url === url ? appearance.theme : null;
   const ready = theme !== null;
   const supportsPalettes = ready && appearance?.palettes === true;
+  const supportsFonts = ready && appearance?.fonts === true;
+  const fontId = brandPreview?.fontId;
+  const [fontFailed, setFontFailed] = useState(false);
   const [full, setFull] = useState(false);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
   const [failedFullscreen, setFailedFullscreen] = useState(false);
@@ -168,24 +190,40 @@ export function ProjectsDemoStage({
   useEffect(() => {
     setAppearance(null);
     if (!origin) return;
-    function receive(event: MessageEvent) {
+    function receive(event: MessageEvent<unknown>) {
       const currentFrame = frame.current;
       if (
         !currentFrame ||
         event.origin !== origin ||
-        event.source !== currentFrame.contentWindow
+        event.source !== currentFrame.contentWindow ||
+        !event.data ||
+        typeof event.data !== "object"
       )
         return;
+      const data = event.data as Record<string, unknown>;
       if (
-        event.data?.type === "pycolors-projects:theme" &&
-        (event.data.theme === "light" || event.data.theme === "dark")
+        data.type === "pycolors-projects:font-fallback" &&
+        Object.keys(data).length === 1
+      )
+        setFontFailed(true);
+      if (
+        data.type === "pycolors-projects:theme" &&
+        (data.theme === "light" || data.theme === "dark") &&
+        Object.keys(data).every(
+          (key) =>
+            key === "type" ||
+            key === "theme" ||
+            (["palettes", "fonts", "productStyles"].includes(key) &&
+              typeof data[key] === "boolean"),
+        )
       ) {
         confirmedFrame.current = currentFrame;
         window.clearTimeout(readyTimer.current);
         setAppearance({
           url,
-          theme: event.data.theme,
-          palettes: event.data.palettes === true,
+          theme: data.theme,
+          palettes: data.palettes === true,
+          fonts: data.fonts === true,
         });
       }
     }
@@ -215,6 +253,42 @@ export function ProjectsDemoStage({
         origin,
       );
   }, [ready, origin, resolvedTheme, supportsPalettes, paletteTokens]);
+
+  // Only the embedded brand preview needs typography. Transfer the reviewed
+  // local asset to the confirmed frame without handing it a fetch URL.
+  useEffect(() => {
+    const target = confirmedFrame.current?.contentWindow;
+    if (!supportsFonts || !origin || !target || !fontId) return;
+    const font = THEME_FONTS.find((item) => item.id === fontId);
+    if (!font) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    setFontFailed(false);
+    const sendFont = async (asset?: string) => {
+      try {
+        const message = { type: "pycolors-projects:font", fontId };
+        if (!asset) {
+          target.postMessage(message, origin);
+          return;
+        }
+        const response = await fetch(asset, {
+          signal,
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          mode: "same-origin",
+          redirect: "error",
+        });
+        if (!response.ok) throw new Error("Font unavailable");
+        const bytes = await response.arrayBuffer();
+        if (!signal.aborted && target === confirmedFrame.current?.contentWindow)
+          target.postMessage({ ...message, bytes }, origin, [bytes]);
+      } catch {
+        if (!signal.aborted) setFontFailed(true);
+      }
+    };
+    void sendFont(font.asset);
+    return () => controller.abort();
+  }, [fontId, origin, supportsFonts]);
 
   // A native lazy frame can finish loading before it approaches the viewport.
   // Its existing handshake deadline takes precedence over a navigation timeout.
@@ -275,7 +349,7 @@ export function ProjectsDemoStage({
   }
 
   const fullscreenLabel = full ? t("Exit full screen") : t("Full screen");
-  const standalone = url ? new URL(url) : null;
+  const standalone = url && !brandPreview ? new URL(url) : null;
   if (standalone && supportsPalettes && paletteTokens) {
     standalone.searchParams.set("palette", JSON.stringify(paletteTokens));
     standalone.searchParams.set("theme", theme);
@@ -333,7 +407,7 @@ export function ProjectsDemoStage({
               />
             )}
         </div>
-        {!action && (
+        {!action && !brandPreview && (
           <p className={styles.note}>
             {t(
               "Preview widths fit the available space. Projects and searches reset on reload. Saved views stay in this browser until reset.",
@@ -362,6 +436,17 @@ export function ProjectsDemoStage({
         )}
         {fallback}
       </>
+    );
+  if (brandPreview)
+    return (
+      <div ref={stage} tabIndex={-1} className={styles.demoStage}>
+        {viewport}
+        {ready && (!supportsPalettes || !supportsFonts || fontFailed) && (
+          <p className={styles.note} role="status">
+            {t("Some theme settings are unavailable in this Projects preview.")}
+          </p>
+        )}
+      </div>
     );
   return (
     <div ref={stage} tabIndex={-1} className={styles.demoStage}>

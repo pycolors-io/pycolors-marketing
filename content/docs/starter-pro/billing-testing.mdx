@@ -1,438 +1,257 @@
 ---
-title: Billing Testing
-description: Validate Stripe Checkout, subscriptions, webhooks, and billing-aware SaaS behavior before launch.
-lastUpdated: "2026-06-07"
-appliesTo: Starter Pro
+title: Test failed Stripe payments in a Next.js SaaS
+description: Simulate a failed renewal, verify signed webhooks and show payment recovery in Next.js. Then check declines and 3D Secure in a Stripe sandbox.
+lastUpdated: "2026-12-12"
+appliesTo: Next.js, Blocks, Starter Pro
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
-import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
-import { Step, Steps } from "fumadocs-ui/components/steps";
-import { Badge } from "@pycolors/ui";
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Preview } from "@/components/docs/preview";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+import { BillingOverviewPanel } from "@/content/blocks/commerce/billing-overview";
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  CreditCard,
-  Database,
-  Globe,
-  Layers3,
-  LockKeyhole,
-  RefreshCcw,
-  Rocket,
-  ShieldCheck,
-  Webhook,
-} from "lucide-react";
+A renewal fails on Monday and the customer pays on Tuesday. A delayed failure notification arrives on Wednesday. Does your billing page ask them to pay again?
 
-import { PreferAvoid } from "@/components/docs/prefer-avoid";
-import { DocsConceptTabs } from "@/components/docs/docs-concept-tabs";
-import { DocsDecisionGrid } from "@/components/docs/docs-decision-grid";
-import { DocsFeatureGrid } from "@/components/docs/docs-feature-grid";
-import { DocsLinks } from "@/components/docs/docs-links";
-import { DocsUpgradeCTA } from "@/components/docs/docs-upgrade-cta";
+## Check the same invoice before and after payment [#validate-billing-before-launch]
 
-<div className="flex flex-wrap items-center gap-2">
-  <Badge variant="outline">Starter Pro</Badge>
-  <Badge>Billing Testing</Badge>
-</div>
+Switch tabs to compare two views of the free Billing Overview Block. A late notification should leave the second view intact.
 
-## Validate billing before launch
+<Tabs items={["Failed renewal", "After payment"]}>
+  <Tab value="Failed renewal">
+    <Preview className="my-0">
+      <BillingOverviewPanel
+        title="Invoice in_demo"
+        planLabel="Plan"
+        planValue="Growth"
+        statusLabel="Last payment"
+        statusValue="Payment failed"
+        description="Check your payment method before retrying."
+      />
+    </Preview>
+  </Tab>
+  <Tab value="After payment">
+    <Preview className="my-0">
+      <BillingOverviewPanel
+        title="Invoice in_demo"
+        planLabel="Plan"
+        planValue="Growth"
+        statusLabel="Last payment"
+        statusValue="Paid"
+        description="No further payment is due on this invoice."
+      />
+    </Preview>
+  </Tab>
+</Tabs>
 
-Billing systems require more than checkout UI.
-
-Starter Pro includes production-shaped billing foundations designed to validate:
-
-- Checkout behavior
-- webhook synchronization
-- subscription lifecycle
-- plan-aware product access
-- billing-aware navigation
-- premium route protection
-
-<DocsUpgradeCTA
-  title="Validate monetization before launch."
-  description="Reduce billing inconsistency, webhook drift, and subscription access issues before shipping."
-  productSlug="starter-pro"
-  buyLabel="Get Starter Pro"
-  secondaryHref="/docs/starter-pro/billing"
-  secondaryLabel="Billing system"
-/>
-
-<Callout title="Core principle">
-  Redirects are UX. Webhooks are billing truth.
+<Callout title="What was tested">
+  We ran the local example with synthetic events and the Stripe Node SDK. It
+  requires no Stripe account, API key or paid PyColors product. The separate
+  sandbox checks below were not run.
 </Callout>
 
-## Why billing testing matters
+## Simulate a renewal in Next.js [#why-billing-testing-matters]
 
-Billing systems are distributed state systems.
-
-A successful redirect does not guarantee synchronized subscription state.
-
-The frontend can look correct while the backend state is still wrong:
-
-- checkout may complete
-- the user may return to the app
-- the subscription may not be synchronized
-- premium access may remain locked
-- webhook processing may fail silently
-- billing state may drift from Stripe
-
-That is why billing must be tested as a lifecycle, not as a button.
-
-```txt title="billing-lifecycle.txt"
-Checkout
-  ↓
-Stripe
-  ↓
-Webhook verification
-  ↓
-Subscription sync
-  ↓
-Application billing state
-  ↓
-Plan-aware access
-  ↓
-Protected product routes
-```
-
-<Callout type="info" title="Production insight">
-  The most dangerous billing bugs often appear after checkout succeeds.
-  Validate the state synchronization path, not only the payment page.
-</Callout>
-
-### Billing mental model
-
-<DocsConceptTabs
-  items={[
-    {
-      value: "Checkout",
-      title: "Checkout starts the flow",
-      icon: CreditCard,
-      description: (
-        <>
-          <p>
-            Checkout creates payment intent and subscription intent. It does not prove your application state is already synchronized.
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Badge variant="outline">Checkout session</Badge>
-            <Badge variant="outline">Success URL</Badge>
-            <Badge variant="outline">Cancel URL</Badge>
-          </div>
-        </>
-      ),
-    },
-    {
-      value: "Webhook",
-      title: "Webhook confirms truth",
-      icon: Webhook,
-      description: (
-        <>
-          <p>
-            Webhooks tell your backend what actually happened in Stripe after checkout, renewal, cancellation, or failed payment.
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Badge variant="outline">Signature verification</Badge>
-            <Badge variant="outline">Subscription sync</Badge>
-            <Badge variant="outline">Invoice events</Badge>
-          </div>
-        </>
-      ),
-    },
-    {
-      value: "Access",
-      title: "Access reads app state",
-      icon: ShieldCheck,
-      description: (
-        <>
-          <p>
-            Protected routes should read synchronized billing state from your app, not assume access from a client redirect.
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Badge variant="outline">Plan-aware access</Badge>
-            <Badge variant="outline">Server-verifiable</Badge>
-            <Badge variant="outline">Protected routes</Badge>
-          </div>
-        </>
-      ),
-    },
-  ]}
-/>
-
-### Billing validation areas
-
-<DocsFeatureGrid
-  columns={2}
-  tone="platform"
-  items={[
-    {
-      title: "Stripe Checkout",
-      description:
-        "Validate session creation, success redirects, cancel redirects, and customer mapping safely.",
-      icon: CreditCard,
-    },
-    {
-      title: "Webhook synchronization",
-      description:
-        "Confirm Stripe events synchronize subscription, invoice, and customer state correctly.",
-      icon: Webhook,
-    },
-    {
-      title: "Subscription lifecycle",
-      description:
-        "Validate active, trialing, canceled, past-due, and failed payment states.",
-      icon: RefreshCcw,
-    },
-    {
-      title: "Protected access",
-      description:
-        "Validate premium product access, billing-aware navigation, and server-side gating.",
-      icon: ShieldCheck,
-    },
-  ]}
-/>
-
-## Stripe CLI
-
-Use Stripe CLI to forward local webhook events to Starter Pro.
-
-```bash title="stripe-cli.sh"
-stripe listen --forward-to localhost:3000/api/webhooks/stripe
-```
-
-Then configure the webhook secret in `.env.local`.
-
-```bash title=".env.local"
-STRIPE_WEBHOOK_SECRET=whsec_xxxxx
-```
-
-<Callout title="Webhook rule">
-  If the webhook secret is wrong, billing sync should fail safely.
-  Do not bypass webhook verification during development.
-</Callout>
-
-## Recommended validation flow
-
-<Steps>
-  <Step>
-    ### Start the local app
+Use a disposable TypeScript App Router app with Tailwind CSS and a `src/app` directory. We tested with Node.js 24.18.1, pnpm 10.32.1, Next.js 16.4.5, React 19.3.1, TypeScript 6.0.3 and Tailwind CSS 4.3.
 
 ```bash
-pnpm dev
+pnpm add stripe@22.5.0 @pycolors/ui@1.8.0 @pycolors/tokens@1.3.1
+pnpm add -D tsx@4.22.4
 ```
-  </Step>
 
-  <Step>
-    ### Start Stripe webhook forwarding
+Follow the [token setup](/docs/ui/installation#add-design-tokens) in `src/app/globals.css`, adjusting the scan path to `@source "../../node_modules/@pycolors/ui/dist";`. Copy the complete [Billing Overview source](/docs/blocks/commerce/billing-overview#copy-source) from the **Source** tab to `src/components/blocks/billing-overview/index.tsx`.
+
+### Verify each delivery on the server [#billing-mental-model]
+
+Use a temporary signing key to generate and verify synthetic messages in one process. Keep this helper on the server. It models one invoice and remembers event IDs for one replay. Once paid, that invoice stays paid even if an earlier failure arrives with a different event ID.
+
+```ts title="src/app/billing.ts"
+import { randomBytes } from "node:crypto";
+import Stripe from "stripe";
+
+const secret = randomBytes(32).toString("hex");
+type Signal =
+  "invoice.payment_failed" | "invoice.payment_action_required" | "invoice.paid";
+
+export function fixture(id: string, type: Signal) {
+  const payload = JSON.stringify({
+    id,
+    type,
+    livemode: false,
+    data: { object: { id: "in_demo", object: "invoice" } },
+  });
+  const signature = Stripe.webhooks.generateTestHeaderString({
+    payload,
+    secret,
+  });
+  return { payload, signature };
+}
+
+export function replay(...deliveries: ReturnType<typeof fixture>[]) {
+  const seen = new Set<string>();
+  let status = "Open";
+  for (const { payload, signature } of deliveries) {
+    const event = Stripe.webhooks.constructEvent(payload, signature, secret);
+    if (
+      event.livemode ||
+      event.data.object.object !== "invoice" ||
+      event.data.object.id !== "in_demo"
+    ) {
+      throw new Error("Wrong fixture");
+    }
+    if (seen.has(event.id)) continue;
+    seen.add(event.id);
+    if (status === "Paid") continue;
+    if (event.type === "invoice.payment_failed") status = "Payment failed";
+    if (event.type === "invoice.payment_action_required") {
+      status = "Authenticate";
+    }
+    if (event.type === "invoice.paid") status = "Paid";
+  }
+  return { status, processed: seen.size };
+}
+```
+
+### Test retries and a modified payload [#billing-validation-areas]
+
+An extra space changes the signed bytes. Check that the SDK rejects the edit, that receiving the same event twice counts once, and that authentication has its own state.
+
+```ts title="src/app/billing.test.ts"
+import assert from "node:assert/strict";
+import test from "node:test";
+import { fixture, replay } from "./billing";
+
+test("one renewal invoice", () => {
+  const fail = fixture("evt_f", "invoice.payment_failed");
+  const auth = fixture("evt_a", "invoice.payment_action_required");
+  const paid = fixture("evt_p", "invoice.paid");
+  const late = fixture("evt_l", "invoice.payment_failed");
+
+  assert.throws(() => replay({ ...fail, payload: fail.payload + " " }), {
+    type: "StripeSignatureVerificationError",
+  });
+  assert.deepEqual(replay(fail, fail), {
+    status: "Payment failed",
+    processed: 1,
+  });
+  assert.equal(replay(auth).status, "Authenticate");
+  assert.equal(replay(paid).status, "Paid");
+  assert.equal(replay(fail, paid, late).status, "Paid");
+});
+```
+
+### Display the result [#start-the-local-app]
+
+Replace the sample homepage. The URL selects a fictional sequence for this exercise. Never use a query parameter or Checkout redirect to grant access.
+
+```tsx title="src/app/page.tsx"
+import Link from "next/link";
+import { BillingOverviewPanel } from "../components/blocks/billing-overview";
+import { fixture, replay } from "./billing";
+
+type Props = { searchParams: Promise<{ step?: string | string[] }> };
+
+export default async function Page({ searchParams }: Props) {
+  const recovered = (await searchParams).step === "recovery";
+  const fail = fixture("evt_f", "invoice.payment_failed");
+  const paid = fixture("evt_p", "invoice.paid");
+  const result = recovered ? replay(fail, fail, paid) : replay(fail, fail);
+
+  return (
+    <main className="mx-auto max-w-xl space-y-4 p-4">
+      <h1>Renewal simulation</h1>
+      <BillingOverviewPanel
+        title="Invoice in_demo"
+        planLabel="Plan"
+        planValue="Growth"
+        statusLabel="Last payment"
+        statusValue={result.status}
+        primaryAction={
+          <Link
+            className="inline-flex min-h-11 items-center underline"
+            href={recovered ? "/" : "/?step=recovery"}
+          >
+            {recovered ? "Replay failure" : "Simulate payment"}
+          </Link>
+        }
+      />
+    </main>
+  );
+}
+```
 
 ```bash
-stripe listen --forward-to localhost:3000/api/webhooks/stripe
-```
-  </Step>
-
-  <Step>
-    ### Start the upgrade flow
-
-    Trigger checkout from pricing, billing, or an upgrade CTA.
-  </Step>
-
-  <Step>
-    ### Complete checkout in test mode
-
-    Use a Stripe test card and return to the application.
-  </Step>
-
-  <Step>
-    ### Confirm webhook synchronization
-
-    Validate that subscription state was synchronized in your database and reflected in protected routes.
-  </Step>
-
-  <Step>
-    ### Validate access behavior
-
-    Confirm that premium surfaces behave correctly after subscription state changes.
-  </Step>
-</Steps>
-
-## Recommended validation checklist
-
-<DocsDecisionGrid
-  columns={2}
-  items={[
-    {
-      eyebrow: "Checkout",
-      title: "Upgrade flow",
-      icon: CreditCard,
-      description:
-        "Validate the complete upgrade and redirect lifecycle.",
-      items: [
-        "Checkout session creation",
-        "success redirect",
-        "cancel redirect",
-        "customer mapping",
-        "pricing entry points",
-      ],
-    },
-    {
-      eyebrow: "Webhooks",
-      title: "Subscription synchronization",
-      icon: Webhook,
-      tone: "primary",
-      description:
-        "Validate webhook truth and backend synchronization.",
-      items: [
-        "subscription created",
-        "subscription updated",
-        "payment succeeded",
-        "payment failed",
-        "idempotent processing",
-      ],
-    },
-    {
-      eyebrow: "Access",
-      title: "Plan-aware behavior",
-      icon: ShieldCheck,
-      description:
-        "Validate that product access follows synchronized billing state.",
-      items: [
-        "premium route access",
-        "upgrade redirect",
-        "billing page state",
-        "server-side checks",
-      ],
-    },
-    {
-      eyebrow: "State",
-      title: "Lifecycle coverage",
-      icon: RefreshCcw,
-      description:
-        "Validate more than the happy path before launch.",
-      items: [
-        "trialing",
-        "active",
-        "past due",
-        "canceled",
-      ],
-    },
-  ]}
-/>
-
-## Stripe test card
-
-```txt title="stripe-test-card.txt"
-4242 4242 4242 4242
+pnpm exec next typegen
+pnpm exec tsc --noEmit
+pnpm exec tsx --test src/app/billing.test.ts
+pnpm exec next dev --hostname 127.0.0.1 --port 3962
 ```
 
-Use:
+Open `http://127.0.0.1:3962`. Expect one passing test and **Payment failed**. Press Tab, then Enter on **Simulate payment**. Reload to replay the same sequence and verify **Paid**. **Replay failure** starts over. The Block only displays the data you supply. There is no database or webhook endpoint in this example.
 
-- any future expiration date
-- any CVC
-- any ZIP code
+## Connect a separate test environment [#stripe-cli]
 
-### Common production mistakes
+For a full integration, use an authorized [Stripe sandbox](https://docs.stripe.com/testing-use-cases) with its own test data and settings. Live mode moves real money. Legacy test mode can share settings with live mode. Keep keys, customers, prices and webhook destinations in the same isolated sandbox.
 
-<DocsFeatureGrid
-  columns={2}
-  tone="danger"
-  items={[
-    {
-      title: "Redirect-only validation",
-      description:
-        "Assuming a success redirect proves subscription state was synchronized.",
-      icon: AlertTriangle,
-    },
-    {
-      title: "Client-only access checks",
-      description:
-        "Protecting premium access only in the frontend instead of server-verifiable logic.",
-      icon: Layers3,
-    },
-    {
-      title: "Mixed Stripe modes",
-      description:
-        "Using test API keys with live product or price IDs, or the reverse.",
-      icon: CreditCard,
-    },
-    {
-      title: "Webhook shortcuts",
-      description:
-        "Skipping webhook signature verification or ignoring retry behavior.",
-      icon: Webhook,
-    },
-  ]}
-/>
+### Forward Stripe events locally [#start-stripe-webhook-forwarding]
 
-## Prefer / avoid
+Only run this with an existing test backend. For a configured Starter Pro Web app on port 3000, select its sandbox in the [Stripe CLI](https://docs.stripe.com/webhooks) and forward snapshot events in a separate terminal.
 
-<PreferAvoid
-  prefer={[
-    "validate billing end-to-end",
-    "treat webhooks as truth",
-    "test subscription lifecycle states",
-    "protect premium routes server-side",
-    "confirm billing state in the database",
-  ]}
-  avoid={[
-    "unlocking access only from redirects",
-    "testing only the pricing page",
-    "skipping webhook verification",
-    "mixing Stripe test and live IDs",
-    "hardcoding premium access during testing",
-  ]}
-/>
+```bash
+stripe listen --all-snapshot --forward-to localhost:3000/api/webhooks/stripe
+```
 
-## Common questions
+Store the listener’s signing secret in the server’s untracked `.env.local` as `STRIPE_WEBHOOK_SECRET` and restart the app. A real handler verifies the unmodified request body and `Stripe-Signature` before using any field. Never generate the signature inside a receiving endpoint.
 
-<Accordions type="single">
-  <Accordion title="Why are webhooks required?">
-    Because redirects alone cannot confirm what actually happened inside Stripe. Webhooks are the backend synchronization layer.
-  </Accordion>
+## Choose a test card [#stripe-test-card]
 
-  <Accordion title="Should access checks happen client-side only?">
-    No. Sensitive billing-aware access should remain server-verifiable. The UI can reflect access state, but the server should protect valuable resources.
-  </Accordion>
+Use these [Stripe test cards](https://docs.stripe.com/testing) only in a sandbox payment form with a future expiry and three fictitious CVC digits. Use Stripe’s test payment method IDs for API tests.
 
-  <Accordion title="Do I need to test failed payments before launch?">
-    Yes. Failed payment and cancellation states are part of real subscription lifecycle behavior and should not be discovered after launch.
-  </Accordion>
-</Accordions>
+| Scenario        | Test card             | Expected result                                                |
+| --------------- | --------------------- | -------------------------------------------------------------- |
+| Success         | `4242 4242 4242 4242` | Payment succeeds. Verify the invoice and subscription.         |
+| Decline         | `4000 0000 0000 0002` | The issuer declines the payment. Offer another method.         |
+| 3D Secure       | `4000 0027 6000 3184` | Complete the challenge once and fail it on a separate attempt. |
+| Renewal failure | `4000 0000 0000 0341` | Attaching the card succeeds. Charging the customer fails.      |
 
-## Related
+## Reproduce a failed renewal in a sandbox [#recommended-validation-flow]
 
-<DocsLinks
-  variant="grid"
-  tone="platform"
-  items={[
-    {
-      title: "Billing system",
-      href: "/docs/starter-pro/billing",
-      description:
-        "Understand the full Stripe billing architecture.",
-      icon: CreditCard,
-    },
-    {
-      title: "Deployment",
-      href: "/docs/starter-pro/deployment",
-      description:
-        "Deploy billing infrastructure safely.",
-      icon: Globe,
-    },
-    {
-      title: "Backend foundations",
-      href: "/docs/starter-pro/backend",
-      description:
-        "Understand how billing state connects to server-side access.",
-      icon: Database,
-    },
-    {
-      title: "Production checklist",
-      href: "/docs/starter-pro/production-checklist",
-      description:
-        "Validate infrastructure, auth, billing, and release readiness.",
-      icon: CheckCircle2,
-    },
-  ]}
-/>
+### Start with a paid subscription [#start-the-upgrade-flow]
+
+Check Checkout success, cancellation and authentication separately. For the renewal case, create a fresh test customer on a [test clock](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage). Map the customer to a test account in your app. Start an automatically charged subscription with a nonzero price and the success card. Confirm the first invoice is paid and the subscription is active.
+
+### Advance to the next payment [#complete-checkout-in-test-mode]
+
+Attach the renewal failure card and make it the subscription’s default. Advance the clock to renewal and wait for it to be ready. If the invoice is still a draft, advance past finalization, usually another hour. Check that the [payment attempt fails](https://docs.stripe.com/billing/testing) and record which invoice remains open.
+
+### Reconcile the webhook [#confirm-webhook-synchronization]
+
+On `invoice.payment_failed`, check the payment intent. A `requires_payment_method` state calls for updated details. A `requires_action` state calls for authentication. A [subscription webhook](https://docs.stripe.com/billing/subscriptions/webhooks) such as `invoice.payment_action_required` can also signal this. A failed first invoice can leave the subscription `incomplete`. A failed automatic renewal can leave it `past_due`. Further changes depend on retry settings.
+
+### Verify recovery and access [#validate-access-behavior]
+
+Replace the failing card with the successful one [on the same subscription](https://docs.stripe.com/billing/revenue-recovery/smart-retries). Retry the open invoice. After `invoice.paid`, check that the same invoice is paid, the subscription is active and the warning disappears. Reload and verify a protected route using the server’s current access policy.
+
+## Check the stored state [#recommended-validation-checklist]
+
+Starter Pro Web handles `invoice.payment_failed`, `invoice.paid` and `customer.subscription.updated` among other events. The authentication event above illustrates a separate integration option. Compare the test account, invoice, subscription and access decision after each delivery. Verify that only the account holder can open their billing portal.
+
+### Handle duplicate or delayed events [#prefer--avoid]
+
+In a real backend, verify customer ownership, read the current invoice and subscription from Stripe, and commit the update and event ID atomically. Enforce uniqueness in durable storage and serialize updates per customer. A process-local set loses its history after a restart. [Stripe can retry or reorder deliveries](https://docs.stripe.com/webhooks).
+
+### Diagnose unexpected results [#common-production-mistakes]
+
+- **Invalid signature** — check the listener’s secret and read the raw body before JSON parsing.
+- **No renewal failure** — verify the subscription’s default payment method and wait for collection.
+- **Warning after recovery** — compare invoice IDs and the latest subscription state. Check webhook delivery before retrying a payment.
+
+### Can I test this in the public demo? [#common-questions]
+
+The public Starter Pro demo at `/billing` only simulates a plan upgrade. Use the local example to reproduce the payment failure. Payments, the customer portal and Stripe webhooks are disabled in the demo.
+
+## Next steps [#related]
+
+Review the [billing architecture](/docs/starter-pro/billing) and [server access checks](/docs/starter-pro/backend). Before launch, use the [deployment guide](/docs/starter-pro/deployment) and [production checklist](/docs/starter-pro/production-checklist).
+
+<IntegrationDemo guide="billing" />

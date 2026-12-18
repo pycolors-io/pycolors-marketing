@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OnThisPageInline } from "../../components/guides/on-this-page-inline";
@@ -47,6 +48,21 @@ function fixture() {
 }
 
 describe("Guide section navigation", () => {
+  it("preserves bookmarked French Projects sections alongside the bilingual anchors", () => {
+    const article = readFileSync("content/docs/guides/projects.fr.mdx", "utf8");
+    for (const fragment of [
+      "évaluer-le-parcours",
+      "démarrer-avec-larchive-sous-licence",
+      "reproduire-le-rendu-azur",
+      "données-dépendances-et-application-hôte",
+      "retrouver-et-mettre-à-jour-sa-version",
+      "relier-les-vues-du-pack-projects",
+    ]) {
+      expect(article).toContain(`id="${fragment}"`);
+    }
+    expect(article).toContain("[#saved-views-and-kanban]");
+  });
+
   it("follows visible sections without moving focus or changing the URL", () => {
     const { container, unmount } = fixture();
     const nav = container.querySelector("nav")!;

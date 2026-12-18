@@ -38,7 +38,8 @@ function createSourceTree({ content, language }: HighlightThemeCodeRequest) {
             type: "element",
             tagName: "code",
             properties: { className: [`language-${language}`] },
-            children: [{ type: "text", value: content }],
+            // Rehype strips one trailing newline from fenced code.
+            children: [{ type: "text", value: content + "\n" }],
           },
         ],
       },
@@ -77,6 +78,7 @@ self.addEventListener(
       const transform = rehypePrettyCode({
         theme: request.colorScheme === "dark" ? "github-dark" : "github-light",
         keepBackground: false,
+        grid: false,
       });
       const source = createSourceTree(request);
       const highlight = transform as unknown as

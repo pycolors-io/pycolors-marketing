@@ -8,6 +8,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
 import {
+  PRIVACY_CONSENT_EVENT,
   PRIVACY_SETTINGS_EVENT,
   readPrivacyConsent,
   storePrivacyConsent,
@@ -71,22 +72,17 @@ export function PrivacyConsentBanner({
   }, [visible]);
 
   const saveConsent = React.useCallback((value: PrivacyConsent) => {
-    const previouslyAccepted = readPrivacyConsent() === "accepted";
-    storePrivacyConsent(value);
+    const effectiveChoice = storePrivacyConsent(value);
 
     globalThis.dispatchEvent(
-      new CustomEvent("pycolors:privacy-consent", {
-        detail: { value },
+      new CustomEvent(PRIVACY_CONSENT_EVENT, {
+        detail: { value: effectiveChoice },
       }),
     );
 
     setVisible(false);
     returnFocus.current?.focus();
     returnFocus.current = null;
-    if (value === "denied" && previouslyAccepted) {
-      // Removing Next's Script component cannot stop tags already executed.
-      globalThis.location.reload();
-    }
   }, []);
 
   if (!mounted || !visible) {

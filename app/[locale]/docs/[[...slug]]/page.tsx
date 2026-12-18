@@ -1,5 +1,6 @@
 import { localizePageMetadata } from "@/lib/i18n/metadata";
 import { Link } from "@/lib/i18n/navigation";
+import { localizedHref } from "@/lib/i18n/routing";
 import { getCopy } from "@/lib/i18n/server-copy";
 import * as React from "react";
 import { notFound } from "next/navigation";
@@ -11,6 +12,13 @@ import { getPageImage, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
 import { DocsPageShell } from "@/components/shells/docs-page-shell";
 import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
+import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
+import { catalogEntries } from "@/lib/blocks/discovery";
+import {
+  integrationGuide,
+  type IntegrationGuide,
+} from "@/lib/blocks/measurement";
+import type { BlockCatalogEntry } from "@/lib/blocks/catalog";
 import { DocsPageFooter } from "@/components/docs/docs-page-footer";
 import { DocsPageHeader } from "@/components/docs/docs-page-header";
 import { DocsPageActions } from "@/components/docs/docs-page-actions";
@@ -21,6 +29,12 @@ import { createDocsMetadata } from "@/lib/seo/docs";
 
 type MDXContentProps = {
   components?: ReturnType<typeof getMDXComponents>;
+};
+
+const guideExamples: Record<IntegrationGuide, BlockCatalogEntry["id"][]> = {
+  kanban: ["data/data-table"],
+  invitations: ["account/workspace-invitations", "account/workspace-members"],
+  billing: ["commerce/billing-overview"],
 };
 
 function getBreadcrumbs(locale: string, slug: string[] = []) {
@@ -112,6 +126,20 @@ export default async function Page(
   const isDocsHome = !params.slug?.length;
   const showDefaultHeader = page.data.hero !== true;
   const footerCta = getFooterCta(params.slug);
+  const guide = integrationGuide(page.url);
+  const examples = guide
+    ? catalogEntries
+        .filter(
+          (entry) =>
+            entry.access === "free" && guideExamples[guide].includes(entry.id),
+        )
+        .map(({ id, category, access, pack }) => ({
+          id,
+          category,
+          access,
+          pack,
+        }))
+    : [];
 
   const { previous, next } = getPrevNextFromTree(
     source.getPageTree(params.locale),
@@ -139,6 +167,7 @@ export default async function Page(
             previous={previous}
             next={next}
             {...footerCta}
+            showCta={!guide}
             showFeedback
             pageTitle={tSite(page.data.title)}
             pageUrl={page.url}
@@ -147,6 +176,7 @@ export default async function Page(
       }}
     >
       <DocsCommercialLinks page={page.url} locale={tSite.locale} />
+      {guide ? <CatalogMeasurement entries={examples} /> : null}
       <DocsPageShell full={page.data.full}>
         {showDefaultHeader ? (
           <DocsPageHeader
@@ -175,9 +205,21 @@ export default async function Page(
         <DocsBody className="docs-prose">
           <MdxContent
             components={getMDXComponents({
-              a: createRelativeLink(source, page, ({ href, ...props }) => (
-                <Link href={href ?? "#"} {...props} />
-              )),
+              a: createRelativeLink(source, page, ({ href, ...props }) => {
+                const path = href?.split(/[?#]/)[0];
+                const example = examples.find(
+                  ({ id }) =>
+                    path && localizedHref(path, "en") === `/docs/blocks/${id}`,
+                );
+                return (
+                  <Link
+                    href={href ?? "#"}
+                    {...props}
+                    data-catalog-action={example ? "entry" : undefined}
+                    data-catalog-id={example?.id}
+                  />
+                );
+              }),
             })}
           />
         </DocsBody>

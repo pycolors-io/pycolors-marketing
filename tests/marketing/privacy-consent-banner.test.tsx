@@ -1,4 +1,5 @@
 import * as React from "react";
+import Script from "next/script";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -7,21 +8,50 @@ import {
   PrivacyConsentSettings,
 } from "@/components/privacy/privacy-consent-banner";
 import { ConsentGatedGtm } from "@/components/privacy/consent-gated-gtm";
+import { trackMoneyPathEvent } from "@/lib/analytics";
+import { readPrivacyConsent, storePrivacyConsent } from "@/lib/privacy-consent";
 
 vi.mock("next/script", () => ({
-  default: () => <div data-testid="optional-analytics" />,
+  default: vi.fn(() => <div data-testid="optional-analytics" />),
 }));
 
 const consentKey = "pycolors_privacy_consent";
 
+function renderPreferences() {
+  const reload = vi.fn();
+  vi.stubGlobal("location", { reload });
+  const view = render(
+    <>
+      <PrivacyConsentSettings />
+      <ConsentGatedGtm gtmId="GTM-TEST" />
+      <PrivacyConsentBanner />
+    </>,
+  );
+  return { ...view, reload };
+}
+
+function storageChanged(key: string | null, newValue: string | null) {
+  fireEvent(
+    window,
+    new StorageEvent("storage", { key, newValue, storageArea: localStorage }),
+  );
+}
+
+function blocked(): never {
+  throw new DOMException("Blocked", "SecurityError");
+}
+
 beforeEach(() => {
+  vi.mocked(Script).mockClear();
   localStorage.clear();
 });
 
 afterEach(() => {
-  localStorage.clear();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  // A successful write also resets a withdrawal held only in memory.
+  storePrivacyConsent("denied");
+  localStorage.clear();
 });
 
 describe("privacy consent banner", () => {
@@ -71,16 +101,12 @@ describe("privacy consent banner", () => {
     "persists %s and preserves the existing GTM consent gate",
     (label, value) => {
       const dispatch = vi.spyOn(globalThis, "dispatchEvent");
-      const { unmount } = render(
-        <>
-          <ConsentGatedGtm gtmId="GTM-TEST" />
-          <PrivacyConsentBanner />
-        </>,
-      );
+      const { unmount, reload } = renderPreferences();
       expect(
         screen.queryByTestId("optional-analytics"),
       ).not.toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: label }));
+      expect(reload).not.toHaveBeenCalled();
       expect(localStorage.getItem(consentKey)).toBe(value);
       expect(dispatch).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -110,15 +136,7 @@ describe("privacy consent banner", () => {
     "can reopen a saved %s choice, reject it and return focus",
     (value) => {
       localStorage.setItem(consentKey, value);
-      const reload = vi.fn();
-      vi.stubGlobal("location", { reload });
-      render(
-        <>
-          <PrivacyConsentSettings />
-          <ConsentGatedGtm gtmId="GTM-TEST" />
-          <PrivacyConsentBanner />
-        </>,
-      );
+      const { reload } = renderPreferences();
       const manage = screen.getByRole("button", {
         name: "Manage cookie preferences",
       });
@@ -136,23 +154,133 @@ describe("privacy consent banner", () => {
     },
   );
 
-  it("keeps a usable in-page choice when browser storage is unavailable", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new DOMException("Blocked", "SecurityError");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new DOMException("Blocked", "SecurityError");
-    });
-    render(
-      <>
-        <ConsentGatedGtm gtmId="GTM-TEST" />
-        <PrivacyConsentBanner />
-      </>,
-    );
-    expect(screen.queryByTestId("optional-analytics")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Accept optional" }));
+  it.each(["reads and writes", "writes only"])(
+    "keeps preferences accessible without loading GTM when storage blocks %s",
+    (blockedOperations) => {
+      if (blockedOperations === "reads and writes") {
+        vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+      }
+      vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+      const dispatch = vi.spyOn(globalThis, "dispatchEvent");
+      const { reload } = renderPreferences();
+      fireEvent.click(screen.getByRole("button", { name: "Accept optional" }));
+      expect(readPrivacyConsent()).toBeNull();
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: "pycolors:privacy-consent",
+          detail: { value: null },
+        }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Manage cookie preferences" }),
+      );
+      expect(
+        screen.getByRole("button", { name: "Reject optional" }),
+      ).toHaveFocus();
+      expect(Script).not.toHaveBeenCalled();
+      expect(reload).not.toHaveBeenCalled();
+    },
+  );
+
+  it("rechecks a verified acceptance when storage becomes read-only", () => {
+    storePrivacyConsent("accepted");
+    const { reload } = renderPreferences();
     expect(screen.getByTestId("optional-analytics")).toBeInTheDocument();
+    const queue: unknown[] = [];
+    vi.stubGlobal("dataLayer", queue);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    trackMoneyPathEvent({
+      event: "checkout_cancel_viewed",
+      page: "/checkout/cancel",
+    });
+    expect(queue).toHaveLength(0);
+    fireEvent.pageShow(window, { persisted: true });
+    expect(localStorage.getItem(consentKey)).toBe("accepted");
+    expect(readPrivacyConsent()).toBeNull();
+    expect(screen.queryByTestId("optional-analytics")).not.toBeInTheDocument();
+    expect(reload).toHaveBeenCalledTimes(1);
   });
+
+  it.each(["read-only", "full", "silent"])(
+    "honors withdrawal when storage is %s",
+    (failure) => {
+      storePrivacyConsent("accepted");
+      const { reload } = renderPreferences();
+      expect(screen.getByTestId("optional-analytics")).toBeInTheDocument();
+      const fail = failure === "silent" ? () => undefined : blocked;
+      vi.spyOn(Storage.prototype, "setItem").mockImplementation(fail);
+      if (failure !== "full")
+        vi.spyOn(Storage.prototype, "removeItem").mockImplementation(fail);
+      expect(readPrivacyConsent()).toBeNull();
+      const dispatch = vi.spyOn(globalThis, "dispatchEvent");
+      fireEvent.click(
+        screen.getByRole("button", { name: "Manage cookie preferences" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Reject optional" }));
+      expect(localStorage.getItem(consentKey)).toBe(
+        failure === "full" ? null : "accepted",
+      );
+      expect(readPrivacyConsent()).toBe("denied");
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: "pycolors:privacy-consent",
+          detail: { value: "denied" },
+        }),
+      );
+      expect(
+        screen.queryByTestId("optional-analytics"),
+      ).not.toBeInTheDocument();
+      expect(reload).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("rejects a forged acceptance signal when the stored value is invalid", () => {
+    localStorage.setItem(consentKey, "invalid");
+    const { reload } = renderPreferences();
+    fireEvent(
+      window,
+      new CustomEvent("pycolors:privacy-consent", {
+        detail: { value: "accepted" },
+      }),
+    );
+    expect(readPrivacyConsent()).toBeNull();
+    expect(Script).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it("ignores storage probes and honors a saved acceptance from another tab", () => {
+    localStorage.setItem(consentKey, "denied");
+    const { reload } = renderPreferences();
+    localStorage.setItem(consentKey, "accepted");
+    storageChanged("pycolors_privacy_consent_check", "");
+    expect(screen.queryByTestId("optional-analytics")).not.toBeInTheDocument();
+    storageChanged(consentKey, "accepted");
+    expect(screen.getByTestId("optional-analytics")).toBeInTheDocument();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it.each(["withdrawal", "storage clear", "page restoration"])(
+    "unmounts GTM and reloads once after %s with a prior acceptance",
+    (change) => {
+      localStorage.setItem(consentKey, "accepted");
+      const { reload } = renderPreferences();
+      expect(screen.getByTestId("optional-analytics")).toBeInTheDocument();
+      if (change === "storage clear") {
+        localStorage.clear();
+        storageChanged(null, null);
+      } else {
+        localStorage.setItem(consentKey, "denied");
+        if (change === "withdrawal") storageChanged(consentKey, "denied");
+        else fireEvent.pageShow(window, { persisted: true });
+      }
+      expect(
+        screen.queryByTestId("optional-analytics"),
+      ).not.toBeInTheDocument();
+      expect(reload).toHaveBeenCalledTimes(1);
+      fireEvent.pageShow(window, { persisted: true });
+      expect(reload).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("has no automated accessibility violations", async () => {
     const { container } = render(<PrivacyConsentBanner />);

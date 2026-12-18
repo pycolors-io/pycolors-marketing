@@ -71,15 +71,27 @@ function releaseHistory() {
     }));
 }
 
-describe("Marketing v1.36.0 localized release contract", () => {
-  it("renders every new release benefit in French with the same dates, history and template destination", () => {
+describe("Marketing v1.37.0 localized release contract", () => {
+  it("renders every new release benefit in French with the same dates, history and Theme Builder destination", () => {
     localeState.value = "en";
     render(<ChangelogPage />);
     const history = releaseHistory();
     const latest = history[0]!.article;
-    const templateLink = within(latest).getByRole("link", {
-      name: "Explore Kitebase",
+    const builderLink = within(latest).getByRole("link", {
+      name: "Open Theme Builder",
     });
+    const destinations = [
+      "/docs/ui/theming#use-your-colors-in-python",
+      "/docs/ui/theming#generate-a-plotly-report",
+      "/pages",
+      "/docs/guides/projects",
+      "/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=marketing",
+    ];
+    const guideLinks = (article: HTMLElement) =>
+      Array.from(article.querySelectorAll("details h3 a"), (a) =>
+        a.getAttribute("href"),
+      );
+    expect(guideLinks(latest)).toEqual(destinations);
     const messages = [
       within(latest).getByRole("heading", { level: 2 }).textContent!,
       latest.querySelector("p")!.textContent!,
@@ -87,14 +99,16 @@ describe("Marketing v1.36.0 localized release contract", () => {
         latest.querySelectorAll("h3, li"),
         (node) => node.textContent!,
       ),
-      templateLink.textContent!,
+      builderLink.textContent!,
     ].map(frenchFor);
-    expect(history[0]?.id).toBe("release-v1-36-0");
-    expect(history[1]?.id).toBe("release-v1-35-0");
-    expect(history[1]?.date).toBe("2026-11-27");
-    expect(history[0]!.date).toBe("2026-12-11");
-    expect(within(latest).getByText("v1.36.0", { exact: true })).toBeVisible();
-    expect(templateLink).toHaveAttribute("href", "/templates/kitebase");
+    expect(history[0]?.id).toBe("release-v1-37-0");
+    expect(history[1]?.id).toBe("release-v1-36-0");
+    expect(history[1]?.date).toBe("2026-12-11");
+    expect(history[2]?.id).toBe("release-v1-35-0");
+    expect(history[2]?.date).toBe("2026-11-27");
+    expect(history[0]!.date).toBe("2026-12-18");
+    expect(within(latest).getByText("v1.37.0", { exact: true })).toBeVisible();
+    expect(builderLink).toHaveAttribute("href", "/tools/theme-builder");
 
     cleanup();
     localeState.value = "fr";
@@ -119,8 +133,16 @@ describe("Marketing v1.36.0 localized release contract", () => {
       history.map(({ id, date }) => ({ id, date })),
     );
     const localizedLatest = localizedHistory[0]!.article;
+    expect(guideLinks(localizedLatest)).toEqual(
+      destinations.map((href) => localizedHref(href, "fr")),
+    );
+    expect(
+      within(localizedHistory[1]!.article).getByRole("link", {
+        name: frenchFor("Explore Kitebase"),
+      }),
+    ).toHaveAttribute("href", "/fr/templates/kitebase");
     expect(localizedLatest).toHaveTextContent(
-      frenchFor("PyColors Marketing v1.36.0 · 11 December 2026"),
+      frenchFor("PyColors Marketing v1.37.0 · 18 December 2026"),
     );
     messages.forEach((message) =>
       expect(localizedLatest).toHaveTextContent(message),
@@ -132,24 +154,24 @@ describe("Marketing v1.36.0 localized release contract", () => {
         year: "numeric",
         weekday: "short",
         timeZone: "UTC",
-      }).format(new Date("2026-12-11T00:00:00Z")),
+      }).format(new Date("2026-12-18T00:00:00Z")),
     );
     expect(
       within(localizedLatest).getByRole("link", {
-        name: frenchFor("Explore Kitebase"),
+        name: frenchFor("Open Theme Builder"),
       }),
-    ).toHaveAttribute("href", "/fr/templates/kitebase");
+    ).toHaveAttribute("href", "/fr/tools/theme-builder");
   });
 
   it("translates the December milestone and release row while preserving pending work", () => {
     localeState.value = "en";
     render(<RoadmapPage />);
-    const title = "PyColors Marketing v1.36.0";
+    const title = "PyColors Marketing v1.37.0";
     const row = screen
       .getByRole("heading", { level: 3, name: title })
       .closest("li")!;
     const milestone = screen.getByText(
-      /PyColors Marketing v1\.36\.0, dated 11 December 2026/,
+      /PyColors Marketing v1\.37\.0, dated 18 December 2026/,
     );
     const messages = [
       title,
@@ -179,9 +201,21 @@ describe("Marketing v1.36.0 localized release contract", () => {
     expect(screen.getByText(messages[2]!)).toBeVisible();
     expect(within(localizedRow).getByRole("link")).toHaveAttribute(
       "href",
-      "/fr/changelog",
+      "/fr/changelog#release-v1-37-0",
     );
+    const previous = screen
+      .getByRole("heading", {
+        level: 3,
+        name: "PyColors Marketing v1.36.0",
+      })
+      .closest("li")!;
+    expect(within(previous).getByRole("link")).toHaveAttribute(
+      "href",
+      "/fr/changelog#release-v1-36-0",
+    );
+    expect(previous).toHaveTextContent("11 décembre 2026");
     const copy = copyFor("fr");
+    expect(copy("Shipped")).toBe("Livré");
     expect(
       within(localizedRow).getByText(copy("Shipped"), { exact: true }),
     ).toBeVisible();

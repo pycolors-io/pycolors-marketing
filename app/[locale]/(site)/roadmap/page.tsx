@@ -130,7 +130,7 @@ const milestones: Array<{
     id: "Dec 2026",
     title: "December 2026",
     subtitle:
-      "PyColors Marketing v1.36.0, dated 11 December 2026, introduces Kitebase, a free website template for developer tools and APIs.",
+      "PyColors Marketing v1.37.0, dated 18 December 2026, brings your theme to Python and Plotly and adds three interactive SaaS examples.",
   },
   {
     id: "Nov 2026",
@@ -213,13 +213,22 @@ const milestones: Array<{
 
 const items: RoadmapItem[] = [
   {
+    title: "PyColors Marketing v1.37.0",
+    description:
+      "Export a light and dark Python palette, generate a Plotly report and explore complete SaaS pages built with Blocks.",
+    status: "Shipped",
+    milestone: "Dec 2026",
+    tags: ["Theme Builder", "Blocks", "Docs"],
+    href: "/changelog#release-v1-37-0",
+  },
+  {
     title: "PyColors Marketing v1.36.0",
     description:
-      "Find React components from the menu, copy integration prompts for three Blocks, export DESIGN.md and watch the Projects prototype on Web and Expo.",
+      "On 11 December 2026, Kitebase joined the free templates. Find React components from the menu, copy integration prompts for three Blocks, export DESIGN.md and watch the Projects prototype on Web and Expo.",
     status: "Shipped",
     milestone: "Dec 2026",
     tags: ["Marketing", "Templates", "Blocks"],
-    href: "/changelog",
+    href: "/changelog#release-v1-36-0",
   },
   {
     title: "PyColors Marketing v1.35.0",

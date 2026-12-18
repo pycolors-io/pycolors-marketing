@@ -543,12 +543,17 @@ export default function TemplatesPage() {
                 </p>
                 <ul className={framed.relatedLinks}>
                   {[
-                    ["/blocks", "Blocks"],
+                    ["/blocks", "Blocks", "blocks"],
                     ["/starters", "Compare SaaS starters"],
                     ["/pricing", "Compare all products & pricing"],
-                  ].map(([href, label]) => (
+                  ].map(([href, label, product]) => (
                     <li key={href}>
-                      <Link href={href} className={framed.relatedLink}>
+                      <Link
+                        href={href}
+                        className={framed.relatedLink}
+                        data-catalog-action={product ? "product" : undefined}
+                        data-catalog-product={product}
+                      >
                         {tSite(label)}
                         <ArrowRight className="size-4" aria-hidden="true" />
                       </Link>

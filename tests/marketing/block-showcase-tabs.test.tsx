@@ -27,6 +27,7 @@ const links = {
 function Showcase() {
   return (
     <BlockShowcaseTabs
+      blockId="data/stats-overview"
       preview={<Demo />}
       previewHref={links.preview}
       sourceHref={links.source}

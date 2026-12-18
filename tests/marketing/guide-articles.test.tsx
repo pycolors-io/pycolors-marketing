@@ -70,6 +70,20 @@ const guides = [
 ] as const;
 
 describe("Internal guide reading experience", () => {
+  it.each([
+    ["invitations", OrganizationGuide, "/docs/guides/workspace-invitations"],
+    ["failed-payments", BillingGuide, "/docs/starter-pro/billing-testing"],
+  ] as const)(
+    "connects the %s workflow to the practical example",
+    (id, Page, href) => {
+      render(<Page />);
+      const example = document
+        .getElementById(id)
+        ?.querySelector(`a[href="${href}"]`);
+      expect(example).toHaveAccessibleName(/Next\.js/);
+    },
+  );
+
   for (const [slug, Page, metadata] of guides) {
     it(`${slug} connects every section, documentation and related guide`, () => {
       const { container } = render(<Page />);

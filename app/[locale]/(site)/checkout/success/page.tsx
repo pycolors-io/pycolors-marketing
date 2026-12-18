@@ -16,6 +16,7 @@ import {
 
 import { Badge, Card, CardContent, CardHeader } from "@pycolors/ui";
 import { SiteButton as Button } from "@/components/site-button";
+import { publicProduct } from "@/lib/analytics-contract";
 import { MoneyPathPageEvent } from "@/components/analytics/money-path-event";
 import styles from "@/components/orders/checkout-success.module.css";
 
@@ -212,8 +213,10 @@ export default async function CheckoutSuccessPage({
   const pageEvent = (
     <MoneyPathPageEvent
       event="checkout_success_viewed"
-      productSlug={result?.session.productSlug ?? null}
-      productName={result?.session.productName ?? null}
+      {...publicProduct(
+        result?.session.productSlug,
+        result?.session.productName,
+      )}
       page="/checkout/success"
       status={result?.session.paymentStatus ?? null}
     />

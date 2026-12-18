@@ -452,6 +452,9 @@ describe("editorial discovery", () => {
       documentation.querySelector('a[href="/docs/starter-pro/architecture"]'),
     ).toHaveAccessibleName();
     expect(
+      documentation.querySelector('a[href="/docs/guides#available-guides"]'),
+    ).toHaveAccessibleName(/Kanban, invitations and billing/);
+    expect(
       documentation.querySelector('a[href="/product-releases"]'),
     ).toHaveAccessibleName();
     expect(fetch).not.toHaveBeenCalled();

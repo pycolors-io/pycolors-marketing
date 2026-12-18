@@ -1,9 +1,19 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { StrictMode, type ReactNode } from "react";
+import { afterEach, expect, it, vi } from "vitest";
+import Gallery from "@/app/[locale]/(site)/pages/page";
 import { CatalogMeasurement } from "@/components/analytics/catalog-measurement";
-import { trackProjects } from "@/components/ui-pro/projects-events";
-import { storePrivacyConsent } from "@/lib/privacy-consent";
+import { DocsCommercialLinks } from "@/components/analytics/docs-commercial-links";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+import {
+  ProjectsLink,
+  trackProjects,
+} from "@/components/ui-pro/projects-events";
 import { catalogEntries } from "@/lib/blocks/discovery";
+import { catalogSurface } from "@/lib/blocks/measurement";
+import { storePrivacyConsent } from "@/lib/privacy-consent";
+import { projectsCompositions } from "@/lib/products/projects-catalog";
+import { saasPages } from "@/lib/saas-pages";
 
 const browser = window as Window & { dataLayer?: Record<string, unknown>[] };
 
@@ -82,9 +92,174 @@ function renderCatalog() {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllEnvs();
   localStorage.clear();
   history.replaceState(null, "", "/");
   delete browser.dataLayer;
+});
+
+it("classifies only localized pricing pages as pricing engagement", () => {
+  for (const path of ["/fr/tarifs/", "/en/pricing", "/pricing"])
+    expect(catalogSurface(path)).toBe("pricing");
+  for (const path of ["/tarifs", "/en/tarifs", "/fr/pricing"])
+    expect(catalogSurface(path)).toBeNull();
+});
+
+function measureLink(path: string, children: ReactNode) {
+  history.replaceState(null, "", `${path}?token=private#workspace`);
+  storePrivacyConsent("accepted");
+  render(
+    <div onClick={(event) => event.preventDefault()}>
+      <CatalogMeasurement entries={catalogEntries} />
+      {children}
+    </div>,
+  );
+  fireEvent.click(screen.getByRole("link"));
+  expect(browser.dataLayer).toHaveLength(1);
+  return browser.dataLayer?.[0];
+}
+
+it.each(catalogEntries)(
+  "projects only the public catalogue dimensions for $id",
+  ({ id, href, category, access, pack }) => {
+    const payload = measureLink(
+      "/fr/blocks",
+      <article data-catalog-id={id}>
+        <a href={`${href}?search=private#preview`} data-catalog-action="entry">
+          Private workspace
+        </a>
+      </article>,
+    );
+    expect(payload).toStrictEqual({
+      event: "catalog_engagement",
+      status: "entry",
+      catalogSurface: "blocks",
+      entryId: id,
+      categoryId: category,
+      access,
+      packId: pack,
+      accessFilter: null,
+      targetProduct: null,
+    });
+  },
+);
+
+it.each(projectsCompositions)(
+  "resolves the public Projects identity for $file from its detail route",
+  ({ file, catalogCategory }) => {
+    const payload = measureLink(
+      `/en/ui-pro/components/${file}`,
+      <ProjectsLink href="/docs/guides/projects" action="integration">
+        Integration guide
+      </ProjectsLink>,
+    );
+    expect(payload).toStrictEqual({
+      event: "projects_engagement",
+      status: "integration",
+      productSlug: "ui-pro-projects",
+      catalogSurface: "composition-detail",
+      entryId: file,
+      categoryId: catalogCategory,
+      access: "pro",
+      packId: "projects",
+      accessFilter: null,
+      targetProduct: null,
+    });
+  },
+);
+
+it("emits one public entry per SaaS page with its lead Block category", () => {
+  history.replaceState(null, "", "/fr/pages?palette=private#workspace");
+  storePrivacyConsent("accepted");
+  render(
+    <div onClick={(event) => event.preventDefault()}>
+      <CatalogMeasurement entries={catalogEntries} />
+      <Gallery />
+    </div>,
+  );
+  for (const page of saasPages) {
+    fireEvent.click(screen.getByRole("heading", { name: page.title }));
+  }
+  expect(browser.dataLayer).toStrictEqual(
+    saasPages.map(({ slug, blocks }) => ({
+      event: "catalog_engagement",
+      status: "entry",
+      catalogSurface: "pages",
+      entryId: slug,
+      categoryId: catalogEntries.find((entry) => entry.id === blocks[0])
+        ?.category,
+      access: "free",
+      packId: null,
+      accessFilter: null,
+      targetProduct: null,
+    })),
+  );
+});
+
+it("keeps the Projects pack without inferring an entry or access in the pricing dialog", () => {
+  const payload = measureLink(
+    "/fr/tarifs",
+    <div data-catalog-pack="projects">
+      <a
+        href="/fr/ui-pro/projects"
+        data-catalog-action="product"
+        data-catalog-product="projects"
+      >
+        Explore the Projects pack
+      </a>
+    </div>,
+  );
+  expect(payload).toStrictEqual({
+    event: "catalog_engagement",
+    status: "product",
+    catalogSurface: "pricing",
+    entryId: null,
+    categoryId: null,
+    access: null,
+    packId: "projects",
+    accessFilter: null,
+    targetProduct: "projects",
+  });
+});
+
+it("records only the Starter Pro demo request from a guide", () => {
+  vi.stubEnv("NEXT_PUBLIC_STARTER_PRO_DEMO_URL", "https://demo.example/demo");
+  const payload = measureLink(
+    "/fr/docs/guides/workspace-invitations",
+    <IntegrationDemo guide="invitations" />,
+  );
+  expect(payload).toStrictEqual({
+    event: "catalog_engagement",
+    status: "demo",
+    catalogSurface: "guide-invitations",
+    entryId: null,
+    categoryId: null,
+    access: "pro",
+    packId: null,
+    accessFilter: null,
+    targetProduct: "starter-pro",
+  });
+});
+
+it("counts the dashboard demo only for Projects without a composition", () => {
+  const payload = measureLink(
+    "/pages/saas-dashboard",
+    <ProjectsLink href="/ui-pro/projects#preview" action="demo">
+      Try Projects in UI Pro
+    </ProjectsLink>,
+  );
+  expect(payload).toStrictEqual({
+    event: "projects_engagement",
+    status: "demo",
+    productSlug: "ui-pro-projects",
+    catalogSurface: "page-saas-dashboard",
+    entryId: null,
+    categoryId: null,
+    access: "pro",
+    packId: "projects",
+    accessFilter: null,
+    targetProduct: null,
+  });
 });
 
 it("only emits explicit consented catalogue interactions, including after withdrawal", () => {
@@ -166,6 +341,74 @@ it("accepts only canonical categories, entries and product names without inspect
       ?.filter((e) => e.status === "product")
       .map((e) => e.targetProduct),
   ).toEqual(["projects", "starter-pro", "templates"]);
+});
+
+it("counts each activation once across overlapping Docs and catalogue listeners", () => {
+  storePrivacyConsent("accepted");
+  const page = "/docs/starter/upgrade?ref=private#section";
+  render(
+    <StrictMode>
+      <div onClick={(event) => event.preventDefault()}>
+        <DocsCommercialLinks page={page} locale="fr" />
+        <CatalogMeasurement entries={catalogEntries} />
+        <CatalogMeasurement entries={catalogEntries} />
+        <DocsCommercialLinks page={page} locale="fr" />
+        <a
+          href="/fr/starters/pro"
+          data-catalog-action="product"
+          data-catalog-product="starter-pro"
+        >
+          <span>Starter</span>
+        </a>
+        <a href="/fr/tarifs?ref=private#section">Pricing</a>
+      </div>
+    </StrictMode>,
+  );
+  const starter = screen.getByText("Starter");
+  fireEvent.click(starter, { detail: 1 });
+  fireEvent.click(starter, { detail: 2 });
+  fireEvent.doubleClick(starter);
+  screen.getByText("Pricing").click();
+  expect(browser.dataLayer).toEqual([
+    expect.objectContaining({ event: "catalog_engagement", status: "product" }),
+    expect.objectContaining({ event: "catalog_engagement", status: "product" }),
+    {
+      event: "docs_commercial_link_clicked",
+      page: "/fr/docs/starter/upgrade",
+      destination: "/fr/tarifs",
+    },
+  ]);
+});
+
+it("ignores disabled controls and non-Docs sources without suppressing a keyboard click", () => {
+  storePrivacyConsent("accepted");
+  render(
+    <div onClick={(event) => event.preventDefault()}>
+      <DocsCommercialLinks page="/orders/claim?token=private" locale="en" />
+      <CatalogMeasurement entries={catalogEntries} />
+      <a href="/pricing">Pricing</a>
+      <button disabled data-catalog-action="demo">
+        <span>Disabled</span>
+      </button>
+      <button aria-disabled="true" data-catalog-action="demo">
+        Unavailable
+      </button>
+      <div hidden>
+        <button data-catalog-action="demo">Hidden</button>
+      </div>
+      <div inert>
+        <button data-catalog-action="demo">Inert</button>
+      </div>
+      <button data-catalog-action="demo">Preview</button>
+    </div>,
+  );
+  for (const text of ["Pricing", "Disabled", "Unavailable", "Hidden", "Inert"])
+    fireEvent.click(screen.getByText(text));
+  expect(browser.dataLayer).toBeUndefined();
+  fireEvent.click(screen.getByText("Preview"), { detail: 0 });
+  expect(browser.dataLayer).toEqual([
+    expect.objectContaining({ event: "catalog_engagement", status: "demo" }),
+  ]);
 });
 
 it("retains the Projects engagement contract and resolves only known composition IDs", () => {

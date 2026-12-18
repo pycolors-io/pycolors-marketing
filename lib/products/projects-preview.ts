@@ -1,7 +1,6 @@
 import type { ProductStyle } from "@/lib/product-style";
 
-export { PROJECTS_SLUG } from "./projects-slug";
-export const PROJECTS_NAME = "PyColors UI Pro — Projects";
+export { PROJECTS_NAME, PROJECTS_SLUG } from "./projects-slug";
 
 export function isLoopbackHostname(host: string) {
   return ["127.0.0.1", "localhost", "[::1]"].includes(host);

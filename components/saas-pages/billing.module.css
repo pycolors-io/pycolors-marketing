@@ -1,0 +1,77 @@
+.billing {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.billing :focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.billing,
+.summary {
+  display: grid;
+  gap: 1rem;
+}
+
+@container (min-width: 42rem) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+
+.summary dl > div:first-child {
+  background-image: none;
+  background-color: var(--muted);
+}
+
+@container (max-width: 20rem) {
+  .summary dl {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+}
+
+/* The preview can be narrower than the viewport, including on desktop. */
+@container (max-width: 36rem) {
+  .history table {
+    min-width: 0;
+  }
+
+  .history thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .history tbody {
+    display: block;
+  }
+
+  .history tbody tr {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) minmax(0, auto);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 0.25rem;
+  }
+
+  .history td {
+    padding: 0;
+  }
+
+  .history td:last-child > div {
+    max-width: 100%;
+  }
+
+  .history td:nth-child(2) {
+    text-align: end;
+  }
+}

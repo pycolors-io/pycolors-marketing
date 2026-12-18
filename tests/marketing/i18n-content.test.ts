@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
 import { createCopy } from "@/lib/i18n/copy-core";
+import { integrationGuide } from "@/lib/blocks/measurement";
 import { LEGAL_COMPANY } from "@/lib/products/commercial-policy";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -32,6 +33,61 @@ function imports(content: string) {
 }
 
 describe("complete localized content contract", () => {
+  it.each([
+    ["guides/projects", "saved-views-and-kanban", ["data/data-table"]],
+    [
+      "guides/workspace-invitations",
+      "roles",
+      ["account/workspace-invitations", "account/workspace-members"],
+    ],
+    [
+      "starter-pro/billing-testing",
+      "stripe-test-card",
+      ["commerce/billing-overview"],
+    ],
+  ] as const)(
+    "connects both versions of %s to public examples and one demo",
+    (slug, anchor, ids) => {
+      const [section, page] = slug.split("/");
+      const anchors = ["", ".fr"].map((suffix) => {
+        const read = (file: string) =>
+          readFileSync(resolve(root, "content/docs", file), "utf8");
+        const path = "/docs/" + slug;
+        const guide = integrationGuide(suffix ? "/fr" + path : path);
+        expect(
+          JSON.parse(read(`${section}/meta${suffix}.json`)).pages,
+        ).toContain(page);
+        expect(read(`guides/index${suffix}.mdx`)).toContain(path);
+        const body = read(slug + suffix + ".mdx").replace(
+          /^```[^\n]*\n[\s\S]*?^```/gm,
+          "",
+        );
+        expect(body.match(/<IntegrationDemo[^>]*>/g)).toEqual([
+          `<IntegrationDemo guide="${guide}" />`,
+        ]);
+        expect(body).not.toMatch(/<DocsUpgradeCTA|<BuyProductButton/);
+        // Fumadocs replaces only the first space when deriving tab panel IDs.
+        for (const [, value] of body.matchAll(/<Tab value="([^"]+)"/g)) {
+          expect(value?.replace(/\s/, "-")).not.toMatch(/\s/);
+        }
+        for (const id of ids) {
+          expect(body).toContain(`](/docs/blocks/${id}#copy-source)`);
+          expect(read(`blocks/${id}${suffix}.mdx`)).toMatch(
+            /^## (?:Copy source|.*\[#copy-source\])$/m,
+          );
+        }
+        const sections = Array.from(
+          body.matchAll(/^###? .+\[#([\w-]+)\]$/gm),
+          (match) => match[1],
+        );
+        expect(sections).toContain(anchor);
+        expect(new Set(sections).size).toBe(sections.length);
+        return sections;
+      });
+      expect(anchors[0]).toEqual(anchors[1]);
+    },
+  );
+
   it("preserves the registered company identity in French", () => {
     const translate = Object.assign(
       (key: string) => fr.site[key as keyof typeof fr.site],

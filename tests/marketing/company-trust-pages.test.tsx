@@ -270,7 +270,7 @@ describe("company and trust pages", () => {
     expect(totals).toHaveLength(4);
     ["Now", "Next", "Later", "Shipped"].forEach((status, index) => {
       expect(totals[index]).toHaveTextContent(status);
-      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 101][index]));
+      expect(totals[index]).toHaveTextContent(String([3, 3, 0, 102][index]));
       const href = within(totals[index]!)
         .getByRole("link")
         .getAttribute("href")!;
@@ -309,7 +309,7 @@ describe("company and trust pages", () => {
     const historyRows = groups.flatMap((name) =>
       Array.from(screen.getByRole("list", { name }).children),
     );
-    expect(historyRows).toHaveLength(101);
+    expect(historyRows).toHaveLength(102);
     historyRows.forEach((row) =>
       expect(
         within(row as HTMLElement).getByText("Shipped", { exact: true }),
@@ -321,7 +321,7 @@ describe("company and trust pages", () => {
       ).getAllByRole("listitem"),
     );
     const rows = [...activeRows, ...historyRows];
-    expect(rows).toHaveLength(107);
+    expect(rows).toHaveLength(108);
     expect(
       rows
         .map(
@@ -491,6 +491,7 @@ describe("company and trust pages", () => {
 
 // Public data frozen before the #631 composition migration. Update only with an intentional content change.
 const roadmapTitles = [
+  "PyColors Marketing v1.37.0",
   "PyColors Marketing v1.36.0",
   "PyColors Marketing v1.35.0",
   "Sandbox purchase and download checks",
@@ -609,6 +610,12 @@ const reviewedRoadmap = [
   ["Measure the path from docs to purchase", "Now"],
 ] as const;
 const releases = [
+  [
+    "v1.37.0",
+    "2026-12-18",
+    "Python themes, Plotly reports and complete SaaS pages",
+    "/tools/theme-builder",
+  ],
   [
     "v1.36.0",
     "2026-12-11",

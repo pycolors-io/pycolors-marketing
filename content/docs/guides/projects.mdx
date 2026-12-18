@@ -1,25 +1,270 @@
 ---
-title: Evaluate and integrate Projects
-description: Try the Projects interface, inspect a public PyColors Block and understand what an application must provide.
+title: How to build a persistent Kanban board with Next.js
+description: Save Kanban moves in SQLite with a Next.js Server Action. Test optimistic updates, recover from failed saves and keep workspaces separate.
+lastUpdated: "2026-12-12"
 appliesTo: Guides
 ---
 
-[Open the Projects preview](/ui-pro#preview) to try the directory, project details, editor and saved views. Projects is the first PyColors UI Pro pack. Check the [Projects pack page](/ui-pro/projects) for current purchase availability.
+import { Callout } from "fumadocs-ui/components/callout";
+import { DataTableQueryExample } from "@/components/docs/blocks/data-table-example";
+import { IntegrationDemo } from "@/components/docs/integration-demo";
+import { Preview } from "@/components/docs/preview";
 
-## Evaluate the workflow
+A card moves to **Doing** and jumps back to **Todo** on reload. React changed the screen, but the next request still reads the old row. Build a three-column board that survives a server restart, then make a save fail and watch the card return to its last confirmed position.
 
-Use the desktop, tablet and mobile controls to resize the embedded demo. Select **Site style** in the header or preview. Your choice follows you to other product previews. Monochrome supports light and dark. Horizon and Azur show the product in light mode, including on a dark site. Opening Projects in a new tab carries the selected style into a fresh demo. Find **Demo controls** in the workspace to try loading, an empty workspace, a read error or a save failure. Search for a name like Lunar to see an empty result. A failed save keeps the draft so you can retry.
+## Try a view in memory [#example]
 
-Reloading the demo restores sample projects and resets filters. Saved views stay in this browser when storage is available. **Reset demo** clears them. The [public Data table Block](/docs/blocks/data/data-table) demonstrates the PyColors approach to controlled records, filters and pagination and includes code you can inspect freely.
+Search for **Contoso** in the [free Data table Block](/docs/blocks/data/data-table#copy-source) below. Inspect the row, then clear the filter. The view changes while the record stays intact. A Kanban column is also a filtered view. Moving a card changes the record’s status, so the server needs to save it.
 
-## From saved views to Kanban [#saved-views-and-kanban]
+<Preview className="my-6 overflow-hidden">
+  <DataTableQueryExample />
+</Preview>
 
-1. [Open saved views](/ui-pro/components/project-views#preview). In the Projects preview, choose a filter, save a view, then reopen it.
-2. [Open the Kanban board](/ui-pro/components/project-board#preview) and move a sample project to another column.
+## Create the Next.js app [#setup]
 
-The previews use sample data. Recreate your view in Projects with the demo’s filters. Filters from the free Block stay in the Block. When the interactive demo is unavailable, the composition pages show a screenshot and explain the controls.
+Use an empty directory on a writable disk. This example was tested with Node.js 24.18.1, pnpm 10.32.1 and the public packages below. It uses the App Router with default settings and Node’s built-in SQLite driver. You can run it without an account or licence.
 
-## Start with the licensed archive
+```bash
+mkdir kanban && cd kanban
+pnpm init
+pnpm add next@16.4.5 react@19.3.1 react-dom@19.3.1
+pnpm add -D typescript@6.0.3 @types/node@24 @types/react@19 @types/react-dom@19
+mkdir app
+```
+
+Create these files from the app root. The layout uses the browser’s light or dark controls.
+
+```tsx title="app/layout.tsx"
+import type { ReactNode } from "react";
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" style={{ colorScheme: "light dark" }}>
+      <body style={{ fontFamily: "system-ui", margin: "2rem" }}>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+### Define the columns [#model]
+
+Use the same three values to render the columns and validate moves. Each project has one status. Derive the columns from the rows so a card cannot remain in two places.
+
+```ts title="app/model.ts"
+export const columns = ["Todo", "Doing", "Done"] as const;
+export type Status = (typeof columns)[number];
+export type Project = { id: number; name: string; status: Status };
+
+export function isStatus(value: unknown): value is Status {
+  return columns.some((status) => status === value);
+}
+```
+
+### Seed two workspaces [#database]
+
+Atlas and Lyra share ID 1. The composite key makes them distinct. The seed skips existing rows, so running it again preserves moves. Keep `projects.db` outside `public` and out of version control.
+
+```js title="app/seed.mjs"
+import { DatabaseSync } from "node:sqlite";
+
+using db = new DatabaseSync("projects.db");
+db.exec(`
+  CREATE TABLE IF NOT EXISTS projects (
+    workspace TEXT NOT NULL, id INTEGER NOT NULL,
+    name TEXT NOT NULL, status TEXT NOT NULL,
+    PRIMARY KEY (workspace, id)
+  );
+  INSERT OR IGNORE INTO projects VALUES
+    ('north', 1, 'Atlas', 'Todo'),
+    ('north', 2, 'Orion', 'Doing'),
+    ('south', 1, 'Lyra', 'Todo');
+`);
+```
+
+## Load and save on the server [#server]
+
+[Wait for the request](https://nextjs.org/docs/app/api-reference/functions/connection) before reading SQLite. The page renders the current workspace’s rows. The Server Action checks the member’s permission and validates the input again. It accepts a move only if the stored status still matches the starting column. A successful write triggers a fresh read with `refresh()`.
+
+<Callout type="warn" title="Local exercise only">
+  `demoMember()` represents one fictional member for the whole process. Keep the
+  server on loopback. In a real application, authenticate each request, check
+  current workspace membership on reads and enforce write permission when
+  committing a move. Never let the browser supply the authorized workspace.
+</Callout>
+
+```tsx title="app/page.tsx"
+import { DatabaseSync } from "node:sqlite";
+import { refresh } from "next/cache";
+import { connection } from "next/server";
+import Board from "./board";
+import { isStatus, type Project, type Status } from "./model";
+
+function demoMember() {
+  return {
+    workspace: process.env.BOARD_SPACE ?? "north",
+    canMove: process.env.BOARD_READ_ONLY !== "1",
+  };
+}
+
+function withDb<T>(run: (db: DatabaseSync) => T) {
+  using db = new DatabaseSync("projects.db");
+  return run(db);
+}
+
+async function move(id: number, from: Status, to: Status) {
+  "use server";
+  const member = demoMember();
+  if (
+    !member.canMove ||
+    !Number.isSafeInteger(id) ||
+    !isStatus(from) ||
+    !isStatus(to)
+  )
+    return false;
+
+  const result = withDb((db) =>
+    db
+      .prepare(
+        `
+    UPDATE projects SET status = ?
+    WHERE workspace = ? AND id = ? AND status = ?
+  `,
+      )
+      .run(to, member.workspace, id, from),
+  );
+  if (result.changes !== 1) return false;
+  refresh();
+  return true;
+}
+
+export default async function Page() {
+  await connection();
+  const rows = withDb((db) =>
+    db
+      .prepare(
+        `
+    SELECT id, name, status FROM projects WHERE workspace = ? ORDER BY id
+  `,
+      )
+      .all(demoMember().workspace),
+  );
+
+  const projects = rows.map(({ id, name, status }): Project => {
+    if (
+      typeof id !== "number" ||
+      typeof name !== "string" ||
+      !isStatus(status)
+    ) {
+      throw new Error("Invalid project");
+    }
+    return { id, name, status };
+  });
+  return <Board projects={projects} moveAction={move} />;
+}
+```
+
+## Move a card optimistically [#board]
+
+The controls stay in place as cards move, so keyboard focus stays on the button. During the transition, [useOptimistic](https://react.dev/reference/react/useOptimistic) shows the destination immediately. When the transition ends, React displays the rows supplied by the server. If the save fails, the last confirmed rows take over. A live message announces the result.
+
+```tsx title="app/board.tsx"
+"use client";
+
+import { useOptimistic, useState, useTransition } from "react";
+import { columns, type Project, type Status } from "./model";
+
+type Props = {
+  projects: Project[];
+  moveAction: (id: number, from: Status, to: Status) => Promise<boolean>;
+};
+
+export default function Board({ projects, moveAction }: Props) {
+  const [pending, start] = useTransition();
+  const [message, report] = useState("");
+  const [cards, show] = useOptimistic(projects, (rows, next: Project) =>
+    rows.map((row) => (row.id === next.id ? next : row)),
+  );
+
+  function move(project: Project, to: Status) {
+    if (pending || project.status === to) return;
+    start(async () => {
+      show({ ...project, status: to });
+      try {
+        const saved = await moveAction(project.id, project.status, to);
+        report(saved ? "Saved." : "Move refused. Reload before retrying.");
+      } catch {
+        report("Save unconfirmed. Reload to check.");
+      }
+    });
+  }
+
+  return (
+    <main>
+      <h1>Projects</h1>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+        {columns.map((status) => (
+          <section key={status} aria-label={status}>
+            <h2>{status}</h2>
+            {cards
+              .filter((p) => p.status === status)
+              .map((p) => (
+                <p key={p.id}>{p.name}</p>
+              ))}
+          </section>
+        ))}
+      </div>
+      {cards.map((p) => (
+        <fieldset key={p.id}>
+          <legend>Move {p.name}</legend>
+          {columns.map((to) => (
+            <button
+              key={to}
+              type="button"
+              aria-disabled={pending || p.status === to}
+              onClick={() => move(p, to)}
+              style={{ padding: 10 }}
+            >
+              {to}
+              {p.status === to && " (current)"}
+            </button>
+          ))}
+        </fieldset>
+      ))}
+      <p role="status">{pending ? "Saving…" : message}</p>
+    </main>
+  );
+}
+```
+
+## Verify persistence and rollback [#verify]
+
+Run the following commands in order, then open `http://127.0.0.1:3960` in two tabs. These checks assume a fresh database. To repeat them later, stop the server, set the database file aside and run the commands again.
+
+```bash
+node app/seed.mjs
+pnpm exec next build
+pnpm exec tsc --strict --noEmit
+pnpm exec next start -H 127.0.0.1 -p 3960
+```
+
+1. **Save a move.** In the first tab, press Tab to reach **Doing** under **Move Atlas** and press Enter. Wait for **Saved.** Reload the page. Atlas and Orion should both appear in **Doing**.
+2. **Reject a stale move.** In the second tab, move Atlas straight from **Todo** to **Done**. Expect **Move refused.** The card returns to **Todo** in this tab. Reload to see **Doing**, the value saved in the first tab.
+3. **Check permissions.** Stop the server. In a POSIX shell, run `BOARD_READ_ONLY=1 pnpm exec next start -H 127.0.0.1 -p 3960`. Reload and try moving Atlas to **Done**. The server refuses the move and Atlas stays in **Doing**.
+4. **Check isolation.** Restart with `BOARD_SPACE=south pnpm exec next start -H 127.0.0.1 -p 3960`. Reload and move Lyra to **Done**. Restart with the original start command and reload. Atlas still belongs to **Doing**.
+
+### Troubleshoot a failed save [#limits]
+
+- **Save unconfirmed.** A lost response can hide a committed write. Reload before retrying. To see the rollback locally, switch your browser’s network panel offline after loading the board, move a card, then reconnect and reload.
+- **Missing table.** Run the seed and start the server from the same directory. Check that the Node process can write to the database directory.
+- **Concurrent editors.** Checking the previous status misses a move away and back. Add a row version to the write condition for strict conflict detection. For multiple servers or ephemeral disks, use a shared durable database. Keep the same workspace condition on every query.
+
+## Evaluate the workflow [#evaluate-the-workflow]
+
+The local board saves project status in SQLite. The Projects preview uses fictional records in browser memory. Reloading it restores the sample records. Use the width controls to compare layouts and the workspace demo controls to try loading, empty and error states. The full demo can store named views in this browser. The isolated saved-views example keeps them in memory.
+
+### Start with the licensed archive [#start-with-the-licensed-archive]
 
 1. Extract the complete ZIP. It contains the Projects source, TypeScript contracts, a demo with sample data, `example/application.tsx`, `README.md`, the licence and locked dependencies.
 2. From the extracted directory, run `pnpm install --frozen-lockfile`, `pnpm build` and `pnpm preview`. Open the URL printed by the preview command. The source guide describes the supported toolchain and development commands.
@@ -27,36 +272,41 @@ The previews use sample data. Recreate your view in Projects with the demo’s f
 4. Provide a stable ID, name and status for each project. Owner and description are optional. Attach `onCreate(draft)` and `onUpdate(id, draft)` where editing is allowed. Use `onRetry` to reload after a read error. Provide controlled `pagination` when your application handles filtering, sorting and pagination itself.
 5. Your application handles authentication, authorization, tenant scope and persistence. Projects supplies the interface. Starter Pro supplies application foundations under its own product terms. Use the [Theme Builder](/tools/theme-builder) to explore the public design tokens.
 
-## Reproduce the Azur preview
+### Reproduce the Azur preview [#reproduce-the-azur-preview]
 
-After starting the extracted archive with `pnpm preview`, open `http://127.0.0.1:4175/?style=azur&theme=light`. Append `&lang=fr` for the French interface. The workspace, editor and project details use the same stylesheet and fixtures as the marketing demo. You can bookmark this URL or reload it to reopen the sample workspace in Azur.
-
-To apply Azur in your own Projects screen:
+For an archive that includes Azur, run `pnpm preview` and open `http://127.0.0.1:4175/?style=azur&theme=light`. Append `&lang=fr` for French. Follow these steps to reproduce the palette in your app.
 
 1. Load `@pycolors/tokens/tokens.css`. In your Tailwind stylesheet, include the licensed Projects sources and the public UI distribution in the scan. Use the `@source` lines in `demo/demo.css` as a reference and adjust their paths to your project.
 2. From the same file, copy both the `:root[data-product-style]` rules and the `:root[data-product-style="azur"]` rules into your stylesheet after the tokens. Keep their media condition for forced colors. Together they define the canvas (`#f2f7fc`), white cards, dark blue text (`#182663`), action color (`#006bad`), focus rings and borders.
-3. Use `<html data-product-style="azur" style="color-scheme: light">` on the light document that renders Projects. Use `bg-background text-foreground antialiased` on its body and keep the `dark` class off this root. Open the editor to check that its dialog inherits the same colors. To keep an enclosing application dark, use a separate document for the embedded preview, as the marketing site does.
+3. Use `<html data-product-style="azur" style="color-scheme: light">` on the light document that renders Projects. Use `bg-background text-foreground antialiased` on its body and keep the `dark` class off this root. Open the editor to check that its dialog inherits the same colors. To keep an enclosing application dark, use a separate document for the embedded preview.
 
-## Data, dependencies and the host application
+### Data, dependencies and the host application [#data-dependencies-and-the-host-application]
 
 Projects targets React 19 on the web with React DOM, PyColors UI and tokens, Tailwind CSS 4 and Lucide. Load the tokens and include both source trees in Tailwind’s scan as shown in the archive’s demo stylesheet.
 
 With a complete collection, the workspace applies the current query locally. For server results supply the rows for one page and `pagination={{ query, pageSize, totalResults, onQueryChange }}`. The workspace displays those rows in their supplied order. Page numbers start at one. The host supplies the matching total, rejects stale responses and adjusts pages after mutations. A cursor-based API needs an adapter. Use `savedViews={{ value, onChange }}` to persist named queries per user and workspace. Without that adapter they live in component memory.
 
-The standalone demo keeps records and activity in browser memory and coordinates changes across its views. A production host must commit authorized writes, publish the accepted rows and supply current aggregates and events. The Starter Pro **web** pilot illustrates a separate adapter with workspace-scoped services. Current Starter licences and native editions have their own scope. The Projects ZIP runs independently of that backend.
+With Projects, your application publishes accepted rows and provides current aggregates and events. Check the contents of your licensed archive before planning any Starter Pro integration. This exercise runs independently of both products.
 
-## Recover and update your version
+### Recover and update your version [#recover-and-update-your-version]
 
 If you purchased Projects, use [purchase recovery](/orders/recover) with the email used at checkout. Open the private link and select an eligible version. Save a clean copy of each version and compare it with your adapted code before you upgrade. The licence is €99 excluding tax, paid once for one developer across multiple projects. It includes 12 months of eligible updates. You keep access to the versions covered by your licence after the update period.
 
-## Connect the Projects views
+### Connect the Projects views [#connect-the-projects-views]
 
-In the [Projects pack demo](/ui-pro/projects), move **Atlas design system** in Kanban, then open Allocation and inspect its new status under Mira Chen. Open Roadmap to find the project’s scheduled milestones. The local source entry exports five standalone compositions.
+In the full Projects demo, move **Atlas design system** in Kanban, then open Allocation and inspect its new status under Mira Chen. Open Roadmap to find the project’s scheduled milestones. The local source entry exports five standalone compositions.
 
-- [Kanban](/ui-pro/components/project-board) exports `ProjectBoard` and uses a host status catalogue and asynchronous `onMove(id, status)`. A partial board explicitly marks its scope. The host owns the authoritative total and any additional loading.
+- Kanban exports `ProjectBoard` and uses a host status catalogue and asynchronous `onMove(id, status)`. A partial board explicitly marks its scope. The host owns the authoritative total and any additional loading.
 - [Activity](/ui-pro/components/project-activity) exports `ProjectActivity` and presents host-provided events. Filters apply to the loaded entries. Older events may be loaded progressively. Use your own backend for an audit record.
 - [Overview](/ui-pro/components/project-overview) exports `ProjectOverview` and receives a complete scoped collection or aggregate counts from the host. Connect `onOpenList(status)` to a filtered list. Include recent projects only when timestamps are available.
 - [Project allocation](/ui-pro/components/project-allocation) exports `ProjectAllocationMatrix`. Supply projects and your status catalogue. Open a populated owner/status cell to inspect the projects behind its count. Mark paged or incomplete input as partial so the counts describe the loaded records.
 - [Project roadmap](/ui-pro/components/project-roadmap) exports `ProjectRoadmap`. Supply dated milestones associated with projects. The component uses UTC calendar dates, and the host supplies the schedule for the viewer’s authorized scope.
 
 Use `ProjectWorkspace` for the [directory](/ui-pro/components/projects-list), [details](/ui-pro/components/project-details), [editor](/ui-pro/components/project-editor) and [saved views](/ui-pro/components/project-views).
+
+## From saved views to Kanban [#saved-views-and-kanban]
+
+1. In the [saved views example](/ui-pro/components/project-views#preview), set a filter, save a view, then reopen it. The free Block’s filters stay in the Block.
+2. In the Kanban demo, select a destination for a sample project and confirm the move. Try a failed move and retry from the original column. If the interactive demo is unavailable, the page shows a screenshot with the controls explained.
+
+<IntegrationDemo guide="kanban" />
