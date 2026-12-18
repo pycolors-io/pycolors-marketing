@@ -59,6 +59,7 @@ type ChangelogItem = {
   highlights: Array<{
     title: string;
     items: string[];
+    href?: string;
   }>;
   cta?: { label: string; href: string };
 };
@@ -69,6 +70,54 @@ const CHANGELOG: ChangelogItem[] = [
     title: LATEST_MARKETING_RELEASE.headline,
     dateLabel: LATEST_MARKETING_RELEASE.dateLabel,
     dateISO: LATEST_MARKETING_RELEASE.dateISO,
+    status: "Stable",
+    releaseWeekLabel: "PyColors Marketing v1.37.0 · 18 December 2026",
+    summary:
+      "Bring your app’s colours into a Python report. Explore how individual Blocks fit together in a dashboard, a team directory and a billing page.",
+    highlights: [
+      {
+        title: "Your palette in Python",
+        href: "/docs/ui/theming#use-your-colors-in-python",
+        items: [
+          "Export theme.py from Theme Builder and use named colours such as primary and background in light or dark mode. The colour file works with Python alone.",
+        ],
+      },
+      {
+        title: "An interactive Plotly report",
+        href: "/docs/ui/theming#generate-a-plotly-report",
+        items: [
+          "Run plotly_example.py alongside your theme to chart sample data quality checks. Replace the sample counts with your own and share a standalone HTML report.",
+        ],
+      },
+      {
+        title: "Three pages built with Blocks",
+        href: "/pages",
+        items: [
+          "Try a dashboard, manage a sample team or open a mock invoice. Follow each page back to the individual Blocks you can reuse.",
+        ],
+      },
+      {
+        title: "From a demo to your app",
+        href: "/docs/guides/projects",
+        items: [
+          "Find starters, UI and templates by product family. Follow the integration guides to save Kanban changes, invite teammates or test a failed payment.",
+        ],
+      },
+      {
+        title: "Share a themed preview",
+        href: "/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=marketing",
+        items: [
+          "Send a link to a sample table or product page with your colours, font and display mode. The link leaves out your project name.",
+        ],
+      },
+    ],
+    cta: { label: "Open Theme Builder", href: "/tools/theme-builder" },
+  },
+  {
+    version: "v1.36.0",
+    title: "Build a launch site with Kitebase and share your theme",
+    dateLabel: "Fri 11 Dec 2026",
+    dateISO: "2026-12-11",
     status: "Stable",
     releaseWeekLabel: "PyColors Marketing v1.36.0 · 11 December 2026",
     summary:
@@ -2698,7 +2747,18 @@ function ReleaseEntry({
           </p>
           {entry.highlights.map((block) => (
             <section key={block.title} className={styles.highlight}>
-              <h3>{tSite(block.title)}</h3>
+              <h3>
+                {block.href ? (
+                  // A shared preview must open a new document so SiteAnalytics
+                  // can exclude it before any automatic tracking starts.
+                  <a href={tSite.href(block.href)} className={styles.textLink}>
+                    {tSite(block.title)}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                ) : (
+                  tSite(block.title)
+                )}
+              </h3>
               <ul>
                 {block.items.map((item) => (
                   <li key={item}>{tSite(item)}</li>

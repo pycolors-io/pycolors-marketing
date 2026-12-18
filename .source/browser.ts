@@ -187,6 +187,10 @@ const browserCollections = {
       import("../content/docs/guides/projects.fr.mdx?collection=docs"),
     "guides/projects.mdx": () =>
       import("../content/docs/guides/projects.mdx?collection=docs"),
+    "guides/workspace-invitations.fr.mdx": () =>
+      import("../content/docs/guides/workspace-invitations.fr.mdx?collection=docs"),
+    "guides/workspace-invitations.mdx": () =>
+      import("../content/docs/guides/workspace-invitations.mdx?collection=docs"),
     "index.fr.mdx": () =>
       import("../content/docs/index.fr.mdx?collection=docs"),
     "index.mdx": () => import("../content/docs/index.mdx?collection=docs"),

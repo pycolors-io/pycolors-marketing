@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.37.0
+
+Release notes for 18 December 2026 (2026-12-18).
+
+### Python themes, Plotly reports and complete SaaS pages
+
+Bring your app’s colours into a Python report. Explore how individual Blocks fit together in a dashboard, a team directory and a billing page.
+
+- **[Your palette in Python](https://pycolors.io/docs/ui/theming#use-your-colors-in-python)** — Export theme.py from Theme Builder and use named colours such as primary and background in light or dark mode. The colour file works with Python alone.
+- **[An interactive Plotly report](https://pycolors.io/docs/ui/theming#generate-a-plotly-report)** — Run plotly_example.py alongside your theme to chart sample data quality checks. Replace the sample counts with your own and share a standalone HTML report.
+- **[Three pages built with Blocks](https://pycolors.io/pages)** — Try a dashboard, manage a sample team or open a mock invoice. Follow each page back to the individual Blocks you can reuse.
+- **[From a demo to your app](https://pycolors.io/docs/guides/projects)** — Find starters, UI and templates by product family. Follow the integration guides to save Kanban changes, [invite teammates](https://pycolors.io/docs/guides/workspace-invitations) or [test a failed payment](https://pycolors.io/docs/starter-pro/billing-testing).
+- **[Share a themed preview](https://pycolors.io/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=marketing)** — Send a link to a sample table or product page with your colours, font and display mode. The link leaves out your project name.
+
+[Open Theme Builder](https://pycolors.io/tools/theme-builder).
+
+### Thèmes Python, rapports Plotly et pages SaaS complètes
+
+Reprenez les couleurs de votre application dans un rapport Python, puis explorez trois pages SaaS complètes pour le tableau de bord, la gestion d’équipe et la facturation.
+
+- **[Votre palette en Python](https://pycolors.io/fr/docs/ui/theming#use-your-colors-in-python)** — Exportez theme.py depuis le Theme Builder. Retrouvez vos couleurs par rôle, comme primary et background, en mode clair et sombre. Le fichier fonctionne avec Python seul.
+- **[Un rapport Plotly interactif](https://pycolors.io/fr/docs/ui/theming#generate-a-plotly-report)** — Exécutez plotly_example.py avec votre thème pour visualiser des exemples de contrôles de qualité des données. Remplacez les chiffres par les vôtres et partagez un rapport HTML autonome.
+- **[Trois pages créées avec Blocks](https://pycolors.io/fr/pages)** — Explorez un tableau de bord, gérez une équipe fictive ou ouvrez un exemple de facture. Chaque page vous donne accès aux blocs à réutiliser dans votre application.
+- **[De la démo à votre application](https://pycolors.io/fr/docs/guides/projects)** — Retrouvez les starters, les interfaces et les modèles par famille de produits. Les guides expliquent comment enregistrer les changements d’un tableau Kanban, [inviter des collègues](https://pycolors.io/fr/docs/guides/workspace-invitations) ou [tester un échec de paiement](https://pycolors.io/fr/docs/starter-pro/billing-testing).
+- **[Partagez un aperçu personnalisé](https://pycolors.io/fr/tools/theme-builder/demo#demo=1&brand=2563eb&font=mona-sans&mode=dark&view=marketing)** — Partagez un tableau ou une page produit avec vos couleurs, votre police et votre mode d’affichage. Le lien ne contient pas le nom de votre projet.
+
+[Ouvrir le Theme Builder](https://pycolors.io/fr/tools/theme-builder).
+
 ## 1.36.0
 
 Release notes for 11 December 2026 (2026-12-11).

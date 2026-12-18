@@ -110,13 +110,9 @@ visual review; their existence alone is not human visual approval.
 
 ## Theme Builder to Projects
 
-Use two distinct loopback origins. Build Marketing with the Projects origin
-set at **build time**. Run the two servers in separate terminals.
-
-```sh
-pnpm --filter @pycolors/ui-pro build
-pnpm --filter @pycolors/ui-pro exec vite preview demo --outDir ../dist --host 127.0.0.1 --port 4215 --strictPort
-```
+Use two distinct loopback origins. Serve the separately built Projects demo
+at `http://127.0.0.1:4215` and set that origin when building Marketing.
+The Projects demo source is outside the public Marketing distribution.
 
 ```sh
 UI_PRO_PROJECTS_PREVIEW_ORIGIN=http://127.0.0.1:4215 pnpm --filter pycolors-marketing build

@@ -8367,7 +8367,6 @@
     "m6a9b0f0f": "Build across Web and Mobile.",
     "m4776f1bf": "Source code and setup guides. Hosting, provider accounts and native distribution are configured by you.",
     "m3cadad": "Which native journeys are included?",
-    "m920e61bd": "The native app supports verified email/password sign-in, session restoration, workspace selection, project creation, project details, task lists and account information. Registration and password recovery open in the browser on your configured backend. Native social login, native signup, task editing and offline replay are not included in these journeys.",
     "m8a97a4de": "Next.js SaaS source with workspaces, project tasks, Better Auth and Stripe, plus isolated ZIP validation, operational checks and buyer guides.",
     "m91025aba": "These pages describe the current Starter Pro source. Follow the README and release manifest included in your download for its version and setup instructions; earlier archives may differ.",
     "mca3bda60": "Compare product versions",
@@ -9232,6 +9231,24 @@
     "me18535fc": "Close invoice",
     "mf3e7ce35": "Invoice {value0}",
     "mb968f7e": "{value0} seats at {value1} each",
-    "mf10dcdce": "Local simulation · April 2026 · Sample data resets when you leave this page."
+    "mf10dcdce": "Local simulation · April 2026 · Sample data resets when you leave this page.",
+    "m44499da8": "Python themes, Plotly reports and complete SaaS pages",
+    "m8ef78a2c": "PyColors Marketing v1.37.0 · 18 December 2026",
+    "m82219e0b": "Bring your app’s colours into a Python report. Explore how individual Blocks fit together in a dashboard, a team directory and a billing page.",
+    "mb3c0eb3f": "PyColors Marketing v1.37.0",
+    "m1e6f6094": "PyColors Marketing v1.37.0, dated 18 December 2026, brings your theme to Python and Plotly and adds three interactive SaaS examples.",
+    "mb0e61d1f": "Export a light and dark Python palette, generate a Plotly report and explore complete SaaS pages built with Blocks.",
+    "m529beb8d": "On 11 December 2026, Kitebase joined the free templates. Find React components from the menu, copy integration prompts for three Blocks, export DESIGN.md and watch the Projects prototype on Web and Expo.",
+    "m513ed512": "Your palette in Python",
+    "mb7bff94c": "Export theme.py from Theme Builder and use named colours such as primary and background in light or dark mode. The colour file works with Python alone.",
+    "mefd92ebc": "An interactive Plotly report",
+    "mf559c97c": "Run plotly_example.py alongside your theme to chart sample data quality checks. Replace the sample counts with your own and share a standalone HTML report.",
+    "m7ba66edd": "Three pages built with Blocks",
+    "ma53ef885": "Try a dashboard, manage a sample team or open a mock invoice. Follow each page back to the individual Blocks you can reuse.",
+    "mb87b778a": "From a demo to your app",
+    "m5845e46": "Find starters, UI and templates by product family. Follow the integration guides to save Kanban changes, invite teammates or test a failed payment.",
+    "mb90329ee": "Share a themed preview",
+    "m15388f96": "Send a link to a sample table or product page with your colours, font and display mode. The link leaves out your project name.",
+    "m5ece42bf": "The native app supports verified email/password sign-in, session restoration, workspace selection, project creation, project details, task lists and account information. Registration and password recovery open in the browser on your configured backend. Check the README in your download for the task actions supported by that version. Native social login, native signup and offline replay are unavailable."
   }
 }

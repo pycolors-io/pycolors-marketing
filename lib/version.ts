@@ -1,4 +1,4 @@
-export const APP_VERSION = "1.36.0" as const;
+export const APP_VERSION = "1.37.0" as const;
 export const UI_VERSION = "1.8.0" as const;
 export const TOKENS_VERSION = "1.3.1" as const;
 
