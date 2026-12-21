@@ -26,6 +26,7 @@ const approved = new Set([
   "app/[locale]/(site)/home-framed.module.css",
   "lib/products/projects-catalog.ts",
   "components/marketing/home-announcement.tsx",
+  "components/marketing/home-directories.tsx",
   "lib/marketing-release.ts",
   "components/marketing/presentation.module.css",
   "components/marketing/saas-product-showcase.tsx",
