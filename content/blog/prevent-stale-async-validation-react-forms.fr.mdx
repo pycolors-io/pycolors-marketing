@@ -12,7 +12,7 @@ tags:
   - Forms
   - Accessibility
 featured: false
-readingTime: 9 min de lecture
+readingTime: 11 min de lecture
 cover: /seo/blog/og-blog-default.png
 ---
 
@@ -298,6 +298,133 @@ L'entrée native a une étiquette associée visible. Lorsque la dernière vérif
 Les persistants `role="status"` région fournit des commentaires polis sans se déplacer focus. Le texte distingue la vérification, l'entrée invalide et la défaillance de service; la couleur n'est pas le seul signal. Évitez de combiner une alerte assertive et une deuxième région en direct qui annoncent toutes deux la même erreur. Un formulaire de production peut valider les annonces de flou ou de debounce pour éviter les commentaires excessifs lors de la saisie, mais doit toujours invalider la propriété immédiatement à chaque modification.
 
 Ne pas recentrer le champ sur chaque complétion asynchrone. L'utilisateur peut déjà éditer un autre champ. Après un échec explicite, un résumé d'erreur avec des liens vers les champs affectés, ou un focus délibéré sur le premier champ non valide, peut supporter la correction. Voir [Tutoriel de notifications de formulaire de WAI](https://www.w3.org/WAI/tutorials/forms/notifications/) et [Guide de statut des WCAG](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html). Testez le timing des annonces avec votre navigateur actuel et la combinaison assistance-technologie ; ajouter des attributs ARIA n'est pas une certification d'accessibilité.
+
+## Déplacer le focus après un échec de soumission, pas à chaque résultat de validation [#move-focus-after-a-failed-submit-not-after-every-validation-result]
+
+Même un résultat asynchrone correct peut poser un problème d'accessibilité
+si son gestionnaire appelle `focus()`. Imaginez que vous saisissez un nom
+d'utilisateur, passez au champ du nom affiché, puis recevez l'erreur du premier
+champ. L'erreur concerne le premier champ, mais le clavier doit rester au
+service de la tâche en cours.
+
+Séparez deux décisions : **quel résultat peut modifier les messages**
+(le contrôle de génération présenté plus haut) et **quand le formulaire peut
+déplacer le focus** (un échec de soumission explicite). Cette expérience HTML
+autonome isole le comportement de React et des bibliothèques de formulaires.
+Enregistrez-la sous `focus-lab.html` et ouvrez-la dans un navigateur. La
+vérification fictive rejette la valeur littérale `taken` ; elle ne contacte
+aucun serveur et n'enregistre aucun profil.
+
+```html title="focus-lab.html"
+<form id="profile" novalidate>
+  <label for="username">Username</label>
+  <input id="username" required aria-describedby="username-error" />
+  <p id="username-error" role="status"></p>
+
+  <label for="display-name">Display name</label>
+  <input id="display-name" required aria-describedby="display-name-error" />
+  <p id="display-name-error" role="status"></p>
+
+  <button type="submit">Check profile</button>
+  <p id="result" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById("profile");
+  const username = document.getElementById("username");
+  const displayName = document.getElementById("display-name");
+  const result = document.getElementById("result");
+  let generation = 0;
+
+  function usernameError(value) {
+    if (!value.trim()) return "Enter a username.";
+    if (value.trim() === "taken") return "Choose another username.";
+    return "";
+  }
+
+  function showError(field, message) {
+    document.getElementById(field.id + "-error").textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  // Every edit revokes pending feedback and clears only this field.
+  for (const field of [username, displayName]) {
+    field.addEventListener("input", () => {
+      if (field === username) generation++;
+      showError(field, "");
+      result.textContent = "";
+    });
+  }
+
+  username.addEventListener("blur", async () => {
+    const attempt = ++generation;
+    const value = username.value;
+    if (!value.trim()) return;
+
+    // Synthetic read-only check, not a real network request.
+    const message = await new Promise((resolve) => {
+      setTimeout(() => resolve(usernameError(value)), 250);
+    });
+    if (attempt === generation) {
+      showError(username, message);
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    generation++; // Revoke any in-flight background check.
+    const errors = [
+      [username, usernameError(username.value)],
+      [displayName, displayName.value.trim() ? "" : "Enter a display name."],
+    ];
+    for (const [field, message] of errors) showError(field, message);
+
+    const firstInvalid = errors.find(([, message]) => message);
+    result.textContent = firstInvalid ? "" : "Local checks passed.";
+    if (firstInvalid) firstInvalid[0].focus();
+  });
+</script>
+```
+
+Essayez au clavier :
+
+1. Saisissez `taken` dans Username et appuyez sur Tab. Attendez l'apparition
+   du message. Le focus doit rester sur Display name ; Username doit exposer
+   son erreur associée.
+2. Sans renseigner Display name, atteignez Check profile et activez-le.
+   Les deux erreurs doivent être visibles et le focus doit revenir au
+   premier champ invalide, Username.
+3. Remplacez `taken` par `available`, puis passez à Display name avec Tab.
+   Soumettez de nouveau sans renseigner Display name : le focus doit se
+   déplacer vers ce champ.
+4. Renseignez Display name et soumettez. Les erreurs doivent disparaître et
+   le formulaire doit annoncer la réussite des contrôles locaux sans
+   rediriger le focus.
+
+Pour le contrôle négatif, ajoutez `if (message) username.focus();` dans la
+branche du gestionnaire de perte de focus protégée par la génération.
+À l'étape 1, le focus se déplace alors de manière indésirable, même si le
+résultat correspond à la bonne valeur. Retirez cette ligne : le contrôle de
+génération ne définit pas, à lui seul, une politique de focus.
+
+Dans React, affichez l'erreur via l'état et utilisez une ref vers le champ
+pour l'action explicite de récupération après soumission (voir le
+[guide React sur les refs DOM](https://react.dev/learn/manipulating-the-dom-with-refs)).
+Si le champ ou son message est monté conditionnellement, attendez que le
+rendu soit appliqué avant de déplacer le focus. Lors d'une soumission
+asynchrone, vérifiez aussi que la tentative et le contexte restent valides ;
+évitez de rediriger un utilisateur passé à une autre tâche. Un résumé des
+erreurs peut être préférable pour les formulaires longs.
+[Le guide WAI sur les notifications de formulaire](https://www.w3.org/WAI/tutorials/forms/notifications/)
+décrit les erreurs en ligne et la récupération après soumission.
+
+Cette expérience désactive volontairement la validation native avec
+`novalidate` pour rendre le comportement personnalisé observable. Elle ne
+remplace ni la validation serveur, ni la soumission asynchrone de production,
+ni les tests avec un véritable lecteur d'écran. Les annonces de la région
+dynamique et celles liées au focus peuvent notamment se chevaucher :
+vérifiez la combinaison réelle de navigateur et de technologie d'assistance.
 
 ## Connaître les limites avant d’intégrer [#know-the-limits-before-integrating]
 

@@ -1,0 +1,150 @@
+---
+title: Why Offset Pagination Duplicates Rows When Your Dataset Changes
+description: Reproduce duplicate rows after an insertion, use a unique sort key and compare offset with keyset pagination in a runnable SQLite experiment.
+author: Patrice Parny
+date: "2026-12-21"
+category: SaaS Engineering
+tags:
+  - Pagination
+  - Data Tables
+  - Testing
+featured: false
+readingTime: 6 min read
+cover: /seo/blog/og-blog-saas.png
+---
+
+## A duplicate even with stable sorting
+
+A project list shows the two newest projects. Before you select Next, someone creates another project. The next page contains a project you just saw, even though the query has a deterministic sort and the UI has advanced correctly.
+
+**Offset pagination counts positions in the current result set. Keyset pagination resumes after a specific sort key instead.** When rows are inserted ahead of a previously viewed page, those positions can change between requests. A stable sort alone cannot prevent that shift.
+
+This is different from [a false empty page after filtering](/blog/filtered-table-stale-pagination) or [a page link that loses its query parameters](/blog/shareable-pagination-urls-nextjs). Here, the filters and sort remain unchanged. The database contents change.
+
+## Follow the rows rather than the page number
+
+Take five synthetic projects ordered newest first, with an integer creation time and a unique project ID. The descending ID breaks ties in creation time. The page size is two.
+
+- Before insertion, the ordered IDs are 5, 4, 3, 2, 1. Page one returns 5 and 4.
+- Insert project 6 with creation time 500. The order becomes 6, 5, 4, 3, 2, 1.
+- The next offset query skips the first two positions and returns 4 and 3. Project 4 appears twice across the two responses.
+- Instead, request the first two rows strictly below the last seen key (300, 4). The next page returns 3 and 2, then the following page returns 1.
+
+The offset precisely follows its instructions. Nothing was duplicated in storage. The duplicate is introduced by combining two slices of a changing result set.
+
+## Reproduce both queries in Node.js
+
+Save the following as offset-pagination.mjs and run it using Node.js 24. The experiment uses an in-memory database, not production data, an ORM or an application server. It prints each result only after asserting its IDs.
+
+```js title="offset-pagination.mjs"
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+
+const db = new DatabaseSync(":memory:");
+db.exec(`
+  CREATE TABLE projects (
+    id INTEGER PRIMARY KEY,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX projects_by_created
+    ON projects (created_at DESC, id DESC);
+  INSERT INTO projects VALUES
+    (1, 100), (2, 200), (3, 200), (4, 300), (5, 400);
+`);
+
+const size = 2;
+const offsetPage = db.prepare(`
+  SELECT id, created_at FROM projects
+  ORDER BY created_at DESC, id DESC
+  LIMIT ? OFFSET ?
+`);
+const keysetPage = db.prepare(`
+  SELECT id, created_at FROM projects
+  WHERE (created_at, id) < (?, ?)
+  ORDER BY created_at DESC, id DESC
+  LIMIT ?
+`);
+const ids = (rows) => rows.map((row) => row.id);
+const after = (anchor) => keysetPage.all(anchor.created_at, anchor.id, size);
+
+function check(label, actual, expected) {
+  assert.deepEqual(ids(actual), expected);
+  console.log(label + ": " + JSON.stringify(ids(actual)));
+}
+
+const first = offsetPage.all(size, 0);
+check("First page", first, [5, 4]);
+const anchor = first.at(-1);
+
+db.exec("INSERT INTO projects VALUES (6, 500)");
+const shifted = offsetPage.all(size, size);
+check("Offset page 2", shifted, [4, 3]);
+assert.equal(shifted[0].id, anchor.id);
+
+const second = after(anchor);
+check("Keyset page 2", second, [3, 2]);
+check("Keyset page 3", after(second.at(-1)), [1]);
+
+db.prepare("DELETE FROM projects WHERE id = ?").run(anchor.id);
+assert.equal(
+  db.prepare("SELECT id FROM projects WHERE id = ?").get(anchor.id),
+  undefined,
+);
+check("Keyset after anchor deletion", after(anchor), [3, 2]);
+
+console.log("Node: " + process.version);
+console.log(
+  "SQLite: " + db.prepare("SELECT sqlite_version() AS version").get().version,
+);
+db.close();
+```
+
+```sh
+node offset-pagination.mjs
+```
+
+```text
+First page: [5,4]
+Offset page 2: [4,3]
+Keyset page 2: [3,2]
+Keyset page 3: [1]
+Keyset after anchor deletion: [3,2]
+Node: v24.24.0
+SQLite: 3.54.1
+```
+
+**Verification boundary (21 December 2026):** the exact example passed on Node.js 24.24.0 with SQLite 3.54.1. No package installation is needed for this script. It simulates separate reads with a write between them on a single connection, not concurrent transactions. It is not a benchmark, a deployed application or a test of PostgreSQL or Prisma.
+
+The [Node.js 24.24.0 SQLite reference](https://nodejs.org/download/release/v24.24.0/docs/api/sqlite.html) describes the synchronous database API used by this local lab. The [SQLite row-value reference](https://www.sqlite.org/rowvalue.html) explains tuple comparisons and scrolling-window queries. PostgreSQL's [LIMIT and OFFSET documentation](https://www.postgresql.org/docs/current/queries-limit.html) also explains why a unique ordering matters for selecting predictable slices; we did not execute the queries against PostgreSQL.
+
+## Why the cursor needs both values
+
+The query orders by `created_at DESC, id DESC`. Ordering by creation time alone would leave projects 2 and 3 tied. With the unique ID as a tie-breaker, every pair of rows has a deterministic relative order for the same data.
+
+The predicate `(created_at, id) < (?, ?)` matches rows with an earlier creation time, or rows at the same time with a smaller ID. Both columns are non-null here, and both sort directions are descending. With mixed directions or nullable columns, derive and test the matching comparison rather than copying this predicate unchanged.
+
+The next cursor stores the last returned pair, not just its ID or the first row's key. Using only the timestamp could skip project 2 when continuing after project 3. The composite index matches the ordering; this example demonstrates correctness, not a measured query-plan or performance guarantee.
+
+The last assertion removes project 4, the original anchor. The next keyset query still returns 3 and 2 because its bound values survive deletion. It is a comparison against retained values, not a lookup of the anchor row.
+
+## Keyset pagination is not a snapshot
+
+The example solves one failure mode: inserting a row before the cursor does not move that boundary. It does not freeze the result set.
+
+- Newly inserted rows before the cursor will not be seen during this forward traversal. Refresh from the beginning to see them. Inserts after the boundary may still appear.
+- Deletions can remove unseen rows. If a sort field changes, a row may cross the boundary and be missed or seen again. Prefer an immutable ordering key when possible; a consistent historical view requires a separate snapshot or versioned-read strategy.
+- Apply the same validated filters, sort and tenant scope whenever you resume a cursor. Reset pagination when the query changes; do not reuse an old cursor for a different view.
+- Validate cursor shape, value bounds and query context on the server. Use bound SQL parameters and enforce current authorization on every read. A cursor is not proof of permission. Encoding or signing cursor data alone does not grant access.
+- Derive the existence of another page from the data layer, for example by requesting one extra matching row and returning at most the page size. A full returned page does not itself prove there is another one. Do not invent a total page count from a cursor.
+
+## Choose the navigation contract deliberately
+
+Offset is often appropriate for a relatively stable, finite report where users need to jump directly to a numbered page. Ensure a unique sort and accept the consequences of changing data, or provide a consistent snapshot when required.
+
+Keyset is a good candidate for browsing changing activity lists or project feeds sequentially when the product can use a stable, indexed ordering and cursor-based navigation. Direct jumps to arbitrary page numbers require additional machinery. Previous navigation may require a cursor stack, browser history or a separately designed reverse query. Test that contract rather than treating a forward cursor as a page number.
+
+Before shipping, reproduce the insertion and deletion cases using your real database and filter conditions. Add tied timestamps, changes to ordered fields, access changes and invalid cursor inputs. Measure actual query plans if performance is a reason for switching.
+
+## Next step: keep navigation separate from the query
+
+[Explore PyColors Pagination UI documentation](/docs/ui/pagination) for composable navigation primitives. Use the directional controls with the state your application supplies, label them clearly and disable unavailable actions. Keep cursor generation, fetching, filters, authorization and any real totals in the route or data layer. The UI does not implement a cursor protocol or query the database.
