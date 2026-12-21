@@ -65,8 +65,7 @@ const keysetPage = db.prepare(`
   LIMIT ?
 `);
 const ids = (rows) => rows.map((row) => row.id);
-const after = (anchor) =>
-  keysetPage.all(anchor.created_at, anchor.id, size);
+const after = (anchor) => keysetPage.all(anchor.created_at, anchor.id, size);
 
 function check(label, actual, expected) {
   assert.deepEqual(ids(actual), expected);
