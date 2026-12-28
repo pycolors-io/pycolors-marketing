@@ -145,11 +145,7 @@ export function ProfileSheet() {
         <Button variant="outline">Open sheet</Button>
       </SheetTrigger>
 
-      <SheetContent
-        closeLabel="Fermer"
-        side="right"
-        className="w-[380px] sm:w-[420px]"
-      >
+      <SheetContent side="right" className="w-[380px] sm:w-[420px]">
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
           <SheetDescription>
@@ -300,7 +296,7 @@ export function SheetSides() {
         <SheetTrigger asChild>
           <Button variant="outline">Right</Button>
         </SheetTrigger>
-        <SheetContent closeLabel="Fermer" side="right">
+        <SheetContent side="right">
           <SheetHeader>
             <SheetTitle>Right sheet</SheetTitle>
             <SheetDescription>
@@ -314,7 +310,7 @@ export function SheetSides() {
         <SheetTrigger asChild>
           <Button variant="outline">Left</Button>
         </SheetTrigger>
-        <SheetContent closeLabel="Fermer" side="left">
+        <SheetContent side="left">
           <SheetHeader>
             <SheetTitle>Left sheet</SheetTitle>
             <SheetDescription>Recommended for navigation.</SheetDescription>
@@ -347,7 +343,9 @@ export function SheetSides() {
 
 ### Fermeture du panneau [#close-behavior]
 
-Donnez au bouton de fermeture intégré un nom dans la langue de l’interface avec `<SheetContent closeLabel="Fermer">`. Si le libellé est absent, vide ou composé uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `SheetClose` gardent leur propre libellé.
+`SheetContent` inclut un bouton de fermeture. Utilisez `SheetClose` pour les actions explicites du pied de panneau.
+
+Donnez au bouton de fermeture intégré un nom dans la langue de l’interface avec `closeLabel="Fermer"` sur `SheetContent`. Si le libellé est absent, vide ou composé uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `SheetClose` gardent leur propre libellé.
 
 <Tabs items={["Aperçu", "Code"]}>
   <Tab value="Aperçu">
@@ -398,7 +396,7 @@ export function SheetCloseActions() {
         <Button variant="outline">Open</Button>
       </SheetTrigger>
 
-      <SheetContent closeLabel="Fermer">
+      <SheetContent>
         <SheetHeader>
           <SheetTitle>Confirm</SheetTitle>
           <SheetDescription>

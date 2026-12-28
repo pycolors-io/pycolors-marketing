@@ -147,7 +147,7 @@ export function EditProfileDialog() {
         </Button>
       </DialogTrigger>
 
-      <DialogContent closeLabel="Fermer">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
@@ -265,7 +265,7 @@ export function DeleteDialog() {
         </Button>
       </DialogTrigger>
 
-      <DialogContent closeLabel="Fermer">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete project</DialogTitle>
           <DialogDescription>
@@ -373,7 +373,7 @@ export function DeleteDialog() {
 
 Les composants acceptent les propriétés de leurs équivalents Radix Dialog.
 
-Utilisez `<DialogContent closeLabel="Fermer">` pour nommer le bouton de fermeture intégré. Si cette propriété est absente, vide ou composée uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `DialogClose` gardent leur propre libellé.
+Utilisez `closeLabel="Fermer"` sur `DialogContent` pour nommer le bouton de fermeture intégré. Si cette propriété est absente, vide ou composée uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `DialogClose` gardent leur propre libellé.
 
 ```ts title="dialog-props.ts"
 import type { ComponentPropsWithoutRef } from "react";
