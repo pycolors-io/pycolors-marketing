@@ -99,7 +99,7 @@ Utilisez la boîte de dialogue pour un formulaire ciblé ou une tâche courte qu
           <Button variant="outline" size="sm">Ouvrir la boîte de dialogue</Button>
         </DialogTrigger>
 
-        <DialogContent>
+        <DialogContent closeLabel="Fermer">
           <DialogHeader>
             <DialogTitle>Modifier le profil</DialogTitle>
             <DialogDescription>{"Mettez à jour les détails de votre compte. Les modifications sont enregistrées lors de la soumission."}</DialogDescription>
@@ -147,7 +147,7 @@ export function EditProfileDialog() {
         </Button>
       </DialogTrigger>
 
-      <DialogContent>
+      <DialogContent closeLabel="Fermer">
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
@@ -223,7 +223,7 @@ Utilisez la boîte de dialogue pour les actions destructrices qui nécessitent u
           <Button variant="destructive" size="sm">Supprimer...</Button>
         </DialogTrigger>
 
-        <DialogContent>
+        <DialogContent closeLabel="Fermer">
           <DialogHeader>
             <DialogTitle>Supprimer le projet</DialogTitle>
             <DialogDescription>{"Cette action ne peut pas être annulée. Cela supprimera définitivement le projet et ses données."}</DialogDescription>
@@ -265,7 +265,7 @@ export function DeleteDialog() {
         </Button>
       </DialogTrigger>
 
-      <DialogContent>
+      <DialogContent closeLabel="Fermer">
         <DialogHeader>
           <DialogTitle>Delete project</DialogTitle>
           <DialogDescription>
@@ -371,13 +371,19 @@ export function DeleteDialog() {
 
 #### Props [#props]
 
-Les composants de la boîte de dialogue étendent leurs accessoires Radix Dialog respectifs.
+Les composants acceptent les propriétés de leurs équivalents Radix Dialog.
+
+Utilisez `<DialogContent closeLabel="Fermer">` pour nommer le bouton de fermeture intégré. Si cette propriété est absente, vide ou composée uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `DialogClose` gardent leur propre libellé.
 
 ```ts title="dialog-props.ts"
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>;
+import type { ComponentPropsWithoutRef } from "react";
+import type { DialogContent } from "@pycolors/ui";
+
+type DialogContentProps = ComponentPropsWithoutRef<typeof DialogContent>;
+const labels = { closeLabel: "Fermer" } satisfies Pick<
+  DialogContentProps,
+  "closeLabel"
+>;
 ```
 
 ### Accessibilité [#accessibility]

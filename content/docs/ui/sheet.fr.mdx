@@ -96,7 +96,7 @@ Utilisez Sheet pour un panneau latéral qui contient un flux de travail ciblé m
           <Button variant="outline">Sheet ouverte</Button>
         </SheetTrigger>
 
-        <SheetContent side="right" className="w-[380px] sm:w-[420px]">
+        <SheetContent closeLabel="Fermer" side="right" className="w-[380px] sm:w-[420px]">
           <SheetHeader>
             <SheetTitle>Modifier le profil</SheetTitle>
             <SheetDescription>{"Mettez à jour les détails de votre compte. Les modifications sont enregistrées lors de la soumission."}</SheetDescription>
@@ -145,7 +145,11 @@ export function ProfileSheet() {
         <Button variant="outline">Open sheet</Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="w-[380px] sm:w-[420px]">
+      <SheetContent
+        closeLabel="Fermer"
+        side="right"
+        className="w-[380px] sm:w-[420px]"
+      >
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
           <SheetDescription>
@@ -228,7 +232,7 @@ Utilisez le placement pour correspondre au modèle mental du flux de travail.
           <SheetTrigger asChild>
             <Button variant="outline">Droite</Button>
           </SheetTrigger>
-          <SheetContent side="right">
+          <SheetContent closeLabel="Fermer" side="right">
             <SheetHeader>
               <SheetTitle>Sheet de droite</SheetTitle>
               <SheetDescription>{"Placement par défaut pour l'édition et les détails."}</SheetDescription>
@@ -240,7 +244,7 @@ Utilisez le placement pour correspondre au modèle mental du flux de travail.
           <SheetTrigger asChild>
             <Button variant="outline">Gauche</Button>
           </SheetTrigger>
-          <SheetContent side="left">
+          <SheetContent closeLabel="Fermer" side="left">
             <SheetHeader>
               <SheetTitle>Sheet gauche</SheetTitle>
               <SheetDescription>{"Recommandé pour la navigation."}</SheetDescription>
@@ -252,7 +256,7 @@ Utilisez le placement pour correspondre au modèle mental du flux de travail.
           <SheetTrigger asChild>
             <Button variant="outline">En haut</Button>
           </SheetTrigger>
-          <SheetContent side="top">
+          <SheetContent closeLabel="Fermer" side="top">
             <SheetHeader>
               <SheetTitle>Sheet supérieure</SheetTitle>
               <SheetDescription>{"Utile pour les contrôles globaux compacts."}</SheetDescription>
@@ -264,7 +268,7 @@ Utilisez le placement pour correspondre au modèle mental du flux de travail.
           <SheetTrigger asChild>
             <Button variant="outline">Bas</Button>
           </SheetTrigger>
-          <SheetContent side="bottom">
+          <SheetContent closeLabel="Fermer" side="bottom">
             <SheetHeader>
               <SheetTitle>Sheet inférieure</SheetTitle>
               <SheetDescription>{"Utile pour les actions mobile-first."}</SheetDescription>
@@ -296,7 +300,7 @@ export function SheetSides() {
         <SheetTrigger asChild>
           <Button variant="outline">Right</Button>
         </SheetTrigger>
-        <SheetContent side="right">
+        <SheetContent closeLabel="Fermer" side="right">
           <SheetHeader>
             <SheetTitle>Right sheet</SheetTitle>
             <SheetDescription>
@@ -310,7 +314,7 @@ export function SheetSides() {
         <SheetTrigger asChild>
           <Button variant="outline">Left</Button>
         </SheetTrigger>
-        <SheetContent side="left">
+        <SheetContent closeLabel="Fermer" side="left">
           <SheetHeader>
             <SheetTitle>Left sheet</SheetTitle>
             <SheetDescription>Recommended for navigation.</SheetDescription>
@@ -341,9 +345,9 @@ export function SheetSides() {
 
 </Callout>
 
-### Comportement proche [#close-behavior]
+### Fermeture du panneau [#close-behavior]
 
-`SheetContent` Comprend un bouton de fermeture. Utilisation `SheetClose` pour des actions de footer explicites.
+Donnez au bouton de fermeture intégré un nom dans la langue de l’interface avec `<SheetContent closeLabel="Fermer">`. Si le libellé est absent, vide ou composé uniquement d’espaces, le lecteur d’écran annonce « Close ». Les actions dans `SheetClose` gardent leur propre libellé.
 
 <Tabs items={["Aperçu", "Code"]}>
   <Tab value="Aperçu">
@@ -353,7 +357,7 @@ export function SheetSides() {
           <Button variant="outline">Ouvrir</Button>
         </SheetTrigger>
 
-        <SheetContent>
+        <SheetContent closeLabel="Fermer">
           <SheetHeader>
             <SheetTitle>Confirmer</SheetTitle>
             <SheetDescription>{"Fermez avec le bouton, le contrôle de fermeture ou Escape."}</SheetDescription>
@@ -394,7 +398,7 @@ export function SheetCloseActions() {
         <Button variant="outline">Open</Button>
       </SheetTrigger>
 
-      <SheetContent>
+      <SheetContent closeLabel="Fermer">
         <SheetHeader>
           <SheetTitle>Confirm</SheetTitle>
           <SheetDescription>
@@ -495,11 +499,12 @@ export function SheetCloseActions() {
 
 #### SheetContent props [#sheetcontent-props]
 
-| Prop        | Type                            | Par défaut | Désignation                |
-| ----------- | ------------------------------- | ---------- | -------------------------- |
-| `side`      | `SheetSide`                     | `"right"`  | Placement du panel         |
-| `className` | `string`                        | —          | Autres classes Tailwind    |
-| `...props`  | `DialogPrimitive.Content` props | —          | Radix Dialog Contenu props |
+| Prop         | Type                            | Par défaut | Désignation                                   |
+| ------------ | ------------------------------- | ---------- | --------------------------------------------- |
+| `side`       | `SheetSide`                     | `"right"`  | Placement du panel                            |
+| `closeLabel` | `string`                        | `"Close"`  | Nom accessible du bouton de fermeture intégré |
+| `className`  | `string`                        | —          | Autres classes Tailwind                       |
+| `...props`   | `DialogPrimitive.Content` props | —          | Radix Dialog Contenu props                    |
 
 `Sheet`, `SheetTrigger`et `SheetClose` sont des réexportations de primitives Radix Dialog et acceptent leurs props natifs.
 
@@ -512,6 +517,7 @@ export interface SheetContentProps extends React.ComponentPropsWithoutRef<
   typeof DialogPrimitive.Content
 > {
   side?: SheetSide;
+  closeLabel?: string;
 }
 ```
 
