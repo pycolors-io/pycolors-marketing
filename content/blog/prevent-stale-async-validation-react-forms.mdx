@@ -9,7 +9,7 @@ tags:
   - Forms
   - Accessibility
 featured: false
-readingTime: 9 min read
+readingTime: 11 min read
 cover: /seo/blog/og-blog-default.png
 ---
 
@@ -374,6 +374,124 @@ can support correction. See
 and [WCAG status-message guidance](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 Test announcement timing with your actual browser and assistive-technology
 combination; adding ARIA attributes is not an accessibility certification.
+
+## Move focus after a failed submit, not after every validation result
+
+A correct async result can still create an accessibility problem if its
+handler calls `focus()`. Imagine typing a username, moving to the display-name
+field, and then receiving the username error. The error belongs to the first
+field; the keyboard belongs to the user's current task.
+
+Separate two decisions: **which result may update feedback** (the generation
+guard above) and **when the form may move focus** (an explicit failed submit).
+The following standalone HTML experiment isolates that behavior from React
+and form libraries. Save it as `focus-lab.html` and open it in a browser. The
+synthetic username check rejects the literal value `taken`; it never contacts
+a server or saves a profile.
+
+```html title="focus-lab.html"
+<form id="profile" novalidate>
+  <label for="username">Username</label>
+  <input id="username" required aria-describedby="username-error" />
+  <p id="username-error" role="status"></p>
+
+  <label for="display-name">Display name</label>
+  <input id="display-name" required aria-describedby="display-name-error" />
+  <p id="display-name-error" role="status"></p>
+
+  <button type="submit">Check profile</button>
+  <p id="result" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById("profile");
+  const username = document.getElementById("username");
+  const displayName = document.getElementById("display-name");
+  const result = document.getElementById("result");
+  let generation = 0;
+
+  function usernameError(value) {
+    if (!value.trim()) return "Enter a username.";
+    if (value.trim() === "taken") return "Choose another username.";
+    return "";
+  }
+
+  function showError(field, message) {
+    document.getElementById(field.id + "-error").textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  // Every edit revokes pending feedback and clears only this field.
+  for (const field of [username, displayName]) {
+    field.addEventListener("input", () => {
+      if (field === username) generation++;
+      showError(field, "");
+      result.textContent = "";
+    });
+  }
+
+  username.addEventListener("blur", async () => {
+    const attempt = ++generation;
+    const value = username.value;
+    if (!value.trim()) return;
+
+    // Synthetic read-only check, not a real network request.
+    const message = await new Promise((resolve) => {
+      setTimeout(() => resolve(usernameError(value)), 250);
+    });
+    if (attempt === generation) {
+      showError(username, message);
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    generation++; // Revoke any in-flight background check.
+    const errors = [
+      [username, usernameError(username.value)],
+      [displayName, displayName.value.trim() ? "" : "Enter a display name."],
+    ];
+    for (const [field, message] of errors) showError(field, message);
+
+    const firstInvalid = errors.find(([, message]) => message);
+    result.textContent = firstInvalid ? "" : "Local checks passed.";
+    if (firstInvalid) firstInvalid[0].focus();
+  });
+</script>
+```
+
+Try these steps with the keyboard:
+
+1. Type `taken` in Username and press Tab. Wait for the message to appear.
+   Display name must retain focus; Username must expose its associated error.
+2. With Display name empty, reach Check profile and activate it. Both errors
+   should be visible, and Username (the first invalid field) should take focus.
+3. Replace `taken` with `available` and Tab to Display name. Submit again
+   without filling Display name: focus should now move to Display name.
+4. Type a display name and submit. Both errors should clear; the form should
+   report that local checks passed without redirecting focus.
+
+For a negative control, add `if (message) username.focus();` inside the
+generation-guarded branch of the blur handler. Step 1 now has an unwanted
+focus move even though the result belongs to the correct value. Remove the
+line: request ownership alone is not a focus policy.
+
+In React, render the error through state and use a field ref for the explicit
+submit-recovery action (see [React's DOM refs guide](https://react.dev/learn/manipulating-the-dom-with-refs)).
+If the target or its error message is mounted conditionally, wait until that
+render commits before focusing. For an asynchronous submit response, also
+verify that the attempt and form context are still current; avoid redirecting
+a user who has since moved on. An error summary can be preferable for longer
+forms. [WAI's form notifications guidance](https://www.w3.org/WAI/tutorials/forms/notifications/)
+describes both inline errors and submit recovery.
+
+This lab intentionally disables native validation UI with `novalidate` to
+make the custom submit behavior observable. It is not a replacement for
+server validation, production async submission, or testing with a real
+screen reader. In particular, live-region and focus announcements can overlap;
+check the actual browser and assistive-technology combination before adopting
+this feedback pattern.
 
 ## Know the limits before integrating
 

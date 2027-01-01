@@ -1,0 +1,150 @@
+---
+title: Pourquoi la pagination par offset duplique des lignes lorsque les données changent
+description: Reproduisez un doublon après une insertion, utilisez une clé de tri unique et comparez la pagination par offset et par curseur avec une expérience SQLite exécutable.
+author: Patrice Parny
+date: "2026-12-21"
+category: SaaS Engineering
+tags:
+  - Pagination
+  - Data Tables
+  - Testing
+featured: false
+readingTime: 6 min de lecture
+cover: /seo/blog/og-blog-saas.png
+---
+
+## Un doublon malgré un tri déterministe [#a-duplicate-even-with-stable-sorting]
+
+Une liste de projets affiche les deux plus récents. Avant de sélectionner Suivant, une autre personne crée un projet. La page suivante contient un projet déjà vu, alors que le tri est déterministe et que la navigation a correctement avancé.
+
+**La pagination par offset compte les positions dans le jeu de résultats courant. La pagination par clé (keyset) reprend après une clé de tri précise.** Lorsque des lignes sont insérées devant une page déjà consultée, ces positions peuvent changer entre deux requêtes. Un tri stable ne suffit pas à empêcher ce décalage.
+
+Ce problème diffère d'[une page faussement vide après filtrage](/blog/filtered-table-stale-pagination) ou d'[un lien de pagination qui perd ses paramètres](/blog/shareable-pagination-urls-nextjs). Ici, les filtres et le tri restent inchangés. C'est le contenu de la base qui évolue.
+
+## Suivre les lignes plutôt que le numéro de page [#follow-the-rows-rather-than-the-page-number]
+
+Prenons cinq projets fictifs, triés du plus récent au plus ancien, avec une date de création entière et un identifiant unique. L'identifiant décroissant départage les dates identiques. Une page contient deux lignes.
+
+- Avant l'insertion, les identifiants sont ordonnés ainsi : 5, 4, 3, 2, 1. La première page renvoie 5 et 4.
+- Insérons le projet 6 avec une date de création de 500. L'ordre devient 6, 5, 4, 3, 2, 1.
+- La requête offset suivante saute les deux premières positions et renvoie 4 et 3. Le projet 4 apparaît deux fois dans les deux réponses.
+- Demandons plutôt les deux premières lignes strictement inférieures à la dernière clé vue (300, 4). La deuxième page renvoie 3 et 2, puis la suivante renvoie 1.
+
+L'offset respecte exactement sa consigne. Aucune ligne n'a été dupliquée dans la base. Le doublon provient de la combinaison de deux tranches d'un jeu de résultats qui a changé.
+
+## Reproduire les deux requêtes avec Node.js [#reproduce-both-queries-in-nodejs]
+
+Enregistrez le code suivant dans offset-pagination.mjs et exécutez-le avec Node.js 24. L'expérience utilise une base en mémoire, sans données de production, ORM ou serveur applicatif. Chaque résultat est affiché après vérification de ses identifiants.
+
+```js title="offset-pagination.mjs"
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+
+const db = new DatabaseSync(":memory:");
+db.exec(`
+  CREATE TABLE projects (
+    id INTEGER PRIMARY KEY,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX projects_by_created
+    ON projects (created_at DESC, id DESC);
+  INSERT INTO projects VALUES
+    (1, 100), (2, 200), (3, 200), (4, 300), (5, 400);
+`);
+
+const size = 2;
+const offsetPage = db.prepare(`
+  SELECT id, created_at FROM projects
+  ORDER BY created_at DESC, id DESC
+  LIMIT ? OFFSET ?
+`);
+const keysetPage = db.prepare(`
+  SELECT id, created_at FROM projects
+  WHERE (created_at, id) < (?, ?)
+  ORDER BY created_at DESC, id DESC
+  LIMIT ?
+`);
+const ids = (rows) => rows.map((row) => row.id);
+const after = (anchor) => keysetPage.all(anchor.created_at, anchor.id, size);
+
+function check(label, actual, expected) {
+  assert.deepEqual(ids(actual), expected);
+  console.log(label + ": " + JSON.stringify(ids(actual)));
+}
+
+const first = offsetPage.all(size, 0);
+check("First page", first, [5, 4]);
+const anchor = first.at(-1);
+
+db.exec("INSERT INTO projects VALUES (6, 500)");
+const shifted = offsetPage.all(size, size);
+check("Offset page 2", shifted, [4, 3]);
+assert.equal(shifted[0].id, anchor.id);
+
+const second = after(anchor);
+check("Keyset page 2", second, [3, 2]);
+check("Keyset page 3", after(second.at(-1)), [1]);
+
+db.prepare("DELETE FROM projects WHERE id = ?").run(anchor.id);
+assert.equal(
+  db.prepare("SELECT id FROM projects WHERE id = ?").get(anchor.id),
+  undefined,
+);
+check("Keyset after anchor deletion", after(anchor), [3, 2]);
+
+console.log("Node: " + process.version);
+console.log(
+  "SQLite: " + db.prepare("SELECT sqlite_version() AS version").get().version,
+);
+db.close();
+```
+
+```sh
+node offset-pagination.mjs
+```
+
+```text
+First page: [5,4]
+Offset page 2: [4,3]
+Keyset page 2: [3,2]
+Keyset page 3: [1]
+Keyset after anchor deletion: [3,2]
+Node: v24.24.0
+SQLite: 3.54.1
+```
+
+**Périmètre de vérification (21 décembre 2026) :** cet exemple exact réussit avec Node.js 24.24.0 et SQLite 3.54.1. Aucun paquet supplémentaire n'est nécessaire pour ce script. Il simule des lectures distinctes séparées par une écriture sur une seule connexion, et non des transactions concurrentes. Ce n'est ni un benchmark, ni une application déployée, ni un test PostgreSQL ou Prisma.
+
+[La référence SQLite de Node.js 24.24.0](https://nodejs.org/download/release/v24.24.0/docs/api/sqlite.html) décrit l'API synchrone utilisée dans ce laboratoire local. [La documentation SQLite sur les valeurs de ligne](https://www.sqlite.org/rowvalue.html) explique les comparaisons de tuples et la navigation par fenêtres successives. La [documentation PostgreSQL sur LIMIT et OFFSET](https://www.postgresql.org/docs/current/queries-limit.html) explique également pourquoi un ordre unique est nécessaire pour obtenir des tranches prévisibles ; nous n'avons pas exécuté les requêtes sur PostgreSQL.
+
+## Pourquoi le curseur contient les deux valeurs [#why-the-cursor-needs-both-values]
+
+La requête trie selon `created_at DESC, id DESC`. Un tri par date seule laisserait les projets 2 et 3 à égalité. Grâce à l'identifiant unique qui les départage, chaque paire de lignes a un ordre relatif déterministe pour un même jeu de données.
+
+Le prédicat `(created_at, id) < (?, ?)` sélectionne les lignes de date antérieure, ou celles de même date dont l'identifiant est inférieur. Les deux colonnes sont non nulles ici et les deux tris sont décroissants. Avec des directions différentes ou des colonnes nullables, construisez et testez la comparaison adaptée au lieu de recopier ce prédicat tel quel.
+
+Le prochain curseur conserve la dernière paire renvoyée, et non seulement son identifiant ou la clé de la première ligne. Utiliser uniquement la date pourrait faire manquer le projet 2 après le projet 3. L'index composite correspond au tri ; cet exemple démontre la logique des résultats, pas un plan d'exécution ou un gain de performance mesuré.
+
+La dernière assertion supprime le projet 4, l'ancre initiale. La requête keyset renvoie toujours 3 et 2, car les valeurs liées survivent à la suppression. La comparaison porte sur des valeurs conservées, et non sur la recherche de la ligne d'ancrage.
+
+## La pagination par clé n'est pas un instantané [#keyset-pagination-is-not-a-snapshot]
+
+L'exemple résout un mode de défaillance : insérer une ligne avant le curseur ne déplace pas cette frontière. Il ne fige pas le jeu de résultats.
+
+- Les nouvelles lignes insérées avant le curseur ne seront pas vues pendant ce parcours vers l'avant. Rechargez depuis le début pour les afficher. Les insertions après la frontière peuvent encore apparaître.
+- Les suppressions peuvent retirer des lignes non consultées. Si un champ de tri change, une ligne peut franchir la frontière et être manquée ou revue. Préférez une clé de tri immuable lorsque c'est possible ; une vue historique cohérente nécessite une stratégie distincte d'instantané ou de lecture versionnée.
+- Appliquez les mêmes filtres validés, le même tri et le même périmètre de tenant à la reprise d'un curseur. Réinitialisez la pagination si la requête change ; ne réutilisez pas un ancien curseur pour une autre vue.
+- Validez la structure du curseur, les bornes des valeurs et le contexte de la requête côté serveur. Utilisez des paramètres SQL liés et réévaluez les autorisations à chaque lecture. Un curseur n'est pas une preuve d'autorisation. Son encodage ou sa signature ne confère pas d'accès à lui seul.
+- Déterminez l'existence d'une page supplémentaire dans la couche de données, par exemple en demandant une ligne correspondante de plus et en renvoyant au maximum la taille de page. Une page pleine ne prouve pas à elle seule qu'il en existe une autre. N'inventez pas un nombre total de pages à partir d'un curseur.
+
+## Choisir explicitement le contrat de navigation [#choose-the-navigation-contract-deliberately]
+
+L'offset est souvent adapté à un rapport fini et relativement stable, quand il faut accéder directement à une page numérotée. Garantissez un tri unique et acceptez les conséquences des mutations, ou fournissez un instantané cohérent lorsque c'est nécessaire.
+
+La pagination keyset est une option pour parcourir séquentiellement des listes d'activité ou de projets qui évoluent, quand le produit dispose d'un tri stable et indexé ainsi que d'une navigation par curseur. Accéder directement à une page numérotée arbitraire nécessite un mécanisme supplémentaire. Pour revenir en arrière, une pile de curseurs, l'historique du navigateur ou une requête inverse spécifiquement conçue peuvent être nécessaires. Testez ce contrat au lieu de considérer un curseur avant comme un numéro de page.
+
+Avant la mise en production, reproduisez les cas d'insertion et de suppression sur votre vraie base et avec vos filtres. Ajoutez des dates identiques, des changements de champs de tri, des changements d'accès et des curseurs invalides. Mesurez les plans d'exécution réels si la performance motive ce choix.
+
+## Étape suivante : séparer la navigation de la requête [#next-step-keep-navigation-separate-from-the-query]
+
+[Consultez la documentation Pagination de PyColors UI](/docs/ui/pagination) pour découvrir les primitives de navigation composables. Utilisez les contrôles directionnels avec l'état fourni par votre application, nommez-les clairement et désactivez les actions indisponibles. Laissez la génération des curseurs, les requêtes, les filtres, les autorisations et les éventuels totaux réels à la route ou à la couche de données. L'interface n'implémente pas de protocole de curseur et n'interroge pas la base.

@@ -26,6 +26,7 @@ import { STARTER_PRO_MOBILE_PREVIEW as mobile } from "@/lib/products/starter-pro
 import { STARTER_PRO_SERVICES } from "@/lib/products/starter-pro-services";
 import { UI_VERSION } from "@/lib/version";
 import { PycolorsMark } from "@/components/brand/pycolors-mark";
+import { HomeDirectories } from "@/components/marketing/home-directories";
 import { HomeMosaic } from "@/components/marketing/home-mosaic";
 import { uiComponentCount } from "@/lib/docs/ui-component-groups";
 import { BLOCKS_CATALOG } from "@/lib/blocks/catalog";
@@ -487,6 +488,7 @@ export default function HomePage() {
             </div>
           </div>
 
+          <HomeDirectories />
           <HomeMosaic />
 
           <Showcase

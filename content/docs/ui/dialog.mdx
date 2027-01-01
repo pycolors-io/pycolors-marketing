@@ -369,11 +369,17 @@ export function DeleteDialog() {
 
 Dialog components extend their respective Radix Dialog props.
 
+For a French interface, pass `closeLabel="Fermer"` to `DialogContent`. This optional string names the built-in icon button for screen readers. A missing, empty or whitespace-only label falls back to “Close”. Actions wrapped in `DialogClose` keep their own labels.
+
 ```ts title="dialog-props.ts"
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>;
-React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>;
+import type { ComponentPropsWithoutRef } from "react";
+import type { DialogContent } from "@pycolors/ui";
+
+type DialogContentProps = ComponentPropsWithoutRef<typeof DialogContent>;
+const labels = { closeLabel: "Fermer" } satisfies Pick<
+  DialogContentProps,
+  "closeLabel"
+>;
 ```
 
 ### Accessibility
