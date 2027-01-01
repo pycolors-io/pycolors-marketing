@@ -114,6 +114,7 @@ Use Sheet for a side panel that contains a focused but larger workflow than a Di
         </SheetContent>
       </Sheet>
     </Preview>
+
   </Tab>
 
   <Tab value="Code">
@@ -152,7 +153,11 @@ export function ProfileSheet() {
         <div className="mt-6 grid gap-3">
           <Input label="Name" placeholder="Patrice" />
           <Input label="Email" placeholder="you@domain.com" />
-          <Input label="Company" placeholder="PyColors" autoComplete="organization" />
+          <Input
+            label="Company"
+            placeholder="PyColors"
+            autoComplete="organization"
+          />
         </div>
 
         <SheetFooter className="mt-6">
@@ -171,7 +176,8 @@ export function ProfileSheet() {
 </Tabs>
 
 <Callout type="info" title="Trigger rule">
-  Prefer `SheetTrigger asChild` so the trigger keeps the semantics of the element you pass, such as a real Button.
+  Prefer `SheetTrigger asChild` so the trigger keeps the semantics of the
+  element you pass, such as a real Button.
 </Callout>
 
 ## When to use Sheet
@@ -183,21 +189,19 @@ Use Sheet when the user needs more space than a menu, but should keep page conte
   tone="platform"
   items={[
     {
-      title: 'Filters',
-      description:
-        'Use for advanced filters without crowding the toolbar.',
+      title: "Filters",
+      description: "Use for advanced filters without crowding the toolbar.",
       icon: ListFilter,
     },
     {
-      title: 'Side editing',
+      title: "Side editing",
       description:
-        'Use for editing records while keeping the parent page visible.',
+        "Use for editing records while keeping the parent page visible.",
       icon: PencilLine,
     },
     {
-      title: 'Mobile navigation',
-      description:
-        'Use a left sheet for mobile menus and app navigation.',
+      title: "Mobile navigation",
+      description: "Use a left sheet for mobile menus and app navigation.",
       icon: Menu,
     },
   ]}
@@ -262,6 +266,7 @@ Use the placement to match the mental model of the workflow.
         </Sheet>
       </div>
     </Preview>
+
   </Tab>
 
   <Tab value="Code">
@@ -301,9 +306,7 @@ export function SheetSides() {
         <SheetContent side="left">
           <SheetHeader>
             <SheetTitle>Left sheet</SheetTitle>
-            <SheetDescription>
-              Recommended for navigation.
-            </SheetDescription>
+            <SheetDescription>Recommended for navigation.</SheetDescription>
           </SheetHeader>
         </SheetContent>
       </Sheet>
@@ -317,20 +320,23 @@ export function SheetSides() {
 
 ### Placement guidance
 
-| Side | Best for |
-| --- | --- |
-| `right` | Editing, details, contextual panels |
-| `left` | Navigation, app menu, mobile sidebar |
-| `top` | Global filters, announcements, compact controls |
-| `bottom` | Mobile-first actions, quick controls |
+| Side     | Best for                                        |
+| -------- | ----------------------------------------------- |
+| `right`  | Editing, details, contextual panels             |
+| `left`   | Navigation, app menu, mobile sidebar            |
+| `top`    | Global filters, announcements, compact controls |
+| `bottom` | Mobile-first actions, quick controls            |
 
 <Callout title="Placement rule">
-  Use `right` for editing, `left` for navigation, and `bottom` for mobile-first action panels.
+  Use `right` for editing, `left` for navigation, and `bottom` for mobile-first
+  action panels.
 </Callout>
 
 ### Close behavior
 
 `SheetContent` includes a close button. Use `SheetClose` for explicit footer actions.
+
+For a French interface, pass `closeLabel="Fermer"` to `SheetContent`. This optional string names the built-in icon button for screen readers. A missing, empty or whitespace-only label falls back to “Close”. Actions wrapped in `SheetClose` keep their own labels.
 
 <Tabs items={["Preview", "Code"]}>
   <Tab value="Preview">
@@ -357,6 +363,7 @@ export function SheetSides() {
         </SheetContent>
       </Sheet>
     </Preview>
+
   </Tab>
 
   <Tab value="Code">
@@ -412,70 +419,78 @@ export function SheetCloseActions() {
     #### Choose the right side
 
     Pick the placement based on the workflow: right for details, left for navigation, bottom for mobile actions.
+
   </Step>
 
   <Step>
     #### Keep the page context visible
 
     A sheet should extend the page, not replace it. Avoid using it for flows that need a full page.
+
   </Step>
 
   <Step>
     #### Provide title and description
 
     Use `SheetTitle` and `SheetDescription` so users understand the purpose of the panel.
+
   </Step>
 
   <Step>
     #### Use one primary action
 
     Most sheets should have one primary action and one secondary close or cancel action.
+
   </Step>
 
   <Step>
     #### Handle scroll intentionally
 
     Avoid nested scroll containers. Prefer one clear scrollable region inside the sheet.
+
   </Step>
 </Steps>
 
 ## Sheet vs Dialog vs Dropdown Menu
 
-| Situation | Use |
-| --- | --- |
-| Advanced filters | Sheet |
-| Side editing panel | Sheet |
-| Mobile navigation | Sheet |
-| Record details panel | Sheet |
-| Short destructive confirmation | Dialog |
-| Small contextual action list | DropdownMenu |
-| Full multi-step workflow | Page |
+| Situation                      | Use          |
+| ------------------------------ | ------------ |
+| Advanced filters               | Sheet        |
+| Side editing panel             | Sheet        |
+| Mobile navigation              | Sheet        |
+| Record details panel           | Sheet        |
+| Short destructive confirmation | Dialog       |
+| Small contextual action list   | DropdownMenu |
+| Full multi-step workflow       | Page         |
 
 <Callout type="info" title="Decision rule">
-  Sheet is for side workflows. Dialog is for focused decisions. Dropdown Menu is for compact choices.
+  Sheet is for side workflows. Dialog is for focused decisions. Dropdown Menu is
+  for compact choices.
 </Callout>
 
 ## API
 
 #### Component
-| Component | Description |
-| --- | --- |
-| `Sheet` | Root container |
-| `SheetTrigger` | Trigger element, usually with `asChild` |
-| `SheetClose` | Close control, usually wrapping a Button |
-| `SheetContent` | Slide-over panel surface |
-| `SheetHeader` | Title and description stack helper |
-| `SheetFooter` | Action row helper |
-| `SheetTitle` | Accessible sheet title |
-| `SheetDescription` | Supporting text |
+
+| Component          | Description                              |
+| ------------------ | ---------------------------------------- |
+| `Sheet`            | Root container                           |
+| `SheetTrigger`     | Trigger element, usually with `asChild`  |
+| `SheetClose`       | Close control, usually wrapping a Button |
+| `SheetContent`     | Slide-over panel surface                 |
+| `SheetHeader`      | Title and description stack helper       |
+| `SheetFooter`      | Action row helper                        |
+| `SheetTitle`       | Accessible sheet title                   |
+| `SheetDescription` | Supporting text                          |
 
 #### SheetContent props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `side` | `SheetSide` | `"right"` | Placement of the panel |
-| `className` | `string` | — | Additional Tailwind classes |
-| `...props` | `DialogPrimitive.Content` props | — | Radix Dialog Content props |
+| Prop         | Type                            | Default   | Description                                  |
+| ------------ | ------------------------------- | --------- | -------------------------------------------- |
+| `side`       | `SheetSide`                     | `"right"` | Placement of the panel                       |
+| `closeLabel` | `string`                        | `"Close"` | Accessible name of the built-in close button |
+| `className`  | `string`                        | —         | Additional Tailwind classes                  |
+| `...props`   | `DialogPrimitive.Content` props | —         | Radix Dialog Content props                   |
 
 `Sheet`, `SheetTrigger`, and `SheetClose` are re-exports of Radix Dialog primitives and accept their native props.
 
@@ -484,9 +499,11 @@ export function SheetCloseActions() {
 ```ts title="sheet-types.ts"
 export type SheetSide = "top" | "bottom" | "left" | "right";
 
-export interface SheetContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
+export interface SheetContentProps extends React.ComponentPropsWithoutRef<
+  typeof DialogPrimitive.Content
+> {
   side?: SheetSide;
+  closeLabel?: string;
 }
 ```
 
@@ -512,7 +529,8 @@ Guidelines:
 - avoid long multi-step flows inside a sheet
 
 <Callout title="Accessibility rule">
-  A sheet still behaves like a dialog. It needs clear labeling, focus management, and a bounded task.
+  A sheet still behaves like a dialog. It needs clear labeling, focus
+  management, and a bounded task.
 </Callout>
 
 ## Prefer / avoid
@@ -588,7 +606,8 @@ Sheet copy should tell users what the panel does and what happens next.
         </>
       ),
     },
-  ]}
+
+]}
 />
 
 ## Common questions
@@ -598,13 +617,15 @@ Sheet copy should tell users what the panel does and what happens next.
     Sheet is implemented with Dialog primitives, but the interaction model is different. Dialog is for focused modal decisions. Sheet is for side workflows that preserve page context.
   </Accordion>
 
-  <Accordion title="Should filters use Sheet or Dropdown Menu?">
-    Use Dropdown Menu for a few compact options. Use Sheet when filters are numerous, grouped, or need more explanation.
-  </Accordion>
+<Accordion title="Should filters use Sheet or Dropdown Menu?">
+  Use Dropdown Menu for a few compact options. Use Sheet when filters are
+  numerous, grouped, or need more explanation.
+</Accordion>
 
-  <Accordion title="Can a Sheet contain a form?">
-    Yes. Sheets work well for contextual editing and filter forms. For long or multi-step forms, use a dedicated page.
-  </Accordion>
+<Accordion title="Can a Sheet contain a form?">
+  Yes. Sheets work well for contextual editing and filter forms. For long or
+  multi-step forms, use a dedicated page.
+</Accordion>
 
   <Accordion title="Should destructive actions use Sheet?">
     Usually no. Use Dialog for destructive confirmations because the decision should be focused and explicit.
@@ -620,15 +641,13 @@ Sheet copy should tell users what the panel does and what happens next.
     {
       title: "Button",
       href: "/docs/ui/button",
-      description:
-        "Use Button as the trigger and footer action inside sheets.",
+      description: "Use Button as the trigger and footer action inside sheets.",
       icon: MousePointerClick,
     },
     {
       title: "Input",
       href: "/docs/ui/input",
-      description:
-        "Common inside sheets for edit forms and filters.",
+      description: "Common inside sheets for edit forms and filters.",
       icon: FormInput,
     },
     {
